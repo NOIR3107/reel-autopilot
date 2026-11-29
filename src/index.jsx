@@ -19,6 +19,7 @@ import {Lyric, lyricSeconds} from './reels/Lyric.jsx';
 import {GunHook, HOOK_SECONDS} from './reels/GunHook.jsx';
 import {GunGrowth, gunGrowthSeconds} from './reels/GunGrowth.jsx';
 import {GunLove, gunLoveSeconds} from './reels/GunLove.jsx';
+import {Factorial, factorialSeconds} from './reels/Factorial.jsx';
 import growth from '../data/lyric-growth.json';
 import {Bridge, bridgeSeconds} from './reels/Bridge.jsx';
 
@@ -48,6 +49,7 @@ registerRoot(() => (
     <Composition id="unneel" component={Unneel} {...size} durationInFrames={1} defaultProps={{cards: [], sec: 2}}
       calculateMetadata={({props}) => ({durationInFrames: unneelFrames(props)})} />
     <Composition id="arena" component={Arena} {...size} durationInFrames={Math.round(arenaSeconds() * 30)} defaultProps={{music: true}} />
+    <Composition id="factorial" component={Factorial} {...size} durationInFrames={Math.round(factorialSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gunlove" component={GunLove} {...size} durationInFrames={Math.round(gunLoveSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gungrowth" component={GunGrowth} {...size} durationInFrames={Math.round(gunGrowthSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gunhook" component={GunHook} {...size} durationInFrames={Math.round(HOOK_SECONDS * 30)} />
