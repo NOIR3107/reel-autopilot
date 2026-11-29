@@ -1,45 +1,46 @@
 #!/usr/bin/env python3
-"""Sound for src/reels/Factorial.jsx from its simulated events (node exports them; see the reel's SIM).
-Countdown ticks, a driving pulse once the balls drop, a rising pluck per hit (left ball panned left, right ball right),
-a heavier thud the bigger the damage, a shatter when a floor breaks, and a win hit.
+"""Sound for src/reels/Factorial.jsx from its simulated events (node exports them from factorialSim.mjs).
+Countdown ticks, a steady pulse once the balls drop, a click per bounce (thinned so thousands of balls become a rattle,
+louder the more balls there are), a shatter per broken floor, a rising "multiply" chime, and a win hit.
 python3 tools/factorial_sound.py events.json out.wav"""
-import sys, json, math
+import sys, json
 from synth import *
 
 ev = json.load(open(sys.argv[1]))
 m = Mix(ev['seconds'])
-drop = ev['drop']
+drop, end = ev['drop'], ev['end']
 for k in range(3):
     m.place(tick(k == 2), drop - 3 + k, 0.6)
 m.place(whoosh(0.5), drop - 0.3, 0.5)
-end = max(s['done'] for s in ev['sides'])
-beat = 60 / 128
+beat = 60 / 120
 i = 0
-while drop + i * beat < end + 0.3:
-    at = drop + i * beat
-    m.place(kick(), at, 0.55)
-    m.place(hat(), at + beat / 2, 0.25)
+while drop + i * beat < end + 0.5:
+    m.place(kick(), drop + i * beat, 0.5)
+    m.place(hat(), drop + i * beat + beat / 2, 0.2)
     i += 1
 
-def pluck(hz, sec=0.35):
-    tt = t(sec)
-    return (np.sin(2 * np.pi * hz * tt) + 0.3 * np.sin(4 * np.pi * hz * tt)) * np.exp(-tt * 12)
+def click(hz):
+    tt = t(0.05)
+    return np.sin(2 * np.pi * hz * tt) * np.exp(-tt * 90)
 
-scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26]
-for si, s in enumerate(ev['sides']):
-    pan = -0.55 if si == 0 else 0.55
-    base = 392.0 if si == 0 else 329.63
-    hits = [e for e in s['events'] if e['type'] == 'hit']
-    for k, e in enumerate(hits):
-        m.place(pluck(base * 2 ** (scale[min(k, 11)] / 12)), e['t'], 0.4, pan=pan)
-        m.place(thud(), e['t'], min(0.9, 0.2 + 0.1 * math.log10(e['dmg'] + 1)), pan=pan * 0.6)
-    for e in s['events']:
-        if e['type'] == 'break':
-            crash = filt(rng.standard_normal(int(SR * 0.5)), 'highpass', 2500) * np.exp(-t(0.5) * 9)
-            m.place(crash, e['t'], 0.45, pan=pan)
-            m.place(pop(300, 900, 0.3), e['t'], 0.4, pan=pan)
-    m.place(impact(), s['done'], 0.8 if s['done'] == min(x['done'] for x in ev['sides']) else 0.4, pan=pan * 0.5)
-m.place(riser(1.0), end + 0.2, 0.3)
-m.place(impact(), end + 1.2, 0.6)
+for si, side in enumerate(ev['sides']):
+    pan = -0.6 if si == 0 else 0.6
+    hz = 1800 if si == 0 else 1400
+    last = -1
+    for e in side['events']:
+        if e['type'] == 'hit' and e['t'] - last >= 0.03:  # thin dense bounces into a rattle
+            m.place(click(hz * (0.9 + 0.2 * ((e['t'] * 37) % 1))), e['t'], 0.16, pan=pan)
+            last = e['t']
+        elif e['type'] == 'break':
+            crash = filt(rng.standard_normal(int(SR * 0.6)), 'highpass', 2200) * np.exp(-t(0.6) * 8)
+            m.place(crash, e['t'], 0.5, pan=pan)
+            m.place(thud(), e['t'], 0.7, pan=pan * 0.5)
+        elif e['type'] == 'multiply':
+            for k, st in enumerate([0, 4, 7, 12]):
+                m.place(note(523.25 * 2 ** (st / 12) * (1 if si == 0 else 0.84), 0.25, 0.0), e['t'] + k * 0.05, 0.12, pan=pan)
+        elif e['type'] == 'win':
+            m.place(impact(), e['t'], 0.9)
+m.place(riser(1.0), end + 0.1, 0.3)
+m.place(impact(), end + 1.1, 0.6)
 m.write(sys.argv[2], fade=0.8)
 print('wrote', sys.argv[2])
