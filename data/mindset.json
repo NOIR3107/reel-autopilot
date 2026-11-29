@@ -348,5 +348,6 @@
       ],
       "ask": "comment 'here' if you showed up today."
     }
-  ]
+  ],
+  "paused": true
 }

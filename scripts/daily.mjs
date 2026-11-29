@@ -28,7 +28,7 @@ const extra = [3, 4, 5].filter((n) => fs.existsSync(fileFor(n)));
 const clips = (st) => { const c = st.clips?.[st.next ?? 0]; return c && {script: {style: 'clip', topic: c.topic, hook: c.hook, caption: c.caption, file: c.file}, next: {...st, next: (st.next ?? 0) + 1}}; };
 const MORNING = {clip: 'data/clips.json', race: 'data/race.json', mindset: 'data/mindset.json'}, WRITERS = {clip: clips, race, mindset};
 const odd = Math.round(Date.parse(day) / 864e5) % 2 === 0; // Nov 10 2026 (first day) is a race day
-const morningStyle = (clips(read(MORNING.clip, {})) ? 'clip' : odd && fs.existsSync(`${ROOT}${MORNING.mindset}`) && mindset(read(MORNING.mindset, {})) ? 'mindset' : fs.existsSync(`${ROOT}${MORNING.race}`) ? 'race' : null);
+const morningStyle = (clips(read(MORNING.clip, {})) ? 'clip' : odd && fs.existsSync(`${ROOT}${MORNING.mindset}`) && !read(MORNING.mindset, {}).paused && mindset(read(MORNING.mindset, {})) ? 'mindset' : fs.existsSync(`${ROOT}${MORNING.race}`) ? 'race' : null);
 // Neelville (the island) no longer posts by itself (Nov 25 2026): only on request (PART=2 / trigger/post-now with part=2), or when queue/DATE-2.json exists.
 // Two clips a day (Nov 26 2026): while the pool has clips left, part 2 (8:30 PM IST) is the next clip too, unless Neelville was asked for by hand (PART=2).
 const clipLeft = !!clips(read(MORNING.clip, {}));
