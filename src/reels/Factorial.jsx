@@ -1,5 +1,5 @@
-// Guessing reel: "×10 vs FACTORIAL, which breaks all 6 floors first?" Split screen, the whole tower in view.
-// Balls do 1 damage per bounce; each broken floor multiplies the BALLS (left ×10, right n!). Sim: factorialSim.mjs.
+// Guessing reel: "×10 vs CUBED, which breaks all 6 floors first?" Split screen, the whole tower in view.
+// Balls do 1 damage per bounce; each broken floor multiplies the BALLS (left ×10, right cubed). Sim: factorialSim.mjs.
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import '@fontsource/montserrat/800.css';
@@ -8,7 +8,9 @@ import {DROP, FLOORS, SLAB, R, X0, X1, HP, SIDES, SIM, END, floorY, factorialSec
 export {factorialSeconds};
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-const full = (n) => Math.round(n).toLocaleString('en-US');
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+// commas up to trillions, then 2.4 × 10²⁴ style
+const full = (n) => n < 1e15 ? Math.round(n).toLocaleString('en-US') : (() => { const e = Math.floor(Math.log10(n)); return `${(n / 10 ** e).toFixed(1)} × 10${String(e).split('').map((d) => SUP[d]).join('')}`; })();
 
 const Half = ({si, t}) => {
   const side = SIDES[si], sim = SIM[si], fr = sim.frames[Math.min(sim.frames.length - 1, Math.floor(t * 30))];
@@ -81,14 +83,14 @@ export const Factorial = ({audio}) => {
         </div>
       )}
       {t > END + 1.0 && (() => {
-        const w = SIM[0].done >= 0 && SIM[0].done <= END + 0.01 ? 0 : 1, lose = SIM[1 - w].frames[Math.min(SIM[1 - w].frames.length - 1, f)];
+        const w = SIM[0].done >= 0 && SIM[0].done <= END + 0.01 ? 0 : 1, lose = SIM[1 - w].frames[Math.min(SIM[1 - w].frames.length - 1, Math.floor(END * 30))];
         return (
           <AbsoluteFill style={{background: `rgba(5,6,10,${interpolate(t, [END + 1, END + 1.4], [0, 0.85], clamp)})`, justifyContent: 'center', alignItems: 'center', textAlign: 'center', color: '#fff'}}>
             <div style={{opacity: interpolate(t, [END + 1.2, END + 1.5], [0, 1], clamp), padding: '0 70px'}}>
               <div style={{fontSize: 120, fontWeight: 900, color: SIDES[w].color}}>{SIDES[w].name} WINS</div>
               <div style={{fontSize: 46, fontWeight: 800, marginTop: 24, lineHeight: 1.3}}>{SIDES[1 - w].name} was still on floor {lose.level + 1}<br />with {full(lose.count)} balls</div>
               <div style={{fontSize: 42, fontWeight: 800, marginTop: 46, lineHeight: 1.3, opacity: interpolate(t, [END + 2.2, END + 2.6], [0, 1], clamp)}}>
-                But keep going and <span style={{color: SIDES[1].color}}>n!</span> takes over<br />after <span style={{color: '#ffe14a'}}>25 floors</span>
+                Cubing starts slow…<br />then <span style={{color: SIDES[1].color}}>explodes</span> past everything
               </div>
               <div style={{fontSize: 54, fontWeight: 900, marginTop: 56, color: '#ffe14a', opacity: interpolate(t, [END + 3.2, END + 3.5], [0, 1], clamp)}}>Did you guess right?</div>
             </div>
