@@ -51,6 +51,38 @@ const windowsTex = (seed, lit = 0.45) => {
 };
 
 // A blocky person. eyes: 0 closed .. 1 open. pose: walk phase, arm angles.
+
+// Layered hair: a cap, a back/side shell over the ears, and a style-specific fringe made of rounded chunks
+// in two tones, so it reads like a sculpted avatar hairpiece rather than a single block.
+const chunk = new RoundedBoxGeometry(1, 1, 1, 3, 0.18);
+const Hair = ({style, color}) => {
+  const base = new THREE.Color(color), dark = base.clone().multiplyScalar(0.72), light = base.clone().multiplyScalar(1.18);
+  const hr = 0.62 * S, mat = (c) => <meshStandardMaterial color={c} roughness={0.55} />;
+  const C = ({p, s, r = [0, 0, 0], c = base}) => <mesh geometry={chunk} castShadow position={p.map((v) => v * S)} scale={s.map((v) => v * S)} rotation={r}>{mat(c)}</mesh>;
+  return (
+    <group>
+      <mesh castShadow position={[0, 0.4 * S, -0.04 * S]} scale={[1.1, 0.62, 1.12]}><sphereGeometry args={[hr, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />{mat(base)}</mesh>
+      {/* back and sides, open at the face */}
+      <mesh castShadow position={[0, 0.12 * S, -0.02 * S]}><cylinderGeometry args={[hr * 1.07, hr * 1.04, (style === 'bun' ? 0.7 : 0.85) * S, 32, 1, true, Math.PI * 0.34, Math.PI * 1.32]} /><meshStandardMaterial color={dark} roughness={0.6} side={THREE.DoubleSide} /></mesh>
+      {style === 'side' && <>
+        {[[-0.38, 0.62, 0.42, 0.5, -0.3], [-0.1, 0.66, 0.46, 0.55, -0.4], [0.18, 0.64, 0.44, 0.5, -0.55], [0.42, 0.56, 0.38, 0.42, -0.75]].map(([x, y, z, w, rz], k) => <C key={k} p={[x, y, z]} s={[w, 0.22, 0.32]} r={[0.35, 0, rz]} c={k % 2 ? light : base} />)}
+        <C p={[0.05, 0.78, 0.05]} s={[1.05, 0.2, 1.0]} r={[0, 0, -0.08]} c={base} />
+      </>}
+      {style === 'spiky' && Array.from({length: 14}, (_, k) => {
+        const a = (k / 14) * Math.PI * 2, rr = k < 6 ? 0.18 : 0.42, x = Math.sin(a * (k < 6 ? 1 : 1)) * rr, z = Math.cos(a) * rr - 0.05;
+        return <mesh key={k} castShadow position={[x * S, (0.72 + (k % 3) * 0.05) * S, z * S]} rotation={[z * 1.4 - 0.25, 0, -x * 1.4]}><coneGeometry args={[(0.17 + (k % 3) * 0.03) * S, (0.62 + (k % 4) * 0.1) * S, 6]} />{mat(k % 3 ? base : light)}</mesh>;
+      })}
+      {style === 'spiky' && [-0.3, 0, 0.3].map((x, k) => <mesh key={`f${k}`} castShadow position={[x * S, 0.5 * S, 0.5 * S]} rotation={[1.0, 0, x]}><coneGeometry args={[0.14 * S, 0.45 * S, 6]} />{mat(base)}</mesh>)}
+      {style === 'messy' && [[-0.3, 0.75, 0.2, 0.5, 0.4], [0.15, 0.82, 0.1, 0.6, -0.3], [0.35, 0.7, -0.2, 0.5, 0.6], [-0.2, 0.7, -0.35, 0.55, -0.5], [0, 0.6, 0.45, 0.7, 0.2]].map(([x, y, z, w, r], k) => <C key={k} p={[x, y, z]} s={[w, 0.26, 0.4]} r={[r * 0.6, r, r * 0.5]} c={k % 2 ? light : base} />)}
+      {style === 'bun' && <>
+        <mesh castShadow position={[0, 0.82 * S, -0.42 * S]}><sphereGeometry args={[0.3 * S, 20, 14]} />{mat(base)}</mesh>
+        <mesh position={[0, 0.72 * S, -0.34 * S]} rotation={[0.9, 0, 0]}><torusGeometry args={[0.2 * S, 0.05 * S, 8, 20]} /><meshStandardMaterial color="#c0392b" roughness={0.5} /></mesh>
+        {[-1, 1].map((sd) => <C key={sd} p={[sd * 0.32, 0.6, 0.4]} s={[0.5, 0.18, 0.3]} r={[0.4, 0, sd * 0.35]} c={light} />)}
+      </>}
+    </group>
+  );
+};
+
 // A blocky avatar. eyes: 0 closed .. 1 open. hairStyle: 'spiky' | 'side' | 'bun' | 'none'.
 const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0, hairStyle = 'side', mood = 'calm', shoes = '#2a2523', belt = '#3a2a1c', print, jacket, backpack, watch, time = 0, talk = 0, look = [0, 0], seed = 0, soldier, rifle, tf}) => {
   const camo = soldier && !tf ? camoTex() : null;
@@ -108,11 +140,9 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
           ? <mesh position={[0, -0.22 * S, fz]} scale={[mood === 'surprised' ? 0.9 : 1.1, talk ? 0.25 + mouthOpen : 1.2, 1]}><circleGeometry args={[0.075 * S, 20]} /><meshBasicMaterial color="#2a0d0d" /></mesh>
           : mood === 'laugh'
             ? <mesh position={[0, -0.17 * S, fz]} rotation={[0, 0, Math.PI]}><circleGeometry args={[0.15 * S, 24, 0, Math.PI]} /><meshBasicMaterial color="#2a0d0d" /></mesh>
-            : <mesh position={[0, -0.2 * S, fz]} rotation={[0, 0, mood === 'happy' || mood === 'calm' ? 0 : Math.PI]}><ringGeometry args={[0.12 * S, 0.15 * S, 24, 1, Math.PI * 1.15, Math.PI * 0.7]} /><meshBasicMaterial color="#111" /></mesh>}
-        {!hat && !soldier && hairStyle === 'spiky' && Array.from({length: 9}, (_, k) => <mesh key={k} castShadow position={[(k % 3 - 1) * 0.35 * S, 0.62 * S, (Math.floor(k / 3) - 1) * 0.35 * S]} rotation={[(Math.floor(k / 3) - 1) * 0.5, 0, -(k % 3 - 1) * 0.5]}><coneGeometry args={[0.22 * S, 0.7 * S, 5]} /><M c={hair} r={0.6} /></mesh>)}
-        {!hat && !soldier && hairStyle !== 'none' && <mesh castShadow position={[0, 0.5 * S, -0.06 * S]} scale={[1.08, 0.42, 1.08]}><sphereGeometry args={[hr, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><M c={hair} r={0.6} /></mesh>}
-        {!hat && !soldier && hairStyle === 'side' && <mesh castShadow position={[0.12 * S, 0.62 * S, 0.3 * S]} rotation={[0.3, 0, -0.35]}><boxGeometry args={[1.0 * S, 0.22 * S, 0.5 * S]} /><M c={hair} r={0.6} /></mesh>}
-        {!hat && !soldier && hairStyle === 'bun' && <mesh castShadow position={[0, 0.85 * S, -0.3 * S]}><sphereGeometry args={[0.3 * S, 16, 12]} /><M c={hair} r={0.6} /></mesh>}
+            : <mesh position={[0, -0.2 * S, fz]} rotation={[0, 0, mood === 'happy' || mood === 'calm' ? 0 : Math.PI]} visible={mood !== 'neutral'}><ringGeometry args={[0.12 * S, 0.15 * S, 24, 1, Math.PI * 1.15, Math.PI * 0.7]} /><meshBasicMaterial color="#111" /></mesh>}
+        {mood === 'neutral' && <mesh position={[0, -0.22 * S, fz]}><planeGeometry args={[0.22 * S, 0.035 * S]} /><meshBasicMaterial color="#111" /></mesh>}
+        {!hat && !soldier && hairStyle !== 'none' && <Hair style={hairStyle} color={hair} />}
         {tf && <>
           {/* balaclava over the lower face and sides, an eye slit left open */}
           <mesh position={[0, -0.32 * S, 0]}><cylinderGeometry args={[hr + 0.012, hr + 0.012, 0.5 * S, 40]} /><M c="#0f1012" r={0.95} /></mesh>

@@ -21,6 +21,7 @@ import {GunGrowth, gunGrowthSeconds} from './reels/GunGrowth.jsx';
 import {GunLove, gunLoveSeconds} from './reels/GunLove.jsx';
 import {Factorial, factorialSeconds} from './reels/Factorial.jsx';
 import {HfhEp1, ep1Seconds} from './reels/hfh/Ep1.jsx';
+import {HairTest} from './reels/hfh/HairTest.jsx';
 import {Blocky, BLOCKY_SECONDS, BlockyWalk, WALK_SECONDS, BlockySoldier, SOLDIER_SECONDS, BlockyTaskForce, TF_SECONDS, BlockyFly, FLY_SECONDS} from './reels/Blocky.jsx';
 import growth from '../data/lyric-growth.json';
 import {Bridge, bridgeSeconds} from './reels/Bridge.jsx';
@@ -56,6 +57,7 @@ registerRoot(() => (
     <Composition id="blockysoldier" component={BlockySoldier} {...size} durationInFrames={SOLDIER_SECONDS * 30} />
     <Composition id="blockywalk" component={BlockyWalk} {...size} durationInFrames={WALK_SECONDS * 30} />
     <Composition id="blocky" component={Blocky} {...size} durationInFrames={BLOCKY_SECONDS * 30} defaultProps={{audio: null}} />
+    <Composition id="hairtest" component={HairTest} {...size} durationInFrames={30} />
     <Composition id="hfh-ep1" component={HfhEp1} {...size} durationInFrames={Math.round(ep1Seconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="factorial" component={Factorial} {...size} durationInFrames={Math.round(factorialSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gunlove" component={GunLove} {...size} durationInFrames={Math.round(gunLoveSeconds() * 30)} defaultProps={{audio: null}} />

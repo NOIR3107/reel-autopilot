@@ -118,17 +118,104 @@ const RiverBridge = ({snap = 0, t}) => (
         </group>
       </group>
     ))}
-    {Array.from({length: 14}, (_, i) => <mesh key={`s${i}`} position={[-70 + i * 11, 6 + (i % 4) * 5, -60 - (i % 3) * 10]}><boxGeometry args={[8, 24 + (i % 4) * 10, 8]} /><M c={['#9aa7b4', '#b2aba0', '#8e98a3'][i % 3]} r={1} /></mesh>)}
+    <Backdrop t={t} tint="#b99a86" />
   </group>
 );
-const SchoolBus = ({p, rot = [0, 0, 0]}) => (
-  <group position={p} rotation={rot}>
-    <mesh castShadow position={[0, 1.25, 0]}><boxGeometry args={[2.3, 2.1, 7.5]} /><M c="#f2b51b" r={0.45} /></mesh>
-    <mesh position={[0, 0.55, 0]}><boxGeometry args={[2.32, 0.18, 7.52]} /><M c="#1e1e1e" /></mesh>
-    {[-1, 1].map((sd) => Array.from({length: 6}, (_, k) => <mesh key={`${sd}${k}`} position={[sd * 1.16, 1.65, -2.8 + k * 1.1]}><boxGeometry args={[0.02, 0.6, 0.9]} /><M c="#24323e" r={0.1} m={0.5} /></mesh>))}
-    <mesh position={[0, 1.6, 3.76]}><boxGeometry args={[2.0, 0.8, 0.02]} /><M c="#24323e" r={0.1} /></mesh>
-    {[[-0.95, 2.6], [0.95, 2.6], [-0.95, -2.6], [0.95, -2.6]].map(([x, z], k) => <mesh key={k} position={[x, 0.42, z]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.42, 0.42, 0.34, 16]} /><M c="#151515" /></mesh>)}
-    <mesh position={[0, 2.0, 3.76]}><planeGeometry args={[1.6, 0.25]} /><meshBasicMaterial map={textTex([['SCHOOL BUS', 300]], '#f2b51b', '#111', 2048, 300)} /></mesh>
+const SchoolBus = ({p, rot = [0, 0, 0]}) => {
+  const Y = '#f2b51b', BK = '#1c1c1e', GL = '#2a3a48';
+  return (
+    <group position={p} rotation={rot}>
+      {/* body: long box with rounded roof, hood in front */}
+      <mesh castShadow position={[0, 1.35, -0.4]}><boxGeometry args={[2.4, 2.0, 7.4]} /><M c={Y} r={0.4} /></mesh>
+      <mesh castShadow position={[0, 2.35, -0.4]} scale={[1, 1, 0.22]} rotation={[-Math.PI / 2, 0, 0]}><cylinderGeometry args={[1.2, 1.2, 7.4, 24, 1, false, -Math.PI / 2, Math.PI]} /><M c={Y} r={0.4} /></mesh>
+      <mesh castShadow position={[0, 0.95, 3.85]}><boxGeometry args={[2.2, 1.1, 1.5]} /><M c={Y} r={0.4} /></mesh>
+      <mesh position={[0, 0.95, 4.61]}><boxGeometry args={[1.2, 0.7, 0.04]} /><M c="#2b2b2b" m={0.6} /></mesh>
+      {[0.7, 0.85, 1.0, 1.15].map((y) => <mesh key={y} position={[0, y, 4.64]}><boxGeometry args={[1.1, 0.05, 0.02]} /><M c="#888" m={0.8} /></mesh>)}
+      {/* black stripes and rub rails along both sides */}
+      {[-1, 1].map((sd) => <group key={sd}>
+        {[0.62, 1.05, 1.32].map((y) => <mesh key={y} position={[sd * 1.21, y, -0.4]}><boxGeometry args={[0.02, 0.07, 7.4]} /><M c={BK} /></mesh>)}
+        {Array.from({length: 7}, (_, k) => <group key={k} position={[sd * 1.21, 1.85, -3.6 + k * 0.95]}>
+          <mesh><boxGeometry args={[0.02, 0.62, 0.78]} /><M c={GL} r={0.1} m={0.5} /></mesh>
+          <mesh position={[sd * 0.005, 0.16, 0]}><boxGeometry args={[0.02, 0.04, 0.78]} /><M c="#cfd6dc" /></mesh>
+          {k % 2 === 0 && <mesh position={[sd * -0.25, -0.05, 0]}><boxGeometry args={[0.3, 0.42, 0.3]} /><M c={['#f2c79b', '#8d5a3b', '#c68b59'][k % 3]} /></mesh>}
+        </group>)}
+        <mesh position={[sd * 1.21, 0.62, 3.0]}><boxGeometry args={[0.02, 0.25, 0.9]} /><M c="#c0392b" e="#c0392b" ei={0.2} /></mesh>
+        {/* mirrors */}
+        <mesh position={[sd * 1.35, 2.0, 4.4]}><boxGeometry args={[0.06, 0.5, 0.06]} /><M c={BK} /></mesh>
+        <mesh position={[sd * 1.45, 2.05, 4.45]}><boxGeometry args={[0.12, 0.38, 0.24]} /><M c={BK} /></mesh>
+      </group>)}
+      {/* door, windscreen, stop sign arm */}
+      <mesh position={[1.21, 1.35, 3.0]}><boxGeometry args={[0.02, 1.7, 0.8]} /><M c={GL} r={0.1} m={0.5} /></mesh>
+      <mesh position={[0, 1.9, 3.45]}><boxGeometry args={[2.2, 0.85, 0.04]} /><M c={GL} r={0.05} m={0.6} /></mesh>
+      <group position={[-1.3, 1.5, 2.6]}><mesh rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.28, 0.28, 0.04, 8]} /><M c="#c0392b" /></mesh><mesh position={[-0.03, 0, 0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.36, 0.12]} /><meshBasicMaterial map={textTex([['STOP', 300]], '#c0392b', '#fff', 1024, 340)} /></mesh></group>
+      {/* lights, sign, bumpers, roof hatch */}
+      {[-0.8, 0.8].map((x) => <group key={x}><mesh position={[x, 1.0, 4.62]}><circleGeometry args={[0.13, 16]} /><M c="#fff7d6" e="#fff1c0" ei={0.8} /></mesh><mesh position={[x * 1.2, 2.32, 3.47]}><boxGeometry args={[0.22, 0.14, 0.04]} /><M c="#ff8a1c" e="#ff8a1c" ei={1.2} /></mesh><mesh position={[x * 1.2, 2.32, -4.12]}><boxGeometry args={[0.22, 0.14, 0.04]} /><M c="#ff2b2b" e="#ff2b2b" ei={1.2} /></mesh></group>)}
+      <mesh position={[0, 2.18, 3.47]}><planeGeometry args={[1.5, 0.22]} /><meshBasicMaterial map={textTex([['SCHOOL BUS', 300]], Y, '#111', 2048, 300)} /></mesh>
+      <mesh position={[0, 0.4, 4.7]}><boxGeometry args={[2.4, 0.2, 0.15]} /><M c={BK} /></mesh>
+      <mesh position={[0, 0.5, -4.15]}><boxGeometry args={[2.4, 0.2, 0.15]} /><M c={BK} /></mesh>
+      <mesh position={[0, 2.62, -1]}><boxGeometry args={[0.8, 0.06, 0.8]} /><M c="#e2a514" /></mesh>
+      {[[-1.0, 3.5], [1.0, 3.5], [-1.0, -2.8], [1.0, -2.8]].map(([x, z], k) => <group key={k} position={[x, 0.45, z]}><mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.45, 0.45, 0.34, 20]} /><M c="#151515" /></mesh><mesh position={[x > 0 ? 0.18 : -0.18, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.24, 0.24, 0.02, 14]} /><M c="#bfc5cc" m={0.7} /></mesh></group>)}
+    </group>
+  );
+};
+
+// Distant skyline ring, clouds and birds behind street shots
+const Backdrop = ({t, tint = '#9fb3c8'}) => (
+  <group>
+    {Array.from({length: 26}, (_, i) => { const a = -1.9 + i * 0.15, d = 120 + (i % 3) * 25, h = 40 + ((i * 17) % 7) * 14; return (
+      <mesh key={i} position={[Math.sin(a) * d, h / 2, -Math.cos(a) * d]} rotation={[0, -a, 0]}><boxGeometry args={[16 + (i % 4) * 4, h, 14]} /><meshStandardMaterial color={tint} roughness={1} /></mesh>); })}
+    {Array.from({length: 26}, (_, i) => { const a = -1.9 + i * 0.15, d = 112 + (i % 3) * 25, h = 40 + ((i * 17) % 7) * 14; return i % 5 === 2 ? (
+      <mesh key={`sp${i}`} position={[Math.sin(a) * d, h + 6, -Math.cos(a) * d]}><coneGeometry args={[1.5, 12, 6]} /><meshStandardMaterial color={tint} /></mesh>) : null; })}
+    {Array.from({length: 9}, (_, i) => <group key={`c${i}`} position={[-90 + i * 24 + t * 1.5, 55 + (i % 3) * 9, -110 - (i % 2) * 20]}>
+      {[[0, 0, 7], [6, 1, 6], [-6, 0, 5], [2, 4, 6]].map(([x, y, r], k) => <mesh key={k} position={[x, y, 0]} scale={[1, 0.6, 0.6]}><sphereGeometry args={[r, 12, 8]} /><meshStandardMaterial color="#ffffff" roughness={1} /></mesh>)}
+    </group>)}
+    {Array.from({length: 6}, (_, i) => <group key={`b${i}`} position={[-20 + i * 3 + t * 4, 24 + Math.sin(t * 3 + i) * 0.8 + (i % 2) * 2, -40]} rotation={[0, 0, Math.sin(t * 9 + i) * 0.4]}>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.35, 0, 0]} rotation={[0, 0, sd * (0.3 + Math.sin(t * 12 + i) * 0.4)]}><boxGeometry args={[0.7, 0.06, 0.15]} /><meshBasicMaterial color="#222" /></mesh>)}
+    </group>)}
+  </group>
+);
+
+// Room decor
+const Shelf = ({p, ry = 0}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh castShadow position={[0, 1.0, 0]}><boxGeometry args={[1.2, 2.0, 0.35]} /><M c="#7a5233" /></mesh>
+    {[0.35, 0.95, 1.55].map((y, r) => Array.from({length: 7}, (_, k) => <mesh key={`${y}${k}`} position={[-0.45 + k * 0.15, y + 0.15, 0.08]} rotation={[0, 0, (k === 5 ? 0.25 : 0)]}><boxGeometry args={[0.11, 0.3 + ((k + r) % 3) * 0.05, 0.22]} /><M c={['#c0392b', '#2980b9', '#27ae60', '#f39c12', '#8e44ad', '#ecf0f1', '#34495e'][(k + r * 2) % 7]} /></mesh>))}
+  </group>
+);
+const Plant = ({p}) => (
+  <group position={p}>
+    <mesh castShadow position={[0, 0.25, 0]}><cylinderGeometry args={[0.22, 0.17, 0.5, 14]} /><M c="#c9783f" /></mesh>
+    {Array.from({length: 7}, (_, k) => <mesh key={k} castShadow position={[Math.sin(k * 0.9) * 0.15, 0.7 + (k % 3) * 0.12, Math.cos(k * 0.9) * 0.15]} rotation={[Math.cos(k * 0.9) * 0.7, k, -Math.sin(k * 0.9) * 0.7]}><boxGeometry args={[0.12, 0.55, 0.03]} /><M c={k % 2 ? '#3f8f3a' : '#2f7a33'} /></mesh>)}
+  </group>
+);
+const Rug = ({p, w = 2.6, d = 1.8, c = '#a8473b'}) => <group position={p}><mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[w, d]} /><M c={c} r={1} /></mesh><mesh position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[Math.min(w, d) * 0.3, Math.min(w, d) * 0.34, 32]} /><M c="#f0d9a8" /></mesh></group>;
+const Frame = ({p, ry = 0, w = 0.6, h = 0.45, c = '#7fb3d5'}) => <group position={p} rotation={[0, ry, 0]}><mesh><boxGeometry args={[w + 0.08, h + 0.08, 0.04]} /><M c="#3a2a1c" /></mesh><mesh position={[0, 0, 0.025]}><planeGeometry args={[w, h]} /><M c={c} /></mesh></group>;
+const Kitchen = () => (
+  <group>
+    <mesh castShadow position={[-2.6, 0.45, -3.6]}><boxGeometry args={[3.4, 0.9, 0.7]} /><M c="#e9e2d3" /></mesh>
+    <mesh position={[-2.6, 0.93, -3.6]}><boxGeometry args={[3.5, 0.06, 0.75]} /><M c="#4a4f55" r={0.3} /></mesh>
+    {[-3.8, -3.0, -2.2, -1.4].map((x) => <mesh key={x} position={[x, 0.45, -3.24]}><boxGeometry args={[0.02, 0.6, 0.02]} /><M c="#9a9a9a" m={0.7} /></mesh>)}
+    <mesh castShadow position={[-2.6, 2.3, -3.75]}><boxGeometry args={[3.4, 0.8, 0.4]} /><M c="#e9e2d3" /></mesh>
+    <mesh castShadow position={[-0.4, 0.95, -3.55]}><boxGeometry args={[0.8, 1.9, 0.7]} /><M c="#dfe3e6" m={0.3} r={0.3} /></mesh>
+    <mesh position={[-0.1, 1.25, -3.19]}><boxGeometry args={[0.04, 0.5, 0.04]} /><M c="#888" m={0.8} /></mesh>
+    <mesh position={[-3.4, 1.05, -3.55]}><cylinderGeometry args={[0.12, 0.12, 0.2, 12]} /><M c="#c0392b" /></mesh>
+    <mesh position={[-1.9, 1.02, -3.5]}><sphereGeometry args={[0.1, 10, 8]} /><M c="#f39c12" /></mesh>
+    <mesh position={[-1.75, 1.02, -3.55]}><sphereGeometry args={[0.1, 10, 8]} /><M c="#c0392b" /></mesh>
+    <group position={[0.5, 2.5, -3.93]}><mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.22, 0.22, 0.04, 24]} /><M c="#f4f4f4" /></mesh><mesh position={[0, 0.05, 0.03]}><boxGeometry args={[0.02, 0.12, 0.01]} /><M c="#111" /></mesh><mesh position={[0.04, 0, 0.03]} rotation={[0, 0, -1]}><boxGeometry args={[0.02, 0.1, 0.01]} /><M c="#111" /></mesh></group>
+  </group>
+);
+const BedroomDecor = ({tex}) => (
+  <group>
+    <mesh castShadow position={[2.8, 0.75, -1.8]}><boxGeometry args={[1.4, 0.06, 0.7]} /><M c="#8a5a34" /></mesh>
+    {[[2.2, -2.05], [3.4, -2.05], [2.2, -1.55], [3.4, -1.55]].map(([x, z], k) => <mesh key={k} position={[x, 0.37, z]}><boxGeometry args={[0.05, 0.74, 0.05]} /><M c="#5e3d22" /></mesh>)}
+    <mesh position={[2.8, 0.79, -1.8]}><boxGeometry args={[0.5, 0.02, 0.35]} /><M c="#3a3f4b" /></mesh>
+    <mesh position={[2.8, 0.95, -1.97]} rotation={[-0.3, 0, 0]}><boxGeometry args={[0.5, 0.32, 0.02]} /><M c="#3a3f4b" e="#5aa9ff" ei={0.4} /></mesh>
+    <mesh position={[-2.6, 2.0, -3.92]}><planeGeometry args={[0.9, 1.3]} /><meshStandardMaterial map={tex.poster} /></mesh>
+    <mesh position={[-1.4, 2.1, -3.92]}><planeGeometry args={[0.7, 0.5]} /><M c="#2e86de" /></mesh>
+    <Shelf p={[-4.2, 0, -1.5]} ry={Math.PI / 2} />
+    <Rug p={[0.6, 0.004, 0.6]} c="#2c3e6b" />
+    {[0, 1, 2].map((k) => <mesh key={k} position={[3.3 - k * 0.25, 1.95, -3.85]}><cylinderGeometry args={[0.05, 0.08, 0.25, 8]} /><M c="#d4a63a" m={0.7} r={0.3} /></mesh>)}
+    <mesh position={[3.05, 1.8, -3.85]}><boxGeometry args={[0.9, 0.04, 0.25]} /><M c="#7a5233" /></mesh>
   </group>
 );
 
@@ -138,12 +225,13 @@ const shots = (t, tex, street) => {
   // 0-1: city, Halo streaks overhead, billboard
   if (t < lt(2)) {
     const k = t / lt(2);
-    return {bg: '#9fc8ee', fog: ['#c8dcef', 25, 90], cam: {pos: [5.4, 1.2, 8 - k * 2], look: [3.0, 3.8 + k * 1.5, -8], fov: 46}, scene: <>
+    return {bg: '#9fc8ee', fog: ['#c8dcef', 25, 90], cam: {pos: [2.4, 1.2, 6.5], look: [2.2, 2.6 + k * 1.6, -12 + k * 12], fov: 50}, scene: <>
       <Sun />
       <primitive object={street} />
       <mesh position={[-7.35, 7.5, -6]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[7, 3.5]} /><meshBasicMaterial map={tex.bill} toneMapped={false} /></mesh>
       {[[5.6, -2, 0, '#c0392b'], [6.8, -5, 0, '#8e44ad'], [-5.8, 2, Math.PI, '#27ae60'], [6.2, 1.5, Math.PI, '#e67e22']].map(([x, z, ry, sh], i) => <Person key={i} scale={K} p={[x, 0.16, z + (ry ? -t : t) * 1.1]} ry={ry} shirt={sh} walk={t * 4.6 + i} time={t} seed={i} look={[0, 0.8]} headTilt={-0.25} />)}
-      <Halo p={[-6 + t * 5, 6.4, -6]} rot={[0, Math.PI / 2, -Math.PI / 2 + 0.1]} time={t} armR={-Math.PI} capeSpeed={1.4} />
+      <group position={[2.2, 5.2 - t * 0.35, -26 + t * 9.5]} rotation={[0, Math.PI, 0.1]}><Halo p={[0, 0, 0]} rot={[-Math.PI / 2 + 0.15, Math.PI, 0]} time={t} armR={-Math.PI} armL={0.12} mood="happy" capeSpeed={1.6} /></group>
+      <Backdrop t={t} />
       {[-4, 8].map((z) => <Tree key={z} p={[4.75, 0.16, z]} />)}
     </>};
   }
@@ -153,6 +241,7 @@ const shots = (t, tex, street) => {
     return {bg: '#1a1410', cam: close ? {pos: [0, 1.45, 0.2], look: [0, 1.45, -3.6], fov: 40} : {pos: [2.6, 2.1, 3.0], look: [0, 1.1, -2.6], fov: 46}, scene: <>
       <hemisphereLight args={['#ffe2c0', '#2a1d14', 0.5]} />
       <Room wall="#6a5a4a" floor="#6b4a2c" windowLight="#1b2440">
+        <Shelf p={[-3.4, 0, -3.6]} /><Plant p={[2.9, 0, -3.4]} /><Rug p={[0, 0.004, -1.2]} /><Frame p={[-1.9, 2.1, -3.92]} c="#d98f5a" /><Frame p={[2.0, 2.1, -3.92]} w={0.5} h={0.7} c="#5a9fd9" /><Lamp p={[0, 2.9, -1]} i={2} />
         <mesh position={[0, 0.35, -3.6]}><boxGeometry args={[2.6, 0.7, 0.5]} /><M c="#3a2a1e" /></mesh>
         <mesh position={[0, 1.45, -3.7]}><boxGeometry args={[2.4, 1.4, 0.08]} /><M c="#111" /></mesh>
         <mesh position={[0, 1.45, -3.65]}><planeGeometry args={[2.25, 1.27]} /><meshBasicMaterial map={tex.score} toneMapped={false} /></mesh>
@@ -173,6 +262,7 @@ const shots = (t, tex, street) => {
       <primitive object={street} />
       {Array.from({length: 18}, (_, i) => { const x = ((i * 37) % 9 - 4) * 26, z = -40 - Math.floor(i / 9) * 30; return Math.abs(x) < 14 ? null : <mesh key={i} position={[x, 18, z]}><boxGeometry args={[16, 36, 16]} /><M c={['#c99a74', '#a9876c'][i % 2]} r={0.9} /></mesh>; })}
       <Halo p={[0, 14.6 + Math.sin(t * 1.4) * 0.15, 0]} time={t} mood={t > lt(6) ? 'happy' : 'calm'} look={t > tr ? [0.6, -0.4] : [0, 0]} armR={t > tr ? -1.4 : 0} capeSpeed={0.5} />
+      <Backdrop t={t} tint="#c99a7a" />
       {t >= tr && <Car p={[2.2, carY, -1.5]} ry={0.4} color="#c0392b" />}
       <GoldRing p={[2.2, 4, -1.5]} age={rew} size={6} />
     </>};
@@ -181,7 +271,7 @@ const shots = (t, tex, street) => {
   if (t < lt(9)) {
     return {bg: '#2a1d14', cam: {pos: [0.6, 1.45, 2.6 - (t - lt(8)) * 0.3], look: [0, 1.4, 0], fov: 36}, scene: <>
       <hemisphereLight args={['#fff1dc', '#3a2a1c', 0.9]} />
-      <Room wall="#e3d3b5" windowLight="#cfe6ff"><Lamp p={[-1.6, 2.6, -1]} /><Person scale={K} {...DAD} p={[0, 0, 0]} time={t} seed={3} mood="happy" look={[0.3, 0]} /></Room>
+      <Room wall="#e3d3b5" windowLight="#cfe6ff"><Kitchen /><Plant p={[3.6, 0, -3.4]} /><Lamp p={[-1.6, 2.6, -1]} /><Person scale={K} {...DAD} p={[0, 0, 0]} time={t} seed={3} mood="happy" look={[0.3, 0]} /></Room>
       <directionalLight position={[3, 4, 4]} intensity={1.2} />
     </>};
   }
@@ -211,7 +301,7 @@ const shots = (t, tex, street) => {
       <hemisphereLight args={['#8fd0ff', '#06131c', 0.8]} />
       <directionalLight position={[0, 10, 2]} intensity={1.5} color="#9fd6ff" />
       <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[60, 60]} /><M c="#24414a" r={1} /></mesh>
-      <Person scale={K} skin="#e0ac85" shirt="#f2b51b" pants="#3a3f4b" hair="#5a3a20" hairStyle="bun" p={[0, 0.9 + Math.sin(t) * 0.1, 0]} rot={0} time={t} seed={7} eyes={0.05} headTilt={0.3} armL={-2.6} armR={-2.2} />
+      <Person scale={K} skin="#e0ac85" shirt="#f2b51b" pants="#3a3f4b" hair="#5a3a20" hairStyle="bun" p={[0, 0.9 + Math.sin(t) * 0.1, 0]} rot={0} time={t} seed={7} eyes={0} mood="neutral" headTilt={0.3} armL={-2.6} armR={-2.2} />
       {Array.from({length: 24}, (_, k) => <mesh key={k} position={[Math.sin(k * 3.1) * 2.4, (t * (0.6 + (k % 4) * 0.2) + k * 0.5) % 6, Math.cos(k * 2.3) * 1.5]}><sphereGeometry args={[0.04 + (k % 3) * 0.02, 8, 6]} /><meshStandardMaterial color="#cfefff" transparent opacity={0.6} /></mesh>)}
       {Array.from({length: 6}, (_, k) => <mesh key={`r${k}`} position={[-3 + k * 1.2, 7, -2]} rotation={[0, 0, 0.2]}><boxGeometry args={[0.15, 14, 0.02]} /><meshBasicMaterial color="#bfe8ff" transparent opacity={0.08} /></mesh>)}
     </>};
@@ -222,6 +312,7 @@ const shots = (t, tex, street) => {
     return {bg: '#120d0a', cam: second ? {pos: [1.4, 1.45, -1.8], look: [0, 1.0, 0.7], fov: 38} : {pos: [2.4, 1.6, 2.6], look: [0, 0.9, 0], fov: 42}, scene: <>
       <hemisphereLight args={['#ffd9b0', '#120d0a', 0.35]} />
       <Room wall="#bfa98a" floor="#7a5233" windowLight="#141c34">
+        <Kitchen /><Frame p={[2.6, 2.0, -3.92]} c="#c9a46a" />
         <Lamp p={[0, 2.4, 0]} i={9} />
         <mesh position={[0, 2.85, 0]}><cylinderGeometry args={[0.01, 0.01, 0.6, 4]} /><M c="#222" /></mesh>
         <Table p={[0, 0, 0]} />
@@ -260,13 +351,15 @@ const shots = (t, tex, street) => {
   }
   // 25-26: Noah shows Theo the photo, on the street
   if (t < lt(27)) {
-    return {bg: '#9fc8ee', fog: ['#c8dcef', 25, 90], cam: {pos: [3.2, 1.25, 2.6], look: [6.4, 1.2, 0.3], fov: 40}, scene: <>
+    return {bg: '#9fc8ee', fog: ['#c8dcef', 25, 90], cam: {pos: [2.2, 1.5, -0.6], look: [6.4, 1.25, -4.7], fov: 42}, scene: <>
       <Sun />
       <primitive object={street} />
-      <Person scale={K} {...NOAH} p={[5.9, 0.16, 0]} ry={0.7} time={t} seed={1} armR={-1.4} talk={t < lt(26) + 1.5 ? 1 : 0} mood="worried" />
-      <mesh position={[6.25, 1.2, 0.35]} rotation={[0, 0.7, 0]}><planeGeometry args={[0.28, 0.2]} /><meshBasicMaterial color="#f2efe6" side={THREE.DoubleSide} /></mesh>
-      <Person scale={K} {...THEO} p={[6.9, 0.16, 0.6]} ry={-2.3} time={t} seed={2} mood={t > lt(26) + 1 ? 'surprised' : 'calm'} look={[0, -0.5]} />
-      <Hydrant p={[4.6, 0.16, -2]} /><Bin p={[4.7, 0.16, 3]} />
+      <Person scale={K} {...NOAH} p={[5.9, 0.16, -5]} ry={0.7} time={t} seed={1} armR={-1.4} talk={t < lt(26) + 1.5 ? 1 : 0} mood="worried" />
+      <mesh position={[6.25, 1.2, -4.65]} rotation={[0, 0.7, 0]}><planeGeometry args={[0.28, 0.2]} /><meshBasicMaterial color="#f2efe6" side={THREE.DoubleSide} /></mesh>
+      <Person scale={K} {...THEO} p={[6.9, 0.16, -4.4]} ry={-2.3} time={t} seed={2} mood={t > lt(26) + 1 ? 'surprised' : 'calm'} look={[0, -0.5]} />
+      <Hydrant p={[4.6, 0.16, -2]} /><Bin p={[4.7, 0.16, 3]} /><Backdrop t={t} />
+      {[[-2.1, -6, 0, '#2980b9'], [2.1, -12, 0, '#c0392b'], [2.1, 9, 0, '#7f8c8d']].map(([x, z, r, c], k) => <Car key={k} p={[x, 0, z]} ry={r} color={c} />)}
+      {[[5.4, -6, '#8e44ad', 'bun'], [6.8, -9, '#16a085', 'messy']].map(([x, z, c, h], k) => <Person key={`pp${k}`} scale={K} p={[x, 0.16, z + t * 0.9]} shirt={c} hairStyle={h} walk={t * 3.8 + k} time={t} seed={20 + k} />)}
     </>};
   }
   // 27-32: Noah's bedroom at dawn; gold light; Halo outside the window
@@ -277,6 +370,7 @@ const shots = (t, tex, street) => {
     return {bg: '#0c0a10', cam, scene: <>
       <hemisphereLight args={['#c9b8ff', '#0c0a10', 0.25 + glow * 0.3]} />
       <Room wall="#3f4a66" floor="#5a4632" windowLight={glow > 0.5 ? '#ffe08a' : '#2a3150'} glass={atWindow ? 0.25 : 1}>
+        <BedroomDecor tex={tex} />
         <spotLight position={[1.6, 1.8, -4.3]} target-position={[-0.6, 0.4, 0.6]} angle={0.7} penumbra={0.6} intensity={60 * glow} distance={12} color="#ffcf6a" castShadow />
         <mesh castShadow position={[-0.6, 0.3, -0.6]}><boxGeometry args={[1.1, 0.4, 2.1]} /><M c="#5d4037" /></mesh>
         <mesh position={[-0.6, 0.55, -0.6]}><boxGeometry args={[1.0, 0.12, 2.0]} /><M c="#e8e2d6" /></mesh>
@@ -328,7 +422,7 @@ const Photo = ({t, back}) => (
 export const HfhEp1 = ({audio}) => {
   const f = useCurrentFrame(), t = f / FPS;
   const street = useStreet();
-  const tex = useMemo(() => ({bill: textTex([['$1,000', 260], ['PER LIFE SAVED', 110]], '#c62828', '#ffffff'), score: scoreTex()}), []);
+  const tex = useMemo(() => ({bill: textTex([['$1,000', 260], ['PER LIFE SAVED', 110]], '#c62828', '#ffffff'), score: scoreTex(), poster: textTex([['CAPTAIN', 120], ['HALO', 200], ['#1', 160]], '#d9a53a', '#ffffff', 600, 860)}), []);
   const s = shots(t, tex, street);
   const word = [...timing.words].reverse().find(([, st]) => t >= st);
   const wAge = word ? t - word[1] : 9;
