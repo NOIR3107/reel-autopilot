@@ -7,6 +7,8 @@ on:
       name: {description: 'Output folder name under voice/', required: true}
       instruct: {description: 'Voice design attributes', default: 'male, middle-aged, low pitch, american accent'}
       speed: {description: 'Speaking speed', default: '1.0'}
+      ref: {description: 'Optional reference wav in the repo to copy one voice for every line', default: ''}
+      ref_text: {description: 'Transcript of the reference wav', default: ''}
 permissions: {contents: write}
 jobs:
   voice:
@@ -26,7 +28,7 @@ jobs:
           pip install soundfile numpy
           pip install "git+https://github.com/k2-fsa/OmniVoice" || pip install "git+https://github.com/debpalash/VoiceStudio"
       - name: Generate
-        run: python tools/omnivoice_lines.py "${{ inputs.lines }}" "voice/${{ inputs.name }}" "${{ inputs.instruct }}" "${{ inputs.speed }}"
+        run: python tools/omnivoice_lines.py "${{ inputs.lines }}" "voice/${{ inputs.name }}" "${{ inputs.instruct }}" "${{ inputs.speed }}" "${{ inputs.ref }}" "${{ inputs.ref_text }}"
       - name: Commit the voice
         run: |
           git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
