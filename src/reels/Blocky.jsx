@@ -378,6 +378,77 @@ const TrafficLight = ({p, t}) => (
     {['#ff3b30', '#ffcc00', '#34c759'].map((c, k) => <mesh key={c} position={[-1.2, 4.15 - k * 0.34, 0.18]}><circleGeometry args={[0.12, 16]} /><meshStandardMaterial color={c} emissive={c} emissiveIntensity={k === 2 ? 2 : 0.1} /></mesh>)}
   </group>
 );
+export const FLY_SECONDS = 7;
+// Cape: a chain of thin panels from the shoulders, each swings a bit more, so it ripples in the wind.
+const Cape = ({color, time, speed = 1, len = 7}) => (
+  <group position={[0, 3.95 * S, -0.55 * S]}>
+    {(() => { let el = null; for (let i = len - 1; i >= 0; i--) { const w = 2.1 + i * 0.12; el = (
+      <group position={[0, i === 0 ? 0 : -0.62 * S, 0]} rotation={[(i === 0 ? 0.12 : -0.015) * speed + Math.sin(time * 11 * speed - i * 0.9) * 0.1 * speed, 0, 0]}>
+        <mesh castShadow position={[0, -0.31 * S, 0]}><boxGeometry args={[w * S, 0.64 * S, 0.06 * S]} /><M c={color} r={0.45} /></mesh>
+        {el}
+      </group>); } return el; })()}
+  </group>
+);
+// Original hero: navy suit, silver gloves/boots, glowing emblem, red cape.
+const Hero = ({p, rot = [0, 0, 0], time, fly = 1, scale = 0.62}) => (
+  <group position={p} rotation={rot} scale={scale}>
+    <group position={[0, -2.6 * S, 0]}>
+      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[fly * (sd < 0 ? 0.18 : -0.05), 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c="#1b2a55" r={0.35} /></mesh><mesh castShadow position={[0, -1.6 * S, 0]}><boxGeometry args={[1.06 * S, 0.8 * S, 1.06 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh></group>)}
+      <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]}><M c="#1b2a55" r={0.35} /></mesh>
+      <mesh position={[0, 2.12 * S, 0]}><boxGeometry args={[2.04 * S, 0.22 * S, 1.04 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh>
+      <mesh position={[0, 3.2 * S, 0.51 * S]} rotation={[0, 0, Math.PI / 4]}><boxGeometry args={[0.6 * S, 0.6 * S, 0.04 * S]} /><meshBasicMaterial color="#9fe8ff" toneMapped={false} /></mesh>
+      <mesh position={[0, 3.2 * S, 0.5 * S]} rotation={[0, 0, Math.PI / 4]}><boxGeometry args={[0.8 * S, 0.8 * S, 0.03 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh>
+      <pointLight position={[0, 3.2 * S, 0.9 * S]} color="#7fdcff" intensity={1.5} distance={1.5} />
+      {/* right fist forward (up when flying), left arm along the side */}
+      <group position={[1.5 * S, 3.9 * S, 0]} rotation={[-Math.PI * 0.95 * fly, 0, -0.05]}><mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c="#1b2a55" r={0.35} /></mesh><mesh position={[0, -1.7 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh></group>
+      <group position={[-1.5 * S, 3.9 * S, 0]} rotation={[0.15 * fly, 0, 0.12]}><mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c="#1b2a55" r={0.35} /></mesh><mesh position={[0, -1.7 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh></group>
+      <group position={[0, 4.6 * S, 0]} rotation={[-0.5 * fly, 0, 0]}>
+        <mesh geometry={headGeo} castShadow><M c="#f2c79b" r={0.38} /></mesh>
+        <mesh position={[0, 0.1 * S, 0.62 * S + 0.006]}><boxGeometry args={[1.0 * S, 0.24 * S, 0.02]} /><M c="#1b2a55" /></mesh>
+        {[-0.2, 0.2].map((x) => <mesh key={x} position={[x * S, 0.1 * S, 0.62 * S + 0.02]}><boxGeometry args={[0.14 * S, 0.08 * S, 0.01]} /><meshBasicMaterial color="#fff" /></mesh>)}
+        <mesh position={[0, -0.2 * S, 0.62 * S + 0.006]}><ringGeometry args={[0.1 * S, 0.13 * S, 20, 1, Math.PI * 1.2, Math.PI * 0.6]} /><meshBasicMaterial color="#111" /></mesh>
+        {Array.from({length: 7}, (_, k) => <mesh key={k} castShadow position={[((k % 4) - 1.5) * 0.3 * S, 0.62 * S, (Math.floor(k / 4) - 0.3) * 0.4 * S]} rotation={[-0.6 - Math.floor(k / 4) * 0.4, 0, -((k % 4) - 1.5) * 0.3]}><coneGeometry args={[0.22 * S, 0.8 * S, 5]} /><M c="#1a1a1a" r={0.6} /></mesh>)}
+        <mesh castShadow position={[0, 0.5 * S, -0.05 * S]} scale={[1.08, 0.42, 1.08]}><sphereGeometry args={[0.62 * S, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><M c="#1a1a1a" r={0.6} /></mesh>
+      </group>
+      <Cape color="#c62828" time={time} speed={0.6 + fly * 0.8} />
+    </group>
+  </group>
+);
+export const BlockyFly = () => {
+  const f = useCurrentFrame(), t = f / FPS;
+  const street = useMemo(() => { const m = streetKit(); m.material = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.8}); m.castShadow = m.receiveShadow = true; return m; }, []);
+  // shot 1 (0-2.6): from the street, he rockets up past the camera; shot 2 (2.6-7): chase alongside, high over the city
+  let heroP, rot, cam, fly;
+  if (t < 2.6) {
+    const k = Math.max(0, t - 0.6);
+    heroP = [0.3, 0.9 + k * k * 4, -6 + k * 2]; fly = interpolate(t, [0.4, 1.0], [0, 1], clamp);
+    rot = [-fly * 0.25, 0, 0];
+    cam = {pos: [1.6, 1.1, 2.5], look: [0.3, 1.6 + k * 4.5, -6], fov: 50};
+  } else {
+    const k = t - 2.6, z = -10 - k * 14;
+    heroP = [0, 16 + Math.sin(k * 1.5) * 0.25, z]; fly = 1; rot = [-Math.PI / 2 + 0.12, Math.PI, Math.sin(k * 1.2) * 0.1];
+    cam = {pos: [4.4 - k * 0.3, 17.2, z - 4.2 + k * 0.25], look: [0, 16.0, z - 0.2], fov: 46};
+  }
+  return (
+    <AbsoluteFill style={{background: '#8fc2f0'}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+        <Cam pos={[cam.pos[0] + Math.sin(t * 13) * (t > 2.6 ? 0.015 : 0), cam.pos[1], cam.pos[2]]} look={cam.look} fov={cam.fov} />
+        <color attach="background" args={['#8fc2f0']} />
+        <fog attach="fog" args={['#c4dcf2', 30, 140]} />
+        <hemisphereLight args={['#e6f2ff', '#7a6a55', 1.1]} />
+        <directionalLight position={[12, 30, 10]} intensity={3} color="#fff3dc" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={40} shadow-camera-bottom={-40} />
+        <primitive object={street} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}><planeGeometry args={[600, 600]} /><M c="#4a4d52" /></mesh>
+        {Array.from({length: 40}, (_, i) => { const x = ((i * 37) % 9 - 4) * 26, z = -40 - Math.floor(i / 9) * 30 - (i % 3) * 8, h = 18 + ((i * 13) % 5) * 9; return Math.abs(x) < 14 ? null : <mesh key={i} position={[x, h / 2, z]} castShadow><boxGeometry args={[16, h, 16]} /><M c={['#b9b2a6', '#9aa7b4', '#c7bba8', '#8e98a3'][i % 4]} r={0.8} /></mesh>; })}
+        {Array.from({length: 14}, (_, i) => <mesh key={`c${i}`} position={[((i * 23) % 11 - 5) * 7, 22 + (i % 3) * 4, -20 - i * 9]} scale={[3 + (i % 3), 1.1, 2.2]}><sphereGeometry args={[1.6, 10, 8]} /><meshStandardMaterial color="#ffffff" transparent opacity={0.85} roughness={1} /></mesh>)}
+        {t > 2.6 && Array.from({length: 26}, (_, i) => { const zz = heroP[2] + 4 - (((t * 30 + i * 3.1) % 16)); return <mesh key={`w${i}`} position={[((i * 7) % 9 - 4) * 0.8, 15 + ((i * 5) % 7) * 0.35, zz]}><boxGeometry args={[0.02, 0.02, 1.6]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.55} /></mesh>; })}
+        <Hero p={heroP} rot={rot} time={t} fly={fly} />
+      </ThreeCanvas>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 50%, rgba(0,0,0,.4) 100%)'}} />
+      <div style={{position: 'absolute', top: 1180, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 118, color: '#fff', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill'}}>{t < 2.6 ? 'HE' : t < 4.8 ? 'FLEW' : 'AWAY'}</div>
+    </AbsoluteFill>
+  );
+};
 export const TF_SECONDS = 6;
 const Tank = ({p, ry = 0}) => (
   <group position={p} rotation={[0, ry, 0]}>
