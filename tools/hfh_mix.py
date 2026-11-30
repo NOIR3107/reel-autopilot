@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Heroes for Hire: build an episode's timing json (from the aligned voice) and its audio mix.
+python3 tools/hfh_mix.py <ep> -> series/hfh/<ep>-timing.json, public/hfh-<ep>.wav
+Needs voice/hfh-<ep>/vo.wav and series/hfh/<ep>-words.json (align.py output) and series/hfh/<ep>-sfx.json."""
+import sys, json, re
+from synth import *
+from scipy.io import wavfile
+ep = sys.argv[1]
+R = '/root/reel-autopilot/'
+words = json.load(open(f'{R}series/hfh/{ep}-words.json'))
+nlines = len(json.load(open(f'{R}series/hfh/{ep}-lines.json')))
+sr, vo = wavfile.read(f'{R}voice/hfh-{ep}/vo.wav'); vo = vo.astype(float); vo /= np.abs(vo).max()
+if vo.ndim > 1: vo = vo.mean(1)
+vdur = len(vo) / sr
+starts = [None] * nlines
+for w in words:
+    if starts[w['line']] is None: starts[w['line']] = round(w['s'], 2)
+for i in range(nlines):
+    if starts[i] is None: starts[i] = starts[i - 1] + 1
+dur = round(vdur + 2.6, 2)
+caps = [[re.sub(r"[^A-Za-z0-9'$,]", '', w['w']).strip(',').upper(), round(w['s'], 2)] for w in words]
+json.dump({'lines': starts, 'words': caps, 'dur': dur}, open(f'{R}series/hfh/{ep}-timing.json', 'w'))
+m = Mix(dur)
+tt = t(dur)
+# dark bed: low pad (A minor), slow pulse, swelling at the end
+for k, f0 in enumerate([55, 65.41, 82.41]):
+    m.place(filt(note(f0, dur, 0.004), 'lowpass', 500) * np.minimum(1, tt / 2) * np.minimum(1, (dur - tt) / 1.5), 0, 0.16)
+for i in range(int(dur / 1.0)):
+    m.place(kick(), 0.5 + i * 1.0, 0.18)
+for s0 in starts[1:]:
+    m.place(whoosh(0.35), max(0, s0 - 0.2), 0.12)
+for name, at, g in json.load(open(f'{R}series/hfh/{ep}-sfx.json')):
+    i = int(name.split('@')[1]) if '@' in name else None
+    a = (starts[i] if i is not None else 0) + at
+    kind = name.split('@')[0]
+    snd = {'impact': impact(), 'thud': thud(), 'riser': riser(1.2), 'pop': pop(500, 1400, 0.4), 'tick': tick(True), 'whoosh': whoosh(0.6),
+           'crack': filt(rng.standard_normal(int(SR * 0.9)), 'bandpass', [300, 4000]) * np.exp(-t(0.9) * 5),
+           'splash': filt(rng.standard_normal(int(SR * 1.2)), 'lowpass', 2500) * np.exp(-t(1.2) * 3),
+           'tap': np.sin(2 * np.pi * 1800 * t(0.06)) * np.exp(-t(0.06) * 70),
+           'shimmer': sum(np.sin(2 * np.pi * f * t(1.5)) for f in (1318, 1760, 2093)) / 3 * np.exp(-t(1.5) * 2)}[kind]
+    m.place(snd, a, g)
+v = np.interp(np.arange(int(vdur * SR)) * sr / SR, np.arange(len(vo)), vo)
+voice = np.zeros(m.n); voice[:len(v)] = v[:m.n] * 0.95
+env = np.convolve((np.abs(voice) > 0.03).astype(float), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
+duck = 1 - 0.55 * np.clip(env * 3, 0, 1)
+m.L = m.L * duck + voice; m.R = m.R * duck + voice
+m.write(f'{R}public/hfh-{ep}.wav', fade=1.2)
+print('ok', dur, starts[:5])

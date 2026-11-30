@@ -554,3 +554,5 @@ export const BlockyWalk = () => {
     </AbsoluteFill>
   );
 };
+
+export {Person, Cape, Hero, Cam, M, S, Car, Tree, Bench2, Bin, Hydrant, TrafficLight, Tank, OldLamp, textTex, limbGeo, torsoGeo, headGeo};
