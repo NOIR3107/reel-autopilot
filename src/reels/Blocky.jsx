@@ -24,6 +24,15 @@ const headGeo = (() => { // a cylinder with rounded top and bottom edges
   pts.push(new THREE.Vector2(0, h));
   return new THREE.LatheGeometry(pts, 48);
 })();
+let camoCache;
+const camoTex = () => {
+  if (camoCache) return camoCache;
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#6b7046'; g.fillRect(0, 0, 256, 256);
+  let sd = 7; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  for (const col of ['#4c5236', '#8a8459', '#3a3a2a', '#7a6a48']) for (let i = 0; i < 26; i++) { g.fillStyle = col; g.beginPath(); const x = r() * 256, y = r() * 256; for (let k = 0; k < 7; k++) { const a = (k / 7) * 6.283, rr = 10 + r() * 18; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.7); } g.fill(); }
+  camoCache = new THREE.CanvasTexture(c); camoCache.colorSpace = THREE.SRGBColorSpace; camoCache.wrapS = camoCache.wrapT = THREE.RepeatWrapping; return camoCache;
+};
 const M = ({c, r = 0.6, m = 0, e, ei = 0, ...p}) => <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e || '#000'} emissiveIntensity={ei} {...p} />;
 
 const textTex = (lines, bg, fg, w = 1024, h = 512, font = 'Montserrat') => {
@@ -43,7 +52,8 @@ const windowsTex = (seed, lit = 0.45) => {
 
 // A blocky person. eyes: 0 closed .. 1 open. pose: walk phase, arm angles.
 // A blocky avatar. eyes: 0 closed .. 1 open. hairStyle: 'spiky' | 'side' | 'bun' | 'none'.
-const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0, hairStyle = 'side', mood = 'calm', shoes = '#2a2523', belt = '#3a2a1c', print, jacket, backpack, watch, time = 0, talk = 0, look = [0, 0], seed = 0}) => {
+const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0, hairStyle = 'side', mood = 'calm', shoes = '#2a2523', belt = '#3a2a1c', print, jacket, backpack, watch, time = 0, talk = 0, look = [0, 0], seed = 0, soldier, rifle}) => {
+  const camo = soldier ? camoTex() : null;
   // natural walk: legs and arms swing on a smooth curve, the body bobs twice per stride and the shoulders counter-twist
   const moving = walk !== 0, sw = Math.sin(walk) * 0.62, plastic = {r: 0.38, m: 0.0};
   const bob = moving ? Math.abs(Math.sin(walk)) * 0.07 * S : Math.sin(time * 1.6 + seed) * 0.015 * S; // idle: breathing
@@ -55,9 +65,18 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
   const hr = 0.62 * S, fz = hr + 0.005; // face plane just in front of the head
   return (
     <group position={p} rotation={[0, ry, 0]} scale={scale}>
-      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c={pants} {...plastic} /></mesh><mesh castShadow position={[0, -1.88 * S, 0.04 * S]}><boxGeometry args={[1.04 * S, 0.26 * S, 1.12 * S]} /><M c={shoes} r={0.5} /></mesh><mesh position={[0, -1.98 * S, 0.06 * S]}><boxGeometry args={[1.06 * S, 0.07 * S, 1.14 * S]} /><M c="#e9e6df" /></mesh></group>)}
+      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c={soldier ? '#ffffff' : pants} map={camo} {...plastic} /></mesh><mesh castShadow position={[0, -1.88 * S, 0.04 * S]}><boxGeometry args={[1.04 * S, 0.26 * S, 1.12 * S]} /><M c={soldier ? '#2a221a' : shoes} r={0.5} /></mesh>{soldier && <mesh castShadow position={[0, -1.55 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#2a221a" r={0.5} /></mesh>}<mesh position={[0, -1.98 * S, 0.06 * S]}><boxGeometry args={[1.06 * S, 0.07 * S, 1.14 * S]} /><M c="#e9e6df" /></mesh></group>)}
       <group position={[0, bob, 0]} rotation={[0, twist, 0]}>
-      <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]}><M c={shirt} {...plastic} /></mesh>
+      <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]}><M c={soldier ? '#ffffff' : shirt} map={camo} {...plastic} /></mesh>
+      {soldier && <>
+        {/* plate carrier vest with pouches */}
+        <mesh castShadow position={[0, 3.05 * S, 0]}><boxGeometry args={[1.86 * S, 1.6 * S, 1.2 * S]} /><M c="#4a4b35" r={0.8} /></mesh>
+        {[-0.55, 0, 0.55].map((x) => <mesh key={x} castShadow position={[x * S, 2.6 * S, 0.66 * S]}><boxGeometry args={[0.48 * S, 0.55 * S, 0.22 * S]} /><M c="#3e3f2c" r={0.85} /></mesh>)}
+        {[-0.55, 0, 0.55].map((x) => <mesh key={`f${x}`} position={[x * S, 2.86 * S, 0.78 * S]}><boxGeometry args={[0.5 * S, 0.08 * S, 0.06 * S]} /><M c="#33341f" /></mesh>)}
+        <mesh position={[0.45 * S, 3.5 * S, 0.62 * S]}><boxGeometry args={[0.5 * S, 0.32 * S, 0.06 * S]} /><M c="#2f6fb5" /></mesh>
+        <mesh castShadow position={[0, 3.0 * S, -0.72 * S]}><boxGeometry args={[1.3 * S, 1.4 * S, 0.4 * S]} /><M c="#3e3f2c" r={0.85} /></mesh>
+        {[-0.7, 0.7].map((x) => <mesh key={`s${x}`} position={[x * S, 3.85 * S, 0]}><boxGeometry args={[0.3 * S, 0.12 * S, 1.24 * S]} /><M c="#3e3f2c" /></mesh>)}
+      </>}
       <mesh position={[0, 2.12 * S, 0]}><boxGeometry args={[2.03 * S, 0.2 * S, 1.03 * S]} /><M c={belt} r={0.5} /></mesh>
       <mesh position={[0, 2.12 * S, 0.52 * S]}><boxGeometry args={[0.26 * S, 0.16 * S, 0.03 * S]} /><M c="#c9a646" m={0.6} r={0.3} /></mesh>
       <mesh position={[0, 3.93 * S, 0.12 * S]} rotation={[0, Math.PI / 4, 0]}><boxGeometry args={[0.42 * S, 0.08 * S, 0.42 * S]} /><M c={new THREE.Color(shirt).multiplyScalar(0.7)} /></mesh>
@@ -67,9 +86,9 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
       {jacket && [-1, 1].map((sd) => <mesh key={`c${sd}`} position={[sd * 0.32 * S, 3.75 * S, 0.56 * S]} rotation={[0, 0, sd * 0.5]}><boxGeometry args={[0.22 * S, 0.6 * S, 0.06 * S]} /><M c={new THREE.Color(jacket).multiplyScalar(0.8)} /></mesh>)}
       {backpack && <><mesh castShadow position={[0, 3.05 * S, -0.78 * S]}><boxGeometry args={[1.5 * S, 1.7 * S, 0.6 * S]} /><M c={backpack} r={0.6} /></mesh><mesh position={[0, 2.75 * S, -1.1 * S]}><boxGeometry args={[1.1 * S, 0.6 * S, 0.12 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.75)} /></mesh>{[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.6 * S, 3.4 * S, 0.02 * S]}><boxGeometry args={[0.18 * S, 1.3 * S, 1.06 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.6)} /></mesh>)}</>}
       {[[-1, armL, -sw], [1, armR, sw]].map(([sd, a, s]) => (
-        <group key={sd} position={[sd * 1.5 * S, 3.9 * S, 0]} rotation={[s * 0.85 + a + idleArm, 0, sd * (moving ? 0.04 : 0.02)]}>
+        <group key={sd} position={[sd * 1.5 * S, 3.9 * S, 0]} rotation={[(rifle ? s * 0.12 : s * 0.85) + a + idleArm, rifle ? sd * -0.35 : 0, sd * (moving ? 0.04 : 0.02)]}>
           <mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c={skin} {...plastic} /></mesh>
-          <mesh castShadow position={[0, -0.45 * S, 0]}><boxGeometry args={[1.02 * S, 0.95 * S, 1.02 * S]} /><M c={jacket || shirt} {...plastic} /></mesh>
+          <mesh castShadow position={[0, -0.45 * S, 0]}><boxGeometry args={[1.02 * S, 0.95 * S, 1.02 * S]} /><M c={soldier ? '#ffffff' : jacket || shirt} map={camo} {...plastic} /></mesh>{soldier && <mesh position={[0, -1.3 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#3a3426" r={0.7} /></mesh>}
           {watch && sd < 0 && <mesh position={[0, -1.35 * S, 0]}><boxGeometry args={[1.06 * S, 0.16 * S, 1.06 * S]} /><M c={watch} m={0.6} r={0.3} /></mesh>}
         </group>
       ))}
@@ -88,13 +107,29 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
           : mood === 'laugh'
             ? <mesh position={[0, -0.17 * S, fz]} rotation={[0, 0, Math.PI]}><circleGeometry args={[0.15 * S, 24, 0, Math.PI]} /><meshBasicMaterial color="#2a0d0d" /></mesh>
             : <mesh position={[0, -0.2 * S, fz]} rotation={[0, 0, mood === 'happy' || mood === 'calm' ? 0 : Math.PI]}><ringGeometry args={[0.12 * S, 0.15 * S, 24, 1, Math.PI * 1.15, Math.PI * 0.7]} /><meshBasicMaterial color="#111" /></mesh>}
-        {!hat && hairStyle === 'spiky' && Array.from({length: 9}, (_, k) => <mesh key={k} castShadow position={[(k % 3 - 1) * 0.35 * S, 0.62 * S, (Math.floor(k / 3) - 1) * 0.35 * S]} rotation={[(Math.floor(k / 3) - 1) * 0.5, 0, -(k % 3 - 1) * 0.5]}><coneGeometry args={[0.22 * S, 0.7 * S, 5]} /><M c={hair} r={0.6} /></mesh>)}
-        {!hat && hairStyle !== 'none' && <mesh castShadow position={[0, 0.5 * S, -0.06 * S]} scale={[1.08, 0.42, 1.08]}><sphereGeometry args={[hr, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><M c={hair} r={0.6} /></mesh>}
-        {!hat && hairStyle === 'side' && <mesh castShadow position={[0.12 * S, 0.62 * S, 0.3 * S]} rotation={[0.3, 0, -0.35]}><boxGeometry args={[1.0 * S, 0.22 * S, 0.5 * S]} /><M c={hair} r={0.6} /></mesh>}
-        {!hat && hairStyle === 'bun' && <mesh castShadow position={[0, 0.85 * S, -0.3 * S]}><sphereGeometry args={[0.3 * S, 16, 12]} /><M c={hair} r={0.6} /></mesh>}
+        {!hat && !soldier && hairStyle === 'spiky' && Array.from({length: 9}, (_, k) => <mesh key={k} castShadow position={[(k % 3 - 1) * 0.35 * S, 0.62 * S, (Math.floor(k / 3) - 1) * 0.35 * S]} rotation={[(Math.floor(k / 3) - 1) * 0.5, 0, -(k % 3 - 1) * 0.5]}><coneGeometry args={[0.22 * S, 0.7 * S, 5]} /><M c={hair} r={0.6} /></mesh>)}
+        {!hat && !soldier && hairStyle !== 'none' && <mesh castShadow position={[0, 0.5 * S, -0.06 * S]} scale={[1.08, 0.42, 1.08]}><sphereGeometry args={[hr, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><M c={hair} r={0.6} /></mesh>}
+        {!hat && !soldier && hairStyle === 'side' && <mesh castShadow position={[0.12 * S, 0.62 * S, 0.3 * S]} rotation={[0.3, 0, -0.35]}><boxGeometry args={[1.0 * S, 0.22 * S, 0.5 * S]} /><M c={hair} r={0.6} /></mesh>}
+        {!hat && !soldier && hairStyle === 'bun' && <mesh castShadow position={[0, 0.85 * S, -0.3 * S]}><sphereGeometry args={[0.3 * S, 16, 12]} /><M c={hair} r={0.6} /></mesh>}
+        {soldier && <>
+          <mesh castShadow position={[0, 0.42 * S, -0.02 * S]} scale={[1.18, 0.78, 1.2]}><sphereGeometry args={[hr, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2]} /><M c="#ffffff" map={camo} r={0.75} /></mesh>
+          <mesh position={[0, 0.42 * S, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[hr * 1.18, 0.03 * S, 6, 32]} /><M c="#3e3f2c" /></mesh>
+          <mesh position={[0, 0.66 * S, 0.62 * S]}><boxGeometry args={[0.28 * S, 0.2 * S, 0.12 * S]} /><M c="#1f1f1f" m={0.4} /></mesh>
+          {[-1, 1].map((sd) => <mesh key={sd} position={[sd * hr * 1.02, -0.1 * S, 0.05 * S]}><boxGeometry args={[0.04 * S, 0.7 * S, 0.1 * S]} /><M c="#2e2e22" /></mesh>)}
+        </>}
         {hat && <><mesh castShadow position={[0, 0.62 * S, 0]}><cylinderGeometry args={[0.66 * S, 0.66 * S, 0.4 * S, 32]} /><M c={hat} r={0.35} /></mesh><mesh position={[0, 0.45 * S, 0.5 * S]}><boxGeometry args={[1.2 * S, 0.06 * S, 0.5 * S]} /><M c={hat} /></mesh></>}
         {visor && <mesh position={[0, 0.08 * S, fz + 0.02]}><boxGeometry args={[1.05 * S, 0.26 * S, 0.06 * S]} /><M c="#ff2b3a" e="#ff1a2e" ei={2.5} /></mesh>}
       </group>
+      {rifle && <group position={[0.1 * S, 3.0 * S, 1.2 * S]} rotation={[0.25, 0.5, 0.55]} scale={1.55}>
+        <mesh castShadow><boxGeometry args={[0.24 * S, 0.42 * S, 2.4 * S]} /><M c="#1b1c1e" m={0.3} r={0.45} /></mesh>
+        <mesh castShadow position={[0, 0.02 * S, 1.75 * S]}><cylinderGeometry args={[0.07 * S, 0.07 * S, 1.2 * S, 10]} rotation={[Math.PI / 2, 0, 0]} /><M c="#111" m={0.6} /></mesh>
+        <mesh position={[0, 0.02 * S, 1.75 * S]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.07 * S, 0.07 * S, 1.1 * S, 10]} /><M c="#111" m={0.6} /></mesh>
+        <mesh castShadow position={[0, -0.12 * S, -1.55 * S]}><boxGeometry args={[0.22 * S, 0.55 * S, 0.9 * S]} /><M c="#2a2b2d" r={0.6} /></mesh>
+        <mesh castShadow position={[0, -0.5 * S, 0.35 * S]} rotation={[0.25, 0, 0]}><boxGeometry args={[0.18 * S, 0.7 * S, 0.3 * S]} /><M c="#24251f" /></mesh>
+        <mesh castShadow position={[0, -0.42 * S, -0.35 * S]} rotation={[-0.3, 0, 0]}><boxGeometry args={[0.18 * S, 0.5 * S, 0.22 * S]} /><M c="#1b1c1e" /></mesh>
+        <mesh castShadow position={[0, 0.34 * S, 0.1 * S]}><boxGeometry args={[0.16 * S, 0.22 * S, 0.7 * S]} /><M c="#111" m={0.4} /></mesh>
+        <mesh position={[0, 0.34 * S, 0.47 * S]}><circleGeometry args={[0.07 * S, 12]} /><M c="#7fb0d8" e="#355" ei={0.4} /></mesh>
+      </group>}
       </group>
     </group>
   );
@@ -313,6 +348,33 @@ const TrafficLight = ({p, t}) => (
     {['#ff3b30', '#ffcc00', '#34c759'].map((c, k) => <mesh key={c} position={[-1.2, 4.15 - k * 0.34, 0.18]}><circleGeometry args={[0.12, 16]} /><meshStandardMaterial color={c} emissive={c} emissiveIntensity={k === 2 ? 2 : 0.1} /></mesh>)}
   </group>
 );
+export const SOLDIER_SECONDS = 6;
+export const BlockySoldier = () => {
+  const f = useCurrentFrame(), t = f / FPS, K = 0.62;
+  const street = useMemo(() => { const m = streetKit(); m.material = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.8}); m.castShadow = m.receiveShadow = true; return m; }, []);
+  const hz = -6 + t * 1.2, walk = (t * 1.2) * 2 * Math.PI / 1.5;
+  const close = t >= 3.4;
+  const cam = close ? {pos: [2.2, 1.45, hz + 3.4], look: [0.2, 1.3, hz], fov: 36} : {pos: [2.4, 0.9, hz + 7.5 - t * 0.4], look: [0, 1.4, hz - 2], fov: 40};
+  return (
+    <AbsoluteFill style={{background: '#c8b48e'}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+        <Cam pos={[cam.pos[0] + Math.sin(t * 1.3) * 0.02, cam.pos[1], cam.pos[2]]} look={cam.look} fov={cam.fov} />
+        <color attach="background" args={['#d9c7a2']} />
+        <fog attach="fog" args={['#cbb894', 12, 60]} />
+        <hemisphereLight args={['#fff0d6', '#6a5a40', 1.0]} />
+        <directionalLight position={[10, 14, 6]} intensity={3.0} color="#ffd9a8" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-15} shadow-camera-right={15} shadow-camera-top={20} shadow-camera-bottom={-20} />
+        <primitive object={street} />
+        {[[-1.8, -4, 0.3, '#5b6b3a'], [2.4, -14, -0.2, '#5b6b3a']].map(([x, z, r, c], i) => <Car key={i} p={[x, 0, z]} ry={r} color={c} />)}
+        {Array.from({length: 7}, (_, i) => <mesh key={i} castShadow position={[-2.8 + (i % 4) * 0.62, 0.22 + Math.floor(i / 4) * 0.4, -9]}><boxGeometry args={[0.6, 0.38, 0.42]} /><M c="#b9a476" r={1} /></mesh>)}
+        {Array.from({length: 18}, (_, i) => { const a = i * 2.4; return <mesh key={`sm${i}`} position={[-8 + Math.cos(a) * 3, 2 + ((t * 0.6 + i * 0.37) % 6), -30 + Math.sin(a) * 3]} scale={1 + ((t * 0.6 + i * 0.37) % 6) * 0.5}><sphereGeometry args={[0.8, 8, 6]} /><meshStandardMaterial color="#5a5550" transparent opacity={0.35} depthWrite={false} /></mesh>; })}
+        <Person scale={K} p={[0, 0, hz]} soldier rifle skin="#e0ac85" walk={walk} time={t} seed={5} armR={-0.9} armL={-1.25} mood={close ? 'angry' : 'calm'} look={close ? [0.5, 0] : [0, 0]} />
+        <Person scale={K} p={[1.0, 0, hz - 1.3]} soldier rifle skin="#8d5a3b" walk={walk + 2.4} time={t} seed={6} armR={-0.9} armL={-1.25} mood="worried" />
+      </ThreeCanvas>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 50%, rgba(0,0,0,.45) 100%)'}} />
+      <div style={{position: 'absolute', top: 1180, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 118, color: '#fff', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill'}}>{t < 3.4 ? 'SOLDIERS' : 'WAR'}</div>
+    </AbsoluteFill>
+  );
+};
 export const WALK_SECONDS = 7;
 export const BlockyWalk = () => {
   const f = useCurrentFrame(), t = f / FPS;
