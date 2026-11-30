@@ -43,14 +43,14 @@ const windowsTex = (seed, lit = 0.45) => {
 // A blocky person. eyes: 0 closed .. 1 open. pose: walk phase, arm angles.
 // A blocky avatar. eyes: 0 closed .. 1 open. hairStyle: 'spiky' | 'side' | 'bun' | 'none'.
 const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0, hairStyle = 'side', mood = 'calm'}) => {
-  const sw = Math.sin(walk) * 0.6, plastic = {r: 0.38, m: 0.0};
+  const sw = Math.sin(walk) * 0.75, plastic = {r: 0.38, m: 0.0};
   const hr = 0.62 * S, fz = hr + 0.005; // face plane just in front of the head
   return (
     <group position={p} rotation={[0, ry, 0]} scale={scale}>
       {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c={pants} {...plastic} /></mesh></group>)}
       <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]}><M c={shirt} {...plastic} /></mesh>
       {[[-1, armL, -sw], [1, armR, sw]].map(([sd, a, s]) => (
-        <group key={sd} position={[sd * 1.5 * S, 3.9 * S, 0]} rotation={[s * 0.8 + a, 0, 0]}>
+        <group key={sd} position={[sd * 1.5 * S, 3.9 * S, 0]} rotation={[s + a, 0, 0]}>
           <mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c={skin} {...plastic} /></mesh>
           <mesh castShadow position={[0, -0.45 * S, 0]}><boxGeometry args={[1.02 * S, 0.95 * S, 1.02 * S]} /><M c={shirt} {...plastic} /></mesh>
         </group>
@@ -231,6 +231,66 @@ export const Blocky = ({audio}) => {
           WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', letterSpacing: 1, transform: `scale(${interpolate(wAge, [0, 0.07], [1.18, 1], clamp)})`}}>{word[0]}</div>
       )}
       {audio && <Audio src={staticFile(audio)} />}
+    </AbsoluteFill>
+  );
+};
+
+// ---- daytime city walk test: classic avatar walk cycle, tracking camera, depth of field + bloom --------------
+const brickTex = () => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#8f8a82'; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 32) for (let x = (y / 32) % 2 ? -32 : 0; x < 256; x += 64) { g.fillStyle = `hsl(30,6%,${46 + ((x * 7 + y * 3) % 9)}%)`; g.fillRect(x + 2, y + 2, 60, 28); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 60); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+const facadeTex = (hue) => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = `hsl(${hue},18%,72%)`; g.fillRect(0, 0, 256, 512);
+  for (let y = 20; y < 500; y += 60) { g.fillStyle = `hsl(${hue},14%,62%)`; g.fillRect(0, y + 44, 256, 6);
+    for (let x = 18; x < 250; x += 58) { g.fillStyle = '#3a4a5c'; g.fillRect(x, y, 34, 40); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x + 2, y + 2, 12, 36); g.fillStyle = '#e8e2d6'; g.fillRect(x - 3, y + 40, 40, 4); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+const OldLamp = ({p}) => (
+  <group position={p}>
+    <mesh castShadow position={[0, 2.4, 0]}><cylinderGeometry args={[0.07, 0.11, 4.8, 12]} /><M c="#1d1f22" r={0.4} m={0.5} /></mesh>
+    <mesh position={[0, 4.95, 0]}><cylinderGeometry args={[0.22, 0.14, 0.5, 6]} /><M c="#f3e6c0" e="#ffdca0" ei={1.2} /></mesh>
+    <mesh position={[0, 5.25, 0]}><coneGeometry args={[0.3, 0.25, 6]} /><M c="#1d1f22" /></mesh>
+  </group>
+);
+export const WALK_SECONDS = 7;
+export const BlockyWalk = () => {
+  const f = useCurrentFrame(), t = f / FPS;
+  const tex = useMemo(() => ({brick: brickTex(), fac: [20, 35, 210, 0].map(facadeTex)}), []);
+  const z = 8 - t * 2.2; // hero walks toward -z? no: toward camera (+z)
+  const hz = -10 + t * 2.4;
+  const shot2 = t >= 3.6;
+  const cam = shot2 ? {pos: [7.5, 1.5, hz + 2.5], look: [0.4, 1.6, hz], fov: 32} : {pos: [0.9, 1.7, hz + 10.5 - t * 0.4], look: [0.3, 1.6, hz - 2], fov: 32};
+  return (
+    <AbsoluteFill style={{background: '#a9cdf0'}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+        <Cam pos={[cam.pos[0] + Math.sin(t * 1.3) * 0.02, cam.pos[1] + Math.sin(t * 9.5) * 0.01, cam.pos[2]]} look={cam.look} fov={cam.fov} />
+        <color attach="background" args={['#a9cdf0']} />
+        <fog attach="fog" args={['#cfe0ef', 25, 90]} />
+        <hemisphereLight args={['#dcecff', '#8a7a62', 1.1]} />
+        <directionalLight position={[-12, 18, 10]} intensity={3.2} color="#fff1d8" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-bias={-0.0003} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[20, 120]} /><meshStandardMaterial map={tex.brick} roughness={0.85} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-12, 0.005, 0]} receiveShadow><planeGeometry args={[10, 120]} /><M c="#55575c" r={0.8} /></mesh>
+        <mesh position={[-7, 0.08, 0]} receiveShadow><boxGeometry args={[0.3, 0.16, 120]} /><M c="#b9b6ae" /></mesh>
+        {Array.from({length: 9}, (_, i) => (
+          <mesh key={i} position={[6.5, 9, -40 + i * 10]} castShadow receiveShadow><boxGeometry args={[5, 18 + (i % 3) * 4, 9.8]} />
+            <meshStandardMaterial map={tex.fac[i % 4]} roughness={0.8} /></mesh>
+        ))}
+        {Array.from({length: 6}, (_, i) => <mesh key={`l${i}`} position={[-20, 12, -40 + i * 16]} castShadow><boxGeometry args={[6, 24 + (i % 2) * 10, 14]} /><meshStandardMaterial map={tex.fac[(i + 2) % 4]} roughness={0.8} /></mesh>)}
+        {[-30, -20, -10, 0, 10, 20].map((zz) => <OldLamp key={zz} p={[-6.4, 0, zz]} />)}
+        {/* hero walks toward camera, a friend beside him */}
+        <Person p={[0, 0, hz]} ry={0} shirt="#d63a2f" pants="#1f2a44" skin="#f5cd8a" hair="#1b120c" hairStyle="side" walk={t * 9} mood="calm" />
+        <Person p={[1.3, 0, hz - 0.6]} ry={0} shirt="#26303e" pants="#26303e" skin="#c68b59" hair="#e8c35a" hairStyle="spiky" walk={t * 9 + 0.6} mood="happy" />
+        {/* passers-by */}
+        <Person p={[-3.2, 0, 6 - t * 2]} ry={Math.PI} shirt="#2e7d32" walk={t * 8} hairStyle="bun" mood="calm" />
+        <Person p={[3.6, 0, -14 + t * 1.6]} ry={0} shirt="#f2f2f2" pants="#c8b28a" walk={t * 7} hair="#7a4a2a" mood="calm" />
+      </ThreeCanvas>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 50%, rgba(0,0,0,.45) 100%)'}} />
+      <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.1, mixBlendMode: 'overlay'}}><filter id="g2"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 17} /></filter><rect width={1080} height={1920} filter="url(#g2)" /></svg>
+      <div style={{position: 'absolute', top: 1180, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 118, color: '#fff', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill'}}>{['MONTHS', 'LATER', 'EVERY', 'STREET'][Math.min(3, Math.floor(t / 1.75))]}</div>
     </AbsoluteFill>
   );
 };
