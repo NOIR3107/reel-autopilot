@@ -58,7 +58,7 @@ registerRoot(() => (
     <Composition id="blockywalk" component={BlockyWalk} {...size} durationInFrames={WALK_SECONDS * 30} />
     <Composition id="blocky" component={Blocky} {...size} durationInFrames={BLOCKY_SECONDS * 30} defaultProps={{audio: null}} />
     <Composition id="hairtest" component={HairTest} {...size} durationInFrames={30} />
-    <Composition id="hfh-ep1" component={HfhEp1} {...size} durationInFrames={Math.round(ep1Seconds() * 30)} defaultProps={{audio: null}} />
+    <Composition id="hfh-ep1" component={HfhEp1} {...size} durationInFrames={Math.round(ep1Seconds() * 30)} defaultProps={{audio: 'hfh-ep1.wav'}} />
     <Composition id="factorial" component={Factorial} {...size} durationInFrames={Math.round(factorialSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gunlove" component={GunLove} {...size} durationInFrames={Math.round(gunLoveSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gungrowth" component={GunGrowth} {...size} durationInFrames={Math.round(gunGrowthSeconds() * 30)} defaultProps={{audio: null}} />
