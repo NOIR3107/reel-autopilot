@@ -16,7 +16,7 @@ const L = timing.lines; // start time of each voice line
 const lt = (i) => L[Math.min(i, L.length - 1)];
 
 // ---- characters ---------------------------------------------------------------------------------------------
-const NOAH = {skin: '#c68b59', shirt: '#2f6fd6', pants: '#2b2f3a', hair: '#120c08', hairStyle: 'spiky', shoes: '#e9e6df'};
+const NOAH = {skin: '#c68b59', shirt: '#2f6fd6', pants: '#2b2f3a', hair: '#2b1b12', hairStyle: 'spiky', shoes: '#e9e6df'};
 const DAD = {skin: '#c68b59', shirt: '#eef0f2', pants: '#4a5060', hair: '#2a1d14', hairStyle: 'side', belt: '#222'};
 const THEO = {skin: '#f2c79b', shirt: '#2e9e5b', jacket: '#24303e', pants: '#3d4a5c', hair: '#c9a14a', hairStyle: 'side'};
 const HALO_LOOK = {skin: '#f5cd8a', shirt: '#f4f1e8', pants: '#f4f1e8', hair: '#e2c35a', hairStyle: 'side', shoes: '#d4a63a', belt: '#d4a63a', print: '#e0b23a'};

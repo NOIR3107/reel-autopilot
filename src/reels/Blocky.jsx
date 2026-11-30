@@ -61,18 +61,32 @@ const Hair = ({style, color}) => {
   const C = ({p, s, r = [0, 0, 0], c = base}) => <mesh geometry={chunk} castShadow position={p.map((v) => v * S)} scale={s.map((v) => v * S)} rotation={r}>{mat(c)}</mesh>;
   return (
     <group>
+      {style === 'spiky' ? <>
+        {/* short cut: a band over the head's top edge, a low dome, and a back/sides piece the same width so nothing sticks out */}
+        <mesh castShadow position={[0, 0.53 * S, -0.02 * S]}><cylinderGeometry args={[hr * 1.05, hr * 1.05, 0.28 * S, 32]} />{mat(base)}</mesh>
+        <mesh castShadow position={[0, 0.66 * S, -0.02 * S]} scale={[1.05, 0.32, 1.05]}><sphereGeometry args={[hr, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />{mat(base)}</mesh>
+        <mesh castShadow position={[0, 0.24 * S, -0.02 * S]}><cylinderGeometry args={[hr * 1.05, hr * 1.03, 0.56 * S, 32, 1, true, Math.PI * 0.62, Math.PI * 0.76]} /><meshStandardMaterial color={dark} roughness={0.6} side={THREE.DoubleSide} /></mesh>
+        {[-1, 1].map((sd) => <mesh key={`sb${sd}`} castShadow position={[sd * 0.64 * S, 0.3 * S, 0.12 * S]}><boxGeometry args={[0.06 * S, 0.3 * S, 0.2 * S]} />{mat(dark)}</mesh>)}
+        {[-0.33, -0.11, 0.11, 0.33].map((x, k) => <mesh key={`fr${k}`} castShadow position={[x * S, 0.42 * S, 0.6 * S]} rotation={[Math.PI - 0.15, 0, 0]}><coneGeometry args={[0.12 * S, (0.16 + (k % 2) * 0.05) * S, 5]} />{mat(k % 2 ? light : base)}</mesh>)}
+      </> : <>
       <mesh castShadow position={[0, 0.4 * S, -0.04 * S]} scale={[1.1, 0.62, 1.12]}><sphereGeometry args={[hr, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />{mat(base)}</mesh>
       {/* back and sides, open at the face */}
-      <mesh castShadow position={[0, 0.12 * S, -0.02 * S]}><cylinderGeometry args={[hr * 1.07, hr * 1.04, (style === 'bun' ? 0.7 : 0.85) * S, 32, 1, true, Math.PI * 0.34, Math.PI * 1.32]} /><meshStandardMaterial color={dark} roughness={0.6} side={THREE.DoubleSide} /></mesh>
+      <mesh castShadow position={[0, (style === 'spiky' ? 0.235 : 0.12) * S, -0.02 * S]}><cylinderGeometry args={[hr * 1.07, hr * 1.04, (style === 'bun' ? 0.7 : style === 'spiky' ? 0.62 : 0.85) * S, 32, 1, true, Math.PI * 0.34, Math.PI * 1.32]} /><meshStandardMaterial color={dark} roughness={0.6} side={THREE.DoubleSide} /></mesh>
+      </>}
       {style === 'side' && <>
         {[[-0.38, 0.62, 0.42, 0.5, -0.3], [-0.1, 0.66, 0.46, 0.55, -0.4], [0.18, 0.64, 0.44, 0.5, -0.55], [0.42, 0.56, 0.38, 0.42, -0.75]].map(([x, y, z, w, rz], k) => <C key={k} p={[x, y, z]} s={[w, 0.22, 0.32]} r={[0.35, 0, rz]} c={k % 2 ? light : base} />)}
         <C p={[0.05, 0.78, 0.05]} s={[1.05, 0.2, 1.0]} r={[0, 0, -0.08]} c={base} />
       </>}
-      {style === 'spiky' && Array.from({length: 14}, (_, k) => {
-        const a = (k / 14) * Math.PI * 2, rr = k < 6 ? 0.18 : 0.42, x = Math.sin(a * (k < 6 ? 1 : 1)) * rr, z = Math.cos(a) * rr - 0.05;
-        return <mesh key={k} castShadow position={[x * S, (0.72 + (k % 3) * 0.05) * S, z * S]} rotation={[z * 1.4 - 0.25, 0, -x * 1.4]}><coneGeometry args={[(0.17 + (k % 3) * 0.03) * S, (0.62 + (k % 4) * 0.1) * S, 6]} />{mat(k % 3 ? base : light)}</mesh>;
+      {style === 'spiky' && [
+        // [x, z, lean back, lean out, height, radius]: gelled fringe up front, taller tufts swept back over the crown
+        [-0.34, 0.36, -0.2, 0.35, 0.42, 0.2], [-0.11, 0.42, -0.28, 0.1, 0.5, 0.21], [0.13, 0.42, -0.3, -0.12, 0.52, 0.21], [0.36, 0.34, -0.22, -0.38, 0.42, 0.2],
+        [-0.28, 0.06, -0.55, 0.3, 0.6, 0.23], [0.0, 0.1, -0.6, 0, 0.68, 0.24], [0.28, 0.05, -0.55, -0.3, 0.6, 0.23],
+        [-0.22, -0.28, -0.95, 0.25, 0.5, 0.22], [0.2, -0.3, -0.95, -0.25, 0.5, 0.22],
+        [-0.5, 0.02, -0.3, 1.0, 0.36, 0.18], [0.5, 0.02, -0.3, -1.0, 0.36, 0.18],
+      ].map(([x, z, lb, lo, h, r], k) => {
+        const y = 0.8 - (x * x + z * z) * 0.5;
+        return <group key={k} position={[x * S, y * S, z * S]} rotation={[lb, 0, lo]}><mesh castShadow position={[0, h * 0.42 * S, 0]}><coneGeometry args={[r * S, h * S, 5]} />{mat([base, light, dark][k % 3])}</mesh></group>;
       })}
-      {style === 'spiky' && [-0.3, 0, 0.3].map((x, k) => <mesh key={`f${k}`} castShadow position={[x * S, 0.5 * S, 0.5 * S]} rotation={[1.0, 0, x]}><coneGeometry args={[0.14 * S, 0.45 * S, 6]} />{mat(base)}</mesh>)}
       {style === 'messy' && [[-0.3, 0.75, 0.2, 0.5, 0.4], [0.15, 0.82, 0.1, 0.6, -0.3], [0.35, 0.7, -0.2, 0.5, 0.6], [-0.2, 0.7, -0.35, 0.55, -0.5], [0, 0.6, 0.45, 0.7, 0.2]].map(([x, y, z, w, r], k) => <C key={k} p={[x, y, z]} s={[w, 0.26, 0.4]} r={[r * 0.6, r, r * 0.5]} c={k % 2 ? light : base} />)}
       {style === 'bun' && <>
         <mesh castShadow position={[0, 0.82 * S, -0.42 * S]}><sphereGeometry args={[0.3 * S, 20, 14]} />{mat(base)}</mesh>
@@ -120,10 +134,12 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
       {jacket && [-1, 1].map((sd) => <mesh key={`c${sd}`} position={[sd * 0.32 * S, 3.75 * S, 0.56 * S]} rotation={[0, 0, sd * 0.5]}><boxGeometry args={[0.22 * S, 0.6 * S, 0.06 * S]} /><M c={new THREE.Color(jacket).multiplyScalar(0.8)} /></mesh>)}
       {backpack && <><mesh castShadow position={[0, 3.05 * S, -0.78 * S]}><boxGeometry args={[1.5 * S, 1.7 * S, 0.6 * S]} /><M c={backpack} r={0.6} /></mesh><mesh position={[0, 2.75 * S, -1.1 * S]}><boxGeometry args={[1.1 * S, 0.6 * S, 0.12 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.75)} /></mesh>{[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.6 * S, 3.4 * S, 0.02 * S]}><boxGeometry args={[0.18 * S, 1.3 * S, 1.06 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.6)} /></mesh>)}</>}
       {[[-1, armL, -sw], [1, armR, sw]].map(([sd, a, s]) => (
-        <group key={sd} position={[sd * 1.5 * S, 3.9 * S, 0]} rotation={[(rifle ? s * 0.12 : s * 0.85) + a + idleArm, rifle ? sd * -0.35 : 0, sd * (moving ? 0.04 : 0.02)]}>
-          <mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c={tf ? '#17181c' : skin} {...plastic} /></mesh>{tf && <mesh position={[0, -1.72 * S, 0]}><boxGeometry args={[1.06 * S, 0.4 * S, 1.06 * S]} /><M c="#0b0b0d" r={0.7} /></mesh>}
-          <mesh castShadow position={[0, -0.45 * S, 0]}><boxGeometry args={[1.02 * S, 0.95 * S, 1.02 * S]} /><M c={tf ? '#17181c' : soldier ? '#ffffff' : jacket || shirt} map={camo} {...plastic} /></mesh>{soldier && <mesh position={[0, -1.3 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#3a3426" r={0.7} /></mesh>}
-          {watch && sd < 0 && <mesh position={[0, -1.35 * S, 0]}><boxGeometry args={[1.06 * S, 0.16 * S, 1.06 * S]} /><M c={watch} m={0.6} r={0.3} /></mesh>}
+        <group key={sd} position={[sd * 1.5 * S, 3.5 * S, 0]} rotation={[(rifle ? s * 0.12 : s * 0.85) + a + idleArm, rifle ? sd * -0.35 : 0, sd * (moving ? 0.04 : 0.02)]}>
+          {/* rounded shoulder: the arm turns around this cap, so no square corner pokes out when it swings */}
+          <mesh castShadow rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.51 * S, 0.51 * S, 1.02 * S, 24]} /><M c={tf ? '#17181c' : soldier ? '#ffffff' : jacket || shirt} map={camo} {...plastic} /></mesh>
+          <mesh castShadow position={[0, -0.75 * S, 0]}><boxGeometry args={[1 * S, 1.5 * S, 1 * S]} /><M c={tf ? '#17181c' : skin} {...plastic} /></mesh>{tf && <mesh position={[0, -1.32 * S, 0]}><boxGeometry args={[1.06 * S, 0.4 * S, 1.06 * S]} /><M c="#0b0b0d" r={0.7} /></mesh>}
+          <mesh castShadow position={[0, -0.48 * S, 0]}><boxGeometry args={[1.02 * S, 0.96 * S, 1.02 * S]} /><M c={tf ? '#17181c' : soldier ? '#ffffff' : jacket || shirt} map={camo} {...plastic} /></mesh>{soldier && <mesh position={[0, -0.9 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#3a3426" r={0.7} /></mesh>}
+          {watch && sd < 0 && <mesh position={[0, -0.95 * S, 0]}><boxGeometry args={[1.06 * S, 0.16 * S, 1.06 * S]} /><M c={watch} m={0.6} r={0.3} /></mesh>}
         </group>
       ))}
       <group position={[0, 4.6 * S, 0]} rotation={[headTilt + (moving ? Math.sin(walk * 2) * 0.03 : 0), headTurn - twist * 0.8, 0]}>
@@ -430,8 +446,8 @@ const Hero = ({p, rot = [0, 0, 0], time, fly = 1, scale = 0.62}) => (
       <mesh position={[0, 3.2 * S, 0.5 * S]} rotation={[0, 0, Math.PI / 4]}><boxGeometry args={[0.8 * S, 0.8 * S, 0.03 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh>
       <pointLight position={[0, 3.2 * S, 0.9 * S]} color="#7fdcff" intensity={1.5} distance={1.5} />
       {/* right fist forward (up when flying), left arm along the side */}
-      <group position={[1.5 * S, 3.9 * S, 0]} rotation={[-Math.PI * 0.95 * fly, 0, -0.05]}><mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c="#1b2a55" r={0.35} /></mesh><mesh position={[0, -1.7 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh></group>
-      <group position={[-1.5 * S, 3.9 * S, 0]} rotation={[0.15 * fly, 0, 0.12]}><mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c="#1b2a55" r={0.35} /></mesh><mesh position={[0, -1.7 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh></group>
+      <group position={[1.5 * S, 3.5 * S, 0]} rotation={[-Math.PI * 0.95 * fly, 0, -0.05]}><mesh castShadow rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.51 * S, 0.51 * S, 1.02 * S, 24]} /><M c="#1b2a55" r={0.35} /></mesh><mesh castShadow position={[0, -0.75 * S, 0]}><boxGeometry args={[1 * S, 1.5 * S, 1 * S]} /><M c="#1b2a55" r={0.35} /></mesh><mesh position={[0, -1.3 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh></group>
+      <group position={[-1.5 * S, 3.5 * S, 0]} rotation={[0.15 * fly, 0, 0.12]}><mesh castShadow rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.51 * S, 0.51 * S, 1.02 * S, 24]} /><M c="#1b2a55" r={0.35} /></mesh><mesh castShadow position={[0, -0.75 * S, 0]}><boxGeometry args={[1 * S, 1.5 * S, 1 * S]} /><M c="#1b2a55" r={0.35} /></mesh><mesh position={[0, -1.3 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#c9ced6" m={0.6} r={0.3} /></mesh></group>
       <group position={[0, 4.6 * S, 0]} rotation={[-0.5 * fly, 0, 0]}>
         <mesh geometry={headGeo} castShadow><M c="#f2c79b" r={0.38} /></mesh>
         <mesh position={[0, 0.1 * S, 0.62 * S + 0.006]}><boxGeometry args={[1.0 * S, 0.24 * S, 0.02]} /><M c="#1b2a55" /></mesh>

@@ -22,11 +22,23 @@ caps = [[re.sub(r"[^A-Za-z0-9'$,]", '', w['w']).strip(',').upper(), round(w['s']
 json.dump({'lines': starts, 'words': caps, 'dur': dur}, open(f'{R}series/hfh/{ep}-timing.json', 'w'))
 m = Mix(dur)
 tt = t(dur)
-# dark bed: low pad (A minor), slow pulse, swelling at the end
-for k, f0 in enumerate([55, 65.41, 82.41]):
-    m.place(filt(note(f0, dur, 0.004), 'lowpass', 500) * np.minimum(1, tt / 2) * np.minimum(1, (dur - tt) / 1.5), 0, 0.16)
-for i in range(int(dur / 1.0)):
-    m.place(kick(), 0.5 + i * 1.0, 0.18)
+import os
+bgm_path = f'{R}series/hfh/{ep}-bgm.wav' if os.path.exists(f'{R}series/hfh/{ep}-bgm.wav') else f'{R}series/hfh/bgm.wav'
+if os.path.exists(bgm_path):  # Neel's own music track, looped with a 2 s crossfade
+    bsr, b = wavfile.read(bgm_path); b = b.astype(float); b /= np.abs(b).max()
+    if b.ndim == 1: b = np.stack([b, b], 1)
+    b = np.stack([np.interp(np.arange(int(len(b) * SR / bsr)) * bsr / SR, np.arange(len(b)), b[:, c]) for c in (0, 1)], 1)
+    xf = int(2 * SR); ramp = np.linspace(0, 1, xf)[:, None]; out = b.copy()
+    while len(out) < m.n:
+        out = np.concatenate([out[:-xf], out[-xf:] * (1 - ramp) + b[:xf] * ramp, b[xf:]])
+    out = out[:m.n] * np.minimum(1, tt / 1.0)[:, None] * np.minimum(1, (dur - tt) / 2.0)[:, None] * 0.42
+    m.L += out[:, 0]; m.R += out[:, 1]
+else:
+    # dark bed: low pad (A minor), slow pulse, swelling at the end
+    for k, f0 in enumerate([55, 65.41, 82.41]):
+        m.place(filt(note(f0, dur, 0.004), 'lowpass', 500) * np.minimum(1, tt / 2) * np.minimum(1, (dur - tt) / 1.5), 0, 0.16)
+    for i in range(int(dur / 1.0)):
+        m.place(kick(), 0.5 + i * 1.0, 0.18)
 for s0 in starts[1:]:
     m.place(whoosh(0.35), max(0, s0 - 0.2), 0.12)
 for name, at, g in json.load(open(f'{R}series/hfh/{ep}-sfx.json')):
