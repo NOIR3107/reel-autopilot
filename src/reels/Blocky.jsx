@@ -306,9 +306,9 @@ export const BlockyWalk = () => {
   const f = useCurrentFrame(), t = f / FPS;
   const street = useMemo(() => { const m = streetKit(); m.material = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.8}); m.castShadow = m.receiveShadow = true; return m; }, []);
   const z = 8 - t * 2.2; // hero walks toward -z? no: toward camera (+z)
-  const hz = -10 + t * 2.4;
+  const hz = -8 + t * 1.5, K = 0.62; // K: people at real-world scale next to the shops (about 1.8 m)
   const shot2 = t >= 3.6;
-  const cam = shot2 ? {pos: [1.2, 1.6, hz + 4.5], look: [6.3, 1.9, hz - 0.8], fov: 40} : {pos: [5.0, 1.8, hz + 11 - t * 0.4], look: [6.3, 2.2, hz - 4], fov: 34};
+  const cam = shot2 ? {pos: [3.0, 1.05, hz + 3.2], look: [6.3, 1.4, hz - 0.6], fov: 42} : {pos: [5.2, 1.25, hz + 7.5 - t * 0.3], look: [6.3, 1.9, hz - 4], fov: 40};
   return (
     <AbsoluteFill style={{background: '#a9cdf0'}}>
       <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
@@ -329,11 +329,11 @@ export const BlockyWalk = () => {
         <TrafficLight p={[4.5, 0.16, 26]} t={t} />
         {Array.from({length: 5}, (_, i) => <mesh key={`b${i}`} position={[-60 + i * 30, 30 + (i % 2) * 15, -140]}><boxGeometry args={[22, 60 + (i % 3) * 30, 20]} /><M c="#9fb3c8" r={1} /></mesh>)}
         {/* hero walks toward camera, a friend beside him */}
-        <Person p={[5.9, 0.16, hz]} ry={0} shirt="#d63a2f" print="#1b1b1b" pants="#1f2a44" skin="#f5cd8a" hair="#1b120c" hairStyle="side" walk={t * 9} mood="calm" backpack="#2d6a4f" watch="#d4d4d4" />
-        <Person p={[7.0, 0.16, hz - 0.6]} ry={0} shirt="#f2f2f2" jacket="#26303e" pants="#3d4a5c" skin="#c68b59" hair="#e8c35a" hairStyle="spiky" walk={t * 9 + 0.6} mood="happy" />
+        <Person scale={K} p={[5.9, 0.16, hz]} ry={0} shirt="#d63a2f" print="#1b1b1b" pants="#1f2a44" skin="#f5cd8a" hair="#1b120c" hairStyle="side" walk={t * 9} mood="calm" backpack="#2d6a4f" watch="#d4d4d4" />
+        <Person scale={K} p={[6.75, 0.16, hz - 0.4]} ry={0} shirt="#f2f2f2" jacket="#26303e" pants="#3d4a5c" skin="#c68b59" hair="#e8c35a" hairStyle="spiky" walk={t * 9 + 0.6} mood="happy" />
         {/* passers-by */}
-        <Person p={[-5.8, 0.16, 6 - t * 2]} ry={Math.PI} shirt="#2e7d32" jacket="#8d6e63" walk={t * 8} hairStyle="bun" mood="calm" />
-        <Person p={[6.4, 0.16, -16 + t * 1.6]} ry={0} shirt="#f2f2f2" print="#e74c3c" pants="#c8b28a" walk={t * 7} hair="#7a4a2a" mood="calm" />
+        <Person scale={K} p={[-5.8, 0.16, 6 - t * 2]} ry={Math.PI} shirt="#2e7d32" jacket="#8d6e63" walk={t * 8} hairStyle="bun" mood="calm" />
+        <Person scale={K} p={[6.4, 0.16, -16 + t * 1.6]} ry={0} shirt="#f2f2f2" print="#e74c3c" pants="#c8b28a" walk={t * 7} hair="#7a4a2a" mood="calm" />
       </ThreeCanvas>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 50%, rgba(0,0,0,.45) 100%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.1, mixBlendMode: 'overlay'}}><filter id="g2"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 17} /></filter><rect width={1080} height={1920} filter="url(#g2)" /></svg>
