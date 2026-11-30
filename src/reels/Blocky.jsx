@@ -12,9 +12,17 @@ const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 export const BLOCKY_WORDS = [["IN", 0.0], ["THIS", 0.24], ["WORLD", 0.48], ["SLEEP", 0.72], ["IS", 1.04], ["ILLEGAL", 1.12], ["IF", 1.92], ["THEY", 2.16], ["CATCH", 2.32], ["YOU", 2.56], ["WITH", 2.72], ["YOUR", 2.88], ["EYES", 3.04], ["CLOSED", 3.28], ["FOR", 3.6], ["MORE", 3.76], ["THAN", 3.92], ["TEN", 4.12], ["SECONDS", 4.32], ["YOU", 4.8], ["DISAPPEAR", 4.96], ["MY", 5.84], ["NAME", 6.08], ["IS", 6.24], ["ARJUN", 6.32], ["AND", 6.96], ["LAST", 7.12], ["NIGHT", 7.2], ["I", 7.36], ["FELL", 7.52], ["ASLEEP", 7.68], ["IN", 7.92], ["MATH", 8.08], ["CLASS", 8.4]];
 export const BLOCKY_SECONDS = 10;
 
-const headGeo = new RoundedBoxGeometry(1.15, 1.05, 1.05, 4, 0.22);
-const limbGeo = new RoundedBoxGeometry(0.5, 1.0, 0.5, 2, 0.06);
-const torsoGeo = new RoundedBoxGeometry(1.1, 1.05, 0.55, 2, 0.06);
+// Classic blocky-avatar proportions (2-stud torso, 1-stud limbs, small rounded-cylinder head), smooth plastic.
+const S = 0.55; // one stud
+const torsoGeo = new RoundedBoxGeometry(2 * S, 2 * S, 1 * S, 2, 0.025);
+const limbGeo = new RoundedBoxGeometry(1 * S, 2 * S, 1 * S, 2, 0.025);
+const headGeo = (() => { // a cylinder with rounded top and bottom edges
+  const r = 0.62 * S, h = 0.6 * S, b = 0.14 * S, pts = [new THREE.Vector2(0, -h)];
+  for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + (i / 6) * Math.PI / 2; pts.push(new THREE.Vector2(r - b + Math.cos(a) * b, -h + b + Math.sin(a) * b)); }
+  for (let i = 0; i <= 6; i++) { const a = (i / 6) * Math.PI / 2; pts.push(new THREE.Vector2(r - b + Math.cos(a) * b, h - b + Math.sin(a) * b)); }
+  pts.push(new THREE.Vector2(0, h));
+  return new THREE.LatheGeometry(pts, 48);
+})();
 const M = ({c, r = 0.6, m = 0, e, ei = 0, ...p}) => <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e || '#000'} emissiveIntensity={ei} {...p} />;
 
 const textTex = (lines, bg, fg, w = 1024, h = 512, font = 'Montserrat') => {
@@ -33,29 +41,38 @@ const windowsTex = (seed, lit = 0.45) => {
 };
 
 // A blocky person. eyes: 0 closed .. 1 open. pose: walk phase, arm angles.
-const Person = ({p = [0, 0, 0], ry = 0, skin = '#f2c79b', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0}) => {
-  const sw = Math.sin(walk) * 0.6;
+// A blocky avatar. eyes: 0 closed .. 1 open. hairStyle: 'spiky' | 'side' | 'bun' | 'none'.
+const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0, hairStyle = 'side', mood = 'calm'}) => {
+  const sw = Math.sin(walk) * 0.6, plastic = {r: 0.38, m: 0.0};
+  const hr = 0.62 * S, fz = hr + 0.005; // face plane just in front of the head
   return (
     <group position={p} rotation={[0, ry, 0]} scale={scale}>
-      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.28, 1.0, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -0.5, 0]}><M c={pants} /></mesh></group>)}
-      <mesh geometry={torsoGeo} castShadow position={[0, 1.52, 0]}><M c={shirt} /></mesh>
-      <group position={[-0.8, 1.98, 0]} rotation={[-sw * 0.8 + armL, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -0.45, 0]}><M c={shirt} /></mesh><mesh castShadow position={[0, -0.98, 0]}><boxGeometry args={[0.46, 0.14, 0.46]} /><M c={skin} /></mesh></group>
-      <group position={[0.8, 1.98, 0]} rotation={[sw * 0.8 + armR, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -0.45, 0]}><M c={shirt} /></mesh><mesh castShadow position={[0, -0.98, 0]}><boxGeometry args={[0.46, 0.14, 0.46]} /><M c={skin} /></mesh></group>
-      <group position={[0, 2.62, 0]} rotation={[headTilt, headTurn, 0]}>
-        <mesh geometry={headGeo} castShadow><M c={skin} r={0.5} /></mesh>
-        {/* face decal: eyes with lids, brows, mouth */}
-        {[-0.22, 0.22].map((x) => (
-          <group key={x} position={[x, 0.08, 0.53]}>
-            <mesh scale={[1, Math.max(0.08, eyes), 1]}><boxGeometry args={[0.13, 0.2, 0.02]} /><meshBasicMaterial color="#141414" /></mesh>
-            {eyes > 0.3 && <mesh position={[0.025, 0.04 * eyes, 0.012]}><boxGeometry args={[0.04, 0.05, 0.01]} /><meshBasicMaterial color="#fff" /></mesh>}
-            <mesh position={[0, 0.2 - (1 - eyes) * 0.04, 0]} rotation={[0, 0, x > 0 ? -0.12 : 0.12]}><boxGeometry args={[0.2, 0.04, 0.02]} /><meshBasicMaterial color="#2a1d14" /></mesh>
+      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c={pants} {...plastic} /></mesh></group>)}
+      <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]}><M c={shirt} {...plastic} /></mesh>
+      {[[-1, armL, -sw], [1, armR, sw]].map(([sd, a, s]) => (
+        <group key={sd} position={[sd * 1.5 * S, 3.9 * S, 0]} rotation={[s * 0.8 + a, 0, 0]}>
+          <mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c={skin} {...plastic} /></mesh>
+          <mesh castShadow position={[0, -0.45 * S, 0]}><boxGeometry args={[1.02 * S, 0.95 * S, 1.02 * S]} /><M c={shirt} {...plastic} /></mesh>
+        </group>
+      ))}
+      <group position={[0, 4.6 * S, 0]} rotation={[headTilt, headTurn, 0]}>
+        <mesh geometry={headGeo} castShadow><M c={skin} {...plastic} /></mesh>
+        {/* face decal */}
+        {[-0.2, 0.2].map((x) => (
+          <group key={x} position={[x * S, 0.08 * S, fz]}>
+            <mesh scale={[1, Math.max(0.12, eyes), 1]}><circleGeometry args={[0.075 * S, 20]} /><meshBasicMaterial color="#111" /></mesh>
+            <mesh position={[0, 0.2 * S, 0.001]} rotation={[0, 0, (mood === 'angry' ? -0.35 : mood === 'worried' ? 0.3 : 0) * (x > 0 ? -1 : 1)]}><planeGeometry args={[0.2 * S, 0.035 * S]} /><meshBasicMaterial color="#111" /></mesh>
           </group>
         ))}
-        <mesh position={[0, -0.24, 0.53]}><boxGeometry args={[0.26, 0.04, 0.02]} /><meshBasicMaterial color="#5a2b22" /></mesh>
-        {!hat && <mesh castShadow position={[0, 0.5, -0.05]}><boxGeometry args={[1.22, 0.3, 1.15]} /><M c={hair} r={0.9} /></mesh>}
-        {!hat && <mesh castShadow position={[0, 0.25, -0.5]}><boxGeometry args={[1.22, 0.6, 0.2]} /><M c={hair} r={0.9} /></mesh>}
-        {hat && <><mesh castShadow position={[0, 0.58, 0]}><boxGeometry args={[1.25, 0.32, 1.2]} /><M c={hat} r={0.4} /></mesh><mesh position={[0, 0.45, 0.62]}><boxGeometry args={[1.25, 0.06, 0.4]} /><M c={hat} /></mesh></>}
-        {visor && <mesh position={[0, 0.1, 0.56]}><boxGeometry args={[1.0, 0.28, 0.06]} /><M c="#ff2b3a" e="#ff1a2e" ei={2.5} /></mesh>}
+        {mood === 'scared'
+          ? <mesh position={[0, -0.22 * S, fz]}><circleGeometry args={[0.07 * S, 20]} /><meshBasicMaterial color="#111" /></mesh>
+          : <mesh position={[0, -0.2 * S, fz]} rotation={[0, 0, mood === 'happy' || mood === 'calm' ? 0 : Math.PI]}><ringGeometry args={[0.12 * S, 0.15 * S, 24, 1, Math.PI * 1.15, Math.PI * 0.7]} /><meshBasicMaterial color="#111" /></mesh>}
+        {!hat && hairStyle === 'spiky' && Array.from({length: 9}, (_, k) => <mesh key={k} castShadow position={[(k % 3 - 1) * 0.35 * S, 0.62 * S, (Math.floor(k / 3) - 1) * 0.35 * S]} rotation={[(Math.floor(k / 3) - 1) * 0.5, 0, -(k % 3 - 1) * 0.5]}><coneGeometry args={[0.22 * S, 0.7 * S, 5]} /><M c={hair} r={0.6} /></mesh>)}
+        {!hat && hairStyle !== 'none' && <mesh castShadow position={[0, 0.5 * S, -0.06 * S]} scale={[1.08, 0.42, 1.08]}><sphereGeometry args={[hr, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /><M c={hair} r={0.6} /></mesh>}
+        {!hat && hairStyle === 'side' && <mesh castShadow position={[0.12 * S, 0.62 * S, 0.3 * S]} rotation={[0.3, 0, -0.35]}><boxGeometry args={[1.0 * S, 0.22 * S, 0.5 * S]} /><M c={hair} r={0.6} /></mesh>}
+        {!hat && hairStyle === 'bun' && <mesh castShadow position={[0, 0.85 * S, -0.3 * S]}><sphereGeometry args={[0.3 * S, 16, 12]} /><M c={hair} r={0.6} /></mesh>}
+        {hat && <><mesh castShadow position={[0, 0.62 * S, 0]}><cylinderGeometry args={[0.66 * S, 0.66 * S, 0.4 * S, 32]} /><M c={hat} r={0.35} /></mesh><mesh position={[0, 0.45 * S, 0.5 * S]}><boxGeometry args={[1.2 * S, 0.06 * S, 0.5 * S]} /><M c={hat} /></mesh></>}
+        {visor && <mesh position={[0, 0.08 * S, fz + 0.02]}><boxGeometry args={[1.05 * S, 0.26 * S, 0.06 * S]} /><M c="#ff2b3a" e="#ff1a2e" ei={2.5} /></mesh>}
       </group>
     </group>
   );
@@ -104,7 +121,7 @@ const Street = ({t, tex}) => {
       {/* citizens walking, eyes forced wide open */}
       {[[-3.6, 7, 0.5, '#c0392b', '#2e86de'], [3.4, 4, Math.PI - 0.4, '#27ae60', '#e1b12c'], [-4.6, -3, 0.3, '#8e44ad', '#f2c79b'], [4.4, 10, Math.PI - 0.3, '#e67e22', '#9ad0ec'], [1.2, -6, 0, '#2980b9', '#111']].map(([x, z, ry, shirt, hair], i) => {
         const dz = Math.cos(ry) * t * 1.2;
-        return <Person key={i} p={[x, 0.2, z + dz]} ry={ry} shirt={shirt} hair={i % 2 ? '#111' : '#7b4a2a'} walk={t * 6 + i} eyes={1} skin={['#f2c79b', '#c68b59', '#8d5a3b', '#f7d7b5', '#e0ac85'][i]} />;
+        return <Person key={i} p={[x, 0.2, z + dz]} ry={ry} shirt={shirt} hair={i % 2 ? '#111' : '#7b4a2a'} walk={t * 6 + i} eyes={1} mood="scared" hairStyle={['side', 'spiky', 'bun', 'side', 'spiky'][i]} skin={['#f2c79b', '#c68b59', '#8d5a3b', '#f7d7b5', '#e0ac85'][i]} />;
       })}
     </group>
   );
@@ -125,7 +142,7 @@ const Bench = ({t, closing, zap}) => {
       <StreetLamp p={[-3.6, 0, -1.6]} />
       <spotLight position={[2.5, 7, 5]} target-position={[0.4, 2, 0]} angle={0.5} penumbra={0.6} intensity={140} distance={20} color="#ffd9a0" castShadow />
       {Array.from({length: 6}, (_, i) => <mesh key={i} castShadow position={[-10 + i * 4, 1.6, -7]}><sphereGeometry args={[1.6, 10, 8]} /><M c={i % 2 ? '#1f3d24' : '#26492b'} r={1} /></mesh>)}
-      {sleeper && <Person sit p={[0.4, 0.05, -0.15]} shirt="#5a6b7d" pants="#3a3a3a" hair="#222" skin="#d9a37a" eyes={1 - closing} headTilt={closing * 0.35} armL={-1.2} armR={-1.2} />}
+      {sleeper && <Person sit mood="worried" p={[0.4, 0.0, -0.15]} shirt="#5a6b7d" pants="#3a3a3a" hair="#222" skin="#d9a37a" eyes={1 - closing} headTilt={closing * 0.35} armL={-1.2} armR={-1.2} />}
       {/* the zap: a burst of cubes where he sat */}
       {zap >= 0 && zap < 1.2 && Array.from({length: 26}, (_, k) => {
         const a = k * 2.399, sp = 1.2 + (k % 5) * 0.5;
@@ -155,14 +172,14 @@ const Classroom = ({t, tex, drop, look}) => (
       <group key={i}>
         <mesh castShadow position={[x, 1.6, z - 1.1]}><boxGeometry args={[2.2, 0.12, 1.2]} /><M c="#c89b63" /></mesh>
         {[-0.9, 0.9].map((dx) => <mesh key={dx} position={[x + dx, 0.8, z - 1.1]}><boxGeometry args={[0.1, 1.6, 0.1]} /><M c="#333" /></mesh>)}
-        <Person sit p={[x, -0.2, z]} ry={Math.PI} shirt={['#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#1abc9c'][i]} hair={i % 2 ? '#111' : '#6b3e1e'} eyes={0.95} />
+        <Person sit p={[x, -0.1, z]} ry={Math.PI} hairStyle={['side', 'bun', 'spiky', 'side', 'bun'][i]} shirt={['#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#1abc9c'][i]} hair={i % 2 ? '#111' : '#6b3e1e'} eyes={0.95} />
       </group>
     ))}
     {/* Arjun: front row, middle-right, facing camera side */}
     <mesh castShadow position={[0.2, 1.6, 6.3]}><boxGeometry args={[2.2, 0.12, 1.2]} /><M c="#c89b63" /></mesh>
-    <Person sit p={[0.2, -0.2, 7.4]} ry={Math.PI} shirt="#2b6cd6" pants="#2f3542" hair="#120c08" skin="#c68b59" eyes={1 - drop} headTilt={-drop * 0.55} armL={-1.3} armR={-1.3} />
+    <Person sit hairStyle="spiky" mood={drop > 0.5 ? 'calm' : 'worried'} p={[0.2, -0.1, 7.4]} ry={Math.PI} shirt="#2b6cd6" pants="#2f3542" hair="#120c08" skin="#c68b59" eyes={1 - drop} headTilt={-drop * 0.55} armL={-1.3} armR={-1.3} />
     {/* teacher at the board turns round */}
-    <Person p={[-2.4, 0, -5.2]} ry={interpolate(look, [0, 1], [Math.PI, 0.25], clamp)} shirt="#7f8c8d" pants="#2c3e50" hair="#9e9e9e" skin="#f2c79b" eyes={1} />
+    <Person p={[-2.4, 0, -5.2]} ry={interpolate(look, [0, 1], [Math.PI, 0.25], clamp)} shirt="#7f8c8d" pants="#2c3e50" hair="#9e9e9e" skin="#f2c79b" eyes={1} mood="angry" hairStyle="bun" />
     <directionalLight position={[-12, 9, 2]} intensity={2.2} color="#fff4e0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-15} shadow-camera-right={15} shadow-camera-top={15} shadow-camera-bottom={-15} />
   </group>
 );
