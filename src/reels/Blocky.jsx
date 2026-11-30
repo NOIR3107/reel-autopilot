@@ -1,0 +1,219 @@
+// Blocky-toy story reel (Rinsly-style look, our own characters): cinematic 3D scenes with blocky people,
+// one big white word at a time, film grain. Test episode: "In this world, sleep is illegal."
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import '@fontsource/montserrat/900.css';
+
+const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
+export const BLOCKY_WORDS = [["IN", 0.0], ["THIS", 0.24], ["WORLD", 0.48], ["SLEEP", 0.72], ["IS", 1.04], ["ILLEGAL", 1.12], ["IF", 1.92], ["THEY", 2.16], ["CATCH", 2.32], ["YOU", 2.56], ["WITH", 2.72], ["YOUR", 2.88], ["EYES", 3.04], ["CLOSED", 3.28], ["FOR", 3.6], ["MORE", 3.76], ["THAN", 3.92], ["TEN", 4.12], ["SECONDS", 4.32], ["YOU", 4.8], ["DISAPPEAR", 4.96], ["MY", 5.84], ["NAME", 6.08], ["IS", 6.24], ["ARJUN", 6.32], ["AND", 6.96], ["LAST", 7.12], ["NIGHT", 7.2], ["I", 7.36], ["FELL", 7.52], ["ASLEEP", 7.68], ["IN", 7.92], ["MATH", 8.08], ["CLASS", 8.4]];
+export const BLOCKY_SECONDS = 10;
+
+const headGeo = new RoundedBoxGeometry(1.15, 1.05, 1.05, 4, 0.22);
+const limbGeo = new RoundedBoxGeometry(0.5, 1.0, 0.5, 2, 0.06);
+const torsoGeo = new RoundedBoxGeometry(1.1, 1.05, 0.55, 2, 0.06);
+const M = ({c, r = 0.6, m = 0, e, ei = 0, ...p}) => <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e || '#000'} emissiveIntensity={ei} {...p} />;
+
+const textTex = (lines, bg, fg, w = 1024, h = 512, font = 'Montserrat') => {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); }
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach(([t, s], k) => { g.font = `900 ${s}px ${font}, Arial`; g.fillText(t, w / 2, h / 2 + (k - (lines.length - 1) / 2) * s * 1.1); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+};
+const windowsTex = (seed, lit = 0.45) => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#1b1f2c'; g.fillRect(0, 0, 256, 512);
+  let s = seed; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  for (let y = 12; y < 500; y += 34) for (let x = 12; x < 250; x += 30) { g.fillStyle = r() < lit ? (r() < 0.5 ? '#ffd98a' : '#bfe3ff') : '#0e1118'; g.fillRect(x, y, 18, 22); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+};
+
+// A blocky person. eyes: 0 closed .. 1 open. pose: walk phase, arm angles.
+const Person = ({p = [0, 0, 0], ry = 0, skin = '#f2c79b', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0}) => {
+  const sw = Math.sin(walk) * 0.6;
+  return (
+    <group position={p} rotation={[0, ry, 0]} scale={scale}>
+      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.28, 1.0, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -0.5, 0]}><M c={pants} /></mesh></group>)}
+      <mesh geometry={torsoGeo} castShadow position={[0, 1.52, 0]}><M c={shirt} /></mesh>
+      <group position={[-0.8, 1.98, 0]} rotation={[-sw * 0.8 + armL, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -0.45, 0]}><M c={shirt} /></mesh><mesh castShadow position={[0, -0.98, 0]}><boxGeometry args={[0.46, 0.14, 0.46]} /><M c={skin} /></mesh></group>
+      <group position={[0.8, 1.98, 0]} rotation={[sw * 0.8 + armR, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -0.45, 0]}><M c={shirt} /></mesh><mesh castShadow position={[0, -0.98, 0]}><boxGeometry args={[0.46, 0.14, 0.46]} /><M c={skin} /></mesh></group>
+      <group position={[0, 2.62, 0]} rotation={[headTilt, headTurn, 0]}>
+        <mesh geometry={headGeo} castShadow><M c={skin} r={0.5} /></mesh>
+        {/* face decal: eyes with lids, brows, mouth */}
+        {[-0.22, 0.22].map((x) => (
+          <group key={x} position={[x, 0.08, 0.53]}>
+            <mesh scale={[1, Math.max(0.08, eyes), 1]}><boxGeometry args={[0.13, 0.2, 0.02]} /><meshBasicMaterial color="#141414" /></mesh>
+            {eyes > 0.3 && <mesh position={[0.025, 0.04 * eyes, 0.012]}><boxGeometry args={[0.04, 0.05, 0.01]} /><meshBasicMaterial color="#fff" /></mesh>}
+            <mesh position={[0, 0.2 - (1 - eyes) * 0.04, 0]} rotation={[0, 0, x > 0 ? -0.12 : 0.12]}><boxGeometry args={[0.2, 0.04, 0.02]} /><meshBasicMaterial color="#2a1d14" /></mesh>
+          </group>
+        ))}
+        <mesh position={[0, -0.24, 0.53]}><boxGeometry args={[0.26, 0.04, 0.02]} /><meshBasicMaterial color="#5a2b22" /></mesh>
+        {!hat && <mesh castShadow position={[0, 0.5, -0.05]}><boxGeometry args={[1.22, 0.3, 1.15]} /><M c={hair} r={0.9} /></mesh>}
+        {!hat && <mesh castShadow position={[0, 0.25, -0.5]}><boxGeometry args={[1.22, 0.6, 0.2]} /><M c={hair} r={0.9} /></mesh>}
+        {hat && <><mesh castShadow position={[0, 0.58, 0]}><boxGeometry args={[1.25, 0.32, 1.2]} /><M c={hat} r={0.4} /></mesh><mesh position={[0, 0.45, 0.62]}><boxGeometry args={[1.25, 0.06, 0.4]} /><M c={hat} /></mesh></>}
+        {visor && <mesh position={[0, 0.1, 0.56]}><boxGeometry args={[1.0, 0.28, 0.06]} /><M c="#ff2b3a" e="#ff1a2e" ei={2.5} /></mesh>}
+      </group>
+    </group>
+  );
+};
+
+const Cam = ({pos, look, fov = 40}) => { const {camera} = useThree(); camera.position.set(...pos); camera.fov = fov; camera.near = 0.1; camera.far = 400; camera.updateProjectionMatrix(); camera.lookAt(...look); return null; };
+const Light = ({p, c = '#ffcf8a', i = 18, d = 14}) => <pointLight position={p} color={c} intensity={i} distance={d} decay={1.6} />;
+
+const StreetLamp = ({p}) => (
+  <group position={p}>
+    <mesh castShadow position={[0, 3, 0]}><cylinderGeometry args={[0.09, 0.12, 6, 10]} /><M c="#2a2e36" /></mesh>
+    <mesh position={[0.6, 5.9, 0]}><boxGeometry args={[1.3, 0.12, 0.12]} /><M c="#2a2e36" /></mesh>
+    <mesh position={[1.15, 5.75, 0]}><boxGeometry args={[0.5, 0.18, 0.4]} /><M c="#fff1c4" e="#ffd27a" ei={3} /></mesh>
+    <Light p={[1.15, 5.4, 0]} i={30} d={16} />
+  </group>
+);
+
+// --- scenes -------------------------------------------------------------------------------------------------
+const Street = ({t, tex}) => {
+  const sweep = Math.sin(t * 1.3) * 5;
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[80, 120]} /><M c="#2a2c33" r={0.35} m={0.2} /></mesh>
+      {[-1, 1].map((s) => <mesh key={s} position={[s * 7, 0.1, -20]} receiveShadow><boxGeometry args={[4, 0.2, 120]} /><M c="#5d6068" /></mesh>)}
+      {Array.from({length: 12}, (_, i) => <mesh key={i} position={[0, 0.012, 20 - i * 6]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.25, 2.5]} /><meshBasicMaterial color="#d8c15a" /></mesh>)}
+      {Array.from({length: 7}, (_, i) => [-1, 1].map((s) => (
+        <mesh key={`${i}${s}`} position={[s * (14 + (i % 2) * 2), 9 + (i % 3) * 5, 10 - i * 12]} castShadow>
+          <boxGeometry args={[10, 18 + (i % 3) * 10, 10]} /><meshStandardMaterial map={tex.win[(i + (s > 0 ? 3 : 0)) % 4]} emissiveMap={tex.win[(i + (s > 0 ? 3 : 0)) % 4]} emissive="#ffffff" emissiveIntensity={0.9} roughness={0.8} />
+        </mesh>
+      )))}
+      {[ -1, 1].map((s) => [6, -6, -18].map((z) => <StreetLamp key={`${s}${z}`} p={[s * 5.6, 0, z]} />))}
+      {/* billboard */}
+      <group position={[-9.5, 9, -14]} rotation={[0, 0.6, 0]}>
+        <mesh><boxGeometry args={[9.2, 4.6, 0.3]} /><M c="#111" /></mesh>
+        <mesh position={[0, 0, 0.16]}><planeGeometry args={[8.8, 4.2]} /><meshStandardMaterial map={tex.bill} emissiveMap={tex.bill} emissive="#ffffff" emissiveIntensity={1.4} /></mesh>
+        <Light p={[0, 0, 2]} c="#ff3b4a" i={20} d={12} />
+      </group>
+      {/* patrol drone with searchlight */}
+      <group position={[sweep, 9, -6]}>
+        <mesh castShadow><boxGeometry args={[1.6, 0.4, 1.2]} /><M c="#20242c" m={0.6} r={0.3} /></mesh>
+        {[[-1, -0.7], [1, -0.7], [-1, 0.7], [1, 0.7]].map(([x, z], k) => <mesh key={k} position={[x, 0.25, z]} rotation={[0, t * 40, 0]}><boxGeometry args={[1.0, 0.03, 0.12]} /><M c="#888" /></mesh>)}
+        <mesh position={[0, -0.25, 0.4]}><boxGeometry args={[0.3, 0.12, 0.3]} /><M c="#ff2b3a" e="#ff1a2e" ei={3} /></mesh>
+        <mesh position={[0, -4.4, 0]}><coneGeometry args={[2.6, 8.6, 32, 1, true]} /><meshBasicMaterial color="#e9f2ff" transparent opacity={0.09} depthWrite={false} side={THREE.DoubleSide} /></mesh>
+        <spotLight position={[0, -0.3, 0]} target-position={[sweep, 0, -6]} angle={0.32} penumbra={0.5} intensity={120} distance={20} color="#e9f2ff" castShadow />
+      </group>
+      {/* citizens walking, eyes forced wide open */}
+      {[[-3.6, 7, 0.5, '#c0392b', '#2e86de'], [3.4, 4, Math.PI - 0.4, '#27ae60', '#e1b12c'], [-4.6, -3, 0.3, '#8e44ad', '#f2c79b'], [4.4, 10, Math.PI - 0.3, '#e67e22', '#9ad0ec'], [1.2, -6, 0, '#2980b9', '#111']].map(([x, z, ry, shirt, hair], i) => {
+        const dz = Math.cos(ry) * t * 1.2;
+        return <Person key={i} p={[x, 0.2, z + dz]} ry={ry} shirt={shirt} hair={i % 2 ? '#111' : '#7b4a2a'} walk={t * 6 + i} eyes={1} skin={['#f2c79b', '#c68b59', '#8d5a3b', '#f7d7b5', '#e0ac85'][i]} />;
+      })}
+    </group>
+  );
+};
+
+const Bench = ({t, closing, zap}) => {
+  const sleeper = zap < 0;
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 60]} /><M c="#3a3f36" r={0.9} /></mesh>
+      <mesh position={[0, 0.06, 2]} receiveShadow><boxGeometry args={[60, 0.12, 4]} /><M c="#6b6e74" /></mesh>
+      {/* bench */}
+      <group position={[0, 0, -0.4]}>
+        <mesh castShadow position={[0, 0.95, 0]}><boxGeometry args={[4.4, 0.18, 1.1]} /><M c="#7a4f2b" /></mesh>
+        <mesh castShadow position={[0, 1.7, -0.5]}><boxGeometry args={[4.4, 0.9, 0.14]} /><M c="#7a4f2b" /></mesh>
+        {[-1.9, 1.9].map((x) => <mesh key={x} castShadow position={[x, 0.45, 0]}><boxGeometry args={[0.16, 0.9, 1.0]} /><M c="#262a30" /></mesh>)}
+      </group>
+      <StreetLamp p={[-3.6, 0, -1.6]} />
+      <spotLight position={[2.5, 7, 5]} target-position={[0.4, 2, 0]} angle={0.5} penumbra={0.6} intensity={140} distance={20} color="#ffd9a0" castShadow />
+      {Array.from({length: 6}, (_, i) => <mesh key={i} castShadow position={[-10 + i * 4, 1.6, -7]}><sphereGeometry args={[1.6, 10, 8]} /><M c={i % 2 ? '#1f3d24' : '#26492b'} r={1} /></mesh>)}
+      {sleeper && <Person sit p={[0.4, 0.05, -0.15]} shirt="#5a6b7d" pants="#3a3a3a" hair="#222" skin="#d9a37a" eyes={1 - closing} headTilt={closing * 0.35} armL={-1.2} armR={-1.2} />}
+      {/* the zap: a burst of cubes where he sat */}
+      {zap >= 0 && zap < 1.2 && Array.from({length: 26}, (_, k) => {
+        const a = k * 2.399, sp = 1.2 + (k % 5) * 0.5;
+        return <mesh key={k} position={[0.4 + Math.cos(a) * sp * zap * 2, 2 + Math.sin(k) * 1.2 + zap * 2.5 - 4 * zap * zap, -0.1 + Math.sin(a) * sp * zap * 2]} scale={Math.max(0, 1 - zap)}>
+          <boxGeometry args={[0.26, 0.26, 0.26]} /><M c={k % 3 ? '#5a6b7d' : '#d9a37a'} e="#7fd6ff" ei={1.4 * (1 - zap)} /></mesh>;
+      })}
+      {zap >= 0 && zap < 0.25 && <pointLight position={[0.4, 2, 0.5]} color="#7fd6ff" intensity={200 * (1 - zap * 4)} distance={14} />}
+      {/* officer walks in from the right */}
+      <Person p={[interpolate(t, [3.9, 4.6], [6.5, 2.6], clamp), 0.12, 0.9]} ry={-Math.PI / 2 + 0.25} shirt="#16181d" pants="#16181d" skin="#e0b08a" hat="#16181d" visor walk={t < 4.6 ? t * 7 : 0} armR={zap >= 0 ? -1.5 : 0} />
+    </group>
+  );
+};
+
+const Classroom = ({t, tex, drop, look}) => (
+  <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[30, 30]} /><M c="#a5774a" r={0.7} /></mesh>
+    <mesh position={[0, 5, -7]} receiveShadow><boxGeometry args={[30, 10, 0.3]} /><M c="#d9d2c0" /></mesh>
+    <mesh position={[-9, 5, 0]} receiveShadow><boxGeometry args={[0.3, 10, 30]} /><M c="#cfc7b2" /></mesh>
+    <mesh position={[0, 4.2, -6.8]}><boxGeometry args={[9, 3.6, 0.1]} /><M c="#24402e" r={0.9} /></mesh>
+    <mesh position={[0, 4.2, -6.74]}><planeGeometry args={[8.6, 3.2]} /><meshStandardMaterial map={tex.board} transparent /></mesh>
+    {/* clock */}
+    <mesh position={[6, 6.8, -6.8]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.6, 0.6, 0.1, 24]} /><M c="#f4f4f4" /></mesh>
+    {/* windows with daylight */}
+    {[-3, 2].map((z) => <mesh key={z} position={[-8.8, 5, z]}><boxGeometry args={[0.1, 3, 3]} /><M c="#cfe8ff" e="#cfe8ff" ei={1.2} /></mesh>)}
+    {/* desks + students */}
+    {[[-3.2, 1], [0, 1], [3.2, 1], [-3.2, 4.2], [3.2, 4.2]].map(([x, z], i) => (
+      <group key={i}>
+        <mesh castShadow position={[x, 1.6, z - 1.1]}><boxGeometry args={[2.2, 0.12, 1.2]} /><M c="#c89b63" /></mesh>
+        {[-0.9, 0.9].map((dx) => <mesh key={dx} position={[x + dx, 0.8, z - 1.1]}><boxGeometry args={[0.1, 1.6, 0.1]} /><M c="#333" /></mesh>)}
+        <Person sit p={[x, -0.2, z]} ry={Math.PI} shirt={['#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#1abc9c'][i]} hair={i % 2 ? '#111' : '#6b3e1e'} eyes={0.95} />
+      </group>
+    ))}
+    {/* Arjun: front row, middle-right, facing camera side */}
+    <mesh castShadow position={[0.2, 1.6, 6.3]}><boxGeometry args={[2.2, 0.12, 1.2]} /><M c="#c89b63" /></mesh>
+    <Person sit p={[0.2, -0.2, 7.4]} ry={Math.PI} shirt="#2b6cd6" pants="#2f3542" hair="#120c08" skin="#c68b59" eyes={1 - drop} headTilt={-drop * 0.55} armL={-1.3} armR={-1.3} />
+    {/* teacher at the board turns round */}
+    <Person p={[-2.4, 0, -5.2]} ry={interpolate(look, [0, 1], [Math.PI, 0.25], clamp)} shirt="#7f8c8d" pants="#2c3e50" hair="#9e9e9e" skin="#f2c79b" eyes={1} />
+    <directionalLight position={[-12, 9, 2]} intensity={2.2} color="#fff4e0" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-15} shadow-camera-right={15} shadow-camera-top={15} shadow-camera-bottom={-15} />
+  </group>
+);
+
+export const Blocky = ({audio}) => {
+  const f = useCurrentFrame(), t = f / FPS;
+  const tex = useMemo(() => ({
+    win: [1, 2, 3, 4].map((s) => windowsTex(s * 77)),
+    bill: textTex([['STAY AWAKE', 170], ['IT\'S THE LAW', 90]], '#d81b2c', '#ffffff'),
+    board: textTex([['x² + 5x = 24', 130], ['x = ?', 110]], null, '#f2f2f2'),
+  }), []);
+  let scene, cam, night = true;
+  if (t < 1.92) { const k = t / 1.92; scene = <Street t={t} tex={tex} />; cam = {pos: [0.6, 2.2 + k * 0.5, 18 - k * 3], look: [-1.5, 4.2, -8], fov: 52}; }
+  else if (t < 5.84) {
+    const closing = interpolate(t, [2.9, 3.9], [0, 1], clamp), zap = t >= 4.8 ? t - 4.8 : -1;
+    scene = <Bench t={t} closing={closing} zap={zap} />;
+    cam = t < 4.1 ? {pos: [1.0, 3.0, 6.4 - (t - 1.92) * 0.5], look: [0.4, 2.5, -0.1], fov: 36} : {pos: [-1.6, 2.6, 8.6], look: [1, 2, 0], fov: 44};
+  } else {
+    night = false;
+    const drop = interpolate(t, [7.5, 7.9], [0, 1], clamp), look = interpolate(t, [8.3, 8.8], [0, 1], clamp);
+    scene = <Classroom t={t} tex={tex} drop={drop} look={look} />;
+    cam = t < 7.4 ? {pos: [0.9 - (t - 5.84) * 0.15, 3.2, 2.6 + (t - 5.84) * 0.3], look: [0.2, 2.5, 7.4], fov: 40} : t < 8.55 ? {pos: [-1.4, 3.0, 4.0], look: [0.2, 2.3, 7.4], fov: 36} : {pos: [-1.0, 3.0, -1.2], look: [-2.4, 2.7, -5.2], fov: 38};
+  }
+  const shake = t >= 4.8 && t < 5.1 ? (5.1 - t) * 0.6 : 0;
+  const cpos = [cam.pos[0] + Math.sin(t * 1.7) * 0.04 + Math.sin(f * 2.1) * shake, cam.pos[1] + Math.cos(t * 1.3) * 0.03 + Math.cos(f * 2.7) * shake, cam.pos[2]];
+  const word = [...BLOCKY_WORDS].reverse().find(([, s]) => t >= s);
+  const wAge = word ? t - word[1] : 9;
+  const flash = t >= 4.8 && t < 5.1 ? (5.1 - t) / 0.3 : 0;
+  return (
+    <AbsoluteFill style={{background: night ? '#0a0d18' : '#bcd6ee'}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+        <Cam pos={cpos} look={cam.look} fov={cam.fov} />
+        <fog attach="fog" args={[night ? '#0d1222' : '#d8e6f2', night ? 18 : 14, night ? 70 : 40]} />
+        <color attach="background" args={[night ? '#0b1020' : '#cfe1f2']} />
+        <hemisphereLight args={[night ? '#5a6a9a' : '#ffffff', night ? '#2a2018' : '#8a6a4a', night ? 1.0 : 1.3]} />
+        <pointLight position={cpos} intensity={night ? 10 : 6} distance={18} decay={1.4} color={night ? '#c8d6ff' : '#fff3e0'} />
+        {night && <directionalLight position={[10, 18, 8]} intensity={0.45} color="#8fa8ff" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} />}
+        {scene}
+      </ThreeCanvas>
+      {/* grade: vignette, grain, flash */}
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%)'}} />
+      <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.16, mixBlendMode: 'overlay'}}>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f % 23} /></filter>
+        <rect width={1080} height={1920} filter="url(#grain)" />
+      </svg>
+      <AbsoluteFill style={{background: '#bfe9ff', opacity: flash * 0.7}} />
+      {word && (
+        <div style={{position: 'absolute', top: 1180, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 118, color: '#fff',
+          WebkitTextStroke: '14px #000', paintOrder: 'stroke fill', letterSpacing: 1, transform: `scale(${interpolate(wAge, [0, 0.07], [1.18, 1], clamp)})`}}>{word[0]}</div>
+      )}
+      {audio && <Audio src={staticFile(audio)} />}
+    </AbsoluteFill>
+  );
+};
