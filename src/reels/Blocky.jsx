@@ -5,6 +5,7 @@ import {useThree} from '@react-three/fiber';
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {streetKit} from './bridgeKit.js';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import '@fontsource/montserrat/900.css';
 
@@ -42,17 +43,26 @@ const windowsTex = (seed, lit = 0.45) => {
 
 // A blocky person. eyes: 0 closed .. 1 open. pose: walk phase, arm angles.
 // A blocky avatar. eyes: 0 closed .. 1 open. hairStyle: 'spiky' | 'side' | 'bun' | 'none'.
-const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0, hairStyle = 'side', mood = 'calm'}) => {
+const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pants = '#2b2f3a', hair = '#3b2a1e', eyes = 1, walk = 0, armL = 0, armR = 0, headTilt = 0, headTurn = 0, scale = 1, visor, hat, sit = 0, hairStyle = 'side', mood = 'calm', shoes = '#2a2523', belt = '#3a2a1c', print, jacket, backpack, watch}) => {
   const sw = Math.sin(walk) * 0.75, plastic = {r: 0.38, m: 0.0};
   const hr = 0.62 * S, fz = hr + 0.005; // face plane just in front of the head
   return (
     <group position={p} rotation={[0, ry, 0]} scale={scale}>
-      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c={pants} {...plastic} /></mesh></group>)}
+      {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c={pants} {...plastic} /></mesh><mesh castShadow position={[0, -1.88 * S, 0.04 * S]}><boxGeometry args={[1.04 * S, 0.26 * S, 1.12 * S]} /><M c={shoes} r={0.5} /></mesh><mesh position={[0, -1.98 * S, 0.06 * S]}><boxGeometry args={[1.06 * S, 0.07 * S, 1.14 * S]} /><M c="#e9e6df" /></mesh></group>)}
       <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]}><M c={shirt} {...plastic} /></mesh>
+      <mesh position={[0, 2.12 * S, 0]}><boxGeometry args={[2.03 * S, 0.2 * S, 1.03 * S]} /><M c={belt} r={0.5} /></mesh>
+      <mesh position={[0, 2.12 * S, 0.52 * S]}><boxGeometry args={[0.26 * S, 0.16 * S, 0.03 * S]} /><M c="#c9a646" m={0.6} r={0.3} /></mesh>
+      <mesh position={[0, 3.93 * S, 0.12 * S]} rotation={[0, Math.PI / 4, 0]}><boxGeometry args={[0.42 * S, 0.08 * S, 0.42 * S]} /><M c={new THREE.Color(shirt).multiplyScalar(0.7)} /></mesh>
+      {print && <mesh position={[0, 3.15 * S, 0.505 * S]}><circleGeometry args={[0.32 * S, 24]} /><meshStandardMaterial color={print} roughness={0.5} /></mesh>}
+      {print && <mesh position={[0, 3.15 * S, 0.507 * S]}><ringGeometry args={[0.32 * S, 0.37 * S, 24]} /><meshStandardMaterial color="#ffffff" roughness={0.5} /></mesh>}
+      {jacket && [-1, 1].map((sd) => <mesh key={sd} castShadow position={[sd * 0.62 * S, 3 * S, 0.05 * S]}><boxGeometry args={[0.78 * S, 2.02 * S, 1.08 * S]} /><M c={jacket} r={0.55} /></mesh>)}
+      {jacket && [-1, 1].map((sd) => <mesh key={`c${sd}`} position={[sd * 0.32 * S, 3.75 * S, 0.56 * S]} rotation={[0, 0, sd * 0.5]}><boxGeometry args={[0.22 * S, 0.6 * S, 0.06 * S]} /><M c={new THREE.Color(jacket).multiplyScalar(0.8)} /></mesh>)}
+      {backpack && <><mesh castShadow position={[0, 3.05 * S, -0.78 * S]}><boxGeometry args={[1.5 * S, 1.7 * S, 0.6 * S]} /><M c={backpack} r={0.6} /></mesh><mesh position={[0, 2.75 * S, -1.1 * S]}><boxGeometry args={[1.1 * S, 0.6 * S, 0.12 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.75)} /></mesh>{[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.6 * S, 3.4 * S, 0.02 * S]}><boxGeometry args={[0.18 * S, 1.3 * S, 1.06 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.6)} /></mesh>)}</>}
       {[[-1, armL, -sw], [1, armR, sw]].map(([sd, a, s]) => (
         <group key={sd} position={[sd * 1.5 * S, 3.9 * S, 0]} rotation={[s + a, 0, 0]}>
           <mesh geometry={limbGeo} castShadow position={[0, -0.9 * S, 0]}><M c={skin} {...plastic} /></mesh>
-          <mesh castShadow position={[0, -0.45 * S, 0]}><boxGeometry args={[1.02 * S, 0.95 * S, 1.02 * S]} /><M c={shirt} {...plastic} /></mesh>
+          <mesh castShadow position={[0, -0.45 * S, 0]}><boxGeometry args={[1.02 * S, 0.95 * S, 1.02 * S]} /><M c={jacket || shirt} {...plastic} /></mesh>
+          {watch && sd < 0 && <mesh position={[0, -1.35 * S, 0]}><boxGeometry args={[1.06 * S, 0.16 * S, 1.06 * S]} /><M c={watch} m={0.6} r={0.3} /></mesh>}
         </group>
       ))}
       <group position={[0, 4.6 * S, 0]} rotation={[headTilt, headTurn, 0]}>
@@ -256,14 +266,49 @@ const OldLamp = ({p}) => (
     <mesh position={[0, 5.25, 0]}><coneGeometry args={[0.3, 0.25, 6]} /><M c="#1d1f22" /></mesh>
   </group>
 );
+
+const Car = ({p, ry = 0, color}) => (
+  <group position={p} rotation={[0, ry, 0]}>
+    <mesh castShadow position={[0, 0.75, 0]}><boxGeometry args={[2.0, 0.8, 4.4]} /><M c={color} r={0.3} m={0.3} /></mesh>
+    <mesh castShadow position={[0, 1.45, -0.2]}><boxGeometry args={[1.8, 0.65, 2.3]} /><M c={color} r={0.3} m={0.3} /></mesh>
+    <mesh position={[0, 1.45, -0.2]}><boxGeometry args={[1.84, 0.5, 2.0]} /><M c="#1d2833" r={0.1} m={0.6} /></mesh>
+    {[[-0.95, 1.4], [0.95, 1.4], [-0.95, -1.4], [0.95, -1.4]].map(([x, z], k) => <mesh key={k} position={[x, 0.38, z]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.38, 0.38, 0.3, 16]} /><M c="#151515" /></mesh>)}
+    {[-0.65, 0.65].map((x) => <mesh key={x} position={[x, 0.85, 2.21]}><boxGeometry args={[0.4, 0.18, 0.04]} /><M c="#fff7d6" e="#fff1c0" ei={0.6} /></mesh>)}
+    {[-0.7, 0.7].map((x) => <mesh key={`r${x}`} position={[x, 0.85, -2.21]}><boxGeometry args={[0.4, 0.15, 0.04]} /><M c="#c0141c" e="#c0141c" ei={0.6} /></mesh>)}
+  </group>
+);
+const Tree = ({p}) => (
+  <group position={p}>
+    <mesh castShadow position={[0, 0.3, 0]}><boxGeometry args={[1.1, 0.6, 1.1]} /><M c="#7d6e5d" /></mesh>
+    <mesh castShadow position={[0, 1.8, 0]}><cylinderGeometry args={[0.12, 0.16, 3, 8]} /><M c="#5b3d22" /></mesh>
+    {[[0, 3.6, 0, 1.3], [0.6, 3.2, 0.3, 0.9], [-0.5, 3.3, -0.3, 0.95], [0.1, 4.3, -0.2, 0.8]].map(([x, y, z, r], k) => <mesh key={k} castShadow position={[x, y, z]}><icosahedronGeometry args={[r, 0]} /><M c={k % 2 ? '#3f7d3a' : '#4f9447'} r={0.9} /></mesh>)}
+  </group>
+);
+const Bench2 = ({p}) => (
+  <group position={p} rotation={[0, -Math.PI / 2, 0]}>
+    <mesh castShadow position={[0, 0.55, 0]}><boxGeometry args={[2.2, 0.1, 0.6]} /><M c="#6b4a2b" /></mesh>
+    <mesh castShadow position={[0, 0.95, -0.28]}><boxGeometry args={[2.2, 0.5, 0.08]} /><M c="#6b4a2b" /></mesh>
+    {[-0.95, 0.95].map((x) => <mesh key={x} position={[x, 0.28, 0]}><boxGeometry args={[0.1, 0.56, 0.55]} /><M c="#222" /></mesh>)}
+  </group>
+);
+const Bin = ({p}) => <group position={p}><mesh castShadow position={[0, 0.5, 0]}><cylinderGeometry args={[0.32, 0.28, 1.0, 12]} /><M c="#2d4a3a" /></mesh><mesh position={[0, 1.02, 0]}><cylinderGeometry args={[0.34, 0.34, 0.06, 12]} /><M c="#1d2a22" /></mesh></group>;
+const Hydrant = ({p}) => <group position={p}><mesh castShadow position={[0, 0.35, 0]}><cylinderGeometry args={[0.16, 0.18, 0.7, 10]} /><M c="#c0392b" r={0.4} /></mesh><mesh position={[0, 0.74, 0]}><sphereGeometry args={[0.16, 10, 8]} /><M c="#c0392b" /></mesh><mesh position={[0, 0.45, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.07, 0.07, 0.5, 8]} /><M c="#a93226" /></mesh></group>;
+const TrafficLight = ({p, t}) => (
+  <group position={p}>
+    <mesh castShadow position={[0, 2.2, 0]}><cylinderGeometry args={[0.08, 0.1, 4.4, 8]} /><M c="#2b2f33" /></mesh>
+    <mesh position={[-0.6, 4.3, 0]}><boxGeometry args={[1.3, 0.1, 0.1]} /><M c="#2b2f33" /></mesh>
+    <mesh position={[-1.2, 3.8, 0]}><boxGeometry args={[0.4, 1.1, 0.35]} /><M c="#1a1c1f" /></mesh>
+    {['#ff3b30', '#ffcc00', '#34c759'].map((c, k) => <mesh key={c} position={[-1.2, 4.15 - k * 0.34, 0.18]}><circleGeometry args={[0.12, 16]} /><meshStandardMaterial color={c} emissive={c} emissiveIntensity={k === 2 ? 2 : 0.1} /></mesh>)}
+  </group>
+);
 export const WALK_SECONDS = 7;
 export const BlockyWalk = () => {
   const f = useCurrentFrame(), t = f / FPS;
-  const tex = useMemo(() => ({brick: brickTex(), fac: [20, 35, 210, 0].map(facadeTex)}), []);
+  const street = useMemo(() => { const m = streetKit(); m.material = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.8}); m.castShadow = m.receiveShadow = true; return m; }, []);
   const z = 8 - t * 2.2; // hero walks toward -z? no: toward camera (+z)
   const hz = -10 + t * 2.4;
   const shot2 = t >= 3.6;
-  const cam = shot2 ? {pos: [7.5, 1.5, hz + 2.5], look: [0.4, 1.6, hz], fov: 32} : {pos: [0.9, 1.7, hz + 10.5 - t * 0.4], look: [0.3, 1.6, hz - 2], fov: 32};
+  const cam = shot2 ? {pos: [1.2, 1.6, hz + 4.5], look: [6.3, 1.9, hz - 0.8], fov: 40} : {pos: [5.0, 1.8, hz + 11 - t * 0.4], look: [6.3, 2.2, hz - 4], fov: 34};
   return (
     <AbsoluteFill style={{background: '#a9cdf0'}}>
       <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
@@ -272,21 +317,23 @@ export const BlockyWalk = () => {
         <fog attach="fog" args={['#cfe0ef', 25, 90]} />
         <hemisphereLight args={['#dcecff', '#8a7a62', 1.1]} />
         <directionalLight position={[-12, 18, 10]} intensity={3.2} color="#fff1d8" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-bias={-0.0003} />
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[20, 120]} /><meshStandardMaterial map={tex.brick} roughness={0.85} /></mesh>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-12, 0.005, 0]} receiveShadow><planeGeometry args={[10, 120]} /><M c="#55575c" r={0.8} /></mesh>
-        <mesh position={[-7, 0.08, 0]} receiveShadow><boxGeometry args={[0.3, 0.16, 120]} /><M c="#b9b6ae" /></mesh>
-        {Array.from({length: 9}, (_, i) => (
-          <mesh key={i} position={[6.5, 9, -40 + i * 10]} castShadow receiveShadow><boxGeometry args={[5, 18 + (i % 3) * 4, 9.8]} />
-            <meshStandardMaterial map={tex.fac[i % 4]} roughness={0.8} /></mesh>
-        ))}
-        {Array.from({length: 6}, (_, i) => <mesh key={`l${i}`} position={[-20, 12, -40 + i * 16]} castShadow><boxGeometry args={[6, 24 + (i % 2) * 10, 14]} /><meshStandardMaterial map={tex.fac[(i + 2) % 4]} roughness={0.8} /></mesh>)}
-        {[-30, -20, -10, 0, 10, 20].map((zz) => <OldLamp key={zz} p={[-6.4, 0, zz]} />)}
+        <primitive object={street} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.06, 0]}><planeGeometry args={[400, 400]} /><M c="#4a4d52" /></mesh>
+        {/* parked and passing cars */}
+        {[[2.1, -6, 0, '#c0392b'], [2.1, 14, 0, '#2c3e50'], [-2.1, 4 - t * 6, Math.PI, '#f1c40f'], [2.1, -22, 0, '#ecf0f1'], [-2.1, 30 - t * 6, Math.PI, '#2980b9']].map(([x, z, r, c], i) => <Car key={i} p={[x, 0, z]} ry={r} color={c} />)}
+        {/* trees in planters, benches, bins, hydrants along the right sidewalk */}
+        {[-26, -12, 10, 30].map((zz) => <Tree key={zz} p={[4.75, 0.16, zz]} />)}
+        {[0, 24].map((zz) => <Bench2 key={zz} p={[7.0, 0.16, zz]} />)}
+        {[-12, 12].map((zz) => <Bin key={zz} p={[4.7, 0.16, zz]} />)}
+        {[-3, 21].map((zz) => <Hydrant key={zz} p={[4.6, 0.16, zz]} />)}
+        <TrafficLight p={[4.5, 0.16, 26]} t={t} />
+        {Array.from({length: 5}, (_, i) => <mesh key={`b${i}`} position={[-60 + i * 30, 30 + (i % 2) * 15, -140]}><boxGeometry args={[22, 60 + (i % 3) * 30, 20]} /><M c="#9fb3c8" r={1} /></mesh>)}
         {/* hero walks toward camera, a friend beside him */}
-        <Person p={[0, 0, hz]} ry={0} shirt="#d63a2f" pants="#1f2a44" skin="#f5cd8a" hair="#1b120c" hairStyle="side" walk={t * 9} mood="calm" />
-        <Person p={[1.3, 0, hz - 0.6]} ry={0} shirt="#26303e" pants="#26303e" skin="#c68b59" hair="#e8c35a" hairStyle="spiky" walk={t * 9 + 0.6} mood="happy" />
+        <Person p={[5.9, 0.16, hz]} ry={0} shirt="#d63a2f" print="#1b1b1b" pants="#1f2a44" skin="#f5cd8a" hair="#1b120c" hairStyle="side" walk={t * 9} mood="calm" backpack="#2d6a4f" watch="#d4d4d4" />
+        <Person p={[7.0, 0.16, hz - 0.6]} ry={0} shirt="#f2f2f2" jacket="#26303e" pants="#3d4a5c" skin="#c68b59" hair="#e8c35a" hairStyle="spiky" walk={t * 9 + 0.6} mood="happy" />
         {/* passers-by */}
-        <Person p={[-3.2, 0, 6 - t * 2]} ry={Math.PI} shirt="#2e7d32" walk={t * 8} hairStyle="bun" mood="calm" />
-        <Person p={[3.6, 0, -14 + t * 1.6]} ry={0} shirt="#f2f2f2" pants="#c8b28a" walk={t * 7} hair="#7a4a2a" mood="calm" />
+        <Person p={[-5.8, 0.16, 6 - t * 2]} ry={Math.PI} shirt="#2e7d32" jacket="#8d6e63" walk={t * 8} hairStyle="bun" mood="calm" />
+        <Person p={[6.4, 0.16, -16 + t * 1.6]} ry={0} shirt="#f2f2f2" print="#e74c3c" pants="#c8b28a" walk={t * 7} hair="#7a4a2a" mood="calm" />
       </ThreeCanvas>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 50%, rgba(0,0,0,.45) 100%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.1, mixBlendMode: 'overlay'}}><filter id="g2"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 17} /></filter><rect width={1080} height={1920} filter="url(#g2)" /></svg>
