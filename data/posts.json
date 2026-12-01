@@ -997,5 +997,21 @@
     "part": 2,
     "status": "skipped",
     "note": "Neel: do not post right now"
+  },
+  {
+    "date": "2026-12-01",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "clip",
+    "topic": "heroes for hire ep 1",
+    "hook": "In this world, superheroes get paid for every life they save.",
+    "caption": "In this world, heroes get paid per life they save 💰🦸\n\nCaptain Halo has been #1 for six years. Then I found the photo in my dad's closet.\n\nPart 2 drops tomorrow. Follow so you don't miss it 👀\n\n#inthistown #heroesforhire #roblox #robloxanimation #animation #story #funny #shorts",
+    "file": "media/2026-12-01.mp4",
+    "seconds": 102.016,
+    "media_id": "18121092064804804",
+    "permalink": "https://www.instagram.com/reel/DgZgVDogPdI/",
+    "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"AQIBoeI6MQq9BClrk_EF2LM\"}"
   }
 ]
