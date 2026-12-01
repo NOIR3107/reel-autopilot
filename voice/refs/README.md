@@ -3,5 +3,8 @@ Every episode copies these samples so the voices never change between lines or e
 Dispatch omnivoice.yml with inputs ref + ref_text:
 - Noah (narrator, teen): ref=voice/refs/noah.wav, speed 1.1
   ref_text: In this world, sleep is illegal. If they catch you with your eyes closed for more than ten seconds, you disappear. My name is Arjun, and last night, I fell asleep in math class.
-- Captain Halo (deep adult): ref=voice/refs/halo.wav, speed 0.9
-  ref_text: Want to see something cool?
+- Captain Halo (deep adult): ref=voice/refs/halo.wav, speed 0.95
+  ref_text: I'm Captain Halo. People think I'm a hero, and honestly, most days, so do I. But every hero has a secret, and mine starts in a tunnel under Geneva.
+- Doctor Ordinal (older British): ref=voice/refs/ordinal.wav, speed 0.9
+  ref_text: I see every choice you make split in two. Left and right. Yes and no. Every branch is real, and I have counted all of them.
+- Long episodes: split lines into batches of 8 (one job each) so no job hits the 90-minute limit.
