@@ -1013,5 +1013,21 @@
     "media_id": "18121092064804804",
     "permalink": "https://www.instagram.com/reel/DgZgVDogPdI/",
     "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"AQIBoeI6MQq9BClrk_EF2LM\"}"
+  },
+  {
+    "date": "2026-12-01",
+    "part": 2,
+    "slot": 10,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "pipton ep 1 city builder",
+    "hook": "Yesterday, Pipton had zero citizens.",
+    "caption": "Every follower becomes a citizen of Pipton 🏙️ and pays the city $1,000.\n\n67 of you moved in. Now we need more homes.\n\n👇 Comment what Pipton should build next. The top comment gets built, with your name on it.\n➕ Follow to move in.\n\n#citybuilder #pipton #isometric #animation #buildingtogether",
+    "file": "media/2026-12-01-2.mp4",
+    "seconds": 35.37,
+    "media_id": "18128446540694707",
+    "permalink": "https://www.instagram.com/reel/DgaREJvRdrp/",
+    "story_id": "18110084242984724"
   }
 ]
