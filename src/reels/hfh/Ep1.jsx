@@ -461,3 +461,5 @@ export const HfhEp1 = ({audio}) => {
     </AbsoluteFill>
   );
 };
+
+export {Halo, GoldRing, useStreet, Sun, Room, Table, Chair, Lamp, RiverBridge, SchoolBus, Backdrop, Shelf, Plant, Rug, Frame, Kitchen, NOAH, THEO, HALO_LOOK, K, scoreTex};
