@@ -23,6 +23,7 @@ import {Factorial, factorialSeconds} from './reels/Factorial.jsx';
 import {HfhEp1, ep1Seconds} from './reels/hfh/Ep1.jsx';
 import {HfhEp2, ep2Seconds} from './reels/hfh/Ep2.jsx';
 import {Pipton, piptonSeconds} from './reels/Pipton.jsx';
+import {HfhEp3, ep3Seconds} from './reels/hfh/Ep3.jsx';
 import {HairTest} from './reels/hfh/HairTest.jsx';
 import {Blocky, BLOCKY_SECONDS, BlockyWalk, WALK_SECONDS, BlockySoldier, SOLDIER_SECONDS, BlockyTaskForce, TF_SECONDS, BlockyFly, FLY_SECONDS} from './reels/Blocky.jsx';
 import growth from '../data/lyric-growth.json';
@@ -58,14 +59,15 @@ registerRoot(() => (
     <Composition id="blockytf" component={BlockyTaskForce} {...size} durationInFrames={TF_SECONDS * 30} />
     <Composition id="blockysoldier" component={BlockySoldier} {...size} durationInFrames={SOLDIER_SECONDS * 30} />
     <Composition id="blockywalk" component={BlockyWalk} {...size} durationInFrames={WALK_SECONDS * 30} />
-    <Composition id="blocky" component={Blocky} {...size} durationInFrames={BLOCKY_SECONDS * 30} defaultProps={{audio: 'hfh-ep2.wav'}} />
+    <Composition id="blocky" component={Blocky} {...size} durationInFrames={BLOCKY_SECONDS * 30} defaultProps={{audio: null}} />
     <Composition id="hairtest" component={HairTest} {...size} durationInFrames={30} />
     <Composition id="hfh-ep1" component={HfhEp1} {...size} durationInFrames={Math.round(ep1Seconds() * 30)} defaultProps={{audio: 'hfh-ep1.wav'}} />
     <Composition id="hfh-ep2" component={HfhEp2} {...size} durationInFrames={Math.round(ep2Seconds() * 30)} defaultProps={{audio: 'hfh-ep2.wav'}} />
+    <Composition id="hfh-ep3" component={HfhEp3} {...size} durationInFrames={Math.round(ep3Seconds() * 30)} defaultProps={{audio: 'hfh-ep3.wav'}} />
     <Composition id="pipton-ep1" component={Pipton} {...size} durationInFrames={Math.round(piptonSeconds() * 30)} defaultProps={{audio: 'pipton-ep1.wav'}} />
-    <Composition id="factorial" component={Factorial} {...size} durationInFrames={Math.round(factorialSeconds() * 30)} defaultProps={{audio: 'hfh-ep2.wav'}} />
-    <Composition id="gunlove" component={GunLove} {...size} durationInFrames={Math.round(gunLoveSeconds() * 30)} defaultProps={{audio: 'hfh-ep2.wav'}} />
-    <Composition id="gungrowth" component={GunGrowth} {...size} durationInFrames={Math.round(gunGrowthSeconds() * 30)} defaultProps={{audio: 'hfh-ep2.wav'}} />
+    <Composition id="factorial" component={Factorial} {...size} durationInFrames={Math.round(factorialSeconds() * 30)} defaultProps={{audio: null}} />
+    <Composition id="gunlove" component={GunLove} {...size} durationInFrames={Math.round(gunLoveSeconds() * 30)} defaultProps={{audio: null}} />
+    <Composition id="gungrowth" component={GunGrowth} {...size} durationInFrames={Math.round(gunGrowthSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gunhook" component={GunHook} {...size} durationInFrames={Math.round(HOOK_SECONDS * 30)} />
     <Composition id="lyric" component={Lyric} {...size} durationInFrames={Math.round(lyricSeconds(growth) * 30)} defaultProps={{script: growth, audio: null}} />
     <Composition id="ring" component={Ring} {...size} durationInFrames={Math.round(ringSeconds() * 30)} defaultProps={{music: true}} />
