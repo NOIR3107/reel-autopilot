@@ -1045,5 +1045,21 @@
     "media_id": "18003300939030606",
     "permalink": "https://www.instagram.com/reel/DgcFt1yhkU9/",
     "story_id": "18170676511490736"
+  },
+  {
+    "date": "2026-12-02",
+    "part": 2,
+    "slot": 10,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "heroes for hire ep 2",
+    "hook": "In this world, I'm the most loved man alive.",
+    "caption": "Part 2: Captain Halo tells his side 🦸‍♂️💰\n\nHe never saved anyone by accident.\n\nPart 3 drops tomorrow. Follow so you don't miss it 👀\n\n#inthistown #heroesforhire #roblox #robloxanimation #animation #story #funny #shorts",
+    "file": "media/2026-12-02-2.mp4",
+    "seconds": 115.84,
+    "media_id": "18657825109039561",
+    "permalink": "https://www.instagram.com/reel/Dgc1b_0MM7r/",
+    "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"AK2_zRjw4McFsqOZywBxXLT\"}"
   }
 ]
