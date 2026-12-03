@@ -1061,5 +1061,21 @@
     "media_id": "18657825109039561",
     "permalink": "https://www.instagram.com/reel/Dgc1b_0MM7r/",
     "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"AK2_zRjw4McFsqOZywBxXLT\"}"
+  },
+  {
+    "date": "2026-12-03",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "race",
+    "topic": "ring race 6",
+    "hook": "Which country escapes first?",
+    "caption": "Which country escapes the ring first? 🌍 Pick yours before it ends 👀\n\nRace #6: 🇵🇱 🇮🇪 🇯🇲 🇻🇳 🇮🇳 🇸🇪 🇬🇷 🇿🇦\n\nComment your country and it races next.\n\nBall race, escape the ring, satisfying physics simulation, country battle, which country wins.",
+    "file": "media/2026-12-03.mp4",
+    "seconds": 38.549,
+    "media_id": "18361870231220097",
+    "permalink": "https://www.instagram.com/reel/DgeqbKHMmnx/",
+    "story_id": "18443245114197922"
   }
 ]
