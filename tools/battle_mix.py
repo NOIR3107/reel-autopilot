@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound for the colour battle: an upbeat loop, a soft tick for flips (rate-limited), a chime on stars,
+"""Sound for the colour battle: no music; a beep each time a ball crashes into a block (rate-limited), a chime on stars,
 a pop when bonus balls vanish, a riser into the final 10 seconds and a hit on the result.
 python3 tools/battle_mix.py events.json public/battle.wav [seconds=45] [endcard=4]"""
 import sys, json, numpy as np
@@ -9,20 +9,16 @@ from synth import Mix, SR, kick, clap, hat, tick, pop, riser, impact, note, filt
 ev = json.load(open(sys.argv[1])); out = sys.argv[2]
 secs = float(sys.argv[3]) if len(sys.argv) > 3 else 45; endc = float(sys.argv[4]) if len(sys.argv) > 4 else 4
 dur = secs + endc; m = Mix(dur)
-bpm = 128; beat = 60 / bpm
-chords = [[261.6, 329.6, 392.0], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7]]
-for i in range(int(secs / beat)):
-    at = i * beat
-    m.place(kick(), at, 0.35 if i % 4 in (0, 2) else 0.0)
-    m.place(hat(), at + beat / 2, 0.12)
-    if i % 4 == 2: m.place(clap(), at, 0.18)
-    if i % 2 == 0:
-        for f in chords[(i // 8) % 4]: m.place(filt(note(f, beat * 0.9), 'lowpass', 2400), at, 0.05)
+def beep(hz, sec=0.07):
+    n = int(SR * sec); x = np.arange(n) / SR
+    return (np.sign(np.sin(2 * np.pi * hz * x)) * 0.5 + np.sin(2 * np.pi * hz * x) * 0.5) * np.exp(-x * 38)
 last = -1.0
 for f, kind, team, n in ev:
     at = f / 30
-    if kind == 'flip' and at - last > 0.07:
-        m.place(tick(team != 1), at, 0.06); last = at
+    if kind == 'flip' and at - last > 0.045:
+        # a beep each time a ball crashes into a block: Messi high, Ronaldo low, small random wobble
+        hz = (880 if team == 0 else 587) * (1 + ((f * 37) % 7 - 3) * 0.01)
+        m.place(beep(hz), at, 0.22, pan=-0.3 if team == 0 else 0.3); last = at
     elif kind == 'star':
         for k, hz in enumerate([784, 988, 1175, 1568]): m.place(note(hz, 0.18), at + k * 0.06, 0.12)
     elif kind == 'pop':

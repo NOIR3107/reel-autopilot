@@ -15,14 +15,14 @@ export function simulate(seed, seconds = 45) {
   const cellAt = (x, y) => { const c = Math.floor(x / CELL), r = Math.floor(y / CELL); return c < 0 || r < 0 || c >= COLS || r >= ROWS ? -1 : r * COLS + c; };
   let star = null;
   for (let f = 0; f < total; f++) {
-    let flips = 0;
+    let flips = 0; const flipT = [0, 0];
     for (let k = 0; k < SUB; k++) for (const b of balls) {
       // x step
       let nx = b.x + b.vx * dt, edgeX = nx + Math.sign(b.vx) * R;
-      if (edgeX < 0 || edgeX > W) { b.vx = -b.vx; nx = b.x; } else { const i = cellAt(edgeX, b.y); if (i >= 0 && grid[i] !== b.team) { grid[i] = b.team; b.vx = -b.vx; nx = b.x; flips++; } }
+      if (edgeX < 0 || edgeX > W) { b.vx = -b.vx; nx = b.x; } else { const i = cellAt(edgeX, b.y); if (i >= 0 && grid[i] !== b.team) { grid[i] = b.team; b.vx = -b.vx; nx = b.x; flips++; flipT[b.team]++; } }
       b.x = nx;
       let ny = b.y + b.vy * dt, edgeY = ny + Math.sign(b.vy) * R;
-      if (edgeY < 0 || edgeY > H) { b.vy = -b.vy; ny = b.y; } else { const i = cellAt(b.x, edgeY); if (i >= 0 && grid[i] !== b.team) { grid[i] = b.team; b.vy = -b.vy; ny = b.y; flips++; } }
+      if (edgeY < 0 || edgeY > H) { b.vy = -b.vy; ny = b.y; } else { const i = cellAt(b.x, edgeY); if (i >= 0 && grid[i] !== b.team) { grid[i] = b.team; b.vy = -b.vy; ny = b.y; flips++; flipT[b.team]++; } }
       b.y = ny;
     }
     let a = 0; for (let i = 0; i < grid.length; i++) if (grid[i] === 0) a++;
@@ -35,7 +35,7 @@ export function simulate(seed, seconds = 45) {
       events.push({f, type: 'star', team: b.team, x: star.x, y: star.y}); star = null; break;
     }
     for (let i = balls.length - 1; i >= 0; i--) if (balls[i].temp && f >= balls[i].temp) { events.push({f, type: 'pop', team: balls[i].team, x: balls[i].x, y: balls[i].y}); balls.splice(i, 1); }
-    if (flips) events.push({f, type: 'flip', n: flips});
+    if (flips) events.push({f, type: "flip", n: flips, team: flipT[0] >= flipT[1] ? 0 : 1});
     frames.push({grid: grid.slice(), balls: balls.map((b) => [b.team, b.x, b.y, b.temp ? 1 : 0]), shareA, star: star && [star.x, star.y]});
   }
   return {frames, events, W, H};
