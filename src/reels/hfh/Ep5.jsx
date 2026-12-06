@@ -28,7 +28,8 @@ const HaloCopy = ({p, ry = 0, time, suit = '#f4f1e8', cape = '#d9a53a', crown = 
 );
 const SUITS = [['#f4f1e8', '#d9a53a'], ['#1d1d22', '#8a1a1a'], ['#3b6fd6', '#ffffff'], ['#8a1a1a', '#1d1d22'], ['#2e8b57', '#d9a53a'], ['#7a4ad8', '#f2c418']];
 // Task Force Zero trooper: black armour, quad night-vision, glowing rifle
-const Trooper = ({p, ry = 0, time, seed = 30, aim = 0, walk = 0}) => <Person scale={K} p={p} ry={ry} soldier tf rifle time={time} seed={seed} walk={walk} armR={-aim * 1.4} armL={-aim * 1.2} />;
+const ease = (t, a, d = 0.4) => interpolate(t, [a, a + d], [0, 1], {...clamp, easing: (x) => x * x * (3 - 2 * x)});
+const Trooper = ({p, ry = 0, time, seed = 30, aim = 0, walk = 0}) => <Person scale={K} p={p} ry={ry} soldier tf rifle time={time} seed={seed} walk={walk} armR={-aim * 1.4} armL={-aim * 1.2} headTilt={aim * 0.08} />;
 const Hangar = () => (
   <group>
     <mesh position={[0, 6, -14]}><boxGeometry args={[60, 12, 0.4]} /><M c="#5b616c" m={0.4} /></mesh>
@@ -64,7 +65,7 @@ const shots = (t, street) => {
   if (t < lt(2)) {
     if (t < lt(1)) return {bg: '#8fb8d8', fog: ['#c8dcef', 30, 120], cam: {pos: [0, 1.2, 9], look: [0, 4.5, 0], fov: 52}, scene: <>
       <Sun /><primitive object={street} /><Backdrop t={t} />
-      {SUITS.map(([s, c], i) => <group key={i} position={[-5 + i * 2, 4 + Math.sin(t * 1.5 + i) * 0.3 + (i % 2) * 1.2, -2 - (i % 3)]} rotation={[0.25, 0, 0]}><HaloCopy p={[0, 0, 0]} time={t} suit={s} cape={c} seed={9 + i} armR={-2.8} /></group>)}
+      {SUITS.map(([s, c], i) => <group key={i} position={[-5 + i * 2, 4 + Math.sin(t * 1.5 + i) * 0.3 + (i % 2) * 1.2, -2 - (i % 3)]} rotation={[0.25, 0, Math.sin(t * 1.2 + i) * 0.25]}><HaloCopy p={[0, 0, 0]} time={t} suit={s} cape={c} seed={9 + i} armR={-2.8} /><mesh position={[0, 1.1, -2.2]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.02, 0.25, 4, 8, 1, true]} /><meshBasicMaterial color={c} transparent opacity={0.35} toneMapped={false} side={2} depthWrite={false} /></mesh></group>)}
     </>};
     return {bg: '#0e1220', cam: {pos: [0, 1.65, 2.6 - (t - lt(1)) * 0.3], look: [0, 1.6, 0], fov: 46}, scene: <>
       <hemisphereLight args={['#dfe6ff', '#0e1220', 0.8]} />
@@ -126,17 +127,23 @@ const shots = (t, street) => {
   </>};
   // 17-21: the hangar in Nevada; eighty-one Halos in a line; "Now"; empty spaces
   if (t < lt(22)) {
-    const gone = t >= lt(20) + 0.35;
+    const del = (i) => interpolate(t, [lt(20) + 0.05 + i * 0.018, lt(20) + 0.45 + i * 0.018], [0, 1], clamp); // 0 standing .. 1 erased
+    const gone = t >= lt(20) + 0.5 + 81 * 0.018;
     const cam = t < lt(18) ? {pos: [-14, 3, 10], look: [0, 1.5, -5], fov: 46} : t < lt(19) ? {pos: [-8, 2.2, 4 - (t - lt(18)) * 0.6], look: [4, 1.4, -5], fov: 44} : t < lt(20) ? {pos: [0.5, 1.7, 5.3], look: [0.0, 1.62, 6.6], fov: 36} : {pos: [-12, 4, 8], look: [0, 0.5, -5], fov: 48};
     const flash = t >= lt(20) && t < lt(20) + 0.5 ? 1 : 0;
     return {bg: '#1a1d22', cam, scene: <>
       <hemisphereLight args={['#eef4ff', '#3a3f46', 0.7 + flash * 2]} />
       <Hangar />
-      {!gone && Array.from({length: 27}, (_, i) => <HaloCopy key={i} p={[-13 + i, 0, -5]} time={t} seed={9 + (i % 5)} mood="happy" />)}
-      {!gone && Array.from({length: 54}, (_, i) => <mesh key={i} position={[-13 + (i % 27), 1.0, -6.2 - Math.floor(i / 27) * 1.2]}><boxGeometry args={[0.5, 2, 0.3]} /><M c="#f4f1e8" /></mesh>)}
-      {gone && Array.from({length: 81}, (_, i) => <mesh key={i} position={[-13 + (i % 27), 0.01, -5 - Math.floor(i / 27) * 1.2]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.28, 0.32, 24]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.6} /></mesh>)}
-      {[-3, -1, 1, 3].map((x, i) => <Trooper key={i} p={[x, 0, 4]} ry={Math.PI} time={t} seed={40 + i} aim={t >= lt(19) ? 1 : 0} />)}
-      <Trooper p={[0, 0, 6.6]} ry={Math.PI} time={t} seed={50} aim={t >= lt(19) && t < lt(21) ? 1 : 0} />
+      {Array.from({length: 27}, (_, i) => { const d = del(i); if (d >= 1) return null; const flick = d > 0 && Math.sin(t * 90 + i) > 0.2; return (
+        <group key={i} position={[-13 + i + (d > 0 ? Math.sin(t * 70 + i) * 0.04 : 0), 0, -5]} scale={[1 - d * 0.97, 1 + d * 0.3, 1 - d * 0.9]}>
+          {!flick && <HaloCopy p={[0, 0, 0]} time={t} seed={9 + (i % 5)} mood={d > 0 ? 'scared' : 'happy'} />}
+          {d > 0 && <mesh position={[0, 1.1, 0]}><boxGeometry args={[0.7, 2.3, 0.5]} /><meshBasicMaterial color="#7fe8ff" transparent opacity={0.25 + d * 0.6} toneMapped={false} /></mesh>}
+        </group>); })}
+      {Array.from({length: 54}, (_, i) => { const d = del(27 + i); if (d >= 1) return null; return <mesh key={i} position={[-13 + (i % 27), 1.0, -6.2 - Math.floor(i / 27) * 1.2]} scale={[1 - d * 0.95, 1 + d * 0.2, 1 - d * 0.9]}><boxGeometry args={[0.5, 2, 0.3]} /><meshStandardMaterial color={d > 0 ? '#7fe8ff' : '#f4f1e8'} emissive={d > 0 ? '#3fc8ff' : '#000'} emissiveIntensity={d * 2} /></mesh>; })}
+      {t >= lt(20) && t < lt(20) + 0.6 && [-3, -1, 1, 3].map((x, i) => <mesh key={`beam${i}`} position={[x * 0.5 - 0.0, 1.4, -0.5]} rotation={[Math.PI / 2 - 0.05, 0, -x * 0.08]}><cylinderGeometry args={[0.03, 0.03, 9, 6]} /><meshBasicMaterial color="#9ff2ff" toneMapped={false} transparent opacity={1 - (t - lt(20)) / 0.6} /></mesh>)}
+      {t >= lt(20) && Array.from({length: 81}, (_, i) => <mesh key={i} position={[-13 + (i % 27), 0.01, -5 - Math.floor(i / 27) * 1.2]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.28, 0.32, 24]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.6 * del(i)} /></mesh>)}
+      {[-3, -1, 1, 3].map((x, i) => <Trooper key={i} p={[x, 0, 4]} ry={Math.PI} time={t} seed={40 + i} aim={ease(t, lt(19) + i * 0.08)} />)}
+      <Trooper p={[0, 0, 6.6]} ry={Math.PI} time={t} seed={50} aim={ease(t, lt(19)) * (1 - ease(t, lt(21)))} />
     </>};
   }
   // 22-24: Ordinal's notes point to the bridge, the night before it fell
@@ -154,7 +161,7 @@ const shots = (t, street) => {
       <Night i={0.7} /><RiverBridge snap={0} t={t} />
       <Hood p={[0.2, -2.15, 2.9]} ry={Math.PI} time={t} turned={turned} sad={t >= lt(28)} />
       <Sparks p={[0.2, -1.6, 2.6]} t={t} on={turned < 0.3} />
-      <Trooper p={[-1.2, -2.15, 4.6]} ry={2.6} time={t} seed={50} aim={t >= lt(27) ? 1 : 0} />
+      <Trooper p={[-1.2, -2.15, 4.6]} ry={2.6} time={t} seed={50} aim={ease(t, lt(27))} />
       <pointLight position={[0.6, -0.2, 4.0]} color="#bfe0ff" intensity={turned * 2.5} distance={3} />
     </>};
   }
@@ -162,6 +169,9 @@ const shots = (t, street) => {
     <Night i={0.7} /><pointLight position={[0.6, -0.2, 4.0]} color="#bfe0ff" intensity={2.5} distance={3} /><RiverBridge snap={0} t={t} /><Hood p={[0.2, -2.15, 2.9]} ry={Math.PI} time={t} turned={1} sad />
   </>};
 };
+
+// slow push toward the look-at point since the current line started, plus a little handheld drift
+const pushed = (cam, t) => { const st = [...timing.lines].reverse().find((x) => t >= x) ?? 0, k = Math.min(1, (t - st) * 0.05); return cam.pos.map((v, i) => v + (cam.look[i] - v) * k + (i === 0 ? Math.sin(t * 1.3) * 0.02 : i === 1 ? Math.cos(t * 1.1) * 0.015 : 0)); };
 
 export const HfhEp5 = ({audio}) => {
   const f = useCurrentFrame(), t = f / FPS;
@@ -175,7 +185,7 @@ export const HfhEp5 = ({audio}) => {
   return (
     <AbsoluteFill style={{background: s.bg}}>
       <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, toneMapping: 0}}>
-        <Cam pos={[s.cam.pos[0] + Math.sin(t * 1.3) * 0.02, s.cam.pos[1] + Math.cos(t * 1.1) * 0.015, s.cam.pos[2]]} look={s.cam.look} fov={s.cam.fov} />
+        <Cam pos={pushed(s.cam, t)} look={s.cam.look} fov={s.cam.fov} />
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}

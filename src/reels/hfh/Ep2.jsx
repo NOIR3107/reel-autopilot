@@ -129,8 +129,13 @@ const Crane = ({t}) => (
 );
 const Fire = ({p, t, s = 1, a = 1}) => a <= 0 ? null : (
   <group position={p} scale={s * a}>
-    {Array.from({length: 10}, (_, k) => <mesh key={k} position={[Math.sin(k * 2.1) * 0.5, 0.4 + ((t * 2 + k * 0.37) % 1) * 1.6, Math.cos(k * 1.7) * 0.5]} scale={1 - ((t * 2 + k * 0.37) % 1) * 0.7}><icosahedronGeometry args={[0.35, 0]} /><meshBasicMaterial color={k % 3 ? '#ff8a1a' : '#ffd23a'} toneMapped={false} /></mesh>)}
-    <pointLight position={[0, 1, 0]} color="#ff8a1a" intensity={10} distance={8} />
+    {/* flame tongues: bright core, orange body */}
+    {Array.from({length: 14}, (_, k) => { const u = (t * 2.2 + k * 0.29) % 1; return <mesh key={k} position={[Math.sin(k * 2.1 + t) * 0.45 * (1 - u), 0.3 + u * 1.7, Math.cos(k * 1.7 + t) * 0.45 * (1 - u)]} scale={[1 - u * 0.75, (1 - u * 0.6) * 1.4, 1 - u * 0.75]}><icosahedronGeometry args={[0.35, 1]} /><meshBasicMaterial color={k % 4 === 0 ? '#fff0a8' : k % 2 ? '#ff8a1a' : '#ffb83a'} toneMapped={false} transparent opacity={0.9 - u * 0.6} /></mesh>; })}
+    {/* smoke rising, growing and fading */}
+    {Array.from({length: 10}, (_, k) => { const u = (t * 0.35 + k * 0.1) % 1; return <mesh key={`s${k}`} position={[Math.sin(k * 3.1) * 0.4 + u * 0.8, 1.8 + u * 5, Math.cos(k * 2.3) * 0.4]} scale={0.5 + u * 1.8}><icosahedronGeometry args={[0.5, 1]} /><meshStandardMaterial color="#2a2624" roughness={1} transparent opacity={(1 - u) * 0.45} depthWrite={false} /></mesh>; })}
+    {/* embers */}
+    {Array.from({length: 16}, (_, k) => { const u = (t * 0.6 + k * 0.063) % 1; return <mesh key={`e${k}`} position={[Math.sin(k * 5.3 + u * 6) * (0.3 + u), 0.6 + u * 4, Math.cos(k * 4.1 + u * 5) * (0.3 + u)]}><boxGeometry args={[0.04, 0.04, 0.04]} /><meshBasicMaterial color="#ffcf6a" toneMapped={false} transparent opacity={1 - u} /></mesh>; })}
+    <pointLight position={[0, 1, 0]} color="#ff8a1a" intensity={10 + Math.sin(t * 17) * 2 + Math.sin(t * 7.3) * 2} distance={8} />
   </group>
 );
 const Confetti = ({t}) => Array.from({length: 60}, (_, k) => <mesh key={k} position={[Math.sin(k * 3.7) * 6, 9 - ((t * (1 + (k % 5) * 0.2) + k * 0.4) % 9), -4 + Math.cos(k * 2.3) * 6]} rotation={[t * 3 + k, t * 2, k]}><planeGeometry args={[0.14, 0.08]} /><meshBasicMaterial color={['#ffd86b', '#ffffff', '#ff6b6b', '#6bc7ff'][k % 4]} side={THREE.DoubleSide} /></mesh>);
