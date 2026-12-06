@@ -167,17 +167,17 @@ const facadeTex = (seed, glass) => canvasTex(`fac${seed}${glass}`, 128, 256, (g,
 }, [1, 1]);
 
 // tint is the horizon colour (warm for dawn/sunset, pale for day); sunDir is where the glow sits
-export const Sky = ({t = 0, tint = '#dfe9f2', zenith, sun = [-0.5, 0.18, -1], skyline = true, clouds = true}) => {
+export const Sky = ({t = 0, tint = '#dfe9f2', zenith, sun = [-0.5, 0.18, -1], skyline = true, clouds = true, dome = true}) => {
   const warm = new THREE.Color(tint).getHSL({}).s > 0.25;
   const top = zenith || (warm ? '#6a7fa6' : '#4f86c6');
   const sd = new THREE.Vector3(...sun).normalize();
   const towers = useMemo(() => Array.from({length: 54}, (_, i) => { const layer = i % 3, a = -1.5 + rnd(i) * 3.0, d = 95 + layer * 45 + rnd(i + 2) * 15, h = 14 + rnd(i + 4) * (layer === 0 ? 30 : 55) + (i % 7 === 0 ? 40 : 0); return {a, d, h, w: 7 + rnd(i + 6) * 10, glass: rnd(i + 8) > 0.55, seed: i, layer}; }), []);
   return (
     <group>
-      <mesh><sphereGeometry args={[320, 32, 16]} /><meshBasicMaterial map={skyTex(top, tint)} side={THREE.BackSide} fog={false} toneMapped={false} /></mesh>
-      {/* sun: a soft glow and a bright core, as camera-facing sprites */}
+      {dome && <mesh><sphereGeometry args={[320, 32, 16]} /><meshBasicMaterial map={skyTex(top, tint)} side={THREE.BackSide} fog={false} toneMapped={false} /></mesh>}
+      {dome && <>{/* sun: a soft glow and a bright core, as camera-facing sprites */}
       <sprite position={sd.clone().multiplyScalar(290)} scale={[110, 110, 1]}><spriteMaterial map={glowTex()} color={warm ? '#ffcf96' : '#fff1d6'} transparent opacity={0.75} fog={false} toneMapped={false} depthWrite={false} /></sprite>
-      <sprite position={sd.clone().multiplyScalar(289)} scale={[16, 16, 1]}><spriteMaterial map={glowTex()} color="#ffffff" fog={false} toneMapped={false} depthWrite={false} /></sprite>
+      <sprite position={sd.clone().multiplyScalar(289)} scale={[16, 16, 1]}><spriteMaterial map={glowTex()} color="#ffffff" fog={false} toneMapped={false} depthWrite={false} /></sprite></>}
       {clouds && Array.from({length: 14}, (_, i) => { const a = -1.6 + rnd(i + 40) * 3.2, d = 200 + rnd(i + 41) * 80; return (
         <mesh key={i} position={[Math.sin(a) * d + t * 0.8, 45 + rnd(i + 42) * 50, -Math.cos(a) * d]} rotation={[0, -a, 0]} scale={[60 + rnd(i) * 70, 26 + rnd(i + 1) * 20, 1]}>
           <planeGeometry args={[1, 1]} /><meshBasicMaterial map={cloudTex()} color={warm ? '#ffe2c8' : '#ffffff'} transparent opacity={0.85} fog={false} depthWrite={false} />

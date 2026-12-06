@@ -236,7 +236,7 @@ export const HfhEp3 = ({audio}) => {
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
-        <Film focus={s.cam.look} />
+        <Film focus={s.cam.look} bg={s.bg} mood={s.mood} />
       </ThreeCanvas>
       {/* flashback tint for Dad's arrest and prison */}
       {t >= lt(14) && t < lt(17) && <AbsoluteFill style={{background: '#4a3a20', mixBlendMode: 'color', opacity: 0.55}} />}

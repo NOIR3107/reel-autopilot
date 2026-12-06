@@ -207,7 +207,7 @@ export const HfhEp4 = ({audio}) => {
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
-        <Film focus={s.cam.look} />
+        <Film focus={s.cam.look} bg={s.bg} mood={s.mood} />
       </ThreeCanvas>
       {/* cracks running through glass */}
       {crack > 0 && <svg width={1080} height={1920} style={{position: 'absolute'}}>{Array.from({length: 9}, (_, i) => { const a = (i / 9) * Math.PI * 2; let d = 'M 540 820'; let x = 540, y = 820; for (let j = 0; j < 5; j++) { x += Math.cos(a + (rnd(i * 7 + j) - 0.5)) * 130 * crack; y += Math.sin(a + (rnd(i * 7 + j) - 0.5)) * 130 * crack; d += ` L ${x} ${y}`; } return <path key={i} d={d} stroke="#e8eeff" strokeWidth={3} fill="none" opacity={0.8} />; })}</svg>}

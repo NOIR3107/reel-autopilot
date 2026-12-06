@@ -179,7 +179,7 @@ export const HfhEp5 = ({audio}) => {
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
-        <Film focus={s.cam.look} />
+        <Film focus={s.cam.look} bg={s.bg} mood={s.mood} />
       </ThreeCanvas>
       {/* the sky cracking open, another world's light through the gaps */}
       {crack > 0 && <svg width={1080} height={1920} style={{position: 'absolute'}}>{Array.from({length: 7}, (_, i) => { let x = 540 + (rnd(i) - 0.5) * 200, y = 200; let d = `M ${x} ${y}`; for (let j = 0; j < 7; j++) { x += (rnd(i * 9 + j) - 0.5) * 220 * crack; y += 70 * crack; d += ` L ${x} ${y}`; } return <g key={i}><path d={d} stroke="#ff9a3a" strokeWidth={14} fill="none" opacity={0.35} /><path d={d} stroke="#fff2d0" strokeWidth={4} fill="none" /></g>; })}</svg>}

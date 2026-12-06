@@ -410,7 +410,7 @@ export const HfhEp1 = ({audio}) => {
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
-        <Film focus={s.cam.look} />
+        <Film focus={s.cam.look} bg={s.bg} mood={s.mood} sky={s.sky ?? false} />
       </ThreeCanvas>
       {photo && <AbsoluteFill style={{background: '#000a'}}><Photo t={t - lt(t >= lt(22) ? 22 : 20)} back={t >= lt(22)} /></AbsoluteFill>}
       {t >= lt(14) && t < lt(15) && (

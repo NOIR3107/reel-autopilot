@@ -323,7 +323,7 @@ export const HfhEp2 = ({audio}) => {
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
-        <Film focus={s.cam.look} />
+        <Film focus={s.cam.look} bg={s.bg} mood={s.mood} />
       </ThreeCanvas>
       {/* heart monitor: flat line for ten seconds, then a beat */}
       {t >= lt(9) && t < lt(10) && (
