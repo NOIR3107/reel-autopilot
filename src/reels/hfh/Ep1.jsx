@@ -9,6 +9,7 @@ import '@fontsource/kaushan-script/400.css';
 import {Person, Cape, Cam, M, S, Car, Tree, Bin, Hydrant, textTex} from '../Blocky.jsx';
 import {streetKit} from '../bridgeKit.js';
 import {Film} from './Film.jsx';
+import {SuspensionBridge, Sky} from './worldKit.jsx';
 import timing from '../../../series/hfh/ep1-timing.json';
 
 const FPS = 30, K = 0.62, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -99,29 +100,7 @@ const scoreTex = () => {
 };
 
 // The river bridge: two decks meeting at a crack, towers, cables, water, skyline.
-const RiverBridge = ({snap = 0, t}) => (
-  <group>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -6, 0]}><planeGeometry args={[400, 400]} /><M c="#2f5f7a" r={0.15} m={0.3} /></mesh>
-    {[-1, 1].map((sd) => (
-      <group key={sd} position={[sd * 0.02, 0, 0]} rotation={[0, 0, sd * -snap * 0.32]}>
-        <group position={[sd * 16, 0, 0]}>
-          <mesh castShadow receiveShadow position={[0, -0.35, 0]}><boxGeometry args={[32, 0.7, 8]} /><M c="#7a7d82" /></mesh>
-          <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[32, 7]} /><M c="#3a3c40" /></mesh>
-          {Array.from({length: 8}, (_, k) => <mesh key={k} position={[-14 + k * 4, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.8, 0.15]} /><meshBasicMaterial color="#e9d36a" /></mesh>)}
-          {[-3.8, 3.8].map((z) => <mesh key={z} position={[0, 0.55, z]}><boxGeometry args={[32, 0.1, 0.1]} /><M c="#c9ced6" m={0.5} /></mesh>)}
-          {Array.from({length: 16}, (_, k) => [-3.8, 3.8].map((z) => <mesh key={`${k}${z}`} position={[-15 + k * 2, 0.28, z]}><boxGeometry args={[0.08, 0.55, 0.08]} /><M c="#c9ced6" /></mesh>))}
-          <group position={[sd * 6, 0, 0]}>
-            {[-4.3, 4.3].map((z) => <mesh key={z} castShadow position={[0, 4, z]}><boxGeometry args={[0.9, 15, 0.9]} /><M c="#b04a32" /></mesh>)}
-            <mesh position={[0, 10.5, 0]}><boxGeometry args={[0.9, 0.9, 9.5]} /><M c="#b04a32" /></mesh>
-            {Array.from({length: 6}, (_, k) => [-4.3, 4.3].map((z) => <mesh key={`c${k}${z}`} position={[-sd * (2 + k * 1.6) / 2 - sd * 0.4, 5.5 - k * 0.6, z]} rotation={[0, 0, sd * (0.9 - k * 0.07)]}><boxGeometry args={[0.04, 11 - k * 1.2, 0.04]} /><M c="#ddd" /></mesh>))}
-          </group>
-          <mesh position={[sd * 10, -3.5, 0]}><boxGeometry args={[2, 6, 6]} /><M c="#8e8a82" /></mesh>
-        </group>
-      </group>
-    ))}
-    <Backdrop t={t} tint="#b99a86" />
-  </group>
-);
+const RiverBridge = ({snap = 0, t}) => <SuspensionBridge snap={snap} t={t} Backdrop={Backdrop} />;
 const SchoolBus = ({p, rot = [0, 0, 0]}) => {
   const Y = '#f2b51b', BK = '#1c1c1e', GL = '#2a3a48';
   return (
@@ -161,15 +140,9 @@ const SchoolBus = ({p, rot = [0, 0, 0]}) => {
 };
 
 // Distant skyline ring, clouds and birds behind street shots
-const Backdrop = ({t, tint = '#9fb3c8'}) => (
+const Backdrop = ({t, tint = '#dfe9f2'}) => (
   <group>
-    {Array.from({length: 26}, (_, i) => { const a = -1.9 + i * 0.15, d = 120 + (i % 3) * 25, h = 40 + ((i * 17) % 7) * 14; return (
-      <mesh key={i} position={[Math.sin(a) * d, h / 2, -Math.cos(a) * d]} rotation={[0, -a, 0]}><boxGeometry args={[16 + (i % 4) * 4, h, 14]} /><meshStandardMaterial color={tint} roughness={1} /></mesh>); })}
-    {Array.from({length: 26}, (_, i) => { const a = -1.9 + i * 0.15, d = 112 + (i % 3) * 25, h = 40 + ((i * 17) % 7) * 14; return i % 5 === 2 ? (
-      <mesh key={`sp${i}`} position={[Math.sin(a) * d, h + 6, -Math.cos(a) * d]}><coneGeometry args={[1.5, 12, 6]} /><meshStandardMaterial color={tint} /></mesh>) : null; })}
-    {Array.from({length: 9}, (_, i) => <group key={`c${i}`} position={[-90 + i * 24 + t * 1.5, 55 + (i % 3) * 9, -110 - (i % 2) * 20]}>
-      {[[0, 0, 7], [6, 1, 6], [-6, 0, 5], [2, 4, 6]].map(([x, y, r], k) => <mesh key={k} position={[x, y, 0]} scale={[1, 0.6, 0.6]}><sphereGeometry args={[r, 12, 8]} /><meshStandardMaterial color="#ffffff" roughness={1} /></mesh>)}
-    </group>)}
+    <Sky t={t} tint={tint === '#9fb3c8' ? '#dfe9f2' : tint === '#b99a86' ? '#f2b07a' : tint} />
     {Array.from({length: 6}, (_, i) => <group key={`b${i}`} position={[-20 + i * 3 + t * 4, 24 + Math.sin(t * 3 + i) * 0.8 + (i % 2) * 2, -40]} rotation={[0, 0, Math.sin(t * 9 + i) * 0.4]}>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.35, 0, 0]} rotation={[0, 0, sd * (0.3 + Math.sin(t * 12 + i) * 0.4)]}><boxGeometry args={[0.7, 0.06, 0.15]} /><meshBasicMaterial color="#222" /></mesh>)}
     </group>)}

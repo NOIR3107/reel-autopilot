@@ -15,8 +15,8 @@ export const BLOCKY_SECONDS = 10;
 
 // Classic blocky-avatar proportions (2-stud torso, 1-stud limbs, small rounded-cylinder head), smooth plastic.
 const S = 0.55; // one stud
-const torsoGeo = new RoundedBoxGeometry(2 * S, 2 * S, 1 * S, 2, 0.025);
-const limbGeo = new RoundedBoxGeometry(1 * S, 2 * S, 1 * S, 2, 0.025);
+const torsoGeo = new RoundedBoxGeometry(2 * S, 2 * S, 1 * S, 4, 0.06);
+const limbGeo = new RoundedBoxGeometry(1 * S, 2 * S, 1 * S, 4, 0.06);
 const headGeo = (() => { // a cylinder with rounded top and bottom edges
   const r = 0.62 * S, h = 0.6 * S, b = 0.14 * S, pts = [new THREE.Vector2(0, -h)];
   for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + (i / 6) * Math.PI / 2; pts.push(new THREE.Vector2(r - b + Math.cos(a) * b, -h + b + Math.sin(a) * b)); }
@@ -103,8 +103,14 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
   if (tf) { shirt = '#17181c'; pants = '#17181c'; shoes = '#0e0e10'; belt = '#26221a'; }
   // natural walk: legs and arms swing on a smooth curve, the body bobs twice per stride and the shoulders counter-twist
   const moving = walk !== 0, sw = Math.sin(walk) * 0.62, plastic = {r: 0.38, m: 0.0};
-  const bob = moving ? Math.abs(Math.sin(walk)) * 0.07 * S : Math.sin(time * 1.6 + seed) * 0.015 * S; // idle: breathing
+  const bob = moving ? Math.abs(Math.sin(walk)) * 0.1 * S : Math.sin(time * 1.6 + seed) * 0.015 * S; // idle: breathing
   const twist = moving ? Math.sin(walk) * 0.09 : 0, idleArm = moving ? 0 : Math.sin(time * 1.6 + seed) * 0.03;
+  // standing still is never frozen: weight shifts side to side, the chest breathes, the eyes wander;
+  // talking adds hand gestures and nods; walking leans forward a little
+  const idle = !moving && !sit, sway = idle ? Math.sin(time * 0.9 + seed) * 0.035 * S : 0;
+  const breathe = idle ? 1 + Math.sin(time * 1.6 + seed) * 0.012 : 1, lean = moving ? 0.07 : 0;
+  const talking = talk && !moving, gR = talking ? Math.max(0, Math.sin(time * 2.2 + seed * 1.3)) : 0, gL = talking ? Math.max(0, Math.sin(time * 2.2 + seed * 1.3 + 2.1)) * 0.7 : 0;
+  const nod = talking ? Math.sin(time * 4.1 + seed) * 0.05 : 0, glance = idle && !talk ? Math.sin(time * 0.45 + seed * 2) * 0.08 : 0;
   // blinks every few seconds; eyes close fully for ~0.12 s
   const bt = (time + seed * 1.7) % (2.6 + (seed % 3) * 0.7), blink = bt < 0.12 ? Math.abs(bt - 0.06) / 0.06 : 1;
   const eyesOpen = Math.min(eyes, blink) * (mood === 'surprised' || mood === 'scared' ? 1.25 : mood === 'happy' ? 0.75 : 1);
@@ -113,8 +119,8 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
   return (
     <group position={p} rotation={[0, ry, 0]} scale={scale}>
       {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.5 * S, 2 * S, 0]} rotation={[sit ? -Math.PI / 2 : sd * -sw, 0, 0]}><mesh geometry={limbGeo} castShadow position={[0, -S, 0]}><M c={tf ? '#17181c' : soldier ? '#ffffff' : pants} map={camo} {...plastic} /></mesh><mesh castShadow position={[0, -1.88 * S, 0.04 * S]}><boxGeometry args={[1.04 * S, 0.26 * S, 1.12 * S]} /><M c={soldier ? '#2a221a' : shoes} r={0.5} /></mesh>{soldier && <mesh castShadow position={[0, -1.55 * S, 0]}><boxGeometry args={[1.06 * S, 0.5 * S, 1.06 * S]} /><M c="#2a221a" r={0.5} /></mesh>}<mesh position={[0, -1.98 * S, 0.06 * S]}><boxGeometry args={[1.06 * S, 0.07 * S, 1.14 * S]} /><M c="#e9e6df" /></mesh></group>)}
-      <group position={[0, bob, 0]} rotation={[0, twist, 0]}>
-      <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]}><M c={tf ? '#17181c' : soldier ? '#ffffff' : shirt} map={camo} {...plastic} /></mesh>
+      <group position={[sway, bob, 0]} rotation={[lean, twist, -sway * 0.6]}>
+      <mesh geometry={torsoGeo} castShadow position={[0, 3 * S, 0]} scale={[1, breathe, 1]}><M c={tf ? '#17181c' : soldier ? '#ffffff' : shirt} map={camo} {...plastic} /></mesh>
       {soldier && <>
         {/* plate carrier vest with pouches */}
         <mesh castShadow position={[0, 3.05 * S, 0]}><boxGeometry args={[1.86 * S, 1.6 * S, 1.2 * S]} /><M c={tf ? "#1d1e22" : "#4a4b35"} r={0.8} /></mesh>
@@ -133,8 +139,8 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
       {jacket && [-1, 1].map((sd) => <mesh key={sd} castShadow position={[sd * 0.62 * S, 3 * S, 0.05 * S]}><boxGeometry args={[0.78 * S, 2.02 * S, 1.08 * S]} /><M c={jacket} r={0.55} /></mesh>)}
       {jacket && [-1, 1].map((sd) => <mesh key={`c${sd}`} position={[sd * 0.32 * S, 3.75 * S, 0.56 * S]} rotation={[0, 0, sd * 0.5]}><boxGeometry args={[0.22 * S, 0.6 * S, 0.06 * S]} /><M c={new THREE.Color(jacket).multiplyScalar(0.8)} /></mesh>)}
       {backpack && <><mesh castShadow position={[0, 3.05 * S, -0.78 * S]}><boxGeometry args={[1.5 * S, 1.7 * S, 0.6 * S]} /><M c={backpack} r={0.6} /></mesh><mesh position={[0, 2.75 * S, -1.1 * S]}><boxGeometry args={[1.1 * S, 0.6 * S, 0.12 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.75)} /></mesh>{[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.6 * S, 3.4 * S, 0.02 * S]}><boxGeometry args={[0.18 * S, 1.3 * S, 1.06 * S]} /><M c={new THREE.Color(backpack).multiplyScalar(0.6)} /></mesh>)}</>}
-      {[[-1, armL, -sw], [1, armR, sw]].map(([sd, a, s]) => (
-        <group key={sd} position={[sd * 1.5 * S, 3.5 * S, 0]} rotation={[(rifle ? s * 0.12 : s * 0.85) + a + idleArm, rifle ? sd * -0.35 : 0, sd * (moving ? 0.04 : 0.02)]}>
+      {[[-1, armL, -sw, gL], [1, armR, sw, gR]].map(([sd, a, s, g]) => (
+        <group key={sd} position={[sd * 1.5 * S, 3.5 * S, 0]} rotation={[(rifle ? s * 0.12 : s * 0.85) + a + idleArm - (a === 0 && !rifle ? g * 0.55 : 0), rifle ? sd * -0.35 : 0, sd * ((moving ? 0.04 : 0.02) + (a === 0 ? g * 0.18 : 0))]}>
           {/* rounded shoulder: the arm turns around this cap, so no square corner pokes out when it swings */}
           <mesh castShadow rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.51 * S, 0.51 * S, 1.02 * S, 24]} /><M c={tf ? '#17181c' : soldier ? '#ffffff' : jacket || shirt} map={camo} {...plastic} /></mesh>
           <mesh castShadow position={[0, -0.75 * S, 0]}><boxGeometry args={[1 * S, 1.5 * S, 1 * S]} /><M c={tf ? '#17181c' : skin} {...plastic} /></mesh>{tf && <mesh position={[0, -1.32 * S, 0]}><boxGeometry args={[1.06 * S, 0.4 * S, 1.06 * S]} /><M c="#0b0b0d" r={0.7} /></mesh>}
@@ -142,13 +148,14 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
           {watch && sd < 0 && <mesh position={[0, -0.95 * S, 0]}><boxGeometry args={[1.06 * S, 0.16 * S, 1.06 * S]} /><M c={watch} m={0.6} r={0.3} /></mesh>}
         </group>
       ))}
-      <group position={[0, 4.6 * S, 0]} rotation={[headTilt + (moving ? Math.sin(walk * 2) * 0.03 : 0), headTurn - twist * 0.8, 0]}>
+      <group position={[0, 4.6 * S, 0]} rotation={[headTilt + nod - lean * 0.6 + (moving ? Math.sin(walk * 2) * 0.03 : 0), headTurn - twist * 0.8 + glance, 0]}>
         <mesh geometry={headGeo} castShadow><M c={skin} {...plastic} /></mesh>
         {/* face decal */}
         {[-0.2, 0.2].map((x) => (
           <group key={x} position={[x * S + look[0] * 0.05 * S, 0.08 * S + look[1] * 0.04 * S, fz]}>
-            <mesh scale={[mood === 'surprised' ? 1.25 : 1, Math.max(0.1, eyesOpen), 1]}><circleGeometry args={[0.075 * S, 20]} /><meshBasicMaterial color="#111" /></mesh>
-            {eyesOpen > 0.5 && <mesh position={[0.025 * S, 0.03 * S, 0.001]}><circleGeometry args={[0.022 * S, 10]} /><meshBasicMaterial color="#fff" /></mesh>}
+            <mesh scale={[mood === 'surprised' ? 1.0 : 0.82, Math.max(0.1, eyesOpen) * 1.3, 1]}><circleGeometry args={[0.085 * S, 24]} /><meshBasicMaterial color="#141414" /></mesh>
+            {eyesOpen > 0.5 && <mesh position={[0.024 * S, 0.045 * S, 0.001]}><circleGeometry args={[0.03 * S, 12]} /><meshBasicMaterial color="#fff" /></mesh>}
+            {eyesOpen > 0.5 && <mesh position={[-0.02 * S, -0.04 * S, 0.001]}><circleGeometry args={[0.012 * S, 8]} /><meshBasicMaterial color="#fff" /></mesh>}
             <mesh position={[0, 0.2 * S, 0.001]} rotation={[0, 0, (mood === 'angry' ? -0.35 : mood === 'worried' || mood === 'sad' ? 0.3 : mood === 'surprised' ? 0.12 : 0) * (x > 0 ? -1 : 1)]} scale={[1, 1, 1]}><planeGeometry args={[0.2 * S, 0.035 * S]} /><meshBasicMaterial color="#111" /></mesh>
           </group>
         ))}
@@ -156,7 +163,7 @@ const Person = ({p = [0, 0, 0], ry = 0, skin = '#f5cd8a', shirt = '#3d7be0', pan
           ? <mesh position={[0, -0.22 * S, fz]} scale={[mood === 'surprised' ? 0.9 : 1.1, talk ? 0.25 + mouthOpen : 1.2, 1]}><circleGeometry args={[0.075 * S, 20]} /><meshBasicMaterial color="#2a0d0d" /></mesh>
           : mood === 'laugh'
             ? <mesh position={[0, -0.17 * S, fz]} rotation={[0, 0, Math.PI]}><circleGeometry args={[0.15 * S, 24, 0, Math.PI]} /><meshBasicMaterial color="#2a0d0d" /></mesh>
-            : <mesh position={[0, -0.2 * S, fz]} rotation={[0, 0, mood === 'happy' || mood === 'calm' ? 0 : Math.PI]} visible={mood !== 'neutral'}><ringGeometry args={[0.12 * S, 0.15 * S, 24, 1, Math.PI * 1.15, Math.PI * 0.7]} /><meshBasicMaterial color="#111" /></mesh>}
+            : <mesh position={[0, -0.2 * S, fz]} rotation={[0, 0, mood === 'happy' || mood === 'calm' ? 0 : Math.PI]} visible={mood !== 'neutral'}><ringGeometry args={[0.11 * S, 0.155 * S, 28, 1, Math.PI * 1.12, Math.PI * 0.76]} /><meshBasicMaterial color="#111" /></mesh>}
         {mood === 'neutral' && <mesh position={[0, -0.22 * S, fz]}><planeGeometry args={[0.22 * S, 0.035 * S]} /><meshBasicMaterial color="#111" /></mesh>}
         {!hat && !soldier && hairStyle !== 'none' && <Hair style={hairStyle} color={hair} />}
         {tf && <>

@@ -8,6 +8,7 @@ import {useThree} from '@react-three/fiber';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {EffectComposer, N8AO, DepthOfField, Bloom, ToneMapping, HueSaturation, BrightnessContrast, Vignette} from '@react-three/postprocessing';
 import {ToneMappingMode} from 'postprocessing';
+import {Dust} from './worldKit.jsx';
 
 let envTex = null; // one PMREM environment per renderer is plenty
 const Env = ({intensity}) => {
@@ -19,9 +20,10 @@ const Env = ({intensity}) => {
   return null;
 };
 
-export const Film = ({focus = [0, 1.5, 0], blur = 1.6, env = 0.22, warm = 0.06, bloom = 0.6, ao = 1}) => (
+export const Film = ({focus = [0, 1.5, 0], blur = 1.6, env = 0.22, warm = 0.06, bloom = 0.6, ao = 1, dust = 1}) => (
   <>
     <Env intensity={env} />
+    {dust ? <Dust at={focus} /> : null}
     <EffectComposer multisampling={0} enableNormalPass={false}>
       {ao ? <N8AO aoRadius={0.45} intensity={1.8 * ao} distanceFalloff={0.5} quality="high" /> : <></>}
       <DepthOfField target={focus} focalLength={0.035} bokehScale={blur} />
