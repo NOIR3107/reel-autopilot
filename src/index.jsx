@@ -25,6 +25,7 @@ import {HfhEp2, ep2Seconds} from './reels/hfh/Ep2.jsx';
 import {Pipton, piptonSeconds} from './reels/Pipton.jsx';
 import {HfhEp3, ep3Seconds} from './reels/hfh/Ep3.jsx';
 import {HfhEp4, ep4Seconds} from './reels/hfh/Ep4.jsx';
+import {ColorBattle, battleSeconds} from './reels/ColorBattle.jsx';
 import {HairTest} from './reels/hfh/HairTest.jsx';
 import {Blocky, BLOCKY_SECONDS, BlockyWalk, WALK_SECONDS, BlockySoldier, SOLDIER_SECONDS, BlockyTaskForce, TF_SECONDS, BlockyFly, FLY_SECONDS} from './reels/Blocky.jsx';
 import growth from '../data/lyric-growth.json';
@@ -66,6 +67,7 @@ registerRoot(() => (
     <Composition id="hfh-ep2" component={HfhEp2} {...size} durationInFrames={Math.round(ep2Seconds() * 30)} defaultProps={{audio: 'hfh-ep2.wav'}} />
     <Composition id="hfh-ep3" component={HfhEp3} {...size} durationInFrames={Math.round(ep3Seconds() * 30)} defaultProps={{audio: 'hfh-ep3.wav'}} />
     <Composition id="hfh-ep4" component={HfhEp4} {...size} durationInFrames={Math.round(ep4Seconds() * 30)} defaultProps={{audio: 'hfh-ep4.wav'}} />
+    <Composition id="battle" component={ColorBattle} {...size} durationInFrames={Math.round(battleSeconds() * 30)} defaultProps={{audio: 'battle.wav'}} />
     <Composition id="pipton-ep1" component={Pipton} {...size} durationInFrames={Math.round(piptonSeconds() * 30)} defaultProps={{audio: 'pipton-ep1.wav'}} />
     <Composition id="factorial" component={Factorial} {...size} durationInFrames={Math.round(factorialSeconds() * 30)} defaultProps={{audio: null}} />
     <Composition id="gunlove" component={GunLove} {...size} durationInFrames={Math.round(gunLoveSeconds() * 30)} defaultProps={{audio: null}} />
