@@ -114,7 +114,7 @@ const shots = (t, street) => {
   // 13-14: good Halos and soldiers pulling kids out of a fire together
   if (t < lt(15)) return {bg: '#1a0d08', fog: ['#3a1a10', 20, 80], cam: {pos: [-3.5, 2.0, 5.5], look: [0.5, 1.6, -1], fov: 48}, scene: <>
     <Night i={0.4} /><primitive object={street} /><NightCity />
-    <Fire p={[2.5, 0.2, -3.5]} t={t} s={2.4} />
+    <Fire p={[4.2, 0.2, -4.5]} t={t} s={2.6} />
     <HaloCopy p={[0.6, 1.2 + Math.sin(t * 2) * 0.1, -1]} ry={-0.4} time={t} armL={-1.2} armR={-1.2} />
     <Person scale={K * 0.7} skin="#e0ac85" shirt="#e67e22" pants="#2b2f3a" hairStyle="bun" p={[0.75, 1.05 + Math.sin(t * 2) * 0.1, -0.7]} ry={-0.4} time={t} seed={91} mood="scared" />
     <Trooper p={[-1.2, 0.16, 0]} ry={0.5} time={t} seed={33} />

@@ -33,7 +33,7 @@ export const Film = ({focus = [0, 1.5, 0], blur = 1.6, env = 0.55, warm = 0.06, 
     <Env mood={mood || moodOf(bg)} intensity={env} background={sky} />
     {dust ? <Dust at={focus} /> : null}
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      {ao ? <N8AO aoRadius={0.45} intensity={1.8 * ao} distanceFalloff={0.5} quality="high" /> : <></>}
+      {ao ? <N8AO aoRadius={0.45} intensity={1.8 * ao} distanceFalloff={0.5} quality="low" halfRes /> : <></>}
       <DepthOfField target={focus} focalLength={0.035} bokehScale={blur} />
       <Bloom intensity={bloom} luminanceThreshold={0.95} luminanceSmoothing={0.2} mipmapBlur />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />

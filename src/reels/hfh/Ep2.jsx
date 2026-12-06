@@ -8,6 +8,7 @@ import '@fontsource/montserrat/900.css';
 import {Person, Cape, Cam, M, S, Car, Tree, textTex} from '../Blocky.jsx';
 import {Halo, GoldRing, useStreet, Sun, Room, Table, Chair, Lamp, RiverBridge, SchoolBus, Backdrop, Shelf, Plant, Rug, Frame, NOAH, THEO, HALO_LOOK, K, scoreTex} from './Ep1.jsx';
 import {Film} from './Film.jsx';
+import {glowTex} from './worldKit.jsx';
 import timing from '../../../series/hfh/ep2-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -129,8 +130,10 @@ const Crane = ({t}) => (
 );
 const Fire = ({p, t, s = 1, a = 1}) => a <= 0 ? null : (
   <group position={p} scale={s * a}>
-    {/* flame tongues: bright core, orange body */}
-    {Array.from({length: 14}, (_, k) => { const u = (t * 2.2 + k * 0.29) % 1; return <mesh key={k} position={[Math.sin(k * 2.1 + t) * 0.45 * (1 - u), 0.3 + u * 1.7, Math.cos(k * 1.7 + t) * 0.45 * (1 - u)]} scale={[1 - u * 0.75, (1 - u * 0.6) * 1.4, 1 - u * 0.75]}><icosahedronGeometry args={[0.35, 1]} /><meshBasicMaterial color={k % 4 === 0 ? '#fff0a8' : k % 2 ? '#ff8a1a' : '#ffb83a'} toneMapped={false} transparent opacity={0.9 - u * 0.6} /></mesh>; })}
+    {/* flames: soft additive glow sprites that rise, shrink and cool from white-yellow to deep orange */}
+    {Array.from({length: 22}, (_, k) => { const u = (t * 1.8 + k * 0.137) % 1, w = Math.sin(k * 2.1 + t * 3) * 0.35 * (1 - u); return <sprite key={k} position={[w, 0.25 + u * 1.9, Math.cos(k * 1.7 + t * 2.6) * 0.3 * (1 - u)]} scale={[(1.1 - u * 0.8) * (k % 3 ? 1 : 0.7), (1.5 - u * 0.9), 1]}><spriteMaterial map={glowTex()} color={u < 0.25 ? '#ffe9a0' : u < 0.55 ? '#ffa23a' : '#ff5a14'} blending={THREE.AdditiveBlending} transparent opacity={(1 - u) * 0.75} depthWrite={false} toneMapped={false} /></sprite>; })}
+    {/* bright base glow on the ground */}
+    <sprite position={[0, 0.35, 0]} scale={[2.2, 1.1, 1]}><spriteMaterial map={glowTex()} color="#ffb24a" blending={THREE.AdditiveBlending} transparent opacity={0.8 + Math.sin(t * 13) * 0.1} depthWrite={false} toneMapped={false} /></sprite>
     {/* smoke rising, growing and fading */}
     {Array.from({length: 10}, (_, k) => { const u = (t * 0.35 + k * 0.1) % 1; return <mesh key={`s${k}`} position={[Math.sin(k * 3.1) * 0.4 + u * 0.8, 1.8 + u * 5, Math.cos(k * 2.3) * 0.4]} scale={0.5 + u * 1.8}><icosahedronGeometry args={[0.5, 1]} /><meshStandardMaterial color="#2a2624" roughness={1} transparent opacity={(1 - u) * 0.45} depthWrite={false} /></mesh>; })}
     {/* embers */}

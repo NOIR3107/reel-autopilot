@@ -158,7 +158,7 @@ const skyTex = (zenith, horizon) => canvasTex(`sky${zenith}${horizon}`, 4, 512, 
 const cloudTex = () => canvasTex('cloud', 256, 128, (g, w, h) => {
   for (let i = 0; i < 26; i++) { const x = 40 + rnd(i) * 176, y = 50 + rnd(i + 5) * 40, r = 18 + rnd(i + 9) * 30; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
 }, [1, 1]);
-const glowTex = () => canvasTex('glow', 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, [1, 1]);
+export const glowTex = () => canvasTex('glow', 128, 128, (g, w, h) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, [1, 1]);
 const facadeTex = (seed, glass) => canvasTex(`fac${seed}${glass}`, 128, 256, (g, w, h) => {
   g.fillStyle = glass ? '#5a6f86' : ['#8f8a82', '#a49c90', '#7e8388', '#b0a89a'][seed % 4]; g.fillRect(0, 0, w, h);
   const cw = glass ? 16 : 12, ch = glass ? 10 : 16;
