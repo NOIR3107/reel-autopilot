@@ -10,3 +10,5 @@ Dispatch omnivoice.yml with inputs ref + ref_text:
 - Theo, adult (35, from ep 3): ref=voice/refs/theo.wav, speed 1.0
   ref_text: I waited twenty years for you to come back. Everyone said you were dead. I never stopped looking, not for one single day.
 - Long episodes: split lines into batches of 8 (one job each) so no job hits the 90-minute limit.
+- Commander Asha Grey (female, low): ref=voice/refs/asha.wav, speed 0.95
+  ref_text: This is Commander Asha Grey, Task Force Zero. We move at night, we never miss, and we never, ever talk about what we've seen.
