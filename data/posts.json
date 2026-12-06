@@ -1155,5 +1155,21 @@
     "media_id": "18032805038919390",
     "permalink": "https://www.instagram.com/reel/DgmYx59NXbU/",
     "story_id": "17894219727653535"
+  },
+  {
+    "date": "2026-12-06",
+    "part": 2,
+    "slot": 10,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "heroes for hire ep 5",
+    "hook": "In this world, we're at war with superheroes.",
+    "caption": "Part 5: The sky cracked, and every Halo in every world came through 🌌\n\nThousands of heroes. One face. And it wasn't Halo who started it.\n\nPart 6 drops soon. Follow so you don't miss it 👀\n\n#inthistown #heroesforhire #roblox #robloxanimation #animation #story #funny #shorts",
+    "file": "media/2026-12-06-2.mp4",
+    "seconds": 119.936,
+    "media_id": "17971581318210398",
+    "permalink": "https://www.instagram.com/reel/DgnIZwiBI9t/",
+    "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"A78Q00XYh9AiGLUxxefqyM9\"}"
   }
 ]
