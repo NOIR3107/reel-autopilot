@@ -7,6 +7,7 @@ import '@fontsource/montserrat/900.css';
 import {Person, Cape, Cam, M, S, textTex} from '../Blocky.jsx';
 import {Halo, GoldRing, RiverBridge, Sun, NOAH, THEO, K} from './Ep1.jsx';
 import {ORDINAL, LoopTunnel} from './Ep2.jsx';
+import {Film} from './Film.jsx';
 import timing from '../../../series/hfh/ep4-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -201,11 +202,12 @@ export const HfhEp4 = ({audio}) => {
   const crack = t >= lt(5) && t < lt(6) ? interpolate(t - lt(5), [0, 0.6], [0, 1], clamp) : 0;
   return (
     <AbsoluteFill style={{background: s.bg}}>
-      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, toneMapping: 0}}>
         <Cam pos={[s.cam.pos[0] + Math.sin(t * 1.3) * 0.02, s.cam.pos[1] + Math.cos(t * 1.1) * 0.015, s.cam.pos[2]]} look={s.cam.look} fov={s.cam.fov} />
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
+        <Film focus={s.cam.look} />
       </ThreeCanvas>
       {/* cracks running through glass */}
       {crack > 0 && <svg width={1080} height={1920} style={{position: 'absolute'}}>{Array.from({length: 9}, (_, i) => { const a = (i / 9) * Math.PI * 2; let d = 'M 540 820'; let x = 540, y = 820; for (let j = 0; j < 5; j++) { x += Math.cos(a + (rnd(i * 7 + j) - 0.5)) * 130 * crack; y += Math.sin(a + (rnd(i * 7 + j) - 0.5)) * 130 * crack; d += ` L ${x} ${y}`; } return <path key={i} d={d} stroke="#e8eeff" strokeWidth={3} fill="none" opacity={0.8} />; })}</svg>}
@@ -225,7 +227,6 @@ export const HfhEp4 = ({audio}) => {
       {t >= lt(13) && t < lt(14) && <div style={{position: 'absolute', top: 360, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 110, color: '#c9b3ff', WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', letterSpacing: 4}}>THE<br />CONVERGENCE</div>}
       {t >= lt(16) && t < lt(17) && <div style={{position: 'absolute', top: 320, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, color: '#fff', fontSize: 120, WebkitTextStroke: '10px #000', paintOrder: 'stroke fill'}}>{Math.round(interpolate(t - lt(16), [0, 1.2], [0, 41000], clamp)).toLocaleString('en-US')}<div style={{fontSize: 50, color: '#ffd86b'}}>COPIES</div></div>}
       {t >= lt(18) && t < lt(19) && <div style={{position: 'absolute', top: 340, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 120, color: '#ffd86b', WebkitTextStroke: '10px #000', paintOrder: 'stroke fill'}}>THE ANCHOR</div>}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0,0,0,.55) 100%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.14, mixBlendMode: 'overlay'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 19} /></filter><rect width={1080} height={1920} filter="url(#gr)" /></svg>
       <AbsoluteFill style={{background: '#000', opacity: cut * 0.5}} />
       {word && !end && (

@@ -8,6 +8,7 @@ import '@fontsource/montserrat/900.css';
 import {Person, Cape, Cam, M, S, Car} from '../Blocky.jsx';
 import {useStreet, Sun, Room, Table, Lamp, Backdrop, RiverBridge, NOAH, HALO_LOOK, K} from './Ep1.jsx';
 import {Night, NightCity, Fire, LoopTunnel} from './Ep2.jsx';
+import {Film} from './Film.jsx';
 import timing from '../../../series/hfh/ep5-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -173,11 +174,12 @@ export const HfhEp5 = ({audio}) => {
   const now = t >= lt(20) && t < lt(20) + 0.5;
   return (
     <AbsoluteFill style={{background: s.bg}}>
-      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, toneMapping: 0}}>
         <Cam pos={[s.cam.pos[0] + Math.sin(t * 1.3) * 0.02, s.cam.pos[1] + Math.cos(t * 1.1) * 0.015, s.cam.pos[2]]} look={s.cam.look} fov={s.cam.fov} />
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
+        <Film focus={s.cam.look} />
       </ThreeCanvas>
       {/* the sky cracking open, another world's light through the gaps */}
       {crack > 0 && <svg width={1080} height={1920} style={{position: 'absolute'}}>{Array.from({length: 7}, (_, i) => { let x = 540 + (rnd(i) - 0.5) * 200, y = 200; let d = `M ${x} ${y}`; for (let j = 0; j < 7; j++) { x += (rnd(i * 9 + j) - 0.5) * 220 * crack; y += 70 * crack; d += ` L ${x} ${y}`; } return <g key={i}><path d={d} stroke="#ff9a3a" strokeWidth={14} fill="none" opacity={0.35} /><path d={d} stroke="#fff2d0" strokeWidth={4} fill="none" /></g>; })}</svg>}
@@ -190,7 +192,6 @@ export const HfhEp5 = ({audio}) => {
       )}
       {t >= lt(18) && t < lt(19) && <div style={{position: 'absolute', top: 330, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 160, color: '#fff', WebkitTextStroke: '12px #000', paintOrder: 'stroke fill'}}>81<div style={{fontSize: 54, color: '#ffd86b'}}>HALOS</div></div>}
       {t >= lt(25) + 0.6 && t < lt(26) + 1.2 && <div style={{position: 'absolute', top: 330, left: 0, right: 0, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, color: '#ffcf6a', fontSize: 130, textShadow: '0 0 30px #f80a'}}>11:40 PM</div>}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0,0,0,.55) 100%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.14, mixBlendMode: 'overlay'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 19} /></filter><rect width={1080} height={1920} filter="url(#gr)" /></svg>
       <AbsoluteFill style={{background: '#000', opacity: cut * 0.5}} />
       {now && <AbsoluteFill style={{background: '#e8f4ff', opacity: interpolate(t - lt(20), [0, 0.5], [1, 0], clamp)}} />}

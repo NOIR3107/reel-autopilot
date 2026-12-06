@@ -8,6 +8,7 @@ import '@fontsource/montserrat/900.css';
 import '@fontsource/kaushan-script/400.css';
 import {Person, Cape, Cam, M, S, Car, Tree, Bin, Hydrant, textTex} from '../Blocky.jsx';
 import {streetKit} from '../bridgeKit.js';
+import {Film} from './Film.jsx';
 import timing from '../../../series/hfh/ep1-timing.json';
 
 const FPS = 30, K = 0.62, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -431,11 +432,12 @@ export const HfhEp1 = ({audio}) => {
   const cut = timing.lines.some((x) => Math.abs(t - x) < 0.04) ? 1 : 0;
   return (
     <AbsoluteFill style={{background: s.bg}}>
-      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, toneMapping: 0}}>
         <Cam pos={[s.cam.pos[0] + Math.sin(t * 1.3) * 0.02, s.cam.pos[1] + Math.cos(t * 1.1) * 0.015, s.cam.pos[2]]} look={s.cam.look} fov={s.cam.fov} />
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
+        <Film focus={s.cam.look} />
       </ThreeCanvas>
       {photo && <AbsoluteFill style={{background: '#000a'}}><Photo t={t - lt(t >= lt(22) ? 22 : 20)} back={t >= lt(22)} /></AbsoluteFill>}
       {t >= lt(14) && t < lt(15) && (
@@ -444,7 +446,6 @@ export const HfhEp1 = ({audio}) => {
         </div>
       )}
       {t >= lt(24) && t < lt(25) && <div style={{position: 'absolute', top: 360, left: 0, right: 0, textAlign: 'center'}}><span style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 96, color: '#2ecc71', border: '12px solid #2ecc71', padding: '6px 30px', display: 'inline-block', transform: `rotate(-8deg) scale(${interpolate(t - lt(24), [0.3, 0.45], [1.6, 1], clamp)})`, opacity: t - lt(24) > 0.3 ? 1 : 0}}>APPROVED</span></div>}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0,0,0,.55) 100%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.14, mixBlendMode: 'overlay'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 19} /></filter><rect width={1080} height={1920} filter="url(#gr)" /></svg>
       <AbsoluteFill style={{background: '#000', opacity: cut * 0.5}} />
       {word && !end && (

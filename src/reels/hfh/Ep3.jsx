@@ -8,6 +8,7 @@ import '@fontsource/kaushan-script/400.css';
 import {Person, Cam, M, S, Car, textTex} from '../Blocky.jsx';
 import {Halo, useStreet, Sun, Room, Table, Lamp, Backdrop, Frame, NOAH, THEO, HALO_LOOK, K} from './Ep1.jsx';
 import {Night, NightCity, Fire} from './Ep2.jsx';
+import {Film} from './Film.jsx';
 import timing from '../../../series/hfh/ep3-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -230,11 +231,12 @@ export const HfhEp3 = ({audio}) => {
   const page = t >= lt(19) && t < lt(22);
   return (
     <AbsoluteFill style={{background: s.bg}}>
-      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, toneMapping: 0}}>
         <Cam pos={[s.cam.pos[0] + Math.sin(t * 1.3) * 0.02, s.cam.pos[1] + Math.cos(t * 1.1) * 0.015, s.cam.pos[2]]} look={s.cam.look} fov={s.cam.fov} />
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
+        <Film focus={s.cam.look} />
       </ThreeCanvas>
       {/* flashback tint for Dad's arrest and prison */}
       {t >= lt(14) && t < lt(17) && <AbsoluteFill style={{background: '#4a3a20', mixBlendMode: 'color', opacity: 0.55}} />}
@@ -258,7 +260,6 @@ export const HfhEp3 = ({audio}) => {
           {Array.from({length: 9}, (_, i) => i / 9 < interpolate(t - lt(26), [0, 1.2], [0, 1], clamp) && <div key={i} style={{display: 'flex', justifyContent: 'space-between', opacity: 1 - i * 0.07}}><span>EARTH #{(41006 - i * 137 - (i * i * 53) % 400).toLocaleString('en-US')}</span><span>NOAH REYES · <span style={{color: '#ff6a6a'}}>MISSING</span></span></div>)}
         </div>
       )}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0,0,0,.55) 100%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.14, mixBlendMode: 'overlay'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 19} /></filter><rect width={1080} height={1920} filter="url(#gr)" /></svg>
       <AbsoluteFill style={{background: '#000', opacity: cut * 0.5}} />
       {word && !end && !page && (

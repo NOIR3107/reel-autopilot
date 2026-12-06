@@ -7,6 +7,7 @@ import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'rem
 import '@fontsource/montserrat/900.css';
 import {Person, Cape, Cam, M, S, Car, Tree, textTex} from '../Blocky.jsx';
 import {Halo, GoldRing, useStreet, Sun, Room, Table, Chair, Lamp, RiverBridge, SchoolBus, Backdrop, Shelf, Plant, Rug, Frame, NOAH, THEO, HALO_LOOK, K, scoreTex} from './Ep1.jsx';
+import {Film} from './Film.jsx';
 import timing from '../../../series/hfh/ep2-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -317,11 +318,12 @@ export const HfhEp2 = ({audio}) => {
   const white = interpolate(t, [lt(37) + 1.2, lt(37) + 1.6], [0, 1], clamp) * (end ? 0 : 1);
   return (
     <AbsoluteFill style={{background: s.bg}}>
-      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true}}>
+      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, toneMapping: 0}}>
         <Cam pos={[s.cam.pos[0] + Math.sin(t * 1.3) * 0.02, s.cam.pos[1] + Math.cos(t * 1.1) * 0.015, s.cam.pos[2]]} look={s.cam.look} fov={s.cam.fov} />
         <color attach="background" args={[s.bg]} />
         {s.fog && <fog attach="fog" args={s.fog} />}
         {s.scene}
+        <Film focus={s.cam.look} />
       </ThreeCanvas>
       {/* heart monitor: flat line for ten seconds, then a beat */}
       {t >= lt(9) && t < lt(10) && (
@@ -344,7 +346,6 @@ export const HfhEp2 = ({audio}) => {
           <span style={{color: '#ff4a4a'}}>11</span><span style={{fontSize: 90, margin: '0 30px'}}>&gt;</span><span style={{color: '#ffd86b'}}>10</span>
         </div>
       )}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0,0,0,.55) 100%)'}} />
       <svg width={1080} height={1920} style={{position: 'absolute', opacity: 0.14, mixBlendMode: 'overlay'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" seed={f % 19} /></filter><rect width={1080} height={1920} filter="url(#gr)" /></svg>
       <AbsoluteFill style={{background: '#000', opacity: cut * 0.5}} />
       <AbsoluteFill style={{background: '#fff', opacity: white}} />
