@@ -8,7 +8,7 @@ import '@fontsource/montserrat/900.css';
 import {Person, Cape, Cam, M, S, Car, Tree, textTex} from '../Blocky.jsx';
 import {Halo, GoldRing, useStreet, Sun, Room, Table, Chair, Lamp, RiverBridge, SchoolBus, Backdrop, Shelf, Plant, Rug, Frame, NOAH, THEO, HALO_LOOK, K, scoreTex} from './Ep1.jsx';
 import {Film} from './Film.jsx';
-import {glowTex} from './worldKit.jsx';
+import {glowTex, StreetLife} from './worldKit.jsx';
 import timing from '../../../series/hfh/ep2-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -195,7 +195,7 @@ const shots = (t, tex, street) => {
       <mesh position={[0.9, 0.06, 0.2]} rotation={[0, 0.6, 0]}><boxGeometry args={[0.5, 0.08, 0.35]} /><M c="#e74c3c" /></mesh>
     </>};
     return {bg: '#9fc8ee', fog: ['#c8dcef', 25, 90], cam: {pos: [-4.2, 2.6, 6 - (t - lt(11)) * 0.5], look: [0, 2.4, 0], fov: 48}, scene: <>
-      <Sun /><primitive object={street} /><Backdrop t={t} />
+      <Sun /><primitive object={street} /><StreetLife t={t} /><Backdrop t={t} />
       <mesh position={[0, 0.6, (t - lt(11)) * 0.6]} castShadow><boxGeometry args={[3, 1, 5]} /><M c="#f4f1e8" /></mesh>
       <mesh position={[0, 1.15, (t - lt(11)) * 0.6 + 2.5]}><boxGeometry args={[3.04, 0.2, 0.04]} /><M c="#d9a53a" /></mesh>
       <Halo p={[0, 1.1, (t - lt(11)) * 0.6]} time={t} mood="happy" armR={-2.6 + Math.sin(t * 6) * 0.3} capeSpeed={0.6} />
@@ -234,7 +234,7 @@ const shots = (t, tex, street) => {
     </>};
     const fire = interpolate(t, [lt(20) + 1.8, lt(20) + 2.2], [0, 1], clamp) * (1 - interpolate(t, [lt(21) + 0.6, lt(21) + 1.2], [0, 1], clamp));
     return {bg: '#0b1020', fog: ['#141a30', 25, 90], cam: {pos: [-3, 1.8, 7.5], look: [1.5, 1.2, -2], fov: 44}, scene: <>
-      <Night i={0.6} /><primitive object={street} /><NightCity />
+      <Night i={0.6} /><primitive object={street} /><StreetLife t={t} /><NightCity />
       <mesh position={[2.6, 0.3, -2]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.16, 0.16, 3, 12]} /><M c="#e0b010" /></mesh>
       <Fire p={[2.6, 0.2, -2]} t={t} s={1.6} a={fire} />
       <Halo p={[-0.8, 0.16, 0]} time={t} mood={t > lt(21) + 1 ? 'calm' : 'neutral'} armR={t > lt(21) ? -1.5 : 0} look={[0.6, 0]} capeSpeed={0.7} />
@@ -273,7 +273,7 @@ const shots = (t, tex, street) => {
   // 31-32: an alley at night; Theo hands over the photo for a stack of cash
   if (t < lt(33)) {
     return {bg: '#0b1020', fog: ['#141a30', 15, 60], cam: {pos: [4.9, 1.5, 2.6 - (t - lt(31)) * 0.2], look: [6.3, 1.2, -1.3], fov: 46}, scene: <>
-      <Night i={0.45} /><primitive object={street} /><NightCity />
+      <Night i={0.45} /><primitive object={street} /><StreetLife t={t} /><NightCity />
       <pointLight position={[6.3, 3, -0.6]} color="#ffd59a" intensity={7} distance={6} castShadow />
       <Person scale={K} {...THEO} p={[5.7, 0.16, -1.2]} ry={1.2} time={t} seed={2} mood="worried" armR={-1.3} look={[0.4, -0.2]} />
       <Halo p={[7.0, 0.16, -1.4]} rot={[0, -1.6, 0]} time={t} mood="happy" armL={-1.3} capeSpeed={0.3} />
@@ -284,7 +284,7 @@ const shots = (t, tex, street) => {
   // 33-34: flying Noah over the city at night, then down into the Loop
   if (t < lt(35)) {
     if (t < lt(34)) return {bg: '#0b1020', fog: ['#141a30', 30, 140], cam: {pos: [1.2, 9.6, 4.0], look: [0.3, 9.0, 0], fov: 46}, scene: <>
-      <Night /><primitive object={street} /><NightCity />
+      <Night /><primitive object={street} /><StreetLife t={t} /><NightCity />
       <group position={[0, 8.6 + Math.sin(t * 1.5) * 0.15, 0]} rotation={[0, 0.3, 0]}>
         <Halo p={[0, 0, 0]} time={t} mood="calm" armL={-1.7} capeSpeed={1.4} />
         <Person scale={K} {...NOAH} p={[0.6, -0.3, 0.4]} time={t} seed={1} mood="scared" armR={-2.0} look={[0, -0.8]} />

@@ -9,6 +9,7 @@ import {Person, Cam, M, S, Car, textTex} from '../Blocky.jsx';
 import {Halo, useStreet, Sun, Room, Table, Lamp, Backdrop, Frame, NOAH, THEO, HALO_LOOK, K} from './Ep1.jsx';
 import {Night, NightCity, Fire} from './Ep2.jsx';
 import {Film} from './Film.jsx';
+import {StreetLife} from './worldKit.jsx';
 import timing from '../../../series/hfh/ep3-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -119,7 +120,7 @@ const shots = (t, tex, street) => {
   const near = interpolate(t, [lt(28), lt(31)], [0, 1], clamp);
   // 0-1: a street where one house burns; gold Halo Cover signs on the others
   if (t < lt(2)) return {bg: '#0b1020', fog: ['#141a30', 30, 120], cam: {pos: [-5 + t * 0.5, 2.2, 9], look: [0, 1.6, 0], fov: 46}, scene: <>
-    <Night i={0.6} /><primitive object={street} /><NightCity /><Sky tex={tex} t={t} />
+    <Night i={0.6} /><primitive object={street} /><StreetLife t={t} /><NightCity /><Sky tex={tex} t={t} />
     <Billboard p={[-3, 0, -6]} tex={tex.cover} />
     <Fire p={[4.5, 0.2, -3.2]} t={t} s={2.2} />
     {t > lt(1) && <Person scale={K} skin="#e0ac85" shirt="#c0392b" pants="#2b2f3a" hairStyle="bun" hair="#3a2a1a" p={[2.6, 0.16, 0]} ry={-1.2} time={t} seed={21} mood="scared" armL={-2.4} armR={-2.4} />}
@@ -140,12 +141,12 @@ const shots = (t, tex, street) => {
   // 5-8: Halo Cover billboards, then a street that didn't pay
   if (t < lt(9)) {
     if (t < lt(8)) return {bg: '#0b1020', fog: ['#141a30', 30, 120], cam: {pos: [0, 4 + (t - lt(5)) * 0.2, 7], look: [0, 5.6, -6], fov: 44}, scene: <>
-      <Night i={0.5} /><primitive object={street} /><NightCity /><Sky tex={tex} t={t} />
+      <Night i={0.5} /><primitive object={street} /><StreetLife t={t} /><NightCity /><Sky tex={tex} t={t} />
       <Billboard p={[0, 0, -6]} tex={tex.cover} />
       {Array.from({length: 6}, (_, k) => <Person key={k} scale={K} p={[-3 + k * 1.2, 0.16, -1 + (k % 2)]} ry={Math.PI} shirt={['#7f8c8d', '#95a5a6', '#6b7a8a'][k % 3]} hairStyle={['side', 'bun', 'messy'][k % 3]} time={t} seed={50 + k} mood="neutral" look={[0, 0.5]} />)}
     </>};
     return {bg: '#1a0d08', fog: ['#3a1a10', 20, 80], cam: {pos: [-6, 2.4, 8 - (t - lt(8)) * 0.6], look: [1, 1.4, -2], fov: 48}, scene: <>
-      <Night i={0.35} /><primitive object={street} /><NightCity /><Sky tex={tex} t={t} />
+      <Night i={0.35} /><primitive object={street} /><StreetLife t={t} /><NightCity /><Sky tex={tex} t={t} />
       <Fire p={[3.5, 0.2, -3]} t={t} s={2.4} /><Fire p={[-2, 0.2, -5]} t={t + 0.3} s={1.8} /><Fire p={[7, 0.2, -6]} t={t + 0.6} s={2} />
       <Car p={[0.6, 0.16, 1.2]} ry={0.3} color="#2b2b2b" />
     </>};
@@ -169,7 +170,7 @@ const shots = (t, tex, street) => {
       <TheoOld p={[0.3, 0, -2.4]} ry={-0.3} time={t} mood="sad" talk={0} armR={-0.8} />
     </>};
     if (t < lt(16)) { const flash = Math.sin(t * 14) > 0; return {bg: '#0b1020', fog: ['#141a30', 20, 90], cam: {pos: [-3.5, 1.6, 4.2], look: [0, 1.1, 0], fov: 44}, scene: <>
-      <Night i={0.4} /><primitive object={street} /><NightCity />
+      <Night i={0.4} /><primitive object={street} /><StreetLife t={t} /><NightCity />
       <pointLight position={[1.8, 2.2, 1.4]} color={flash ? '#ff2a2a' : '#2a5aff'} intensity={14} distance={9} />
       <Car p={[2.4, 0.16, 1.4]} ry={-0.2} color="#f4f4f4" />
       <mesh position={[2.4, 1.15, 1.4]}><boxGeometry args={[0.8, 0.12, 0.3]} /><meshBasicMaterial color={flash ? '#ff2a2a' : '#2a5aff'} toneMapped={false} /></mesh>

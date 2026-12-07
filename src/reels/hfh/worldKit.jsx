@@ -3,6 +3,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useCurrentFrame} from 'remotion';
+import {Person, Car, Tree, Bench2, Bin, Hydrant} from '../Blocky.jsx';
 
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const cache = {};
@@ -187,6 +188,26 @@ export const Sky = ({t = 0, tint = '#dfe9f2', zenith, sun = [-0.5, 0.18, -1], sk
           <mesh><boxGeometry args={[b.w, b.h, b.w]} /><meshStandardMaterial map={facadeTex(b.seed, b.glass)} color={mix('#ffffff', tint, 0.25 + b.layer * 0.22)} roughness={b.glass ? 0.25 : 0.9} metalness={b.glass ? 0.4 : 0} /></mesh>
           {b.seed % 5 === 0 && <mesh position={[0, b.h / 2 + 4, 0]}><cylinderGeometry args={[0.2, 0.5, 8, 6]} /><meshStandardMaterial color="#6b6f76" /></mesh>}
         </group>))}
+    </group>
+  );
+};
+
+// Street life for any shot on the streetKit road: parked and passing cars, trees, benches, bins, hydrants and
+// people walking on both sidewalks. Kept out of the action zone near the origin (z -6..10) so nothing blocks the cast.
+const CAR_COLORS = ['#c0392b', '#ecf0f1', '#2c3e50', '#2980b9', '#f1c40f', '#7f8c8d', '#16a085', '#1b1b1f'];
+const WALKER = [['#e74c3c', '#2b2f3a', 'side', '#f2c79b'], ['#3498db', '#3a3a44', 'bun', '#8d5a3b'], ['#f39c12', '#24364f', 'messy', '#e0ac85'], ['#27ae60', '#2b2f3a', 'spiky', '#c68b59'], ['#9b59b6', '#3d3d3d', 'side', '#f7d7b5'], ['#ecf0f1', '#1f2a44', 'bun', '#d9a37a']];
+export const StreetLife = ({t = 0, near = 10, far = -70, people = true, traffic = true}) => {
+  const zs = (step, off) => { const out = []; for (let z = near + 14 + off; z > far; z -= step) if (z < -6 || z > near) out.push(z); return out; };
+  return (
+    <group>
+      {zs(11, 0).map((z, k) => <Car key={`pc${k}`} p={[(k % 2 ? 1 : -1) * 2.9, 0, z]} ry={k % 2 ? Math.PI : 0} color={CAR_COLORS[k % CAR_COLORS.length]} />)}
+      {traffic && [0, 1].map((k) => { const z = far + ((t * 9 + k * 45) % (Math.abs(far) - 12)); return <Car key={`mc${k}`} p={[k ? 1.1 : -1.1, 0, k ? far + near - z - 20 : z - 20]} ry={k ? Math.PI : 0} color={CAR_COLORS[(k * 3 + 2) % 8]} />; })}
+      {zs(9, 4).flatMap((z, k) => [-1, 1].map((sd) => <Tree key={`t${k}${sd}`} p={[sd * 5.9, 0.16, z + sd * 2]} />))}
+      {zs(17, 7).flatMap((z, k) => [<Bench2 key={`b${k}`} p={[(k % 2 ? 1 : -1) * 6.6, 0.16, z]} />, <Bin key={`n${k}`} p={[(k % 2 ? -1 : 1) * 4.7, 0.16, z + 3]} />, <Hydrant key={`h${k}`} p={[(k % 2 ? 1 : -1) * 4.6, 0.16, z - 4]} />])}
+      {people && WALKER.map(([sh, pa, hs, sk], k) => {
+        const dir = k % 2 ? 1 : -1, span = Math.abs(far) - 20, z = -14 - ((t * 1.4 + k * 9) % span);
+        return <Person key={`w${k}`} scale={0.7} p={[(k % 2 ? 1 : -1) * (5.0 + (k % 3) * 0.5), 0.16, dir > 0 ? z : -14 - span - z - 14]} ry={dir > 0 ? Math.PI : 0} shirt={sh} pants={pa} hairStyle={hs} skin={sk} walk={t * 6 + k} time={t} seed={200 + k} />;
+      })}
     </group>
   );
 };

@@ -9,7 +9,7 @@ import '@fontsource/kaushan-script/400.css';
 import {Person, Cape, Cam, M, S, Car, Tree, Bin, Hydrant, textTex} from '../Blocky.jsx';
 import {streetKit} from '../bridgeKit.js';
 import {Film} from './Film.jsx';
-import {SuspensionBridge, Sky} from './worldKit.jsx';
+import {SuspensionBridge, Sky, StreetLife} from './worldKit.jsx';
 import timing from '../../../series/hfh/ep1-timing.json';
 
 const FPS = 30, K = 0.62, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -201,7 +201,7 @@ const shots = (t, tex, street) => {
     const k = t / lt(2);
     return {bg: '#9fc8ee', fog: ['#c8dcef', 25, 90], cam: {pos: [2.4, 1.2, 6.5], look: [2.2, 2.6 + k * 1.6, -12 + k * 12], fov: 50}, scene: <>
       <Sun />
-      <primitive object={street} />
+      <primitive object={street} /><StreetLife t={t} />
       <mesh position={[-7.35, 7.5, -6]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[7, 3.5]} /><meshBasicMaterial map={tex.bill} toneMapped={false} /></mesh>
       {[[5.6, -2, 0, '#c0392b'], [6.8, -5, 0, '#8e44ad'], [-5.8, 2, Math.PI, '#27ae60'], [6.2, 1.5, Math.PI, '#e67e22']].map(([x, z, ry, sh], i) => <Person key={i} scale={K} p={[x, 0.16, z + (ry ? -t : t) * 1.1]} ry={ry} shirt={sh} walk={t * 4.6 + i} time={t} seed={i} look={[0, 0.8]} headTilt={-0.25} />)}
       <group position={[2.2, 5.2 - t * 0.35, -26 + t * 9.5]} rotation={[0, Math.PI, 0.1]}><Halo p={[0, 0, 0]} rot={[-Math.PI / 2 + 0.15, Math.PI, 0]} time={t} armR={-Math.PI} armL={0.12} mood="happy" capeSpeed={1.6} /></group>
@@ -233,7 +233,7 @@ const shots = (t, tex, street) => {
     const rew = t > tr + 0.9 ? t - tr - 0.9 : -1;
     return {bg: '#f2a35a', fog: ['#f0b47a', 20, 110], cam: t < lt(6) ? {pos: [2.0, 15.7, 4.4 - (t - lt(4)) * 0.3], look: [0, 15.4, 0], fov: 38} : {pos: [5, 14.6, 7], look: [0.9, 13.4, 0], fov: 50}, scene: <>
       <Sun warm="#ffc58a" i={2.6} p={[-30, 14, -20]} />
-      <primitive object={street} />
+      <primitive object={street} /><StreetLife t={t} />
       {Array.from({length: 18}, (_, i) => { const x = ((i * 37) % 9 - 4) * 26, z = -40 - Math.floor(i / 9) * 30; return Math.abs(x) < 14 ? null : <mesh key={i} position={[x, 18, z]}><boxGeometry args={[16, 36, 16]} /><M c={['#c99a74', '#a9876c'][i % 2]} r={0.9} /></mesh>; })}
       <Halo p={[0, 14.6 + Math.sin(t * 1.4) * 0.15, 0]} time={t} mood={t > lt(6) ? 'happy' : 'calm'} look={t > tr ? [0.6, -0.4] : [0, 0]} armR={t > tr ? -1.4 : 0} capeSpeed={0.5} />
       <Backdrop t={t} tint="#c99a7a" />
@@ -327,7 +327,7 @@ const shots = (t, tex, street) => {
   if (t < lt(27)) {
     return {bg: '#9fc8ee', fog: ['#c8dcef', 25, 90], cam: {pos: [2.2, 1.5, -0.6], look: [6.4, 1.25, -4.7], fov: 42}, scene: <>
       <Sun />
-      <primitive object={street} />
+      <primitive object={street} /><StreetLife t={t} />
       <Person scale={K} {...NOAH} p={[5.9, 0.16, -5]} ry={0.7} time={t} seed={1} armR={-1.4} talk={t < lt(26) + 1.5 ? 1 : 0} mood="worried" />
       <mesh position={[6.25, 1.2, -4.65]} rotation={[0, 0.7, 0]}><planeGeometry args={[0.28, 0.2]} /><meshBasicMaterial color="#f2efe6" side={THREE.DoubleSide} /></mesh>
       <Person scale={K} {...THEO} p={[6.9, 0.16, -4.4]} ry={-2.3} time={t} seed={2} mood={t > lt(26) + 1 ? 'surprised' : 'calm'} look={[0, -0.5]} />

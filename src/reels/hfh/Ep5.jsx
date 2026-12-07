@@ -9,6 +9,7 @@ import {Person, Cape, Cam, M, S, Car} from '../Blocky.jsx';
 import {useStreet, Sun, Room, Table, Lamp, Backdrop, RiverBridge, NOAH, HALO_LOOK, K} from './Ep1.jsx';
 import {Night, NightCity, Fire, LoopTunnel} from './Ep2.jsx';
 import {Film} from './Film.jsx';
+import {StreetLife} from './worldKit.jsx';
 import timing from '../../../series/hfh/ep5-timing.json';
 
 const FPS = 30, clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -64,7 +65,7 @@ const shots = (t, street) => {
   // 0-1: a squad of Halos in different suits over the city; then the same face again and again
   if (t < lt(2)) {
     if (t < lt(1)) return {bg: '#8fb8d8', fog: ['#c8dcef', 30, 120], cam: {pos: [0, 1.2, 9], look: [0, 4.5, 0], fov: 52}, scene: <>
-      <Sun /><primitive object={street} /><Backdrop t={t} />
+      <Sun /><primitive object={street} /><StreetLife t={t} /><Backdrop t={t} />
       {SUITS.map(([s, c], i) => <group key={i} position={[-5 + i * 2, 4 + Math.sin(t * 1.5 + i) * 0.3 + (i % 2) * 1.2, -2 - (i % 3)]} rotation={[0.25, 0, Math.sin(t * 1.2 + i) * 0.25]}><HaloCopy p={[0, 0, 0]} time={t} suit={s} cape={c} seed={9 + i} armR={-2.8} /><mesh position={[0, 1.1, -2.2]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.02, 0.25, 4, 8, 1, true]} /><meshBasicMaterial color={c} transparent opacity={0.35} toneMapped={false} side={2} depthWrite={false} /></mesh></group>)}
     </>};
     return {bg: '#0e1220', cam: {pos: [0, 1.65, 2.6 - (t - lt(1)) * 0.3], look: [0, 1.6, 0], fov: 46}, scene: <>
@@ -75,14 +76,14 @@ const shots = (t, street) => {
   // 2-5: the sky cracks; Lisbon with two of everyone; a city arrives still burning
   if (t < lt(6)) {
     if (t < lt(4)) return {bg: '#7f9ac0', fog: ['#a9b8d0', 30, 140], cam: {pos: [0, 1.0, 9], look: [0, 9, -20], fov: 58}, scene: <>
-      <Sun i={1.4} /><primitive object={street} /><Backdrop t={t} />
+      <Sun i={1.4} /><primitive object={street} /><StreetLife t={t} /><Backdrop t={t} />
     </>};
     if (t < lt(5)) return {bg: '#f2c69a', fog: ['#f0d4b0', 25, 100], cam: {pos: [-2, 1.7, 7], look: [0.5, 1.2, 0], fov: 48}, scene: <>
-      <Sun warm="#ffd9a8" i={2.2} /><primitive object={street} /><Backdrop t={t} />
+      <Sun warm="#ffd9a8" i={2.2} /><primitive object={street} /><StreetLife t={t} /><Backdrop t={t} />
       {Array.from({length: 5}, (_, i) => [0, 1].map((d) => <Person key={`${i}${d}`} scale={K} p={[-3 + i * 1.6 + d * 0.62, 0.16, -0.5 + (i % 2)]} ry={0.2} shirt={['#c0392b', '#2980b9', '#27ae60', '#8e44ad', '#e67e22'][i]} hairStyle={['side', 'bun', 'messy', 'spiky', 'side'][i]} time={t} seed={80 + i} mood={d ? 'surprised' : 'worried'} look={[d ? -0.6 : 0.6, 0]} />))}
     </>};
     return {bg: '#2a120a', fog: ['#4a2010', 20, 90], cam: {pos: [-6, 2.5, 9 - (t - lt(5)) * 0.5], look: [0, 3, -4], fov: 50}, scene: <>
-      <Night i={0.4} /><primitive object={street} /><NightCity />
+      <Night i={0.4} /><primitive object={street} /><StreetLife t={t} /><NightCity />
       <Fire p={[3, 0.2, -4]} t={t} s={3} /><Fire p={[-4, 0.2, -7]} t={t + 0.4} s={2.4} /><Fire p={[8, 0.2, -9]} t={t + 0.8} s={2.6} />
     </>};
   }
@@ -113,7 +114,7 @@ const shots = (t, street) => {
   }
   // 13-14: good Halos and soldiers pulling kids out of a fire together
   if (t < lt(15)) return {bg: '#1a0d08', fog: ['#3a1a10', 20, 80], cam: {pos: [-3.5, 2.0, 5.5], look: [0.5, 1.6, -1], fov: 48}, scene: <>
-    <Night i={0.4} /><primitive object={street} /><NightCity />
+    <Night i={0.4} /><primitive object={street} /><StreetLife t={t} /><NightCity />
     <Fire p={[4.2, 0.2, -4.5]} t={t} s={2.6} />
     <HaloCopy p={[0.6, 1.2 + Math.sin(t * 2) * 0.1, -1]} ry={-0.4} time={t} armL={-1.2} armR={-1.2} />
     <Person scale={K * 0.7} skin="#e0ac85" shirt="#e67e22" pants="#2b2f3a" hairStyle="bun" p={[0.75, 1.05 + Math.sin(t * 2) * 0.1, -0.7]} ry={-0.4} time={t} seed={91} mood="scared" />

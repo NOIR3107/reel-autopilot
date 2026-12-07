@@ -28,18 +28,18 @@ const Env = ({mood, intensity, background}) => {
   return null;
 };
 
-export const Film = ({focus = [0, 1.5, 0], blur = 1.6, env = 0.55, warm = 0.06, bloom = 0.6, ao = 1, dust = 1, bg, mood, sky = false}) => (
-  <>
-    <Env mood={mood || moodOf(bg)} intensity={env} background={sky} />
-    {dust ? <Dust at={focus} /> : null}
+// Bright, sharp, Roblox-story look: soft contact shadows, gentle glow on lights, clean colour. No blur, no heavy vignette.
+export const Film = ({focus=[0,1.5,0], env=0.9, bloom=0.35, ao=1, dust=0, bg, mood, sky=false}) => {
+  const m = mood || moodOf(bg);
+  return (<>
+    <Env mood={m === 'night' ? 'overcast' : m} intensity={m === 'night' ? env * 0.12 : env} background={sky}/>{dust ? <Dust at={focus}/> : null}
+    {m === 'night' ? <hemisphereLight args={['#5f7fc0', '#1a1424', 0.35]} /> : null}
     <EffectComposer multisampling={0} enableNormalPass={false}>
-      {ao ? <N8AO aoRadius={0.45} intensity={1.8 * ao} distanceFalloff={0.5} quality="low" halfRes /> : <></>}
-      <DepthOfField target={focus} focalLength={0.035} bokehScale={blur} />
-      <Bloom intensity={bloom} luminanceThreshold={0.95} luminanceSmoothing={0.2} mipmapBlur />
-      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-      <HueSaturation saturation={0.22} hue={-warm * 0.15} />
-      <BrightnessContrast brightness={-0.03} contrast={0.16} />
-      <Vignette offset={0.32} darkness={0.55} />
-    </EffectComposer>
-  </>
-);
+      {ao ? <N8AO aoRadius={0.35} intensity={1.1*ao} distanceFalloff={0.5} quality="low" halfRes /> : <></>}
+      <Bloom intensity={bloom} luminanceThreshold={1.0} luminanceSmoothing={0.2} mipmapBlur />
+      <ToneMapping mode={ToneMappingMode.AGX} />
+      <HueSaturation saturation={0.28} />
+      <BrightnessContrast brightness={0.02} contrast={0.08} />
+      <Vignette offset={0.5} darkness={0.25} />
+    </EffectComposer></>);
+};
