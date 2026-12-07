@@ -1,5 +1,5 @@
 name: Render (split)
-# Renders one Remotion composition in 10 pieces at once, joins them, adds the audio and commits clips/<out>.mp4.
+# Renders one Remotion composition in 20 pieces at once, joins them, adds the audio and commits clips/<out>.mp4.
 on:
   workflow_dispatch:
     inputs:
@@ -7,14 +7,14 @@ on:
       audio: {description: 'Audio file under public/, e.g. hfh-ep6.wav', required: true}
       out: {description: 'Output name under clips/ (no .mp4)', required: true}
 permissions: {contents: write}
-env: {PIECES: 10}
+env: {PIECES: 20}
 jobs:
   piece:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: true
-      matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+      matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
