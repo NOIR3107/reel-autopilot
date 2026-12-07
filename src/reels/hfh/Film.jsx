@@ -2,12 +2,12 @@
 // ambient occlusion (contact shadows in corners), depth of field on the shot's subject, bloom on
 // lights and glows, ACES tone mapping, a warm grade and a vignette. Drop <Film focus={[x,y,z]} />
 // inside a ThreeCanvas; focus is usually the shot's look-at point.
-import React, {useLayoutEffect} from 'react';
+import React, {useLayoutEffect, useEffect} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
 import {HDRLoader} from 'three/examples/jsm/loaders/HDRLoader.js';
 import {useLoader} from '@react-three/fiber';
-import {staticFile} from 'remotion';
+import {staticFile, delayRender, continueRender} from 'remotion';
 import {EffectComposer, N8AO, DepthOfField, Bloom, ToneMapping, HueSaturation, BrightnessContrast, Vignette} from '@react-three/postprocessing';
 import {ToneMappingMode} from 'postprocessing';
 import {Dust} from './worldKit.jsx';
@@ -29,11 +29,23 @@ const Env = ({mood, intensity, background}) => {
 };
 
 // Bright, sharp, Roblox-story look: soft contact shadows, gentle glow on lights, clean colour. No blur, no heavy vignette.
+// The effect stack draws nothing on the very first frame a browser tab renders, which left blank frames at the
+// start of every render chunk. On mount, run the canvas a few times before Remotion takes the picture.
+const WarmUp = () => {
+  const advance = useThree((s) => s.advance);
+  useEffect(() => {
+    const h = delayRender('film warm-up'); let n = 0;
+    const tick = () => { advance(performance.now()); if (++n < 4) requestAnimationFrame(tick); else continueRender(h); };
+    requestAnimationFrame(tick);
+  }, [advance]);
+  return null;
+};
 export const Film = ({focus=[0,1.5,0], env=0.9, bloom=0.35, ao=1, dust=0, bg, mood, sky=false}) => {
   const m = mood || moodOf(bg);
   return (<>
     <Env mood={m === 'night' ? 'overcast' : m} intensity={m === 'night' ? env * 0.12 : env} background={sky}/>{dust ? <Dust at={focus}/> : null}
     {m === 'night' ? <hemisphereLight args={['#5f7fc0', '#1a1424', 0.35]} /> : null}
+    <WarmUp />
     <EffectComposer multisampling={0} enableNormalPass={false}>
       {ao ? <N8AO aoRadius={0.35} intensity={1.1*ao} distanceFalloff={0.5} quality="low" halfRes /> : <></>}
       <Bloom intensity={bloom} luminanceThreshold={1.0} luminanceSmoothing={0.2} mipmapBlur />
