@@ -1,0 +1,49 @@
+name: Render (split)
+# Renders one Remotion composition in 10 pieces at once, joins them, adds the audio and commits clips/<out>.mp4.
+on:
+  workflow_dispatch:
+    inputs:
+      comp: {description: 'Composition id, e.g. hfh-ep6', required: true}
+      audio: {description: 'Audio file under public/, e.g. hfh-ep6.wav', required: true}
+      out: {description: 'Output name under clips/ (no .mp4)', required: true}
+permissions: {contents: write}
+env: {PIECES: 10}
+jobs:
+  piece:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: true
+      matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: Render my piece
+        run: |
+          N=$(npx remotion compositions src/index.jsx 2>/dev/null | awk -v c="${{ inputs.comp }}" '$1==c{print $4}')
+          echo "frames: $N"
+          A=$(( N * ${{ matrix.i }} / PIECES )); B=$(( N * (${{ matrix.i }} + 1) / PIECES - 1 ))
+          npx remotion render src/index.jsx "${{ inputs.comp }}" piece.mp4 --frames=$A-$B --muted --gl=swangle --concurrency=4 --timeout=180000 --crf=18
+      - uses: actions/upload-artifact@v4
+        with: {name: 'piece-${{ matrix.i }}', path: piece.mp4, retention-days: 1}
+  join:
+    needs: piece
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: pieces}
+      - name: Join and add audio
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          for i in $(seq 0 $((PIECES-1))); do echo "file 'pieces/piece-$i/piece.mp4'"; done > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i "public/${{ inputs.audio }}" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "clips/${{ inputs.out }}.mp4"
+          ls -la "clips/${{ inputs.out }}.mp4"
+      - name: Commit
+        run: |
+          git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
+          git add "clips/${{ inputs.out }}.mp4"
+          git commit -m "render: ${{ inputs.out }}" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
