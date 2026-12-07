@@ -43,10 +43,10 @@ const Hangar = () => (
     <mesh position={[0, 7, -13.68]}><planeGeometry args={[13.4, 0.12]} /><meshBasicMaterial color="#f2c418" /></mesh>
   </group>
 );
-const Hood = ({p, ry = 0, time, turned = 0, sad = false}) => (
+const Hood = ({p, ry = 0, time, turned = 0, sad = false, walk = 0, sit = false}) => (
   <group position={p} rotation={[0, ry + turned * Math.PI, 0]}>
     <group scale={K}>
-      <Person {...NOAH} shirt="#141418" jacket="#141418" pants="#22232a" time={time} seed={1} sit={0} mood={sad ? 'sad' : 'neutral'} armR={-1.3} armL={-0.9} />
+      <Person {...NOAH} shirt="#141418" jacket="#141418" pants="#22232a" time={time} seed={1} sit={sit} walk={walk} mood={sad ? 'sad' : 'neutral'} armR={walk || sit ? 0 : -1.3} armL={walk || sit ? 0 : -0.9} />
       {/* open hood: top, sides and back, face left clear */}
       <mesh position={[0, 5.55 * S, -0.05 * S]}><boxGeometry args={[1.5 * S, 0.2 * S, 1.45 * S]} /><M c="#1c1c22" r={0.95} /></mesh>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.72 * S, 4.85 * S, -0.05 * S]}><boxGeometry args={[0.14 * S, 1.45 * S, 1.45 * S]} /><M c="#1c1c22" r={0.95} /></mesh>)}
@@ -220,3 +220,5 @@ export const HfhEp5 = ({audio}) => {
     </AbsoluteFill>
   );
 };
+
+export {Hood, Sparks, Trooper};

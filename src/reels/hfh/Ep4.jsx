@@ -243,3 +243,5 @@ export const HfhEp4 = ({audio}) => {
     </AbsoluteFill>
   );
 };
+
+export {Ordinal, Earths, earthTex};

@@ -85,11 +85,11 @@ const Lamp = ({p, c = '#ffd59a', i = 6}) => (
 );
 
 // Scoreboard TV graphic
-const scoreTex = () => {
+const SCORE_ROWS = [['1', 'CAPTAIN HALO', '$41,000,000'], ['2', 'GALE', '$18,400,000'], ['3', 'IRONVEIN', '$12,950,000'], ['4', 'LANTERN', '$9,120,000'], ['5', 'MIRROR', '$6,300,000']];
+const scoreTex = (rows = SCORE_ROWS) => {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 576; const g = c.getContext('2d');
   const bg = g.createLinearGradient(0, 0, 0, 576); bg.addColorStop(0, '#0d1b3a'); bg.addColorStop(1, '#06102a'); g.fillStyle = bg; g.fillRect(0, 0, 1024, 576);
   g.fillStyle = '#e0b23a'; g.fillRect(0, 0, 1024, 92); g.fillStyle = '#0d1b3a'; g.font = '900 62px Montserrat, Arial'; g.textAlign = 'center'; g.fillText('THE SCOREBOARD', 512, 68);
-  const rows = [['1', 'CAPTAIN HALO', '$41,000,000'], ['2', 'GALE', '$18,400,000'], ['3', 'IRONVEIN', '$12,950,000'], ['4', 'LANTERN', '$9,120,000'], ['5', 'MIRROR', '$6,300,000']];
   rows.forEach(([n, name, cash], k) => {
     const y = 150 + k * 82; g.fillStyle = k === 0 ? '#e0b23a33' : '#ffffff10'; g.fillRect(40, y - 52, 944, 70);
     g.textAlign = 'left'; g.fillStyle = k === 0 ? '#ffd86b' : '#ffffff'; g.font = '900 46px Montserrat, Arial'; g.fillText(n, 70, y); g.fillText(name, 150, y);
@@ -436,4 +436,4 @@ export const HfhEp1 = ({audio}) => {
   );
 };
 
-export {Halo, GoldRing, useStreet, Sun, Room, Table, Chair, Lamp, RiverBridge, SchoolBus, Backdrop, Shelf, Plant, Rug, Frame, Kitchen, NOAH, THEO, HALO_LOOK, K, scoreTex};
+export {Halo, GoldRing, useStreet, Sun, Room, Table, Chair, Lamp, RiverBridge, SchoolBus, Backdrop, Shelf, Plant, Rug, Frame, Kitchen, NOAH, THEO, HALO_LOOK, K, scoreTex, DAD, Photo, BedroomDecor};
