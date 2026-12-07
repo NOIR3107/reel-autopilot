@@ -1,11 +1,11 @@
 {
-  "race": 8,
-  "seed": 936,
+  "race": 9,
+  "seed": 1226,
   "requests": [],
   "wins": {
     "UK": 1,
     "Italy": 1,
     "Australia": 2,
-    "India": 4
+    "India": 5
   }
 }
