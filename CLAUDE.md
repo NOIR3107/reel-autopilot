@@ -9,3 +9,5 @@
 
 - Since Nov 25 2026: hashtags are ON (daily.mjs adds a few per style; clips carry their own). Slots are chosen for India: part 1 at 3 ET (1:30 PM IST), part 2 at 10 ET (8:30 PM IST). Morning reel = the next ready-made animation clip from data/clips.json (clips/*.mp4: stick-figure, low-poly, 3D cartoon made with the animation skills), then the race/mindset alternation when the clips run out. Neelville no longer posts automatically: only when Neel asks (trigger part=2).
 - Heroes for Hire voices: always clone voice/refs (see voice/refs/README.md), never the text-description voice, so voices don't drift.
+- Heroes for Hire posts use exactly these hashtags (Neel, Dec 7 2026): #animation #animefans #animeedit #robloxanimation #robloxstory #superhero #reelsinstagram #animereels #storytime #3danimation #powerscaling
+- Render long episodes with .github/workflows/render.yml (10 pieces at once on GitHub, ~30 min) instead of locally.
