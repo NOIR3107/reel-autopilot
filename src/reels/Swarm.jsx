@@ -7,7 +7,7 @@ import {simulate, wall, W, H} from './swarmSim.mjs';
 
 const HOLD = 30, OUTRO = 105;
 export const swarmFrames = (p) => (p.end ?? 900) + HOLD + OUTRO;
-const SC = 0.88, AX = (1080 - W * SC) / 2, AY = 330; // arena on screen
+const SC = 1.1, AX = (1080 - W * SC) / 2, AY = 228; // arena on screen
 const cache = new Map();
 const sim = (seed) => { if (!cache.has(seed)) cache.set(seed, simulate(seed, 70)); return cache.get(seed); };
 const EMO = '"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';
@@ -20,11 +20,11 @@ function draw(g, f, p) {
   g.fillStyle = '#0b0d10'; g.fillRect(0, 0, 1080, 1920);
   // title and rules
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.font = '900 34px Montserrat'; g.fillStyle = '#8b93a1'; g.fillText(`BATTLE #${p.n}`, 540, 140);
-  g.font = '900 132px Montserrat'; g.fillStyle = '#fff'; g.fillText('WHO WINS', 505, 262);
-  g.fillStyle = '#c6ff3d'; g.fillText('?', 505 + g.measureText('WHO WINS').width / 2 + 40, 262);
-  g.font = '900 28px Montserrat'; g.fillStyle = '#aab2bf';
-  g.fillText(trio.map((t, i) => `${t.name} ${p.verbs[i]} ${trio[(i + 1) % 3].name}`).join('  ·  ').toLowerCase(), 540, 306);
+  g.font = '900 30px Montserrat'; g.fillStyle = '#8b93a1'; g.fillText(`BATTLE #${p.n}`, 540, 62);
+  g.font = '900 112px Montserrat'; g.fillStyle = '#fff'; g.fillText('WHO WINS', 505, 168);
+  g.fillStyle = '#c6ff3d'; g.fillText('?', 505 + g.measureText('WHO WINS').width / 2 + 34, 168);
+  g.font = '900 26px Montserrat'; g.fillStyle = '#aab2bf';
+  g.fillText(trio.map((t, i) => `${t.name} ${p.verbs[i]} ${trio[(i + 1) % 3].name}`).join('  ·  ').toLowerCase(), 540, 208);
   // arena
   g.save(); round(g, AX, AY, W * SC, H * SC, 26); g.fillStyle = '#10141a'; g.fill(); g.clip();
   g.strokeStyle = '#ffffff0d'; g.lineWidth = 1;
@@ -41,10 +41,10 @@ function draw(g, f, p) {
   for (const e of events) {
     const age = f - e.f; if (age < 0 || age > 12) continue;
     g.strokeStyle = trio[e.team].color; g.globalAlpha = 1 - age / 12; g.lineWidth = 4;
-    g.beginPath(); g.arc(AX + e.x * SC, AY + e.y * SC, 12 + age * 3.5, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(AX + e.x * SC, AY + e.y * SC, 15 + age * 4.2, 0, Math.PI * 2); g.stroke();
   }
   g.globalAlpha = 1;
-  g.font = `44px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `54px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (let i = 0; i < fr.x.length; i++) {
     const caught = events.some((e) => e.f >= f - 4 && e.f <= f && Math.abs(e.x - fr.x[i]) < 1 && Math.abs(e.y - fr.y[i]) < 1);
     if (caught) { g.save(); g.translate(AX + fr.x[i] * SC, AY + fr.y[i] * SC); g.scale(1.35, 1.35); g.fillText(trio[fr.team[i]].emoji, 0, 0); g.restore(); }
@@ -54,15 +54,15 @@ function draw(g, f, p) {
   g.lineWidth = 3; g.strokeStyle = accent; round(g, AX, AY, W * SC, H * SC, 26); g.stroke();
   // score bar and counts
   const counts = [0, 0, 0]; for (const t of fr.team) counts[t]++;
-  const total = fr.team.length, BY = AY + H * SC + 36; let bx = AX;
+  const total = fr.team.length, BY = AY + H * SC + 24; let bx = AX;
   g.save(); round(g, AX, BY, W * SC, 22, 11); g.clip();
   counts.forEach((c, i) => { g.fillStyle = trio[i].color; g.fillRect(bx, BY, W * SC * c / total, 22); bx += W * SC * c / total; });
   g.restore();
   g.textBaseline = 'alphabetic';
   counts.forEach((c, i) => {
     const cx = AX + W * SC * (i + 0.5) / 3;
-    g.font = `56px ${EMO}`; g.fillText(trio[i].emoji, cx - 62, BY + 104);
-    g.font = '900 66px Montserrat'; g.fillStyle = c ? trio[i].color : '#4a505a'; g.textAlign = 'left'; g.fillText(String(c), cx - 20, BY + 108); g.textAlign = 'center';
+    g.font = `52px ${EMO}`; g.fillText(trio[i].emoji, cx - 62, BY + 92);
+    g.font = '900 66px Montserrat'; g.fillStyle = c ? trio[i].color : '#4a505a'; g.textAlign = 'left'; g.fillText(String(c), cx - 20, BY + 96); g.textAlign = 'center';
   });
   // outro: the winner
   const o = f - end - HOLD;
