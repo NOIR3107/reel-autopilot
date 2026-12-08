@@ -10,6 +10,7 @@ import {Explainer, explainerFrames} from './reels/Explainer.jsx';
 import {Survival, survivalFrames} from './reels/Survival.jsx';
 import {Island, islandFrames} from './reels/Island.jsx';
 import {Race, raceFrames} from './reels/Race.jsx';
+import {Swarm, swarmFrames} from './reels/Swarm.jsx';
 import {Mindset, mindsetFrames} from './reels/Mindset.jsx';
 import {Blueprint, blueprintFrames} from './reels/Blueprint.jsx';
 import {Unneel, unneelFrames} from './reels/Unneel.jsx';
@@ -54,6 +55,8 @@ registerRoot(() => (
       calculateMetadata={({props}) => ({durationInFrames: survivalFrames(props.scenes)})} />
     <Composition id="island" component={Island} {...size} durationInFrames={1} defaultProps={{scenes: [{sec: 2, vo: 'hi'}], music: false}}
       calculateMetadata={({props}) => ({durationInFrames: islandFrames(props.scenes)})} />
+    <Composition id="swarm" component={Swarm} {...size} durationInFrames={1} defaultProps={{n: 1, seed: 1, end: 900, winner: 0, trio: [], verbs: []}}
+      calculateMetadata={({props}) => ({durationInFrames: swarmFrames(props)})} />
     <Composition id="race" component={Race} {...size} durationInFrames={1} defaultProps={{end: 60, music: false}}
       calculateMetadata={({props}) => ({durationInFrames: raceFrames(props)})} />
     <Composition id="unneel" component={Unneel} {...size} durationInFrames={1} defaultProps={{cards: [], sec: 2}}

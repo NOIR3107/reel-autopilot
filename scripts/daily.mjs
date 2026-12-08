@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {ROOT, eastern, slotFor, loadState, loadPosts, write, sh, gitCommit, ig, read} from './lib.mjs';
 import {validate} from './validate.mjs';
 import {episode} from './island.mjs';
-import {race} from './race.mjs';
+import {swarm} from './swarm.mjs';
 import {mindset} from './mindset.mjs';
 
 const DRY = process.env.DRY_RUN === '1'; // render only: no git, no Instagram
@@ -23,12 +23,13 @@ const fileFor = (n) => `queue/${day}${n > 1 ? '-' + n : ''}.json`;
 const extra = [3, 4, 5].filter((n) => fs.existsSync(fileFor(n)));
 // Part 1 (morning) is a queued script if there is one, otherwise a reel written by code (the ring race);
 // part 2 (evening) is the Neelville episode.
-// Mornings alternate by date: the country ring race one day, a mindset reel the next (race when those run out).
+// Mornings alternate by date: the "Who wins?" swarm battle one day, a mindset reel the next (battle when those run out).
+// Dec 8 2026: the battle replaced the country ring race (closed; scripts/race.mjs kept but unused).
 // Ready-made animation clips (stick-figure, low-poly, 3D cartoon) go first; data/clips.json holds them and `next` counts the ones used.
 const clips = (st) => { const c = st.clips?.[st.next ?? 0]; return c && {script: {style: 'clip', topic: c.topic, hook: c.hook, caption: c.caption, file: c.file}, next: {...st, next: (st.next ?? 0) + 1}}; };
-const MORNING = {clip: 'data/clips.json', race: 'data/race.json', mindset: 'data/mindset.json'}, WRITERS = {clip: clips, race, mindset};
+const MORNING = {clip: 'data/clips.json', swarm: 'data/swarm.json', mindset: 'data/mindset.json'}, WRITERS = {clip: clips, swarm, mindset};
 const odd = Math.round(Date.parse(day) / 864e5) % 2 === 0; // Nov 10 2026 (first day) is a race day
-const morningStyle = (clips(read(MORNING.clip, {})) ? 'clip' : odd && fs.existsSync(`${ROOT}${MORNING.mindset}`) && !read(MORNING.mindset, {}).paused && mindset(read(MORNING.mindset, {})) ? 'mindset' : fs.existsSync(`${ROOT}${MORNING.race}`) ? 'race' : null);
+const morningStyle = (clips(read(MORNING.clip, {})) ? 'clip' : odd && fs.existsSync(`${ROOT}${MORNING.mindset}`) && !read(MORNING.mindset, {}).paused && mindset(read(MORNING.mindset, {})) ? 'mindset' : fs.existsSync(`${ROOT}${MORNING.swarm}`) ? 'swarm' : null);
 // Neelville (the island) no longer posts by itself (Nov 25 2026): only on request (PART=2 / trigger/post-now with part=2), or when queue/DATE-2.json exists.
 // Two clips a day (Nov 26 2026): while the pool has clips left, part 2 (8:30 PM IST) is the next clip too, unless Neelville was asked for by hand (PART=2).
 const clipLeft = !!clips(read(MORNING.clip, {}));
@@ -53,7 +54,7 @@ if (stop) {
 }
 
 // Hashtags (on since Nov 25 2026): a few that fit the reel, added unless the caption already has some.
-const TAGS = {island: '#neelville #3danimation #satisfying #citybuilder #reels', race: '#escapethering #countries #marblerace #satisfying #reels', mindset: '#motivation #mindset #discipline #selfimprovement #reels'};
+const TAGS = {island: '#neelville #3danimation #satisfying #citybuilder #reels', race: '#escapethering #countries #marblerace #satisfying #reels', mindset: '#motivation #mindset #discipline #selfimprovement #reels', swarm: '#whowins #simulation #satisfying #rockpaperscissors #reels'};
 const withTags = (sc) => (/#\w/.test(sc.caption) || !TAGS[sc.style] ? sc.caption : `${sc.caption}\n\n${TAGS[sc.style]}`);
 
 async function publish(file, fields) {
@@ -79,6 +80,7 @@ async function publish(file, fields) {
 function soundtrack(script) {
   if (script.style === 'kinetic') sh('python3', ['tools/kinetic_sound.py', 'public/kinetic-sound.wav', queueFile]);
   if (script.style === 'race') sh('python3', ['tools/race_sound.py', queueFile, 'public/race-sound.wav']);
+  if (script.style === 'swarm') sh('python3', ['tools/swarm_sound.py', queueFile, 'public/swarm-sound.wav']);
   if (script.style === 'mike') sh('python3', ['tools/mike_sound.py', queueFile, 'public/mike-sound.wav']);
 }
 
@@ -103,7 +105,7 @@ if (!script) {
   process.exit(0);
 }
 try {
-  const problems = ['island', 'race', 'mindset', 'clip'].includes(script.style) ? [] : validate(script); // island episodes are written by code, not by hand
+  const problems = ['island', 'race', 'mindset', 'clip', 'swarm'].includes(script.style) ? [] : validate(script); // island episodes are written by code, not by hand
   if (problems.length) throw new Error(`today's script fails the checks:\n- ${problems.join('\n- ')}`);
   Object.assign(entry, {style: script.style, trade: script.trade, topic: script.topic, hook: script.hook, formula: script.hook_formula, caption: script.caption});
 
