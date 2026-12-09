@@ -11,3 +11,4 @@
 - Heroes for Hire voices: always clone voice/refs (see voice/refs/README.md), never the text-description voice, so voices don't drift.
 - Heroes for Hire posts use exactly these hashtags (Neel, Dec 7 2026): #animation #animefans #animeedit #robloxanimation #robloxstory #superhero #reelsinstagram #animereels #storytime #3danimation #powerscaling
 - Render long episodes with .github/workflows/render.yml (20 pieces at once on GitHub, ~20 min) instead of locally.
+- Brick-breaker reels (src/reels/Brick.jsx, brickSim.mjs), Neel's rule from Dec 10 2026: put an unbreakable blocker between the paddle and the brick wall with only ONE small opening. Make it as frustrating as possible: many close calls (the ball clipping the edges of the opening and bouncing back) before it finally gets in; once inside it carves through and comes out quickly; then add more kinds of power-ups. Keep the colours quiet: only the ball and the paddle glow.
