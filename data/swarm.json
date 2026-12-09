@@ -1,8 +1,9 @@
 {
-  "battle": 1,
-  "seed": 4,
+  "battle": 2,
+  "seed": 10,
   "wins": [
-    "Rock"
+    "Rock",
+    "Ice"
   ],
   "requests": []
 }
