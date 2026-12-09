@@ -1,0 +1,24 @@
+name: Fetch a file
+# Downloads one URL into the repo (e.g. a reel's audio track for reuse). Run by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: 'URL to download', required: true}
+      out: {description: 'Path in the repo to save it as', required: true, default: 'refs/audio.m4a'}
+permissions: {contents: write}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        env: {URL: '${{ inputs.url }}', OUT: '${{ inputs.out }}'}
+        run: |
+          mkdir -p "$(dirname "$OUT")"
+          curl -fsSL -A 'Mozilla/5.0' -o "$OUT" "$URL"
+          ls -la "$OUT"
+      - name: Commit
+        env: {OUT: '${{ inputs.out }}'}
+        run: |
+          git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
+          git add "$OUT" && git commit -m "fetch: $OUT" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
