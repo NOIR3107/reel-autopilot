@@ -12,6 +12,7 @@ import {Island, islandFrames} from './reels/Island.jsx';
 import {Race, raceFrames} from './reels/Race.jsx';
 import {Swarm, swarmFrames} from './reels/Swarm.jsx';
 import {Merge, mergeFrames} from './reels/Merge.jsx';
+import {Brick, brickFrames} from './reels/Brick.jsx';
 import {Mindset, mindsetFrames} from './reels/Mindset.jsx';
 import {Blueprint, blueprintFrames} from './reels/Blueprint.jsx';
 import {Unneel, unneelFrames} from './reels/Unneel.jsx';
@@ -56,6 +57,8 @@ registerRoot(() => (
       calculateMetadata={({props}) => ({durationInFrames: survivalFrames(props.scenes)})} />
     <Composition id="island" component={Island} {...size} durationInFrames={1} defaultProps={{scenes: [{sec: 2, vo: 'hi'}], music: false}}
       calculateMetadata={({props}) => ({durationInFrames: islandFrames(props.scenes)})} />
+    <Composition id="brick" component={Brick} {...size} durationInFrames={1} defaultProps={{seed: 3, audio: 'brick-sound.wav'}}
+      calculateMetadata={({props}) => ({durationInFrames: brickFrames(props)})} />
     <Composition id="merge" component={Merge} {...size} durationInFrames={1} defaultProps={{seed: 1, every: 3, audio: 'merge-sound.wav'}}
       calculateMetadata={({props}) => ({durationInFrames: mergeFrames(props)})} />
     <Composition id="swarm" component={Swarm} {...size} durationInFrames={1} defaultProps={{n: 1, seed: 1, end: 900, winner: 0, trio: [], verbs: []}}
