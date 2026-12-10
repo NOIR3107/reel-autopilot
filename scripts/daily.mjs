@@ -139,6 +139,14 @@ try {
 
   if (DRY) entry.status = 'dry-run';
   else {
+    // Claim the slot first: the ticker and a post-now push can both reach this point for the same reel (Dec 10 2026 it
+    // went out twice). If another run already committed this reel's file or logged it as posted, stop here.
+    if (!DRY) {
+      try { sh('git', ['pull', '--rebase', '--autostash', '--quiet']); } catch { console.log('stop: could not sync before posting (another run may own this reel)'); process.exit(0); }
+      if (sh('git', ['ls-files', entry.file]).trim() || loadPosts().some((p) => p.date === now.date && (p.part ?? 1) === part && p.status === 'posted')) {
+        console.log(`stop: reel ${now.date} #${part} was already claimed by another run`); process.exit(0);
+      }
+    }
     gitCommit(`reel ${now.date} #${part}`, [entry.file]);
     entry.media_id = await publish(entry.file, {media_type: 'REELS', caption: withTags(script), share_to_feed: 'true', thumb_offset: '500'});
     entry.permalink = (await ig(`/${entry.media_id}`, {params: {fields: 'permalink'}})).permalink;
