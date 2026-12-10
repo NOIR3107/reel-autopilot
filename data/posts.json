@@ -1267,5 +1267,21 @@
     "media_id": "18412911385202839",
     "permalink": "https://www.instagram.com/reel/DgvUiTWgbUR/",
     "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"A4JmTG-RptZj1dZKgOS4DU-\"}"
+  },
+  {
+    "date": "2026-12-10",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "swarm",
+    "topic": "who wins 3: Cat Mouse Elephant",
+    "hook": "Who wins?",
+    "caption": "🐱 🐭 🐘 Who wins? Pick one before it ends 👀\n\ncat catches mouse, mouse scares elephant, elephant stomps cat.\n\nComment the next battle and I'll make it 👇\n\n#whowins #simulation #satisfying #rockpaperscissors #reels",
+    "file": "media/2026-12-10.mp4",
+    "seconds": 36.373,
+    "media_id": "18149149147582943",
+    "permalink": "https://www.instagram.com/reel/DgwsJmBhDzC/",
+    "story_id": "18044780594895724"
   }
 ]
