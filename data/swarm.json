@@ -1,10 +1,11 @@
 {
-  "battle": 3,
-  "seed": 14,
+  "battle": 4,
+  "seed": 18,
   "wins": [
     "Rock",
     "Ice",
-    "Elephant"
+    "Elephant",
+    "Phone"
   ],
   "requests": []
 }
