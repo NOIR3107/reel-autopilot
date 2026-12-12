@@ -11,7 +11,9 @@ const FPS = 30, INK = '#f4f6fb', BLUE = '#5b8cff', MUTE = '#8f98ab';
 export const hallmarkFrames = () => Math.round(T.dur * FPS);
 const L = (i) => T.lines[i] ?? T.dur;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
-const ease = (t, a, d = 0.6) => interpolate(t, [a, a + d], [0, 1], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)});
+const backOut = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); // lands with a soft overshoot
+const ease = (t, a, d = 0.6) => interpolate(t, [a, a + d], [0, 1], {...clamp, easing: backOut});
+const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const glass = {background: 'linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))', backdropFilter: 'blur(30px) saturate(180%)', WebkitBackdropFilter: 'blur(30px) saturate(180%)',
   border: '1.5px solid rgba(255,255,255,0.22)', boxShadow: '0 40px 100px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.35)', borderRadius: 44};
 const font = {fontFamily: 'Inter', color: INK, letterSpacing: '-0.035em'};
@@ -83,7 +85,7 @@ function Scene({t, f}) {
   if (t < L(3)) {
     return <>{[0, 1, 2].map((i) => { const at = L(i), o = t - at; if (o < 0) return null;
       const k = ease(t, at, 0.12), sh = Math.max(0, 1 - o / 0.35), dx = Math.sin(o * 90) * 34 * sh, dy = Math.cos(o * 70) * 22 * sh;
-      return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 260 + i * 430, textAlign: 'center', ...font, fontWeight: 800, fontSize: 300, lineHeight: 1, letterSpacing: '-0.06em',
+      return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 260 + i * 430, textAlign: 'center', ...font, fontWeight: 800, fontSize: 270, lineHeight: 1, letterSpacing: '-0.06em',
         color: i === 2 ? BLUE : INK, textShadow: `0 0 ${60 * sh}px ${i === 2 ? BLUE : '#ffffff'}66`, transform: `translate(${dx}px, ${dy}px) scale(${2.2 - 1.2 * k}) rotate(${(i - 1) * -3 + dx * 0.05}deg)`, opacity: k}}>WAIT!</div>; })}</>;
   }
   // 0: every AI website looks the same
@@ -224,17 +226,46 @@ function Scene({t, f}) {
   </>;
 }
 
+// Transitions: around each scene change the old scene leaves while the new one arrives, with motion blur,
+// instead of a hard cut. The style rotates so no two changes in a row feel the same.
+const TR = 0.32; // seconds either side of the change
+const STYLES = ['whip', 'zoom', 'rise', 'flip', 'whipBack', 'push'];
+const exitStyle = (kind, p) => ({
+  whip: {transform: `translateX(${-p * 1150}px) skewX(${p * 8}deg)`, filter: `blur(${p * 22}px)`},
+  whipBack: {transform: `translateX(${p * 1150}px) skewX(${-p * 8}deg)`, filter: `blur(${p * 22}px)`},
+  zoom: {transform: `scale(${1 + p * 0.9})`, opacity: 1 - p, filter: `blur(${p * 18}px)`},
+  rise: {transform: `translateY(${-p * 900}px) scale(${1 - p * 0.1})`, opacity: 1 - p * 0.8, filter: `blur(${p * 14}px)`},
+  flip: {transform: `perspective(1600px) rotateY(${-p * 85}deg) translateZ(${-p * 300}px)`, opacity: 1 - p},
+  push: {transform: `scale(${1 - p * 0.25}) translateY(${-p * 200}px)`, opacity: 1 - p, filter: `blur(${p * 10}px)`},
+}[kind]);
+const enterStyle = (kind, p) => { const q = 1 - p; return {
+  whip: {transform: `translateX(${q * 1150}px) skewX(${q * 8}deg)`, filter: `blur(${q * 22}px)`},
+  whipBack: {transform: `translateX(${-q * 1150}px) skewX(${-q * 8}deg)`, filter: `blur(${q * 22}px)`},
+  zoom: {transform: `scale(${0.7 + p * 0.3})`, opacity: p, filter: `blur(${q * 18}px)`},
+  rise: {transform: `translateY(${q * 1100}px)`, filter: `blur(${q * 14}px)`},
+  flip: {transform: `perspective(1600px) rotateY(${q * 85}deg) translateZ(${-q * 300}px)`, opacity: p},
+  push: {transform: `translateY(${q * 1920}px) scale(${0.9 + p * 0.1})`},
+}[kind]; };
+const Flow = ({t, f}) => {
+  const cuts = T.lines.slice(3); // the WAITs (lines 0-2) are one scene
+  const k = cuts.findIndex((b) => t > b - TR && t < b + TR);
+  if (k < 0) return <Scene t={t} f={f} />;
+  const b = cuts[k], p = inOut((t - (b - TR)) / (2 * TR)), kind = STYLES[k % STYLES.length];
+  return <>
+    <div style={{position: 'absolute', inset: 0, ...exitStyle(kind, p)}}><Scene t={b - 0.001} f={Math.round((b - 0.001) * FPS)} /></div>
+    <div style={{position: 'absolute', inset: 0, ...enterStyle(kind, p)}}><Scene t={Math.max(t, b)} f={Math.max(f, Math.round(b * FPS))} /></div>
+  </>;
+};
+
 export const HallmarkReel = ({audio}) => {
   const f = useCurrentFrame(), t = f / FPS;
   const st = [...T.lines].reverse().find((x) => t >= x) ?? 0, since = t - st;
-  const zoom = 1 + since * 0.012 + Math.max(0, 0.06 - since * 0.4); // slow push-in, plus a small punch right after each cut
-  const cut = T.lines.some((x) => x > 0 && t >= x && t < x + 0.12) ? 1 - (t - T.lines.find((x) => x > 0 && t >= x && t < x + 0.12)) / 0.12 : 0;
+  const zoom = 1.02 + Math.sin(t * 0.35) * 0.015 + since * 0.006, tilt = Math.sin(t * 0.27) * 0.35; // the camera keeps drifting, never still
   return (
     <AbsoluteFill>
       <Blobs t={t} />
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`}}><Scene t={t} f={f} /></div>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom}) rotate(${tilt}deg)`}}><Flow t={t} f={f} /></div>
       <Captions t={t} />
-      <AbsoluteFill style={{background: '#fff', opacity: cut * 0.18}} />
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );
