@@ -13,16 +13,18 @@ CH = [(261.63, 329.63, 392.0, 493.88), (220.0, 261.63, 329.63, 392.0), (174.61, 
 bar = 60 / 104 * 4
 for k in range(int(DUR / bar) + 1):
     ch = CH[k % 4]
+    if k * bar < L[3]: continue
     m.place(sum(note(h, bar, 0.08) for h in ch) / 4 * np.exp(-t(bar) * 0.9), k * bar, 0.16)  # pad
     for b in range(8):  # light pluck arpeggio
         m.place(note(ch[(b * 3) % 4] * 2, 0.25, 0.003) * np.exp(-t(0.25) * 10), k * bar + b * bar / 8, 0.05)
-    if 8.0 < k * bar < DUR - 2:
+    if L[3] + 6.0 < k * bar < DUR - 2:
         for b in range(4): m.place(kick(), k * bar + b * bar / 4, 0.16)
-for s in L[1:]: m.place(whoosh(0.5), max(0, s - 0.25), 0.18)
-for k in range(12): m.place(tick(False), L[2] + 1.2 + k * 0.12, 0.05)  # star counter
-for k in range(16): m.place(tick(False), L[9] + 0.3 + k * 0.2, 0.05)
-for i in range(8): m.place(pop(900 + i * 60, 1600 + i * 80, 0.2), L[7] + 1.0 + i * 0.42, 0.14)  # checks
-for at in (L[5] + 3.1, L[5] + 4.4, L[10] + 2.95): m.place(pop(500, 900, 0.2), at, 0.22)  # taps
+for s in L[4:]: m.place(whoosh(0.5), max(0, s - 0.25), 0.18)
+for s in L[:3]: m.place(impact(), s, 0.5)  # the three WAIT! slams
+for k in range(12): m.place(tick(False), L[5] + 1.2 + k * 0.12, 0.05)  # star counter
+for k in range(16): m.place(tick(False), L[12] + 0.3 + k * 0.2, 0.05)
+for i in range(8): m.place(pop(900 + i * 60, 1600 + i * 80, 0.2), L[10] + 1.0 + i * 0.42, 0.14)  # checks
+for at in (L[8] + 3.1, L[8] + 4.4, L[13] + 2.95): m.place(pop(500, 900, 0.2), at, 0.22)  # taps
 m.place(vo, 0.0, 1.0)
 m.write(sys.argv[3])
 print('wrote', sys.argv[3], f'{DUR:.1f}s')
