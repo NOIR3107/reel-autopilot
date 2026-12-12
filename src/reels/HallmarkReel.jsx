@@ -188,9 +188,9 @@ function Scene({t, f}) {
         <span style={{color: BLUE}}>❯ </span>{typed}<span style={{opacity: Math.floor(t * 2) % 2}}>▍</span>
       </div>
       <div style={{position: 'absolute', top: 720, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <div style={{position: 'relative', width: 430, height: 560}}>
-          <div style={{position: 'absolute'}}><Slop w={430} /></div>
-          <div style={{position: 'absolute', clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)`}}><Page th={THEMES[4]} w={430} cta="See this season" /></div>
+        <div style={{position: 'relative', width: 370, height: 481}}>
+          <div style={{position: 'absolute'}}><Slop w={370} /></div>
+          <div style={{position: 'absolute', clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)`}}><Page th={THEMES[4]} w={370} cta="See this season" /></div>
         </div>
       </div>
       <div style={{position: 'absolute', top: 1230, left: 0, right: 0, textAlign: 'center', ...font, fontWeight: 700, fontSize: 40, color: '#21b35b', opacity: ease(t, L(11) + 3.0)}}>✓ your content kept</div>
