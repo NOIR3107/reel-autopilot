@@ -6,6 +6,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import T from '../../series/hallmark/timing.json';
+import MOUTH from '../../series/hallmark/mouth.json';
 
 const FPS = 30, INK = '#f4f6fb', BLUE = '#5b8cff', MUTE = '#8f98ab';
 export const hallmarkFrames = () => Math.round(T.dur * FPS);
@@ -24,11 +25,11 @@ const Head = ({t, at, children, top = 200, size = 124}) => (
   <div style={{position: 'absolute', top, left: 50, right: 50, textAlign: 'center', ...font, fontWeight: 800, fontSize: size, lineHeight: 0.98, letterSpacing: '-0.05em', textShadow: '0 10px 40px rgba(0,0,0,0.5)', ...rise(ease(t, at, 0.55))}}>{children}</div>
 );
 
-// background: drifting soft colour blobs
+// background: deep violet into electric blue, with slow glowing light moving through it
 const Blobs = ({t}) => (
-  <AbsoluteFill style={{background: '#06070b', overflow: 'hidden'}}>
-    {[['#4c8dff', 260, 380, 520], ['#38c172', 820, 640, 460], ['#ffcc33', 300, 1300, 480], ['#ff5a5f', 860, 1560, 420], ['#a36bff', 540, 950, 380]].map(([c, x, y, r], i) => (
-      <div key={i} style={{position: 'absolute', left: x - r + Math.sin(t * 0.35 + i * 1.7) * 90, top: y - r + Math.cos(t * 0.3 + i) * 80, width: r * 2, height: r * 2, borderRadius: '50%', background: c, opacity: 0.27, filter: 'blur(120px)'}} />
+  <AbsoluteFill style={{background: `linear-gradient(${160 + Math.sin(t * 0.2) * 12}deg, #12052e 0%, #1a0b4d 38%, #0a1a63 72%, #050a2a 100%)`, overflow: 'hidden'}}>
+    {[['#7c3aed', 230, 360, 520], ['#2563ff', 860, 620, 480], ['#a855f7', 260, 1250, 460], ['#1d4ed8', 880, 1560, 440], ['#6366f1', 540, 950, 380]].map(([c, x, y, r], i) => (
+      <div key={i} style={{position: 'absolute', left: x - r + Math.sin(t * 0.33 + i * 1.7) * 110, top: y - r + Math.cos(t * 0.28 + i) * 90, width: r * 2, height: r * 2, borderRadius: '50%', background: c, opacity: 0.42, filter: 'blur(120px)'}} />
     ))}
   </AbsoluteFill>
 );
@@ -69,13 +70,47 @@ const Page = ({th, w = 300, cta = 'Get started'}) => (
   </div>
 );
 
-const Captions = ({t}) => {
-  const line = T.lines.filter((s) => s <= t).length - 1;
-  if (line < 3 || t > T.dur - 2.4) return null;
-  const words = T.words.filter((w) => w[3] === line);
+// the mascot: a soft glass blob with big eyes; its mouth follows the voice, it blinks, bobs and leans in when it talks
+const Blob = ({t, f}) => {
+  const m = MOUTH[Math.min(f, MOUTH.length - 1)] ?? 0, hook = t < L(3), end = t > T.dur - 2.4;
+  const blink = (t % 3.3) > 3.18, bob = Math.sin(t * 2.4) * 8, squash = 1 + Math.sin(t * 4.8) * 0.025 + m * 0.06;
+  const sh = hook ? Math.max(0, 1 - ((t - (T.lines.filter((x) => x <= t).pop() ?? 0)) / 0.35)) : 0;
+  const look = hook ? [0, -6] : [10 + Math.sin(t * 0.7) * 6, -8 + Math.cos(t * 0.5) * 4];
+  const wave = end ? Math.sin(t * 9) * 25 : -20 + m * 30;
   return (
-    <div style={{position: 'absolute', left: 80, right: 80, top: 1340, textAlign: 'center', ...font, fontWeight: 700, fontSize: 52, lineHeight: 1.25, letterSpacing: '-0.02em'}}>
-      {words.map(([w, s], i) => <span key={i} style={{color: t >= s ? INK : 'rgba(244,246,251,0.25)'}}>{w} </span>)}
+    <div style={{position: 'absolute', left: 50 + Math.sin(t * 60) * 14 * sh, top: 1385 + bob - (hook ? 30 : 0), width: 230, height: 230, transform: `scale(${1 / squash}, ${squash})`, transformOrigin: '50% 100%'}}>
+      <div style={{position: 'absolute', left: 30, right: 30, bottom: -26, height: 26, borderRadius: '50%', background: 'rgba(0,0,0,0.45)', filter: 'blur(10px)'}} />
+      <div style={{position: 'absolute', right: -26, top: 120, width: 70, height: 34, borderRadius: 20, background: 'linear-gradient(135deg,#9d8bff,#4f46ff)', transform: `rotate(${wave}deg)`, transformOrigin: '0% 50%'}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: '50% 50% 46% 46% / 56% 56% 44% 44%', background: 'radial-gradient(circle at 34% 28%, #d9d0ff 0%, #8b7bff 30%, #4f46ff 68%, #2a2ad8 100%)', boxShadow: '0 0 60px rgba(124,92,255,0.65), inset -12px -18px 40px rgba(20,10,90,0.45)'}} />
+      <div style={{position: 'absolute', left: 52, top: 26, width: 58, height: 30, borderRadius: '50%', background: 'rgba(255,255,255,0.55)', transform: 'rotate(-22deg)', filter: 'blur(2px)'}} />
+      {[-1, 1].map((sd) => <div key={sd} style={{position: 'absolute', left: 115 + sd * 40 - 24, top: 78, width: 48, height: hook ? 64 : 56, borderRadius: '50%', background: '#fff', transform: `scaleY(${blink ? 0.1 : 1})`, boxShadow: 'inset 0 -4px 0 rgba(0,0,0,0.08)'}}>
+        <div style={{position: 'absolute', left: 13 + look[0] * 0.8, top: 18 + look[1] * 0.6 + 6, width: hook ? 18 : 22, height: hook ? 18 : 22, borderRadius: '50%', background: '#151530'}}><div style={{position: 'absolute', left: 4, top: 3, width: 7, height: 7, borderRadius: '50%', background: '#fff'}} /></div>
+      </div>)}
+      <div style={{position: 'absolute', left: 115 - (28 + m * 8), top: 150, width: 56 + m * 16, height: 8 + m * 38, borderRadius: m > 0.08 ? '45% 45% 50% 50%' : '0 0 40px 40px', background: m > 0.08 ? '#1b1036' : 'transparent', borderBottom: m > 0.08 ? 'none' : '6px solid #1b1036'}} />
+      {[-1, 1].map((sd) => <div key={`c${sd}`} style={{position: 'absolute', left: 115 + sd * 66 - 14, top: 136, width: 28, height: 16, borderRadius: '50%', background: 'rgba(255,120,190,0.45)', filter: 'blur(3px)'}} />)}
+    </div>
+  );
+};
+
+// what it says, in a glass speech bubble: each word fades and lifts in as it's spoken; lines crossfade
+const Line = ({t, line, alpha, dy}) => (
+  <div style={{position: 'absolute', inset: '30px 38px', display: 'flex', alignItems: 'center', opacity: alpha, transform: `translateY(${dy}px)`}}>
+    <div style={{...font, fontWeight: 700, fontSize: 44, lineHeight: 1.22, letterSpacing: '-0.02em'}}>
+      {T.words.filter((w) => w[3] === line).map(([w, s], i) => { const k = interpolate(t, [s - 0.06, s + 0.14], [0, 1], clamp);
+        return <span key={i} style={{display: 'inline-block', marginRight: 12, color: `rgba(244,246,251,${0.32 + 0.68 * k})`, transform: `translateY(${(1 - k) * 8}px)`, filter: `blur(${(1 - k) * 1.5}px)`}}>{w}</span>; })}
+    </div>
+  </div>
+);
+const Captions = ({t}) => {
+  const line = T.lines.filter((s) => s <= t + 0.05).length - 1;
+  if (line < 3 || t > T.dur - 2.4) return null;
+  const since = t - T.lines[line], k = Math.min(1, since / 0.36), show = ease(t, L(3), 0.5);
+  const out = Math.min(1, k * 2), inn = Math.max(0, k * 2 - 1); // the old line lifts out first, then the new one rises in
+  return (
+    <div style={{position: 'absolute', left: 300, right: 44, top: 1300, height: 250, ...glass, borderRadius: 38, opacity: show, transform: `scale(${0.9 + 0.1 * show})`, transformOrigin: '0% 100%'}}>
+      <div style={{position: 'absolute', left: -14, bottom: 46, width: 30, height: 30, background: 'rgba(255,255,255,0.12)', borderLeft: '1.5px solid rgba(255,255,255,0.22)', borderBottom: '1.5px solid rgba(255,255,255,0.22)', transform: 'rotate(45deg)'}} />
+      {line > 3 && out < 1 && <Line t={t} line={line - 1} alpha={1 - out} dy={-out * 22} />}
+      <Line t={t} line={line} alpha={line > 3 ? inn : k} dy={(1 - (line > 3 ? inn : k)) * 22} />
     </div>
   );
 };
@@ -266,6 +301,7 @@ export const HallmarkReel = ({audio}) => {
       <Blobs t={t} />
       <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom}) rotate(${tilt}deg)`}}><Flow t={t} f={f} /></div>
       <Captions t={t} />
+      <Blob t={t} f={f} />
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );
