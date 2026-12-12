@@ -1,0 +1,62 @@
+{
+ "props": {
+  "scenes": [
+   {
+    "vo": "Wait!",
+    "exag": 0.95
+   },
+   {
+    "vo": "Wait!",
+    "exag": 1.0
+   },
+   {
+    "vo": "WAIT!",
+    "exag": 1.2
+   },
+   {
+    "vo": "Okay. Your AI-made website looks exactly like every other AI-made website.",
+    "exag": 0.75
+   },
+   {
+    "vo": "Same purple gradient. Same emoji icons. And honestly? Everyone can tell.",
+    "exag": 0.75
+   },
+   {
+    "vo": "But this free skill fixes that. It's called Hallmark.",
+    "exag": 0.9
+   },
+   {
+    "vo": "It refuses to look AI-generated.",
+    "exag": 0.75
+   },
+   {
+    "vo": "It gives you three themes for your idea, picked from fifty.",
+    "exag": 0.75
+   },
+   {
+    "vo": "Then it builds the page around what your visitor came to do. A booking page books. A shop sells.",
+    "exag": 0.75
+   },
+   {
+    "vo": "It uses real, credited photos. Nothing is made up.",
+    "exag": 0.75
+   },
+   {
+    "vo": "And it tests the page in a real browser, at eight screen sizes, before you ever see it.",
+    "exag": 0.75
+   },
+   {
+    "vo": "Already have a site? One command redesigns it, and keeps your content.",
+    "exag": 0.75
+   },
+   {
+    "vo": "It is free, open source, and almost seventy thousand developers gave it a star.",
+    "exag": 0.75
+   },
+   {
+    "vo": "Comment Hallmark, and I'll send you the link. Follow for a new skill every week.",
+    "exag": 0.85
+   }
+  ]
+ }
+}
