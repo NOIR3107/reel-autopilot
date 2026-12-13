@@ -153,7 +153,7 @@ try {
     entry.status = 'posted';
     if (script.next) write(script.style === 'island' ? 'data/island.json' : MORNING[script.style], script.next);
     // The same video as a story keeps the profile active daily. A failed story never fails the day.
-    try { entry.story_id = await publish(entry.file, {media_type: 'STORIES'}); }
+    if (!script.noStory) try { entry.story_id = await publish(entry.file, {media_type: 'STORIES'}); } // noStory: a repost whose story is already up
     catch (e) { entry.story_error = e.message.slice(0, 300); console.log(`story not posted: ${entry.story_error}`); }
   }
   console.log(`${entry.status}: ${script.style} "${script.hook}" ${entry.permalink ?? entry.file}`);
