@@ -1,1 +1,14 @@
-{"battle":6,"seed":39,"wins":["Rock","Ice","Elephant","Phone","Virus","Paper"],"requests":[{"trio":{"trio":[{"name":"Vampire","emoji":"🧛","color":"#d43a4a"},{"name":"Human","emoji":"🧑","color":"#ffcf9e"},{"name":"Garlic","emoji":"🧄","color":"#f2ead3"}],"verbs":["bites","eats","repels"]}}]}
+{
+  "battle": 7,
+  "seed": 56,
+  "wins": [
+    "Rock",
+    "Ice",
+    "Elephant",
+    "Phone",
+    "Virus",
+    "Paper",
+    "Vampire"
+  ],
+  "requests": []
+}
