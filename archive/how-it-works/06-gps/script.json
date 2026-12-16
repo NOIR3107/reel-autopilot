@@ -1,0 +1,10 @@
+["Your phone knows where you are, to within a few meters, using satellites twenty thousand kilometers up.",
+ "Here's how GPS works.",
+ "About thirty GPS satellites circle the Earth. Each one carries an atomic clock.",
+ "Every moment, each satellite broadcasts the exact time, and where it is.",
+ "Your phone hears that signal a tiny moment later. Radio travels at the speed of light, so that delay tells you the distance.",
+ "One satellite puts you somewhere on a giant sphere. Two narrow it to a circle. Three, to a point.",
+ "A fourth satellite fixes the error in your phone's cheap clock.",
+ "And here's the wild part. Those satellite clocks tick faster, because of Einstein's relativity. Without a fix, GPS would drift by about ten kilometers a day.",
+ "Your phone never sends anything up. It just listens.",
+ "Follow, and tomorrow I'll show you how a touchscreen feels your finger."]

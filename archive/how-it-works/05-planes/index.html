@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>zach-d-films</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 0; right: 0; top: 1010px; text-align: center;
+    font: 600 38px/1.15 'Inter', sans-serif; color: #fff; letter-spacing: -0.3px;
+    text-shadow: 0 0 2px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.25);
+    -webkit-text-stroke: 0.6px rgba(0,0,0,.25);
+  }
+  @font-face { font-family: 'JB'; src: url('jb.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('inter600.woff2') format('woff2'); }
+  #leads { position: absolute; left: 0; top: 0; }
+  #hd { position: absolute; left: 60px; top: 150px; font: 500 17px 'JB'; letter-spacing: .16em; color: #7d828a; }
+  #hd b { color: #e9e6e1; font-weight: 500; }
+  .lb { position: absolute; left: 0; top: 0; width: 215px; padding: 6px 10px 8px; margin-left: -10px; border-radius: 8px; background: rgba(12,13,16,.62); }
+  .lb .n { font: 500 16px 'JB'; color: #F08A5D; letter-spacing: .06em; }
+  .lb .t { margin-top: 3px; font: 600 25px/1.05 'Inter'; color: #f3f1ed; }
+    .lb .s { margin-top: 4px; font: 500 14px 'JB'; color: #8b9098; }
+  #cta { position: absolute; left: 50%; top: 1100px; transform: translateX(-50%); padding: 12px 34px; border-radius: 40px; background: #F08A5D; color: #111; font: 600 30px 'Inter'; letter-spacing: .08em; opacity: 0; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><svg id="leads" width="720" height="1280" viewBox="0 0 720 1280"></svg><div id="labels"></div><div id="hd"></div><div id="cta">FOLLOW</div><div id="fade"></div><div id="cap"></div></div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
