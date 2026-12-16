@@ -1,6 +1,6 @@
 {
-  "battle": 8,
-  "seed": 60,
+  "battle": 9,
+  "seed": 62,
   "wins": [
     "Rock",
     "Ice",
@@ -9,7 +9,8 @@
     "Virus",
     "Paper",
     "Vampire",
-    "Hunter"
+    "Hunter",
+    "Cloud"
   ],
   "requests": []
 }
