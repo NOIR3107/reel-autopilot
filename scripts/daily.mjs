@@ -54,7 +54,7 @@ if (stop) {
 }
 
 // Hashtags (on since Nov 25 2026): a few that fit the reel, added unless the caption already has some.
-const TAGS = {island: '#neelville #3danimation #satisfying #citybuilder #reels', race: '#escapethering #countries #marblerace #satisfying #reels', mindset: '#motivation #mindset #discipline #selfimprovement #reels', swarm: '#whowins #simulation #satisfying #rockpaperscissors #reels'};
+const TAGS = {island: '#neelville #3danimation #satisfying #citybuilder #reels', race: '#escapethering #countries #marblerace #satisfying #reels', mindset: '#motivation #mindset #discipline #selfimprovement #reels', swarm: '#whowins #simulation #animation #rockpaperscissors #reels'};
 const withTags = (sc) => (/#\w/.test(sc.caption) || !TAGS[sc.style] ? sc.caption : `${sc.caption}\n\n${TAGS[sc.style]}`);
 
 async function publish(file, fields) {

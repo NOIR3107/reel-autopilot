@@ -31,7 +31,7 @@ export function swarm(state = {}) {
       caption: `${a.emoji} ${b.emoji} ${c.emoji} Who wins? Pick one before it ends 👀\n\n`
         + `${pick.trio.map((t, i) => `${t.name} ${pick.verbs[i]} ${pick.trio[(i + 1) % 3].name}`).join(', ').toLowerCase()}.`
         + `${req?.user ? `\nRequested by @${req.user}.` : ''}\n\nComment the next battle and I'll make it 👇\n\n`
-        + '#whowins #simulation #satisfying #rockpaperscissors #reels',
+        + '#whowins #simulation #animation #rockpaperscissors #reels',
       props: {n, trio: pick.trio, verbs: pick.verbs, seed: sim.seed, end: sim.end, winner: sim.winner, events: sim.events},
     },
     next: {...state, battle: n, seed: sim.seed, wins: [...(state.wins ?? []), W.name], requests: requests.slice(req ? 1 : 0)},
