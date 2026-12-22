@@ -1,0 +1,38 @@
+[
+ {
+  "name": "theme-sneaky",
+  "bpm": 112,
+  "key": "D minor",
+  "sec": 100,
+  "seed": 7,
+  "lyrics": "[Intro - instrumental]\n[Verse - instrumental]\n[Verse - instrumental]\n[Break]\n[Verse - instrumental]\n[Outro]",
+  "prompt": "instrumental, no vocals, sneaky playful gangster comedy, upright bass walking line, muted trumpet stabs, brushed drums and finger snaps, pizzicato strings, clarinet, heist movie swing with a modern trap hi-hat, mischievous, clean polished mix"
+ },
+ {
+  "name": "theme-funk",
+  "bpm": 104,
+  "key": "E minor",
+  "sec": 100,
+  "seed": 17,
+  "lyrics": "[Intro - instrumental]\n[Groove - instrumental]\n[Groove - instrumental]\n[Break]\n[Groove - instrumental]\n[Outro]",
+  "prompt": "instrumental, no vocals, modern hip hop beat with a vintage mafia jazz sample, plucked mandolin and accordion hook, fat 808, crisp snare, funny swagger, catchy loop for a viral cartoon"
+ },
+ {
+  "name": "heart",
+  "bpm": 76,
+  "key": "F major",
+  "sec": 60,
+  "seed": 23,
+  "lyrics": "[Intro - instrumental]\n[Theme - instrumental]\n[Outro]",
+  "prompt": "instrumental, no vocals, warm tender felt piano with soft strings and glockenspiel, nostalgic family moment, gentle, emotional, film score, intimate"
+ },
+ {
+  "name": "chase",
+  "bpm": 150,
+  "key": "D minor",
+  "sec": 40,
+  "seed": 31,
+  "lyrics": "[Drop - instrumental]\n[Drop - instrumental]",
+  "prompt": "instrumental, no vocals, fast cartoon car chase, driving drums, surf guitar riff, big brass hits, energetic, comedic, punchy mix"
+ }
+]
