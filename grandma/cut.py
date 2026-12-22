@@ -1,6 +1,7 @@
 """Pick the best take of every line, tighten pauses, time every word, write tl<ep>.json and vo<ep>.wav.  cut.py [ep ...]"""
 import sys, json, re, difflib, os, numpy as np, librosa, soundfile as sf
 import va
+from mos import mos
 from scripts import EP
 D = '/home/claude/reel-autopilot/voice/'; SR = 48000; N2 = {'74': 'seventy four', '1974': 'nineteen seventy four', '102': 'a hundred and two', '20': 'twenty', '40': 'forty', '5': 'five', '4': 'four', '3': 'three', '2': 'two', '1': 'one', '6': 'six', '8': 'eight', 'mr': 'mister', 'mom': 'mom', 'math': 'maths', 'okay': 'ok'}
 def norm(s): s = re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('-', ' ').replace("’", "'")); return ' '.join(N2.get(w, w) for w in s.split()).split()
@@ -27,10 +28,10 @@ def best(folder, i, text, who):
         c = []
         for k in range(3):
             y, _ = librosa.load(f'{D}{folder}/{i:02d}_{k}.wav', sr=24000); y = tighten(y, 24000); y16 = librosa.resample(y, orig_sr=24000, target_sr=16000); h, _ = hear(y16); a, b = norm(text), norm(h); ok = difflib.SequenceMatcher(None, ''.join(a), ''.join(b)).ratio(); f0, v, _ = librosa.pyin(y16, fmin=lim[0], fmax=lim[1], sr=16000); r = librosa.feature.rms(y=y16)[0][:len(f0)]; q = v & (r > r.max() * .15); mv = float(np.percentile(12 * np.log2(f0[q]), 92) - np.percentile(12 * np.log2(f0[q]), 8)) if q.sum() > 6 else 0; med = float(np.median(f0[q])) if q.sum() > 6 else 0
-            c.append(dict(k=k, ok=round(ok, 3), move=round(mv, 1), hz=round(med), sec=round(len(y) / 24000, 2), heard=h, rate=round(len(text.split()) / (len(y) / 24000), 2)))
+            c.append(dict(k=k, ok=round(ok, 3), move=round(mv, 1), hz=round(med), sec=round(len(y) / 24000, 2), heard=h, mos=mos(y, 24000)[1], rate=round(len(text.split()) / (len(y) / 24000), 2)))
         CACHE[key] = c
     c = CACHE[key]; hz = 130 if who == 'M' else 0
-    return max(c, key=lambda t: t['ok'] * 40 + min(t['move'], 12) * .4 - (abs(np.log2(max(60, t['hz']) / hz)) * 5 if hz else 0) - max(0, 2.2 - t['rate']) * 4)
+    return max(c, key=lambda t: t['ok'] * 40 + t['mos'] * 6 + min(t['move'], 12) * .15 - (abs(np.log2(max(60, t['hz']) / hz)) * 5 if hz else 0) - max(0, 2.2 - t['rate']) * 4)
 def line(folder, i, text, who, tempo):
     t = best(folder, i, text, who); y, _ = librosa.load(f'{D}{folder}/{i:02d}_{t["k"]}.wav', sr=24000); y = tighten(y, 24000)
     if tempo != 1: y = librosa.effects.time_stretch(y, rate=tempo, n_fft=1024)
@@ -44,7 +45,8 @@ def line(folder, i, text, who, tempo):
     return y, [dict(w=w, t=float(a)) for w, a in zip(ws, T)], t
 def polish(y):
     from scipy.signal import butter, sosfiltfilt
-    x = librosa.resample(y, orig_sr=24000, target_sr=SR); x = sosfiltfilt(butter(2, 80, 'highpass', fs=SR, output='sos'), x); x = x + .30 * sosfiltfilt(butter(2, [2500, 7000], 'bandpass', fs=SR, output='sos'), x); e = np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, 'same')) + 1e-6; x = x * np.clip((e / np.percentile(e, 75)) ** -.3, .5, 1); return (x / np.sqrt((x[np.abs(x) > .02 * np.abs(x).max()] ** 2).mean()) * .13).astype(np.float32)
+    x = librosa.resample(y.astype(np.float64), orig_sr=24000, target_sr=SR); x = sosfiltfilt(butter(2, 75, 'highpass', fs=SR, output='sos'), x); x = x + .18 * sosfiltfilt(butter(1, [2500, 6500], 'bandpass', fs=SR, output='sos'), x)
+    k = int(.25 * SR); w = np.hanning(k); w /= w.sum(); e = np.sqrt(np.maximum(np.convolve(x ** 2, w, 'same'), 1e-9)); x = x * np.clip((e / np.percentile(e, 70)) ** -.35, .7, 1.6); return (x / np.sqrt((x[np.abs(x) > .02 * np.abs(x).max()] ** 2).mean()) * .13).astype(np.float32)
 CH = {}; [CH.setdefault(w, []).append((e, x)) for e, (_, S) in EP.items() for _, L, _ in S for w, x, _ in L if w != 'M']
 CF = dict(N='ng-cN2', B='ng-cB', D='ng-cD', G='ng-cG', O='ng-cO')
 def run(e):
@@ -54,14 +56,14 @@ def run(e):
         for w, x, g in L:
             if w == 'M': f, i = (f'ng-{e}a', mi) if mi < h else (f'ng-{e}b', mi - h); mi += 1
             else: f, i = CF[w], [q[1] for q in CH[w]].index(x)
-            y, W, t = line(f, i, x, w, 1.06 if w == 'M' else 1.); c += g; ls.append(dict(who=w, text=x, t0=round(c, 3), t1=round(c + len(y) / 24000, 3), words=[dict(w=q['w'], t=round(c + q['t'], 3)) for q in W])); pcs.append((c, w, polish(y))); c += len(y) / 24000
+            y, W, t = line(f, i, x, w, 1.); c += g; ls.append(dict(who=w, text=x, t0=round(c, 3), t1=round(c + len(y) / 24000, 3), words=[dict(w=q['w'], t=round(c + q['t'], 3)) for q in W])); pcs.append((c, w, polish(y))); c += len(y) / 24000
             if t['ok'] < .93: low.append((sid, w, x, t))
         n = round((c + hold) * 30); dur = n / 30; amp = {}
         for a, w, y in pcs: E = np.array([np.sqrt((y[int(q * SR / 50):int(q * SR / 50) + 1600] ** 2).mean()) if q * SR / 50 < len(y) else 0 for q in range(int(len(y) / SR * 50) + 1)]); E = np.clip((E / .17 - .12) * 1.15, 0, 1); A = amp.setdefault(w, [0.] * (int(dur * 50) + 3)); s0 = int(a * 50); [A.__setitem__(s0 + q, round(float(v), 2)) for q, v in enumerate(E) if s0 + q < len(A)]
         shots.append(dict(id=sid, dur=dur, frames=n, L=ls, amp=amp)); VO += [(base + a, w, y) for a, w, y in pcs]; base += dur
     v = np.zeros(int(base * SR) + SR, np.float32)
     for a, w, y in VO:
-        if w == 'B': from scipy.signal import butter, sosfilt; y = np.tanh(sosfilt(butter(4, [420, 3000], 'bandpass', fs=SR, output='sos'), y) * 7) * .15
+        if w == 'B': from scipy.signal import butter, sosfilt; y = np.tanh(sosfilt(butter(4, [420, 3000], 'bandpass', fs=SR, output='sos'), y) * 2.5) * .22
         s = int(a * SR); v[s:s + len(y)] += y
     sf.write(f'vo{e}.wav', v[:int(base * SR)], SR); json.dump(dict(ep=e, title=title, shots=shots), open(f'tl{e}.json', 'w')); json.dump(CACHE, open('takes.json', 'w')); print(e, title, f'{base:.1f}s', sum(s['frames'] for s in shots), 'frames'); [print('   check', q[0], q[1], repr(q[2]), '->', repr(q[3]['heard']), q[3]['ok']) for q in low]
 if __name__ == '__main__':
