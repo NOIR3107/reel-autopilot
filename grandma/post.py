@@ -47,7 +47,6 @@ def frame(f, C, tl, cache, n):
     for i, t0, t1, s in C:
         if i == m['i'] and t0 - .03 <= T < t1: k = min(1, (T - t0 + .06) / .1); put(a, cache.setdefault(s, sprite(s)) if s not in cache else cache[s], 540, 1462, .82 + .18 * k); break
     sh = tl['shots'][m['i']]; e = tl['ep']
-    if m['i'] == 0 and T < 1.7: k = min(1, T / .16 + .35); put(a, cache.setdefault('#t', card(tl['title'].upper(), f'NORMAL GRANDMA  ·  EPISODE {e}')), 540, 360, (.7 + .3 * k), min(1, (1.7 - T) / .15))
     if m['i'] == len(tl['shots']) - 1:
         l = sh['L'][-1]; t = next((w['t'] for w in l['words'] if w['w'] == 'Follow'), l['t1'] + 1.0)
         if T > t: k = min(1, (T - t) / .16); put(a, cache.setdefault('#n', card('NORMAL?', '0 / 5' if e < 6 else 'THE END')), 540, 360, .7 + .3 * k)

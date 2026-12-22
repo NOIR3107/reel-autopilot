@@ -1,8 +1,8 @@
 """Pick the best take of every line, tighten pauses, time every word, write tl<ep>.json and vo<ep>.wav.  cut.py [ep ...]"""
 import sys, json, re, difflib, os, numpy as np, librosa, soundfile as sf
-sys.path.insert(0, '/home/claude/k100'); import va
+import va
 from scripts import EP
-D = '/root/reel-autopilot/voice/'; SR = 48000; N2 = {'74': 'seventy four', '1974': 'nineteen seventy four', '102': 'a hundred and two', '20': 'twenty', '40': 'forty', '5': 'five', '4': 'four', '3': 'three', '2': 'two', '1': 'one', '6': 'six', '8': 'eight', 'mr': 'mister', 'mom': 'mom', 'math': 'maths', 'okay': 'ok'}
+D = '/home/claude/reel-autopilot/voice/'; SR = 48000; N2 = {'74': 'seventy four', '1974': 'nineteen seventy four', '102': 'a hundred and two', '20': 'twenty', '40': 'forty', '5': 'five', '4': 'four', '3': 'three', '2': 'two', '1': 'one', '6': 'six', '8': 'eight', 'mr': 'mister', 'mom': 'mom', 'math': 'maths', 'okay': 'ok'}
 def norm(s): s = re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('-', ' ').replace("’", "'")); return ' '.join(N2.get(w, w) for w in s.split()).split()
 def hear(y16):
     s = va.r.create_stream(); s.accept_waveform(16000, np.concatenate([np.zeros(4000, np.float32), y16, np.zeros(6000, np.float32)])); va.r.decode_stream(s); r = s.result; W = []
