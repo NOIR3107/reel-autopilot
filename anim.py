@@ -10,11 +10,12 @@ C=dict(fan=('#3FA9FF','#8FD0FF'),pipe=('#23D3A6','#9BF0D6'),bulb=('#FFB020','#FF
 SEQ=[(0,'fan'),(2.4,'pipe'),(4.2,'bulb'),(6,'heater'),(12,'night'),(15.6,'call'),(19.2,'lead'),(22.2,'rev'),(25.2,'soft'),(28.2,'brand')]
 # t, camera xyz, look-at xyz, f-stop : x only ever falls (right to left) until the final dive
 K=[(-1,2.02,-4.22,.86,-.03,-.10,.70,4),(0,1.90,-4.27,.86,-.03,-.10,.70,4),(3,1.58,-4.43,.85,-.02,-.10,.70,4),(6,1.25,-4.50,.84,.02,-.10,.69,4),(7.5,1.04,-4.10,.78,.12,-.22,.60,3),(9.3,.70,-1.98,.46,.385,-.64,.318,1.25),(11.5,.52,-1.90,.45,.385,-.64,.318,1.25),
- (13.1,.27,-4.10,.64,.0,-.10,.63,5),(15.6,.05,-4.18,.65,.0,-.10,.63,5),(18.2,-.20,-4.12,.65,.0,-.10,.62,5),(20.2,-.36,-2.42,.49,.215,-.64,.325,1.9),(21.75,-.46,-2.40,.49,.215,-.64,.325,1.9),(23.3,-.66,-4.05,.64,.0,-.10,.62,5),(25.4,-.85,-4.10,.80,.0,-.10,.61,5),(27.2,-1.00,-4.12,1.16,.0,-.10,.59,5),
- (29.4,-1.16,-4.42,.90,.0,-.05,.66,5),(30.9,-1.22,-4.30,.82,.0,.0,.66,5),(32.7,0,-1.12,.665,0,0,.665,5),(34.5,0,-1.06,.665,0,0,.665,5),(39,0,-1.0,.665,0,0,.665,5)]
+ (13.1,.36,-4.08,.64,.0,-.10,.63,5),(15.6,.12,-4.18,.65,.0,-.10,.63,5),(18.2,-.20,-4.12,.65,.0,-.10,.62,5),(20.2,-.44,-2.40,.49,.10,-.64,.325,1.9),(21.75,-.60,-2.36,.49,.10,-.64,.325,1.9),(23.3,-.86,-4.00,.64,.0,-.10,.62,5),(25.4,-1.12,-4.02,.80,.0,-.10,.61,5),(27.2,-1.34,-3.98,1.14,.0,-.10,.59,5),
+ (29.4,-1.62,-4.12,.90,-.02,-.05,.66,5),(30.9,-1.76,-3.98,.82,-.02,.0,.66,5),(32.7,0,-1.12,.665,0,0,.665,5),(34.5,0,-1.06,.665,0,0,.665,5),(39,0,-1.0,.665,0,0,.665,5)]
 _tt=np.arange(-1,39.001,1/120);_P=np.stack([gaussian_filter1d(PchipInterpolator([k[0] for k in K],[(k[i] if i<7 else math.log(k[7])) for k in K])(_tt),30,mode='nearest') for i in range(1,8)],1)
 def cam_at(t):
     return _P[min(len(_tt)-1,max(0,int(round((t+1)*120))))]
+PX=PchipInterpolator([-1,12,15.6,20,21.9,24.5,28,31,39],[.38,.38,.34,.245,.24,.20,.13,.11,.11])
 cl=lambda x,a=0.,b=1.:min(b,max(a,x))
 sm=lambda x:(lambda k:k*k*(3-2*k))(cl(x))
 def back(x,c=1.5):x=cl(x);return 1+(c+1)*(x-1)**3+c*(x-1)**2
@@ -87,8 +88,8 @@ def build():
         while st:c=st.pop();kids.append(c);st+=list(c.children)
         G['props'].append((k,e,kids,a,b,yaw,s))
     add('fan',-9,2.4,-.20,-.66,8,1.08);add('pipe',2.4,4.2,-.22,-.66,0,1.08);add('bulb',4.2,6,-.25,-.66,0,1.08);add('heater',6,12,-.33,-.66,16,1.08)
-    add('bell',15.6,19.2,-.38,-.70,0,.95);add('watch',19.2,22.2,.06,-.66,-14,.98);add('star',22.2,25.2,-.38,-.66,-8,1.08);add('cubes',25.2,28.2,-.38,-.66,-8,1.0)
-    for i,(k,x,y,s) in enumerate((('bell',-.43,-.55,.62),('watch',-.20,-.62,.70),('star',.02,-.60,.74),('cubes',.205,-.54,.56))):add(k,28.5+i*.18,99,x,y,-12,s)
+    add('bell',15.6,19.2,-.38,-.70,0,.95);add('watch',19.2,22.2,-.045,-.66,-14,.98);add('star',22.2,25.2,-.38,-.66,-8,1.08);add('cubes',25.2,28.2,-.38,-.66,-8,1.0)
+    for i,(k,x,y,s) in enumerate((('bell',-.66,-.55,.62),('watch',-.45,-.62,.70),('star',-.25,-.60,.74),('cubes',-.10,-.54,.56))):add(k,28.5+i*.18,99,x,y,-12,s)
     # the logo that comes out of the screen
     L=empty((0,-.03,.725));G['L']=L;U=empty();U.parent=L;V=empty();V.parent=L;G['U'],G['V']=U,V
     upiece(mat('lu','#FFFBF0',0,.3,coat=.7),U,0);upiece(mat('lv','#6675FF',0,.24,coat=.9),V,1)
@@ -113,9 +114,9 @@ def pose(G,f,ui):
         old=n.image;n.image=bpy.data.images.load(f'{ui}/{k}/{f+1:05d}.jpg');
         if old:bpy.data.images.remove(old)
     c=cam_at(t);loc=Vector(c[:3]);to=Vector(c[3:6]);o=G['cam'];o.location=loc;q=(to-loc);o.rotation_euler=q.to_track_quat('-Z','Y').to_euler();d=o.data.dof;d.aperture_fstop=math.exp(c[6]);d.focus_distance=(to+Vector((0,-.2 if c[1]<-3 else 0,0))-loc).dot(q.normalized())
-    dx,dy=c[0]-.38,c[1]+.64;G['P'].rotation_euler=(0,0,.62*math.atan2(dx,-dy))
+    px=float(PX(t));G['P'].location.x=px;dx,dy=c[0]-px,c[1]+.64;G['P'].rotation_euler=(0,0,.62*math.atan2(dx,-dy))
     for k,e,kids,a,b,yaw,s in G['props']:
-        i=back((t-a+.12)/.62);u=cl((t-b+.26)/.3);v=i*(1-u*u*u) if t>a-.12 else 0;vis=v>.012 and t<32.4
+        i=back((t-a+.05)/.62);u=cl((t-b+.36)/.32);v=i*(1-u*u*u) if t>a-.05 else 0;vis=v>.012 and t<32.4
         for z in kids:z.hide_render=not vis
         if vis:
             e.scale=(s*v,)*3;age=t-a
