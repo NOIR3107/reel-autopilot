@@ -1,0 +1,32 @@
+name: Render grandma
+# Renders Normal Grandma episodes in pieces (grandma/tl<ep>.json) and leaves silent mp4 pieces on the throwaway branch grandma-render-<ep>-<piece>.
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: {description: 'JSON list of "ep/piece/pieces"', required: true}
+      q: {description: 'Render scale (1 = 1080p)', default: '1'}
+permissions: {contents: write}
+jobs:
+  piece:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix: {j: '${{ fromJSON(inputs.jobs) }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: grandma, fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          mkdir kit && cd kit && echo '{}' > package.json && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i three@0.169.0 playwright@1.63.0 >/dev/null
+          ln -s "$PWD/node_modules/three" ../grandma/site/three; pip install -q opencv-python-headless pillow fonttools brotli numpy
+          which ffmpeg google-chrome || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+      - env: {J: '${{ matrix.j }}', Q: '${{ inputs.q }}'}
+        run: |
+          cd grandma; IFS=/ read E P N <<< "$J"
+          KIT=$GITHUB_WORKSPACE/kit node render.mjs tl$E.json $Q raw p/$P/$N
+          python3 post.py tl$E.json raw ep$E-$P.mp4; ls -la *.mp4
+          mkdir /tmp/o && cp ep$E-$P.mp4 /tmp/o/ && cd /tmp/o && git init -q -b out && git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com && git add . && git commit -qm "piece $J"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:grandma-render-$E-$P

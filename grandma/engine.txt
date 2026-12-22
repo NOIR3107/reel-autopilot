@@ -1,0 +1,29 @@
+// ================================================================ ENGINE
+CHAR.default; const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, sm = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, seg = (T, a, b) => clamp((T - a) / (b - a)), bk = (x) => { x = clamp(x); return 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2; }, noise = (t, s) => Math.sin(t * 1.3 + s) * .5 + Math.sin(t * 2.7 + s * 2.3) * .3 + Math.sin(t * 4.9 + s * 4.1) * .2;
+const EASE = { back: bk, sm, lin: clamp, out: (x) => 1 - (1 - clamp(x)) ** 3, in: (x) => clamp(x) ** 3 };
+const NUM0 = { tilt: 0, talk: 0, stepL: 0, stepR: 0, px: 0, py: 0, rz: 0, sc: 1, sq: 0, ry: 0, run: 0 };
+function mix(a, b, k) { const o = { ...a }; for (const q in b) { const A = a[q] ?? NUM0[q], B = b[q]; if (typeof B === 'number' && typeof A === 'number') o[q] = lerp(A, B, k); else if (Array.isArray(B) && Array.isArray(A) && typeof B[0] === 'number') o[q] = B.map((v, i) => lerp(A[i] ?? v, v, k)); else if (B && typeof B === 'object' && !Array.isArray(B) && A && typeof A === 'object') o[q] = mix(A, B, clamp(k)); else o[q] = k > .45 ? B : A; } return o; }
+let CUR = null;                                                               // the shot being shown
+class Actor {
+  constructor(fn, pose, at, s = 1, o = {}) { this.fn = fn; this.base = { L: null, R: null, at, rz: 0, sc: 1, sq: 0, ry: 0, tilt: 0, ...pose }; if (!pose.L) delete this.base.L; if (!pose.R) delete this.base.R; this.s = s; this.o = o; this.keys = []; this.seed = CUR.actors.length * 1.7 + 1; this.q = o.q || .72; this.m = cut(() => {}, {}, 0, 0, 0, s, 0, o.tone ?? 1); const c = document.createElement('canvas'); c.width = Math.round(CW * this.q); c.height = Math.round(CH * this.q); this.g = c.getContext('2d'); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; this.m.material.map = this.m.material.emissiveMap = t; this.m.customDepthMaterial.map = t; this.t = t; if (o.parent) { o.parent.add(this.m); } CUR.actors.push(this); }
+  k(t, pose, d = .32, e = 'back') { this.keys.push([t, pose, d, e]); this.keys.sort((a, b) => a[0] - b[0]); return this; }
+  walk(t0, t1, to, o = {}) { this.keys.push([t0, { at: to }, t1 - t0, o.e || 'lin']); (this.walks ??= []).push([t0, t1, o.hz || 5.2, o.h || .05]); this.keys.sort((a, b) => a[0] - b[0]); return this; }
+  every(f) { (this.fx ??= []).push(f); return this; }
+  update(T) { let p = this.base; for (const [t, q, d, e] of this.keys) if (T > t) p = mix(p, q, EASE[e]((T - t) / d)); p = { ...p, eye: p.eye ? { ...p.eye } : undefined }; for (const f of this.fx || []) Object.assign(p, f(T, p) || {});
+    let y = 0, rz = p.rz; for (const [a, b, hz, h] of this.walks || []) if (T > a && T < b) { const w = Math.sin((T - a) * hz * Math.PI); y += Math.abs(w) * h; rz += w * .055; p.stepL = -w * 30; p.stepR = w * 30; }
+    const s = this.seed, br = this.o.still ? 0 : Math.sin(T * 2.6 + s), bl = (T + s * .77) % 2.9; CHAR.setBlink(this.o.noblink ? 0 : bl < .06 ? bl / .06 : bl < .14 ? 1 - (bl - .06) / .08 : 0); p.tilt = (p.tilt || 0) + (this.o.still ? 0 : .012 * Math.sin(T * 1.7 + s)); if (this.o.who) { p.talk = CUR.amp(this.o.who, T); p.tilt += .05 * p.talk * Math.sin(T * 9); }
+    this.p = p; const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.scale(this.q, this.q); g.translate(CW / 2, CH - 130); if (p.flip) g.scale(-1, 1); this.fn(g, p); this.t.needsUpdate = true;
+    const S = this.s * p.sc, h = CH * PX * S, sx = 1 + p.sq * .5 - br * .004, sy = 1 - p.sq + br * .008; this.m.scale.set(p.sc * sx, p.sc * sy, 1); this.m.position.set(p.at[0] - Math.sin(rz) * (h / 2 - 130 * PX * S) * sy, p.at[1] + y + (h / 2 - 130 * PX * S) * sy * Math.cos(rz), p.at[2]); this.m.rotation.set(0, p.ry + (this.o.ry || 0), rz); this.m.visible = !p.hide; this.p = p; }
+}
+// puffs of smoke/steam/dust born over time: born(i) -> {t0, life, p:[x,y,z], v:[x,y,z], s, c, a}
+function smoke(list) { for (const q of list) { const m = puff(0, 0, 0, 1, q.c || 'rgba(246,238,226,', q.a ?? .8); m.visible = false; CUR.fx.push((T) => { const u = (T - q.t0) / q.life; m.visible = u > 0 && u < 1; if (!m.visible) return; const v = q.v || [0, .3, 0]; const S = q.s * (.45 + .9 * Math.sqrt(u)); m.position.set(...q.p.map((x, i) => x + v[i] * (T - q.t0))); m.position.y = Math.max(m.position.y, S * .40); m.scale.setScalar(S); m.material.opacity = Math.sin(Math.PI * Math.min(1, u * 1.05)) ** .7 * (1 - u * .5); }); } }
+const every = (a, b, dt, f) => { const l = []; for (let t = a, i = 0; t < b; t += dt, i++) l.push({ t0: t, ...f(i, t) }); return l; };
+const on = (f) => CUR.fx.push(f), L = (i) => CUR.L[i], act = (...a) => new Actor(...a);
+// something that pops in with a bounce at t (and optionally leaves)
+const popIn = (m, t, o = {}) => { const s0 = m.scale.clone(); on((T) => { const k = T < t ? 0 : bk((T - t) / (o.d || .25)) * (o.t1 && T > o.t1 ? 1 - seg(T, o.t1, o.t1 + .15) : 1); m.visible = k > .01; m.scale.copy(s0).multiplyScalar(Math.max(.01, k)); }); return m; };
+const cam = (...keys) => { CUR.cam = keys; }, shake = (t, a = .05, d = .5) => CUR.shakes.push([t, a, d]);
+const spin = (c, v) => on((T) => c.wheels.forEach((w) => w.rotation.z = -T * v)), sirens = (c, ph = 0) => on((T) => c.siren?.forEach(([l, h, col], i) => { const k = Math.sin(T * 16 + ph + i * Math.PI) > 0 ? 1 : .18; l.material.color.copy(col).multiplyScalar(.35 + .75 * k); h.material.opacity = k; h.scale.setScalar(.7 + .7 * k); }));
+const street = (o = {}) => { const b = sc.children.length; market({ awn: 0, ...o }); return sc.children.slice(b); };
+const paper = (w, h, f, o) => mesh(new THREE.PlaneGeometry(w, h), M({ map: tex(Math.round(w * 700), Math.round(h * 700), f), side: 2, roughness: .95, ...o }), sc);
+const bubble = (w, h, x, y, z, f) => decal(w, h, x, y, z, f);
+const SHOTS = {};
