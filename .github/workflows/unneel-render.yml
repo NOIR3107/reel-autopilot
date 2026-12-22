@@ -1,0 +1,33 @@
+name: Unneel render
+on: {push: {branches: [unneel-services], paths: [render.json]}}
+permissions: {contents: write}
+jobs:
+  piece:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1 >/dev/null; pip install -q bpy==5.3.1 scipy numpy; nproc
+      - run: |
+          mkdir -p ui/d ui/p; for k in d p; do ffmpeg -v error -y -i ui_$k.mp4 -q:v 2 ui/$k/%05d.jpg; done
+          time python anim.py $(jq -r '"\(.w) \(.h) \(.spp)"' render.json) ${{ matrix.i }} 19 > log.txt; tail -3 log.txt; ls fr | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: 'piece-${{ matrix.i }}', path: fr, retention-days: 2}
+  join:
+    needs: piece
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: fr, merge-multiple: true}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          test "$(ls fr | wc -l)" = 1134; mkdir -p out; O=$(jq -r .out render.json)
+          ffmpeg -y -v error -framerate 30 -i fr/%05d.jpg -c:v libx264 -preset slow -crf 9 -pix_fmt yuv420p out/$O.mp4; ls -la out
+          git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
+          git add out && git commit -qm "render $O" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
