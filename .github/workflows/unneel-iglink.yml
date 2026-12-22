@@ -1,0 +1,13 @@
+name: Unneel upload test
+# Uploads the reel as an unpublished draft container to confirm Instagram accepts it. Never publishes.
+on: {push: {branches: [unneel-services], paths: [.github/workflows/unneel-iglink.yml]}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {T: '${{ secrets.IG_TOKEN_2 }}'}
+        run: |
+          G=https://graph.instagram.com/v23.0; U=$(curl -s "$G/me?fields=user_id,username&access_token=$T"); echo "$U" | jq -r .username; ID=$(echo "$U" | jq -r .user_id)
+          C=$(curl -s -X POST "$G/$ID/media" --data-urlencode media_type=REELS --data-urlencode "video_url=https://raw.githubusercontent.com/NOIR3107/reel-autopilot/b15d2516d3eec2ccb14f1390421ec374d41f4644/clips/unneel-services.mp4" --data-urlencode "access_token=$T"); echo "$C"; CID=$(echo "$C" | jq -r .id)
+          for i in $(seq 24); do sleep 10; S=$(curl -s "$G/$CID?fields=status_code,status&access_token=$T"); echo "$i $S"; echo "$S" | grep -q IN_PROGRESS || break; done
+          curl -s "$G/$ID/media?fields=permalink,timestamp,like_count,comments_count&limit=6&access_token=$T" | jq -c '.data[]'
