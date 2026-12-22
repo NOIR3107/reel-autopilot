@@ -1,0 +1,2 @@
+# final.sh <ep> <title>: title-free opening + rendered pieces + mastered sound
+cd /home/claude/ng; e=$1; ffmpeg -v error -y -i pc/new$e.mp4 -i pc/ep$e-0.mp4 -i pc/ep$e-1.mp4 -i mix$e.m4a -filter_complex "[1:v]trim=start_frame=60,setpts=PTS-STARTPTS[a];[0:v][a][2:v]concat=n=3:v=1:a=0[v]" -map "[v]" -map 3:a -r 30 -c:v libx264 -preset faster -crf 22 -maxrate 7M -bufsize 14M -pix_fmt yuv420p -c:a copy -movflags +faststart send/Normal-Grandma-Ep$e-$2.mp4; echo done $e
