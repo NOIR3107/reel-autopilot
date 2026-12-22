@@ -23,7 +23,7 @@ def chunks(tl):                                                               # 
 def sprite(s):                                                                # caption drawn once, blended many times
     f = F(76); w = f.getlength(s); f = F(int(76 * min(1, 900 / w))); w = f.getlength(s); X, Y = int(w) + 130, 170; l = Image.new('RGBA', (X, Y)); d = ImageDraw.Draw(l); d.rounded_rectangle([27, 34, X - 27, Y - 34], 42, fill=(22, 14, 20, 178)); l = l.filter(ImageFilter.GaussianBlur(5)); ImageDraw.Draw(l).text((X / 2, Y / 2 + 5), s, font=f, fill=(255, 252, 243), anchor='mm', stroke_width=3, stroke_fill=(22, 14, 20)); return np.asarray(l)
 def card(a, b):
-    l = Image.new('RGBA', (W, 330)); d = ImageDraw.Draw(l); d.text((540, 120), a, font=F(122), fill=(20, 10, 16, 210), anchor='mm', stroke_width=14, stroke_fill=(20, 10, 16, 210)); l = l.filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(l); d.text((540, 116), a, font=F(122), fill=(255, 205, 74), anchor='mm', stroke_width=7, stroke_fill=(27, 16, 19)); d.text((540, 226), b, font=F(60), fill=(255, 252, 243), anchor='mm', stroke_width=6, stroke_fill=(27, 16, 19)); return np.asarray(l)
+    l = Image.new('RGBA', (W, 330)); d = ImageDraw.Draw(l); G = F(int(122 * min(1, 960 / F(122).getlength(a)))); d.text((540, 120), a, font=G, fill=(20, 10, 16, 210), anchor='mm', stroke_width=14, stroke_fill=(20, 10, 16, 210)); l = l.filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(l); d.text((540, 116), a, font=G, fill=(255, 205, 74), anchor='mm', stroke_width=7, stroke_fill=(27, 16, 19)); d.text((540, 226), b, font=F(60), fill=(255, 252, 243), anchor='mm', stroke_width=6, stroke_fill=(27, 16, 19)); return np.asarray(l)
 def put(a, sp, cx, cy, k=1., al=1.):
     if k != 1: sp = cv2.resize(sp, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR)
     h, w = sp.shape[:2]; x, y = int(cx - w / 2), int(cy - h / 2); x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h); s = sp[y0 - y:y1 - y, x0 - x:x1 - x]; q = s[..., 3:4].astype(np.float32) / 255 * al; r = a[y0:y1, x0:x1]; r[:] = (r * (1 - q) + s[..., 2::-1] * q).astype(np.uint8)
@@ -47,7 +47,7 @@ def frame(f, C, tl, cache, n):
     for i, t0, t1, s in C:
         if i == m['i'] and t0 - .03 <= T < t1: k = min(1, (T - t0 + .06) / .1); put(a, cache.setdefault(s, sprite(s)) if s not in cache else cache[s], 540, 1462, .82 + .18 * k); break
     sh = tl['shots'][m['i']]; e = tl['ep']
-    if m['i'] == 1 and T < 1.5: k = min(1, T / .16); put(a, cache.setdefault('#t', card(tl['title'].upper(), f'NORMAL GRANDMA  ·  EPISODE {e}')), 540, 360, (.7 + .3 * k) * (min(1, 940 / F(122).getlength(tl['title'].upper()))), min(1, (1.5 - T) / .15))
+    if m['i'] == 0 and T < 1.7: k = min(1, T / .16 + .35); put(a, cache.setdefault('#t', card(tl['title'].upper(), f'NORMAL GRANDMA  ·  EPISODE {e}')), 540, 360, (.7 + .3 * k), min(1, (1.7 - T) / .15))
     if m['i'] == len(tl['shots']) - 1:
         l = sh['L'][-1]; t = next((w['t'] for w in l['words'] if w['w'] == 'Follow'), l['t1'] + 1.0)
         if T > t: k = min(1, (T - t) / .16); put(a, cache.setdefault('#n', card('NORMAL?', '0 / 5' if e < 6 else 'THE END')), 540, 360, .7 + .3 * k)

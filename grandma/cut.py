@@ -46,7 +46,7 @@ def polish(y):
     from scipy.signal import butter, sosfiltfilt
     x = librosa.resample(y, orig_sr=24000, target_sr=SR); x = sosfiltfilt(butter(2, 80, 'highpass', fs=SR, output='sos'), x); x = x + .30 * sosfiltfilt(butter(2, [2500, 7000], 'bandpass', fs=SR, output='sos'), x); e = np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, 'same')) + 1e-6; x = x * np.clip((e / np.percentile(e, 75)) ** -.3, .5, 1); return (x / np.sqrt((x[np.abs(x) > .02 * np.abs(x).max()] ** 2).mean()) * .13).astype(np.float32)
 CH = {}; [CH.setdefault(w, []).append((e, x)) for e, (_, S) in EP.items() for _, L, _ in S for w, x, _ in L if w != 'M']
-CF = dict(N='ng-cN2' if os.path.exists(D + 'ng-cN2') else 'ng-refnana-high', B='ng-cB', D='ng-cD', G='ng-cG', O='ng-cO')
+CF = dict(N='ng-cN2', B='ng-cB', D='ng-cD', G='ng-cG', O='ng-cO')
 def run(e):
     title, S = EP[e]; M = [x for _, L, _ in S for w, x, _ in L if w == 'M']; h = (len(M) + 1) // 2; mi = 0; shots, VO, base = [], [], 0; low = []
     for sid, L, hold in S:
