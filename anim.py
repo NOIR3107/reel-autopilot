@@ -140,7 +140,7 @@ def pose(G,f,ui):
         jolt=math.exp(-land*7)*math.sin(land*26) if land>0 else 0
         G['L'].scale=(max(.01,s)*(1+.035*jolt),)*3;G['L'].location=(0,.03-.14*outc(a/.6)-.012*jolt,.725)
         yaw=-38*(1-outc(a/1.3))+(16*math.sin(cl((t-33.2)/2.6)*math.pi*2)*(1-cl((t-33.2)/2.9)));G['L'].rotation_euler=(R(5*math.sin(t*.9)*cl((t-35)/1)),0,R(yaw+2.5*math.sin((t-35.8)*1.1)*cl((t-35.8)/1.2)))
-        G['V'].rotation_euler=(0,math.pi*(1-k),0);h=math.sin(k*math.pi);G['V'].location=(0,-.05*h-(.0 if k>0 else 0),.012*h);sep=cl((t-33.15)/.15)
+        G['V'].rotation_euler=(0,math.pi*(1-k),0);h=math.sin(k*math.pi);G['V'].location=(0,.040*(1-sm((k-.9)/.1)),.012*h);sep=cl((t-33.15)/.15)
         for z in G['V'].children:z.hide_render=t<33.2
 if __name__=='__main__':
     w,h,spp=map(int,sys.argv[1:4]);fr=[int(x) for x in sys.argv[4].split(',')] if ',' in sys.argv[4] else list(range(int(sys.argv[4]),N,int(sys.argv[5])))
