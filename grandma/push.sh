@@ -1,0 +1,2 @@
+# copy the working files into the repo and push
+cd /root/reel-autopilot && rm -rf grandma/site && mkdir -p grandma/site && cp -r /home/claude/ng/site/{char.js,world.js,anim.js,index.html,fonts} grandma/site/ && cp /home/claude/ng/{render.mjs,post.py,scripts.py,cut.py,mix.py,build.sh,*.txt} grandma/ && cp /home/claude/ng/tl[1-6].json grandma/ 2>/dev/null; git add grandma .github/workflows/grandma.yml && git commit -qm "${1:-grandma: update}"; git pull -q --rebase && git push -q; git log -1 --oneline

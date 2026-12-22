@@ -53,7 +53,7 @@ CUE = {1: dict(
  dad=lambda w, D: [(.3, steam(.7, .15)), (1.4, steam(.7, .13)), (w(0, 'calls'), cell()), (w(0, 'calls') + 1.1, cell()), (w(1, "it's") - .3, gasp()), (w(1, "it's") + .7, zipup(.2))],
  knit=lambda w, D: [(x, tick(.3)) for x in np.arange(.2, w(1, 'Nobody'), .23)] + [(w(1, 'Nobody') - .2, zipup(.2)), (w(1, 'Nobody') + .3, sting(.25)), (w(1, 'Nobody') + .5, pop())],
  bingo=lambda w, D: [(w(0, 'vote') + .1, pop(.35)), (w(0, 'vote') + .32, pop(.4)), (w(0, 'vote') + .54, pop(.45)), (w(1, 'Tuesday'), scratch(.5)), (w(1, 'Tuesday') + .1, thud(.7)), (w(1, 'Tuesdays') + .15, zipdn(.35)), (w(1, 'Tuesdays') + 1.0, thud(.5))],
- ticket=lambda w, D: [(.5, whoosh(.25, .3)), (w(1, 'she'), pen(.5, .3)), (w(1, 'she') + .5, pen(.4, .3)), (w(1, 'gave') - .2, stampv(.5)), (w(1, 'gave') + .1, whoosh(.25, .3)), (w(2, 'paid'), clink(.35)), (w(2, 'paid') + .15, ding(2093, .15)), (w(2, 'crying'), zipdn(.2))],
+ ticket=lambda w, D: [(.5, whoosh(.25, .3)), (w(1, 'she'), pen(.5, .3)), (w(1, 'she') + .5, pen(.4, .3)), (w(1, 'gave') - .2, stampv(.5)), (w(1, 'gave') + .1, whoosh(.25, .3)), (w(2, 'himself') + .45, clink(.3)), (w(2, 'himself') + .55, ding(2093, .13)), (w(2, 'crying'), zipdn(.2))],
  ring=lambda w, D: [(0, siren(w(2, 'so'), .09)), (w(1, 'just'), pop(.3)), (w(2, 'so') + .2, thud(.8)), (w(2, 'opens') - .1, clink(.2))],
  tin=lambda w, D: [(.1, clink(.35)), (w(0, 'my'), spark(.14))] + [(w(0, 'my') + .7 + i * .28, whoosh(.3, .15)) for i in range(4)],
  school=lambda w, D: [(.1, steps(8, .12, .22)), (w(1, 'so'), siren(1.6, .12)), (w(1, 'so') + .3, skid(.6, .2)), (w(2, 'see'), pop()), (w(2, 'normal'), ding(1568, .22))],
@@ -64,20 +64,20 @@ CUE = {1: dict(
  bank=lambda w, D: [(x, clink(.10)) for x in np.arange(.4, 3, .5)] + [(w(1, 'bingo'), bellring(.6, .3)), (w(1, 'bingo') + .02, cheer(.6, .2)), (w(1, 'bingo') + .75, shutter(.6)), (w(1, 'bingo') + 1.1, thud(1.)), (w(1, 'bingo') + 1.16, gasp())],
  member=lambda w, D: [(.2, steps(7, .14, .22)), (w(0, 'can'), sting(.22)), (w(1, 'what'), pop(.45)), (w(1, 'got') + .1, stampv(.9)), (w(1, 'got') + .15, cheer(1.1, .25))],
  mayor=lambda w, D: [(w(0, 'invited') - .1, sting(.22))] + [(w(0, 'invited') + .3 + i * .11, clink(.10)) for i in range(9)] + [(w(1, 'now') - .1, whoosh()), (w(1, 'now'), steps(9, .13, .22)), (w(1, 'now') + 1.6, pop(.4))],
- cover=lambda w, D: [(.2, steps(8, .13, .25)), (1.4, pop(.3)), (w(1, 'they') - .05, sting(.22)), (w(1, 'gave') + .1, stampv(.6)), (w(2, 'he'), cheer(1.2, .3)), (w(2, 'he') + .5, boing(.35)), (w(2, 'cried'), zipdn(.2))],
+ cover=lambda w, D: [(.2, steps(8, .13, .25)), (1.4, pop(.3)), (w(1, 'they') - .05, sting(.22)), (w(1, 'gave') + .1, stampv(.6)), (w(2, 'he') - .35, cheer(1.0, .16)), (w(2, 'he') + .5, boing(.35)), (w(2, 'cried'), zipdn(.2))],
  river=lambda w, D: [(0, wind(D, .05)), (w(1, 'the') - .1, whoosh()), (w(1, 'the') + .15, wood(.5)), (w(1, 'years'), buzz(.7, .25))],
  thursday=lambda w, D: [(.05, whoosh(.4)), (.5, thud(1.2)), (.55, wood(.7)), (w(0, 'thursday') + .7, ding(1318, .2))],
  finch=lambda w, D: [(0, wind(D, .04)), (w(0, 'sees') + .5, spark(.14)), (w(0, 'sees') + 1.2, spark(.10))],
- see=lambda w, D: [(.1, pop(.3)), (w(0, 'normal'), ding(1568, .22))],
+ see=lambda w, D: [(.1, pop(.2)), (w(0, 'normal') + .45, ding(1568, .22))],
  dex=lambda w, D: [(.05, engine(1.1, .28)), (.5, skid(.6, .3)), (1.0, steps(4, .14, .3)), (w(0, 'mine') + .6, heart(.6)), (w(0, 'mine') + 1.0, sting(.35)), (w(1, 'uh') - .25, zipup(.25)), (w(1, 'follow'), ding(1318, .2))]),
 3: dict(
  threat=lambda w, D: [(w(1, "he's") - .3, zipup(.3)), (w(1, 'sorry'), pop(.35)), (w(1, 'know'), sting(.25))],
  normal=lambda w, D: CUE[1]['five'](w, D),
  list=lambda w, D: [(w(0, 'writes') - .15, whoosh(.3, .3)), (w(0, 'writes') + .1, pen(.7, .32)), (w(0, 'writes') + .85, pen(.4, .36)), (w(0, 'writes') + 1.3, pen(.5, .3))],
- cookie=lambda w, D: [(w(0, 'gave') + .3, pop(.35)), (w(0, 'gave') + .9, munch(.6, .4)), (w(1, 'spicy') + .1, zipup(.3)), (w(1, 'one', 2) - .1, sting(.3)), (D - .62, steam(.62, .6)), (D - .6, boing(.3))],
+ cookie=lambda w, D: [(w(0, 'gave') + .3, pop(.35)), (w(0, 'gave') + .9, munch(.6, .4)), (w(1, 'spicy') + .1, zipup(.3)), (w(1, 'one', 1) - .1, sting(.3)), (D - .62, steam(.62, .6)), (D - .6, boing(.3))],
  arm=lambda w, D: [(x, wood(.12)) for x in np.arange(.9, w(1, 'the') + .3, .33)] + [(w(1, 'gave') - .02, wood(1.1)), (w(1, 'gave') + .06, thud(1.1)), (w(1, 'gave') + .2, gasp())],
  forty=lambda w, D: [(w(0, 'brought') - .1 + i * .06, pop(.16)) for i in range(12)] + [(w(0, 'brought') + .1, cheer(1.2, .3)), (w(0, 'phone') - .2, whoosh(.3, .4)), (w(0, 'phone') + .1, cell(.22))],
- call=lambda w, D: [(w(0, 'grandmas'), scratch(.5)), (w(1, 'all') - .2, sting(.45))] + [(w(1, 'all') - .2 + i * .045, pop(.18)) for i in range(12)] + [(w(1, 'all') + .1, gasp(g=.5)), (w(1, 'forty') + .4, steps(9, .10, .3))],
+ call=lambda w, D: [(w(0, 'grandmas'), scratch(.5)), (w(1, 'all') - .35, sting(.3))] + [(w(1, 'all') - .45 + i * .03, pop(.14)) for i in range(12)] + [(w(1, 'forty') + .5, gasp(g=.5)), (w(1, 'forty') + .7, steps(6, .10, .3))],
  alone=lambda w, D: [(0, wind(D, .16)), (.4, crickets(1.4))],
  sweater=lambda w, D: [(.02, steps(4, .14, .2)), (w(0, 'now') + .35, pop(.4)), (w(0, 'now') + .5, spark(.16))],
  see=lambda w, D: [(0, engine(D, .11)), (w(0, 'normal'), ding(1568, .22))],
@@ -136,9 +136,9 @@ def run(e):
         a, b, k = seg[i][0], seg[j][1], seg[i][2]; i = j + 1
         if not k: continue
         name = TH[e] if k == 'theme' else k; x = TRK.setdefault(name, None)
-        if x is None: x, _ = librosa.load(f'm/{name}.mp3', sr=SR, mono=False); x = x / np.sqrt((x ** 2).mean()) * .11; TRK[name] = x
-        A, N = int(a * SR), min(int((b - a) * SR) + f, n - int(a * SR)); p0 = pos.get(name, 0); p = (p0 + np.arange(N)) % (x.shape[1] - SR); y = x[:, p].copy(); y[:, :f] *= np.linspace(0, 1, f); y[:, -f:] *= np.linspace(1, 0, f); mu[:, A:A + N] += y * LV.get(k, 1); pos[name] = int(p[-1])
-    en = np.convolve(np.abs(vo), np.ones(int(.10 * SR)) / int(.10 * SR), 'same'); en = np.minimum(1, en / .04); k = int(.14 * SR); en = np.convolve(en, np.ones(k) / k, 'same'); mu *= 1 - .55 * en; fx *= 1 - .35 * en
-    V = vo * 1.5; mix = mu * .62 + fx * .55 + V; bg = mix - V; m = en > .8; r = 20 * np.log10(np.sqrt((V[m] ** 2).mean()) / np.sqrt((bg[:, m] ** 2).mean())); mix = np.tanh(mix / np.abs(mix).max() * 1.6) * .84; g = int(.25 * SR); mix[:, -g:] *= np.linspace(1, 0, g); sf.write(f'mix{e}.wav', mix.T, SR); print(e, f'{n / SR:.1f}s voice over background {r:.1f} dB')
+        if x is None: x, _ = librosa.load(f'm/{name}.mp3', sr=SR, mono=False); x = librosa.effects.trim(x, top_db=22)[0]; x = x / np.sqrt((x ** 2).mean()) * .11; TRK[name] = x
+        A, N = int(a * SR), min(int((b - a) * SR) + f, n - int(a * SR)); p0 = pos.get(name, 0); p = (p0 + np.arange(N)) % x.shape[1]; y = x[:, p].copy(); y[:, :f] *= np.linspace(0, 1, f); y[:, -f:] *= np.linspace(1, 0, f); mu[:, A:A + N] += y * LV.get(k, 1); pos[name] = int(p[-1])
+    en = np.convolve(np.abs(vo), np.ones(int(.10 * SR)) / int(.10 * SR), 'same'); en = np.minimum(1, en / .04); k = int(.14 * SR); en = np.convolve(en, np.ones(k) / k, 'same'); mu *= 1 - .55 * en; fx *= 1 - .5 * en
+    V = vo * 1.5; mix = mu * .88 + fx * .72 + V; bg = mix - V; m = en > .8; r = 20 * np.log10(np.sqrt((V[m] ** 2).mean()) / np.sqrt((bg[:, m] ** 2).mean())); mix = np.tanh(mix / np.abs(mix).max() * 1.6) * .84; g = int(.25 * SR); mix[:, -g:] *= np.linspace(1, 0, g); sf.write(f'mix{e}.wav', mix.T, SR); print(e, f'{n / SR:.1f}s voice over background {r:.1f} dB')
 TRK = {}
 if __name__ == '__main__': [run(e) for e in map(int, sys.argv[1:])]
