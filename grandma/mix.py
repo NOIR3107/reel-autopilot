@@ -148,7 +148,7 @@ def run(e):
         if x is None: x, _ = librosa.load(f'm/{name}.mp3', sr=SR, mono=False); x = librosa.effects.trim(x, top_db=22)[0]; x = x / np.sqrt((x ** 2).mean()) * .11; TRK[name] = x
         A, N = int(a * SR), min(int((b - a) * SR) + f, n - int(a * SR)); p0 = pos.get(name, 0); p = (p0 + np.arange(N)) % x.shape[1]; y = x[:, p].copy(); y[:, :f] *= np.linspace(0, 1, f); y[:, -f:] *= np.linspace(1, 0, f); mu[:, A:A + N] += y * LV.get(k, 1); pos[name] = int(p[-1])
     en = np.convolve(np.abs(vo), np.ones(int(.10 * SR)) / int(.10 * SR), 'same'); talk = (en > .012).astype(float); h = int(.45 * SR); talk = np.convolve(np.pad(talk, (h // 2, h - h // 2 - 1)), np.ones(h), 'valid')[:n] > 0; k = int(.18 * SR); talk = np.convolve(talk.astype(float), np.ones(k) / k, 'same')
-    bp = sosfiltfilt(butter(2, [700, 4500], 'bandpass', fs=SR, output='sos'), mu, axis=1); mu = (mu - .55 * talk * bp) * (.62 - .36 * talk); en = np.minimum(1, en / .04); en = np.convolve(en, np.ones(k) / k, 'same'); fx *= 1 - .52 * en
+    bp = sosfiltfilt(butter(2, [700, 4500], 'bandpass', fs=SR, output='sos'), mu, axis=1); mu = (mu - .55 * talk * bp) * (.62 - .36 * talk); en = np.minimum(1, en / .04); en = np.convolve(en, np.ones(k) / k, 'same'); fx = np.tanh(fx / .5) * .5 * (1 - .66 * en)
     V = vo * 1.7; bg = mu + fx * .95; mix = bg + V; m = en > .8; db = lambda z: 20 * np.log10(np.sqrt((V[m] ** 2).mean()) / np.sqrt((z[:, m] ** 2).mean())); g = int(.25 * SR); mix[:, -g:] *= np.linspace(1, 0, g); mix /= np.abs(mix).max() * 1.02; sf.write(f'mix{e}.wav', mix.T, SR); print(e, f'{n / SR:.1f}s  voice over music {db(mu):.1f} dB, over music+effects {db(bg):.1f} dB; {nfx} effects')
 TRK = {}
 if __name__ == '__main__': [run(e) for e in map(int, sys.argv[1:])]
