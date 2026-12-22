@@ -1,0 +1,17 @@
+name: Unneel rejoin
+on: {push: {branches: [unneel-services], paths: [.github/workflows/unneel-rejoin.yml]}}
+permissions: {contents: write, actions: read}
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: fr, merge-multiple: true, run-id: '51117775475', github-token: '${{ github.token }}'}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          test "$(ls fr | wc -l)" = 1134; mkdir -p out; O=$(jq -r .out render.json)
+          # two halves: GitHub refuses files over 100 MB
+          for h in 0 567; do ffmpeg -y -v error -framerate 30 -start_number $h -i fr/%05d.jpg -frames:v 567 -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p out/$O-$h.mp4; done; ls -la out
+          git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
+          git add out && git commit -qm "render $O" && for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
