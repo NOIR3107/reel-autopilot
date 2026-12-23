@@ -1663,5 +1663,34 @@
     "media_id": "17920552392474176",
     "permalink": "https://www.instagram.com/reel/DhSJ-VbB9JH/",
     "story_id": "17988682170136775"
+  },
+  {
+    "date": "2026-12-23",
+    "part": 2,
+    "slot": 12,
+    "hour": 12,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Normal Grandma episode 1: The Tin",
+    "hook": "Someone just shot at my grandma. The bullet got scared.",
+    "caption": "My grandma is completely normal. I have five proofs. 👵🍪 (Episode 1 of 6)\n\nOne bullet. Six police cars. One cookie tin. Wait for what's inside.\n\nSend this to someone with a mafia grandma. Normal or not normal? 👇\n\n#animation #storytime #animatedstory #comedy #grandma",
+    "file": "media/2026-12-23-2.mp4",
+    "seconds": 69.888,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 52.73,
+        "start_motion": 0.49,
+        "still": 0,
+        "sound_at": 0,
+        "late": 58.39
+      }
+    },
+    "media_id": "18042445292661429",
+    "permalink": "https://www.instagram.com/reel/DhTIFaVB0JR/",
+    "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"AAoN1p0yzDkCn_9U7uMsPfR\"}"
   }
 ]
