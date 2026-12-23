@@ -1,6 +1,6 @@
 name: Unneel hook data
 on: {push: {branches: [unneel-services], paths: [hook_pull.py]}}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   pull:
     runs-on: ubuntu-latest
@@ -11,5 +11,6 @@ jobs:
       - run: python3 hook_pull.py
         env: {IG_TOKEN: '${{ secrets.IG_TOKEN }}', IG_TOKEN_2: '${{ secrets.IG_TOKEN_2 }}'}
       - run: tar cf hk.tar hk && openssl smime -encrypt -binary -aes256 -outform DER -in hk.tar -out hk.enc hook_cert.pem
-      - uses: actions/upload-artifact@v4
-        with: {name: hk, path: hk.enc, retention-days: 1}
+      - run: |
+          git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
+          git checkout -q --orphan hook-data-tmp && git rm -rfq --cached . && git add -f hk.enc && git commit -qm "encrypted stats" && git push -qf origin hook-data-tmp

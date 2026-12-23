@@ -28,3 +28,4 @@ for acc in ('IG_TOKEN','IG_TOKEN_2'):
             subprocess.run(['ffmpeg','-v','error','-y','-t','4','-i',u,'-vf','scale=270:-2,fps=30','-crf','26','-c:a','aac',f"hk/{m['id']}.mp4"])
         out.append({**m,'acc':acc,'stats':s})
 json.dump({'reels':out,'errors':sorted(errs)},open('hk/reels.json','w'));print(len(out),'reels')
+
