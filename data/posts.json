@@ -1634,5 +1634,34 @@
     "media_id": "18120983621151193",
     "permalink": "https://www.instagram.com/reel/DhQVKzFzIUu/",
     "story_id": "18175900006487418"
+  },
+  {
+    "date": "2026-12-23",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "swarm",
+    "topic": "who wins 16: Fire Ice Water",
+    "hook": "Who wins?",
+    "caption": "🔥 🧊 💧 Who wins? Pick one before it ends 👀\n\nfire melts ice, ice freezes water, water puts out fire.\n\nComment the next battle and I'll make it 👇\n\n#whowins #simulation #animation #rockpaperscissors #reels",
+    "file": "media/2026-12-23.mp4",
+    "seconds": 41.685,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 78.71,
+        "start_motion": 0.29,
+        "still": 0,
+        "sound_at": 0,
+        "late": 7.87
+      }
+    },
+    "media_id": "17920552392474176",
+    "permalink": "https://www.instagram.com/reel/DhSJ-VbB9JH/",
+    "story_id": "17988682170136775"
   }
 ]
