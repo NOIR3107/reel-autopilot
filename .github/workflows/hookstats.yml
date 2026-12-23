@@ -1,0 +1,19 @@
+name: Hook stats
+# Real first-3-seconds numbers for every posted reel. Posts nothing.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 5 * * *' # daily, 11:10 AM IST
+concurrency: {group: hookstats, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: git config user.name "reel-bot" && git config user.email "reel-bot@users.noreply.github.com"
+      - run: node scripts/hookstats.mjs
+        env: {IG_TOKEN: '${{ secrets.IG_TOKEN }}'}
