@@ -1,0 +1,15 @@
+name: Unneel hook data
+on: {push: {branches: [unneel-services], paths: [hook_pull.py]}}
+permissions: {contents: read}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg
+      - run: python3 hook_pull.py
+        env: {IG_TOKEN: '${{ secrets.IG_TOKEN }}', IG_TOKEN_2: '${{ secrets.IG_TOKEN_2 }}'}
+      - run: tar cf hk.tar hk && openssl smime -encrypt -binary -aes256 -outform DER -in hk.tar -out hk.enc hook_cert.pem
+      - uses: actions/upload-artifact@v4
+        with: {name: hk, path: hk.enc, retention-days: 1}
