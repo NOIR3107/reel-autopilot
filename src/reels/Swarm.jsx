@@ -48,7 +48,7 @@ function draw(g, f, p) {
     g.beginPath(); g.arc(AX + e.x * SC, AY + e.y * SC, 15 + age * 4.2, 0, Math.PI * 2); g.stroke();
   }
   g.globalAlpha = 1;
-  g.font = `54px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `54px ${EMO}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; // the zone's see-through black was carrying over to the emojis
   for (let i = 0; i < fr.x.length; i++) {
     const caught = events.some((e) => e.f >= f - 4 && e.f <= f && Math.abs(e.x - fr.x[i]) < 1 && Math.abs(e.y - fr.y[i]) < 1);
     if (caught) { g.save(); g.translate(AX + fr.x[i] * SC, AY + fr.y[i] * SC); g.scale(1.35, 1.35); g.fillText(trio[fr.team[i]].emoji, 0, 0); g.restore(); }

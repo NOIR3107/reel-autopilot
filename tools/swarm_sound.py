@@ -15,9 +15,9 @@ for k in range(int(f(p['end']) / beat)):  # original loop, picks up when the zon
     m.place(kick(), at, v); m.place(hat(), at + beat / 2, v * 0.4)
     if k % 2: m.place(clap(), at, v * 0.6)
 hit = f(p['events'][0][0]) if p['events'] else .7
-m.place(riser(max(.3, hit)), 0, 0.5)  # the opening: a rise into the first hit
-m.place(kick(), hit, 1.0); m.place(kick(), hit + .03, .8); m.place(clap(), hit, 0.7)
-_b = t(.9); m.place(np.sin(2 * np.pi * (70 * _b - 22 * _b ** 2)) * np.exp(-_b * 5), hit, 0.75)
+m.place(riser(max(.3, hit)), 0, 0.3)  # the opening: a rise into the first hit
+m.place(kick(), hit, 0.45); m.place(clap(), hit, 0.35)
+_b = t(.9); m.place(np.sin(2 * np.pi * (70 * _b - 22 * _b ** 2)) * np.exp(-_b * 5), hit, 0.32)
 last = -9
 for fr, team in p['events']:  # at most one pop every 2 frames so a big clash stays crisp
     if fr - last < 2: continue
