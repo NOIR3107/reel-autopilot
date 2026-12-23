@@ -48,4 +48,16 @@ assert.equal(keywordOf('Follow-up automation: comment QUOTE and I will reply'), 
 assert.equal(keywordOf('Comment A or B.'), undefined);
 assert.ok(wantsCheck('robot pls', 'ROBOT') && !wantsCheck('robots', 'ROBOT'));
 
+// Hook gate: an unanswered reel, a dead opening and a claimed hit that isn't there all fail; a real hit passes.
+const {hookTest, judge} = await import('./hooktest.mjs'); const {execFileSync} = await import('node:child_process');
+const clip = (f, v, a) => (execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', v, '-f', 'lavfi', '-i', a, '-t', '6', '-pix_fmt', 'yuv420p', f]), f);
+const good = {event: 2, event_at: 1, question: 2, context: 0, lone: 0, words_at: 0};
+const dead = clip('/tmp/hook-dead.mp4', 'color=gray:s=270x480:r=30', 'anullsrc'), live = clip('/tmp/hook-live.mp4', "testsrc2=s=270x480:r=30,rotate='if(gt(t,1),2,0)'", "sine=300,volume='if(between(t,1,1.2),1,.2)':eval=frame");
+assert.equal(hookTest({style: 'clip'}, live).pass, false);
+assert.equal(hookTest({style: 'clip', hook_test: good}, dead).pass, false);
+assert.equal(hookTest({style: 'clip', hook_test: good}, live).pass, true, JSON.stringify(hookTest({style: 'clip', hook_test: good}, live)));
+assert.equal(hookTest({style: 'clip', hook_test: {...good, lone: 1}}, live).pass, false);
+const {swarm} = await import('./swarm.mjs'); // every trio's battle opens with the clash inside the first second
+for (let b = 0; b < 3; b++) assert.ok(judge(swarm({battle: b, seed: b * 9}).script).event_at < 1);
+
 console.log('all checks passed');

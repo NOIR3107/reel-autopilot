@@ -17,7 +17,11 @@ function round(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x 
 function draw(g, f, p) {
   const {frames, events} = sim(p.seed), end = p.end, trio = p.trio;
   const fr = frames[Math.min(f, end, frames.length - 1)], accent = trio[0].color;
-  g.fillStyle = '#0b0d10'; g.fillRect(0, 0, 1080, 1920);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0b0d10'; g.fillRect(0, 0, 1080, 1920);
+  // opening: tight on the gap between the armies, thrown back out by the first hit
+  const hit = events[0]?.f ?? 20, out = Math.min(1, Math.max(0, (f - hit) / 12)), ease = 1 - (1 - out) ** 3, zoom = 1 + (0.62 + 0.18 * Math.min(1, f / hit)) * (1 - ease);
+  const CX = 540, CY = AY + H * SC * 0.52, sh = f >= hit && f < hit + 16 ? 26 * (1 - (f - hit) / 16) : 0;
+  const cam = () => { g.translate(CX + Math.sin(f * 2.9) * sh, CY + Math.cos(f * 3.7) * sh); g.scale(zoom, zoom); g.translate(-CX, -CY); };
   // title and rules
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   g.font = '900 30px Montserrat'; g.fillStyle = '#8b93a1'; g.fillText(`BATTLE #${p.n}`, 540, 62);
@@ -26,7 +30,7 @@ function draw(g, f, p) {
   g.font = '900 26px Montserrat'; g.fillStyle = '#aab2bf';
   g.fillText(trio.map((t, i) => `${t.name} ${p.verbs[i]} ${trio[(i + 1) % 3].name}`).join('  ·  ').toLowerCase(), 540, 208);
   // arena
-  g.save(); round(g, AX, AY, W * SC, H * SC, 26); g.fillStyle = '#10141a'; g.fill(); g.clip();
+  g.save(); round(g, AX, AY, W * SC, H * SC, 26); g.save(); g.clip(); cam(); g.fillStyle = '#10141a'; g.fillRect(AX, AY, W * SC, H * SC);
   g.strokeStyle = '#ffffff0d'; g.lineWidth = 1;
   for (let x = 0; x <= W; x += 60) { g.beginPath(); g.moveTo(AX + x * SC, AY); g.lineTo(AX + x * SC, AY + H * SC); g.stroke(); }
   for (let y = 0; y <= H; y += 60) { g.beginPath(); g.moveTo(AX, AY + y * SC); g.lineTo(AX + W * SC, AY + y * SC); g.stroke(); }
@@ -50,7 +54,11 @@ function draw(g, f, p) {
     if (caught) { g.save(); g.translate(AX + fr.x[i] * SC, AY + fr.y[i] * SC); g.scale(1.35, 1.35); g.fillText(trio[fr.team[i]].emoji, 0, 0); g.restore(); }
     else g.fillText(trio[fr.team[i]].emoji, AX + fr.x[i] * SC, AY + fr.y[i] * SC);
   }
-  g.restore();
+  if (f >= hit && f < hit + 14) { // the first hit: white flash and a ring
+    const a = (f - hit) / 14, e = events[0]; g.globalAlpha = (1 - a) * 0.75; g.fillStyle = '#fff'; if (f < hit + 4) g.fillRect(AX, AY, W * SC, H * SC);
+    g.strokeStyle = '#fff'; g.lineWidth = 26 * (1 - a); g.beginPath(); g.arc(AX + e.x * SC, AY + e.y * SC, 40 + a * 620, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1;
+  }
+  g.restore(); g.restore();
   g.lineWidth = 3; g.strokeStyle = accent; round(g, AX, AY, W * SC, H * SC, 26); g.stroke();
   // score bar and counts
   const counts = [0, 0, 0]; for (const t of fr.team) counts[t]++;

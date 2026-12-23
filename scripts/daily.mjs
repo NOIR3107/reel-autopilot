@@ -4,6 +4,7 @@ import {ROOT, eastern, slotFor, loadState, loadPosts, write, sh, gitCommit, ig, 
 import {validate} from './validate.mjs';
 import {episode} from './island.mjs';
 import {swarm} from './swarm.mjs';
+import {hookTest} from './hooktest.mjs';
 import {mindset} from './mindset.mjs';
 
 const DRY = process.env.DRY_RUN === '1'; // render only: no git, no Instagram
@@ -17,7 +18,7 @@ state.start ??= now.date;
 // Two reels a day: part 1 at the day's slot (queue/DATE.json), part 2 five hours later (queue/DATE-2.json, or the
 // Neelville episode). Busy days add queue/DATE-3.json to DATE-5.json; then the five go out at 9, 12, 15, 18 and 21 ET.
 const doneWith = (n) => { const t = posts.filter((p) => p.date === now.date && (p.part ?? 1) === n);
-  return t.some((p) => ['posted', 'skipped'].includes(p.status)) || t.filter((p) => p.status === 'failed').length >= 2; };
+  return t.some((p) => ['posted', 'skipped', 'held'].includes(p.status)) || t.filter((p) => p.status === 'failed').length >= 2; };
 const day = process.env.DATE || now.date;
 const fileFor = (n) => `queue/${day}${n > 1 ? '-' + n : ''}.json`;
 const extra = [3, 4, 5].filter((n) => fs.existsSync(fileFor(n)));
@@ -138,7 +139,12 @@ try {
     '-c:a', 'aac', '-ar', '48000', '-b:a', '160k', '-movflags', '+faststart', entry.file]);
   entry.seconds = Number(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', entry.file]).trim());
 
+  // Nothing goes out unless its first 5 seconds score 90+ (Neel, Dec 23 2026). Held reels stay in the queue to be fixed.
+  entry.hook_test = hookTest(script, entry.file);
+  console.log(`hook test: ${entry.hook_test.score}/100`, entry.hook_test.fixes.join('; '));
+
   if (DRY) entry.status = 'dry-run';
+  else if (!entry.hook_test.pass) { entry.status = 'held'; fs.rmSync(entry.file, {force: true}); }
   else {
     // Claim the slot first: the ticker and a post-now push can both reach this point for the same reel (Dec 10 2026 it
     // went out twice). If another run already committed this reel's file or logged it as posted, stop here.
