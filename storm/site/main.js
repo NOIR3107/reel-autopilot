@@ -1,5 +1,7 @@
 import * as T from 'three';
-import * as K from './kit.js';
+import * as K0 from './kit.js';
+import { oldBoat, newBoat } from './boats.js';
+const K = { ...K0, oldBoat, newBoat };
 const { V, C, M, mesh, G, sph, rbox, tube, rod, lathe, label, person, paint } = K;
 const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
@@ -39,6 +41,8 @@ const rival = (o = {}) => person({ skin: '#f0bd97', coat: '#f8f9fb', buttons: '#
 const put = (b, p, pos, ry = 0) => { p.position.set(...pos); p.rotation.y = ry; b.add(p); return p; };
 
 const SHOTS = {
+  21: { mood: 'storm', cam: [[5.4, 2.0, 6.3], [.1, 1.55, .3], 44], focus: [1.2, 1.1, 1.9], build(sc, m) { const S = { amp: .32, dir: .9, t: 1 }; const b = K.oldBoat(); sc.add(ocean(S, m, 90, 460), float(b, 0, 0, .1, S)); return ''; } },
+  22: { mood: 'storm', cam: [[5.2, 1.9, 6.6], [.1, 1.25, .2], 44], focus: [1.1, 1.0, 1.8], build(sc, m) { const S = { amp: .32, dir: .9, t: 1 }; const b = K.newBoat(); sc.add(ocean(S, m, 90, 460), float(b, 0, 0, .1, S)); return ''; } },
   1: { mood: 'storm', cam: [[4.0, 2.0, 5.2], [.62, 1.85, .5], 46], focus: [0, 1.6, .5], build(sc, m) { const S = { amp: .85, dir: .9, t: 1, oil: (x, z) => Math.max(0, 1 - Math.hypot(x - 1.75, (z - .75) * .9) / 1.25) }; const b = K.oldBoat(); sc.add(ocean(S, m, 90, 520), float(b, -.35, 0, 0, S, .1, [0, 0])); const p = put(b, cook({ L: [.42, 1.0, .5], R: [.74, 1.3, .3], look: [.18, .25, -.1], brows: .8, mouth: 'smile', eye: [.6, -.8], size: 1.18 }), [.35, b.y - .02, 1.0], .95); b.updateMatrixWorld(true);
       const j = K.jug(); j.scale.setScalar(1.35); sc.add(j); j.position.set(1.42, 2.62, 1.05); j.rotation.set(.1, 2.6, 0); j.rotation.z = 2.05; j.updateMatrixWorld(true); const q = j.localToWorld(j.mouth.clone()), e = V(1.75, height(1.75, .78, S)[0] - .05, .78); sc.add(tube([q, V(q.x + .05, q.y - .12, q.z - .02), V(e.x + .02, (q.y + e.y) / 2, e.z + .03), e], .062, oilM(), 60)); spray(sc, 26, (a, c, d) => [e.x + (a - .5) * .5, e.y + .1 + c * .35, e.z + (d - .5) * .5], [.012, .045], '#ffb91c'); rain(sc, [1, 2, 1], 700, 5, .32); return 'He poured'; } },
   2: { mood: 'storm', cam: [[3.3, 2.1, 6.3], [.35, 1.55, .6], 42], focus: [.6, 1.9, 1.3], build(sc, m) { const S = { amp: .7, dir: .4, t: 2.4 }; const b = K.newBoat(); sc.add(ocean(S, m, 90, 420), float(b, -.4, 0, .25, S)); put(b, rival({ L: [-.35, .62, .35], R: [.62, 1.25, .5], mouth: 'laugh', look: [-.12, .35, .08], brows: .6, size: 1.2 }), [.35, b.y - .02, 1.15], .35); const a = K.oldBoat(); sc.add(float(a, -7.5, -10, .8, S)); rain(sc, [1, 2, 2], 600, 5, .28); return 'leans out laughing'; } },
@@ -67,7 +71,7 @@ const SHOTS = {
 };
 await Promise.all(['800 40px Poppins', '900 40px Poppins', 'italic 800 40px Poppins'].map((f) => document.fonts.load(f)));
 window.shot = async (n, W, H) => { seed = 5 + n * 31; const s = SHOTS[n], m = MOOD[s.mood], r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = m.exp;
-  const sc = new T.Scene(), sk = sky(m), es = new T.Scene(); es.add(sky(m)); sc.environment = new T.PMREMGenerator(r).fromScene(es, 0, .1, 300).texture; sc.environmentIntensity = m.env; sc.add(sk); sc.fog = new T.FogExp2(m.fog[0], m.fog[1]);
+  const sc = new T.Scene(), sk = sky(m), es = new T.Scene(); es.add(sky(m)); for (const [p, w, h, i] of [[[-14, 13, 9], 13, 5, 5], [[15, 9, 12], 3, 13, 4], [[2, 20, -4], 20, 4, 3.5], [[-3, 5, 22], 22, 1.6, 2.5]]) { const b = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: C(m.sun).multiplyScalar(i), side: 2, toneMapped: false })); b.position.set(...p); b.lookAt(0, 0, 0); es.add(b); } sc.environment = new T.PMREMGenerator(r).fromScene(es, 0, .1, 300).texture; sc.environmentIntensity = m.env; sc.add(sk); sc.fog = new T.FogExp2(m.fog[0], m.fog[1]);
   const cam = new T.PerspectiveCamera(s.cam[2], W / H, .1, 400); cam.position.set(...s.cam[0]); cam.lookAt(...s.cam[1]); const cap = s.build(sc, m), F = V(...s.focus);
   const sun = new T.DirectionalLight(m.sun, m.si), q = s.macro ? 4 : n === 8 || n === 3 ? 16 : 8; sun.position.set(...m.sp).multiplyScalar(2).add(F); sun.target.position.copy(F); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -q, right: q, top: q, bottom: -q, near: .5, far: 70 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 5; sc.add(sun, sun.target, new T.HemisphereLight(...m.amb));
   const d = cam.position.clone().sub(F).normalize(), key = new T.SpotLight('#ffe0bd', s.mood === 'storm' ? 60 : 34, 0, .7, .9, 1.6), rimL = new T.DirectionalLight(s.mood === 'dawn' ? '#fff' : '#a9d8ff', 1.5); key.position.copy(F).addScaledVector(d, 5).add(V(-3, 3, 0)); key.target.position.copy(F); rimL.position.copy(F).addScaledVector(d, -6).add(V(3, 5, 0)); rimL.target.position.copy(F); sc.add(key, key.target, rimL, rimL.target);
