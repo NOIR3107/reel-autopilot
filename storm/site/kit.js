@@ -1,0 +1,90 @@
+import * as T from 'three';
+export const V = (x, y, z) => new T.Vector3(x, y, z), C = (c) => new T.Color(c);
+export const M = (c, r = .6, m = 0, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: r, metalness: m, ...o });
+export const mesh = (g, m, p = [0, 0, 0], r = [0, 0, 0], s = 1) => { const x = new T.Mesh(g, m); x.position.set(...p); x.rotation.set(...r); Array.isArray(s) ? x.scale.set(...s) : x.scale.setScalar(s); x.castShadow = x.receiveShadow = true; return x; };
+export const G = (...k) => { const g = new T.Group(); g.add(...k); return g; };
+export const sph = (r, m, p, s, seg = 40) => mesh(new T.SphereGeometry(r, seg, seg * .7 | 0), m, p, [0, 0, 0], s ?? 1);
+export function rbox(w, h, d, r, m, p, rot) { const s = new T.Shape(), a = w / 2 - r, b = h / 2 - r; s.absarc(a, b, r, 0, Math.PI / 2); s.absarc(-a, b, r, Math.PI / 2, Math.PI); s.absarc(-a, -b, r, Math.PI, 1.5 * Math.PI); s.absarc(a, -b, r, 1.5 * Math.PI, 2 * Math.PI);
+  const e = Math.min(r, d / 2.2) * .5, g = new T.ExtrudeGeometry(s, { depth: d - 2 * e, bevelSize: e, bevelThickness: e, bevelSegments: 4, curveSegments: 10 }); g.translate(0, 0, -(d - 2 * e) / 2); return mesh(g, m, p, rot); }
+export const tube = (pts, r, m, seg = 60, closed = false) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts, closed), seg, r, 14, closed), m);
+export const rod = (a, b, r, m, r2 = r) => { const d = b.clone().sub(a), x = mesh(new T.CylinderGeometry(r2, r, d.length(), 24), m, a.clone().add(b).multiplyScalar(.5).toArray()); x.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return x; };
+export const lathe = (p, m, pos, s) => mesh(new T.LatheGeometry(p.map((q) => new T.Vector2(...q)), 48), m, pos, [0, 0, 0], s ?? 1);
+export function label(text, w, h, { bg = '#fff', fg = '#111', font = '800 150px Poppins', border, px = 700, rough = .6, sub, emissive } = {}) {
+  const c = document.createElement('canvas'); c.width = px; c.height = px * h / w | 0; const g = c.getContext('2d'); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); }
+  if (border) { g.strokeStyle = border; g.lineWidth = px * .025; g.strokeRect(px * .03, px * .03, c.width - px * .06, c.height - px * .06); }
+  g.fillStyle = fg; g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = text.split('\n'), fs = +font.match(/(\d+)px/)[1]; L.forEach((l, i) => g.fillText(l, c.width / 2, c.height / 2 + (i - (L.length - 1) / 2) * fs * 1.02 + fs * .05));
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = M('#fff', rough, 0, { map: t, transparent: !bg, side: bg ? 2 : 0 }); if (emissive) { m.emissive = C('#fff'); m.emissiveMap = t; m.emissiveIntensity = emissive; }
+  return mesh(new T.PlaneGeometry(w, h), m);
+}
+// worn painted wood: one canvas used as bump + tint
+let _w; export function wood() { if (_w) return _w; const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#d8d8d8'; g.fillRect(0, 0, 1024, 1024); let s = 7; const R = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let y = 0; y < 8; y++) { g.fillStyle = `rgba(${R() < .5 ? '0,0,0' : '255,255,255'},${.05 + R() * .07})`; g.fillRect(0, y * 128, 1024, 128); g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, y * 128, 1024, 5); for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(0,0,0,${.03 + R() * .1})`; g.lineWidth = 1 + R() * 2; g.beginPath(); const Y = y * 128 + R() * 128; g.moveTo(0, Y); g.bezierCurveTo(300, Y + R() * 16 - 8, 700, Y + R() * 16 - 8, 1024, Y); g.stroke(); } }
+  for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(60,40,25,${R() * .3})`; g.beginPath(); g.ellipse(R() * 1024, R() * 1024, 2 + R() * 14, 1 + R() * 4, 0, 0, 7); g.fill(); }
+  _w = new T.CanvasTexture(c); _w.wrapS = _w.wrapT = T.RepeatWrapping; _w.anisotropy = 8; return _w; }
+export const paint = (c, r = .55, rep = 1) => { const t = wood().clone(); t.repeat.set(rep, rep); t.needsUpdate = true; const t2 = t.clone(); t2.colorSpace = T.SRGBColorSpace; t2.needsUpdate = true; return M(c, r, 0, { map: t2, bumpMap: t, bumpScale: 1.2, clearcoat: .35, clearcoatRoughness: .3 }); };
+
+export function person(o) {
+  const g = new T.Group(), skin = M(o.skin, .5, 0, { sheen: .5, sheenColor: C('#ff9a78'), sheenRoughness: .5 }), coat = M(o.coat, o.gloss ?? .5, 0, { clearcoat: o.wet ?? .6, clearcoatRoughness: .25 }), dark = M('#15161b', .35), white = M('#f6f3ec', .25, 0, { clearcoat: 1 });
+  const S = (y) => y;
+  g.add(lathe([[0, .52], [.33, .52], [.36, .6], [.345, .8], [.31, 1.0], [.27, 1.16], [.15, 1.26], [0, 1.28]], coat));
+  if (o.apron) { const a = mesh(new T.CylinderGeometry(.325, .375, .58, 40, 1, true, -.75, 1.5), M('#f3ead8', .85, 0, { side: 2 }), [0, .82, 0]); g.add(a, mesh(new T.TorusGeometry(.335, .014, 8, 40), M('#e9dcc2', .8), [0, 1.0, 0], [Math.PI / 2, 0, 0])); }
+  if (o.buttons) for (let i = 0; i < 3; i++) g.add(sph(.026, M(o.buttons, .25, .8), [0, .72 + i * .16, .345 - i * .022], undefined, 16));
+  if (o.collar) g.add(mesh(new T.TorusGeometry(.17, .06, 14, 40), M(o.collar, .8), [0, 1.24, 0], [Math.PI / 2, 0, 0], [1, 1, .9]));
+  for (const s of [-1, 1]) g.add(rod(V(s * .15, .56, 0), V(s * .17, .14, .0), .115, M(o.legs ?? '#26364d', .75), .13), sph(.125, M(o.boots ?? '#1c1c20', .3, 0, { clearcoat: .8 }), [s * .17, .075, .06], [1, .62, 1.55]));
+  // arms: two bones to the hand target
+  const arm = (s, H) => { const a = V(s * .27, 1.12, 0), h = V(...H), d = h.clone().sub(a), L = Math.min(d.length(), .72), dir = d.clone().normalize(), hand = a.clone().addScaledVector(dir, L), bend = Math.sqrt(Math.max(0, .37 * .37 - L * L / 4)), out = V(s * .8, -.7, -.2); out.addScaledVector(dir, -out.dot(dir)).normalize(); const e = a.clone().addScaledVector(dir, L / 2).addScaledVector(out, bend), w = e.clone().lerp(hand, .8);
+    g.add(sph(.118, coat, a.toArray()), rod(a, e, .112, coat, .1), sph(.1, coat, e.toArray()), rod(e, w, .098, coat, .112), mesh(new T.TorusGeometry(.098, .024, 10, 28), M(o.cuff ?? o.coat, .6), w.toArray())); g.children.at(-1).quaternion.setFromUnitVectors(V(0, 0, 1), hand.clone().sub(e).normalize());
+    const f = new T.Group(); f.position.copy(hand); f.add(sph(.09, skin, [0, 0, 0], [1, .95, .9])); for (let i = 0; i < 4; i++) f.add(sph(.036, skin, [-.055 + i * .037, -.045, .07], [1, 1.5, 1], 16)); f.add(sph(.036, skin, [-s * .085, .02, .04], [1, 1.5, 1], 16)); g.add(f); return hand; };
+  g.hands = [arm(-1, o.L ?? [-.45, .55, .1]), arm(1, o.R ?? [.45, .55, .1])];
+  const h = new T.Group(); h.position.set(0, 1.55, .02); h.rotation.set(...(o.look ?? [0, 0, 0])); g.add(mesh(new T.CylinderGeometry(.1, .12, .2, 24), skin, [0, 1.3, 0]), h); g.head = h;
+  h.add(sph(.32, skin, [0, .06, 0], [1, 1.06, .96], 56), sph(.23, skin, [0, -.13, .05], [1.08, .8, .98], 48)); for (const s of [-1, 1]) h.add(sph(.075, skin, [s * .315, .02, 0], [.5, 1, .8], 24), sph(.075, M(o.cheek ?? '#ef8f78', .7, 0, { transparent: true, opacity: .55 }), [s * .185, -.06, .235], [1, .7, .5], 24));
+  h.add(sph(o.nose ?? .065, M(o.noseC ?? o.skin, .45, 0, { sheen: 1, sheenColor: C('#ff7a5a') }), [0, -.01, .32], [1, .95, 1.1], 28));
+  if (o.shades) { const sm = M('#0c0d12', .05, .3, { clearcoat: 1 }); for (const s of [-1, 1]) h.add(rbox(.2, .125, .05, .05, sm, [s * .118, .085, .3], [0, s * .22, 0])); h.add(rbox(.08, .025, .03, .01, sm, [0, .11, .33]), rod(V(-.21, .1, .27), V(-.32, .08, 0), .012, sm), rod(V(.21, .1, .27), V(.32, .08, 0), .012, sm)); }
+  else for (const s of [-1, 1]) { const e = o.eye ?? [0, 0]; h.add(sph(.083, white, [s * .118, .085, .247], [1, 1.12, .7], 32), sph(.042, dark, [s * .118 + e[0] * .03, .085 + e[1] * .035, .295], [1, 1.1, .5], 24), sph(.013, M('#fff', .1, 0, { emissive: C('#fff'), emissiveIntensity: .7 }), [s * .118 + e[0] * .03 + .017, .105 + e[1] * .035, .318], 1, 12));
+    if (o.lid) { const l = mesh(new T.SphereGeometry(.09, 32, 16, 0, 7, 0, Math.PI * o.lid), skin, [s * .118, .087, .247], [.35, 0, 0], [1.02, 1.12, .8]); h.add(l); } }
+  const bm = M(o.brow ?? '#3a2a20', .8); for (const s of [-1, 1]) { const b = o.brows ?? 0; h.add(tube([V(s * .05, .2 + b * .03 - (o.angry ?? 0) * .04, .3), V(s * .12, .235 + b * .05, .295), V(s * .2, .2 + b * .05 + (o.angry ?? 0) * .02, .25)], .02, bm, 16)); }
+  const mo = o.mouth ?? 'smile', lip = M('#7c2b2b', .5); if (mo === 'laugh' || mo === 'oh') { const w = mo === 'oh' ? .06 : .13, hh = mo === 'oh' ? .075 : .1; h.add(sph(1, M('#4a1016', .6), [0, -.155, .238], [w, hh, .05], 32), sph(1, M('#e2606a', .4), [0, -.2, .262], [w * .62, hh * .38, .035], 24)); if (mo === 'laugh') h.add(rbox(.15, .04, .03, .015, white, [0, -.105, .272])); }
+  else { const k = { smile: -.05, smirk: -.035, flat: 0, sad: .045 }[mo]; h.add(tube([V(-.1, -.135 + (mo === 'smirk' ? -.02 : 0), .25), V(0, -.135 + k, .288), V(.1, -.135 + (mo === 'smirk' ? .035 : 0), .25)], .013, lip, 24)); }
+  o.hat?.(h); g.scale.setScalar(o.size ?? 1); return g;
+}
+export const bun = (c) => (h) => { const m = M(c, .75, 0, { sheen: 1, sheenColor: C('#fff') }); h.add(mesh(new T.SphereGeometry(.345, 48, 24, 0, 7, 0, Math.PI * .47), m, [0, .075, -.025], [-.42, 0, 0]), sph(.15, m, [0, .4, -.17])); for (let i = 0; i < 9; i++) h.add(tube([V(-.24 + i * .06, .3 - Math.abs(i - 4) * .025, .2 - Math.abs(i - 4) * .02), V(-.17 + i * .042, .42 - Math.abs(i - 4) * .02, .0), V(0, .4, -.17)], .03, m, 14)); };
+export const souwester = (c) => (h) => { const m = M(c, .3, 0, { clearcoat: 1, clearcoatRoughness: .15, side: 2 }); h.add(mesh(new T.SphereGeometry(.35, 48, 24, 0, 7, 0, Math.PI * .5), m, [0, .15, -.02], [-.1, 0, 0]), mesh(new T.LatheGeometry([[.33, .0], [.42, -.035], [.5, -.09], [.505, -.1], [.42, -.055], [.33, -.02]].map((q) => new T.Vector2(...q)), 56), m, [0, .17, -.05], [-.14, 0, 0], [1, 1, 1.12]));
+  const w = M('#dfe3e6', .85); h.add(sph(.1, w, [-.24, .1, .14], [.6, 1.1, 1]), sph(.1, w, [.24, .1, .14], [.6, 1.1, 1])); };
+export const slick = (c) => (h) => { const m = M(c, .18, 0, { clearcoat: 1 }); h.add(mesh(new T.SphereGeometry(.345, 48, 24, 0, 7, 0, Math.PI * .46), m, [0, .08, -.03], [-.5, 0, 0])); for (let i = 0; i < 6; i++) h.add(tube([V(-.17 + i * .068, .27, .2), V(-.16 + i * .064, .44 - Math.abs(i - 2.5) * .012, .02), V(-.12 + i * .05, .3, -.28)], .052, m, 20)); };
+
+// lofted hull, bow towards +z
+export function hull({ L, B, H, D = .5, flare = .25, bow = 2.2, sheer = .5, bands }) {
+  const nz = 150, nv = 110, pos = [], col = [], uv = [], idx = [], rim = [[], []];
+  const half = (s) => B / 2 * Math.pow(1 - Math.pow(Math.max(0, (s - .3) / .7), bow), .75) * (.86 + .14 * Math.min(1, s / .25)), top = (s) => H + sheer * Math.pow(s, 2.6) + .12 * sheer * Math.pow(1 - s, 3);
+  for (const sd of [-1, 1]) { const o = pos.length / 3; for (let i = 0; i <= nz; i++) { const s = i / nz, b = Math.max(.012, half(s)), y1 = top(s); for (let j = 0; j <= nv; j++) { const v = j / nv, y = -D * (1 - .35 * s * s) + (y1 + D * (1 - .35 * s * s)) * v, w = b * Math.pow(v, .42 - .1 * flare) * (1 - flare * .5 * (1 - v)), z = -L / 2 + L * s + (s > .6 ? (s - .6) * v * .22 * L : 0); pos.push(sd * w, y, z); uv.push(s * L * .5, y * .9); const f = (y - 0) / y1, k = bands.find((q) => f <= q[0]) ?? bands.at(-1), c = C(k[1]); col.push(c.r, c.g, c.b); if (j === nv) rim[sd < 0 ? 0 : 1].push(V(sd * w, y, z)); } }
+    for (let i = 0; i < nz; i++) for (let j = 0; j < nv; j++) { const a = o + i * (nv + 1) + j, b = a + nv + 1; sd > 0 ? idx.push(a, a + 1, b, b, a + 1, b + 1) : idx.push(a, b, a + 1, b, b + 1, a + 1); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const deckY = H - .22, dp = [], di = []; for (let i = 0; i <= nz; i++) { const s = i / nz, b = half(s) * .97; dp.push(-b, deckY + sheer * .6 * Math.pow(s, 3), rim[0][i].z, b, deckY + sheer * .6 * Math.pow(s, 3), rim[0][i].z); if (i < nz) di.push(2 * i, 2 * i + 2, 2 * i + 1, 2 * i + 1, 2 * i + 2, 2 * i + 3); }
+  const dg = new T.BufferGeometry(); dg.setAttribute('position', new T.Float32BufferAttribute(dp, 3)); dg.setAttribute('uv', new T.Float32BufferAttribute(dp.flatMap((_, i) => i % 3 ? [] : [dp[i] * .8, dp[i + 2] * .4]), 2)); dg.setIndex(di); dg.computeVertexNormals();
+  const tr = new T.Shape(), sec = []; for (let j = 0; j <= nv; j++) sec.push([pos[(nv + 1) * 3 * 0 + j * 3], pos[j * 3 + 1]]); tr.moveTo(sec[0][0], sec[0][1]); sec.forEach((q) => tr.lineTo(q[0], q[1])); sec.slice().reverse().forEach((q) => tr.lineTo(-q[0], q[1]));
+  return { geo: g, deck: dg, stern: new T.ShapeGeometry(tr), rim, deckY, top, half, L };
+}
+export function oldBoat() { // chubby wooden trawler
+  const h = hull({ L: 7.4, B: 2.9, H: 1.05, D: .7, sheer: 1.0, bands: [[.12, '#7c2c22'], [.2, '#f2e7cf'], [.8, '#2f7f86'], [9, '#f2e7cf']] }), g = new T.Group(), hm = paint('#fff', .5, .5); hm.vertexColors = true; hm.side = 2;
+  const wd = paint('#b98a5a', .6, 1), cream = paint('#f4e8cd', .55, .8), red = paint('#d5502f', .5, 1), rail = paint('#8c5a33', .5, 1), brass = M('#d9a441', .25, 1);
+  g.add(mesh(h.geo, hm), mesh(h.deck, wd), mesh(h.stern, paint('#2f7f86', .5, .5), [0, 0, -3.7], [0, Math.PI, 0])); g.children[2].material.side = 2; h.rim.forEach((r) => g.add(tube(r, .06, rail, 90))); g.add(rod(h.rim[0][0], h.rim[1][0], .06, rail));
+  const y = h.deckY; g.add(rbox(1.7, 1.75, 1.7, .1, cream, [0, y + .85, -.7]), rbox(2.05, .14, 2.1, .06, red, [0, y + 1.8, -.66]), rbox(1.72, .12, 1.72, .04, red, [0, y + .12, -.7]));
+  const glow = M('#ffd88a', .3, 0, { emissive: C('#ffb347'), emissiveIntensity: 1.5 }); for (const x of [-.42, .42]) g.add(rbox(.6, .56, .06, .08, rail, [x, y + 1.24, .17]), rbox(.48, .44, .08, .06, glow, [x, y + 1.24, .18])); for (const s of [-1, 1]) g.add(rbox(.7, .56, .06, .08, rail, [s * .87, y + 1.24, -.65], [0, Math.PI / 2, 0]), rbox(.58, .44, .08, .06, glow, [s * .875, y + 1.24, -.65], [0, Math.PI / 2, 0]));
+  g.add(rod(V(.45, y + 1.8, -1.25), V(.45, y + 2.75, -1.35), .17, red, .15), mesh(new T.TorusGeometry(.16, .035, 10, 30), M('#222', .5), [.45, y + 2.75, -1.35], [Math.PI / 2, 0, 0]), rod(V(0, y + 1.8, -.2), V(0, y + 3.7, -.2), .05, rail, .035), rod(V(0, y + 2.4, -.2), V(0, y + 3.1, 2.5), .035, rail));
+  const lamp = G(sph(.1, M('#fff2cf', .2, 0, { emissive: C('#ffc870'), emissiveIntensity: 5 }), [0, 0, 0]), mesh(new T.ConeGeometry(.15, .1, 24), brass, [0, .13, 0])); lamp.position.set(0, y + 3.0, -.1); const pl = new T.PointLight('#ffb765', 26, 14, 1.7); pl.position.copy(lamp.position).add(V(0, -.1, .3)); g.add(lamp, pl);
+  for (const [s, z] of [[-1, -1.9], [1, -1.4], [-1, 1.4], [1, 1.2]]) { const t = mesh(new T.TorusGeometry(.24, .1, 16, 36), M('#1b1c20', .7), [s * 1.5, .62, z], [0, Math.PI / 2, 0]); g.add(t); }
+  g.add(mesh(new T.TorusGeometry(.26, .075, 16, 40), M('#ef5b36', .5), [.0, y + .62, .22])); for (let i = 0; i < 4; i++) g.add(mesh(new T.TorusGeometry(.26, .08, 12, 10, .35), M('#fff', .6), [0, y + .62, .22], [0, 0, i * Math.PI / 2 - .17]));
+  for (let i = 0; i < 3; i++) g.add(rbox(.62, .34, .46, .04, paint(['#c78f4e', '#4f8fa3', '#c78f4e'][i], .7, 1.5), [[-.7, .1, -.5][i], y + .18 + (i === 2 ? .35 : 0), [2.0, 2.15, 2.05][i]], [0, [.1, -.1, .3][i], 0]));
+  for (const s of [-1, 1]) { const n = label('BISCUIT', 1.35, .34, { bg: null, fg: '#f4e8cd', font: '800 150px Poppins' }); n.position.set(s * 1.29, .84, 2.02); n.rotation.set(0, s * (Math.PI / 2 - .32), 0); n.rotation.order = 'YXZ'; g.add(n); }
+  g.y = y; g.h = h; return g;
+}
+export function newBoat() { // shiny racer
+  const h = hull({ L: 7.8, B: 2.5, H: .95, D: .6, sheer: .75, bow: 1.8, bands: [[.1, '#16181d'], [.62, '#f7f8fa'], [.78, '#ff2f3f'], [9, '#f7f8fa']] }), g = new T.Group(), gl = M('#fff', .08, .05, { clearcoat: 1, clearcoatRoughness: .03, vertexColors: true, side: 2 }), wh = M('#f7f8fa', .1, 0, { clearcoat: 1 }), red = M('#ff2f3f', .12, 0, { clearcoat: 1 }), ch = M('#e9edf2', .08, 1), glass = M('#0f2230', .03, .4, { clearcoat: 1 }), y = h.deckY;
+  g.add(mesh(h.geo, gl), mesh(h.deck, M('#cfd5db', .45)), mesh(h.stern, wh, [0, 0, -3.9], [0, Math.PI, 0])); g.children[2].material.side = 2; h.rim.forEach((r) => g.add(tube(r, .045, ch, 90))); g.add(rod(h.rim[0][0], h.rim[1][0], .045, ch));
+  const cab = rbox(1.7, 1.15, 2.2, .3, wh, [0, y + .58, -.5]); g.add(cab, rbox(1.56, .5, 2.28, .2, glass, [0, y + .8, -.48]), rbox(1.74, .5, 1.7, .2, glass, [0, y + .8, -.5]), rbox(1.62, .12, 2.1, .06, red, [0, y + 1.22, -.55]));
+  for (const s of [-1, 1]) { g.add(tube([V(s * .85, y + .1, 1.0), V(s * .8, y + .6, 1.6), V(s * .6, y + .75, 2.6), V(0, y + .95, 3.6)], .025, ch, 50)); const n = label('TURBO 9000', 1.9, .32, { bg: null, fg: '#16181d', font: 'italic 800 118px Poppins' }); n.position.set(s * 1.05, .36, -.6); n.rotation.order = 'YXZ'; n.rotation.set(.45, s * Math.PI / 2, 0); g.add(n);
+    g.add(rbox(.42, .8, .55, .13, M('#16181d', .15, .2, { clearcoat: 1 }), [s * .5, y + .35, -4.05]), rbox(.43, .1, .56, .04, red, [s * .5, y + .5, -4.05])); }
+  g.add(rod(V(-.7, y + 1.2, -1.3), V(-.6, y + 1.9, -1.5), .035, ch), rod(V(.7, y + 1.2, -1.3), V(.6, y + 1.9, -1.5), .035, ch), rod(V(-.6, y + 1.9, -1.5), V(.6, y + 1.9, -1.5), .035, ch)); g.spots = []; for (const x of [-.4, 0, .4]) { const s = sph(.09, M('#fff', .1, 0, { emissive: C('#dff0ff'), emissiveIntensity: 6 }), [x, y + 1.98, -1.42]); g.add(s); g.spots.push(s); }
+  g.y = y; g.h = h; return g;
+}
+export function jug(open = true) { const m = M('#ffc21f', .22, 0, { clearcoat: .8, transmission: .25, thickness: .3 }), g = new T.Group(); g.add(rbox(.42, .5, .28, .08, m, [0, 0, 0]), rod(V(-.1, .25, 0), V(-.13, .36, 0), .06, m, .05), tube([V(.17, .12, 0), V(.2, .3, 0), V(.08, .33, 0), V(-.02, .27, 0)], .03, m, 30)); for (const s of [-1, 1]) { const l = label('FRYING\nOIL', .34, .3, { bg: '#fff7e0', fg: '#c2261d', font: '900 200px Poppins', border: '#c2261d' }); l.position.set(0, -.04, s * .143); if (s < 0) l.rotation.y = Math.PI; g.add(l); } g.mouth = V(-.135, .38, 0); return g; }
