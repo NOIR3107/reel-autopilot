@@ -2,8 +2,6 @@ name: Hook stats
 # Real first-3-seconds numbers for every posted reel. Posts nothing.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '40 5 * * *' # daily, 11:10 AM IST
 concurrency: {group: hookstats, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
