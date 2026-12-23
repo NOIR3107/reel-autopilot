@@ -15,7 +15,7 @@ const {user_id} = await ig('/me', {params: {fields: 'user_id'}});
 const sha = sh('git', ['rev-parse', 'HEAD']).trim(), repo = process.env.GITHUB_REPOSITORY;
 let id;
 for (const url of [`https://cdn.jsdelivr.net/gh/${repo}@${sha}/${clip.file}`, `https://raw.githubusercontent.com/${repo}/${sha}/${clip.file}`]) {
-  ({id} = await ig(`/${user_id}/media`, {method: 'POST', params: {media_type: 'REELS', video_url: url, caption: clip.caption, share_to_feed: 'true'}}));
+  ({id} = await ig(`/${user_id}/media`, {method: 'POST', params: {media_type: 'REELS', video_url: url, caption: clip.caption, share_to_feed: 'true', ...(clip.collaborators && {collaborators: JSON.stringify(clip.collaborators)})}}));
   let s = 'IN_PROGRESS';
   for (let i = 0; i < 20 && s === 'IN_PROGRESS'; i++) { await sleep(30_000); s = (await ig(`/${id}`, {params: {fields: 'status_code'}})).status_code; }
   console.log(`${url} -> ${s}`);
