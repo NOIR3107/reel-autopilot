@@ -56,7 +56,7 @@ def cops(s, g=.13): y = X('yelp', g, s, 1., .33, loop=1); return y * np.minimum(
 # cues: shot -> [(time, sound)], w(line, word[, nth]) is when a word is said, D the shot length
 CUE = {1: dict(
  chase=lambda w, D: [(0, drive(D, .30)), (0, X('rev3', .4)), (.05, X('skid2', .75, 1.9)), (.10, X('screech', .35)), (.55, X('skid4', .40)), (.9, X('skid5', .45)), (w(0, 'grandma') + .42, X('skid9', .5)), (.5, cops(D - .5, .20)), (D - .55, X('skid3', .55, .6)), (w(0, 'six'), sting(.3))],
- bullet=lambda w, D: [(0, drive(1.2, .3)), (0, cops(1.1, .12)), (.32, X('gun', .5)), (.5, X('rico', .35)), (.95, X('rewind', .35, rate=.6)), (1.0, whoosh(.5)), (w(0, 'looked') + .1, boing(.25)), (w(0, 'looked') + .4, spark()), (w(0, 'looked') + 1.0, heart(.5)), (w(0, 'looked') + 1.7, heart(.4))],
+ bullet=lambda w, D: [(0, drive(1.2, .3)), (0, cops(1.1, .12)), (0, X('gun', .85)), (.12, X('rico', .45)), (.42, X('screech', .5)), (.48, X('rewind', .4, rate=.6)), (.5, whoosh(.5)), (w(0, 'looked') + .1, boing(.25)), (w(0, 'looked') + .4, spark()), (w(0, 'looked') + 1.0, heart(.5)), (w(0, 'looked') + 1.7, heart(.4))],
  runs=lambda w, D: [(w(0, 'ran') - .15, boing()), (w(0, 'ran'), steps(15, .085)), (w(0, 'ran') + .5, whoosh(.6)), (w(0, 'ran') + .05, X('spring', .35)), (0, cops(D, .08))],
  five=lambda w, D: [(.38, thud(.7)), (.1, steps(7, .13, .2)), (w(0, 'five'), X('snap', .35)), (w(0, 'five') + .3, X('bell', .22)), (.38, X('bonk', .35)), (D - .3, whoosh(.3, .3))],
  dad=lambda w, D: [(.3, steam(.7, .15)), (1.4, steam(.7, .13)), (w(0, 'calls'), cell()), (w(0, 'calls') + 1.1, cell()), (w(1, "it's") - .3, gasp()), (w(1, "it's") + .7, zipup(.2)), (w(1, 'call') + .5, X('fail', .22, .9))],
@@ -80,7 +80,7 @@ CUE = {1: dict(
  see=lambda w, D: [(.1, pop(.2)), (w(0, 'normal') + .45, ding(1568, .22))],
  dex=lambda w, D: [(0, X('rev5', .6)), (.35, X('skid5', .8, 1.0)), (.4, X('screech2', .35)), (0, drive(1.3, .3)), (1.35, X('horn', .2)), (1.0, steps(4, .14, .3)), (w(0, 'mine') + .6, heart(.6)), (w(0, 'mine') + 1.0, sting(.35)), (w(1, 'uh') - .25, zipup(.25)), (w(1, 'follow'), ding(1318, .2))]),
 3: dict(
- threat=lambda w, D: [(w(1, "he's") - .3, zipup(.3)), (w(1, 'sorry'), pop(.35)), (w(1, "he's") - .35, X('scratch', .4)), (w(1, 'know'), sting(.25))],
+ threat=lambda w, D: [(0, X('skid3', .85, 1.0)), (.05, X('screech', .5)), (.44, thud(1.0)), (.46, X('bonk', .4)), (w(1, "he's") - .3, zipup(.3)), (w(1, 'sorry'), pop(.35)), (w(1, "he's") - .35, X('scratch', .4)), (w(1, 'know'), sting(.25))],
  normal=lambda w, D: CUE[1]['five'](w, D),
  list=lambda w, D: [(w(0, 'writes') - .15, X('page', .35)), (w(0, 'writes') + .1, pen(.7, .32)), (w(0, 'writes') + .85, pen(.4, .36)), (w(0, 'writes') + 1.3, pen(.5, .3))],
  cookie=lambda w, D: [(w(0, 'gave') + .3, pop(.35)), (w(0, 'gave') + .9, X('eat', .4)), (w(0, 'gave') + 1.2, X('eat2', .35)), (w(1, 'spicy') + .1, zipup(.3)), (w(1, 'one', 1) - .1, sting(.3)), (D - .62, steam(.62, .6)), (D - .6, boing(.3))],
@@ -92,7 +92,7 @@ CUE = {1: dict(
  see=lambda w, D: [(0, X('start', .3)), (.2, drive(D - .2, .16)), (w(0, 'car') + .35, X('horn', .22)), (w(0, 'normal'), ding(1568, .22))],
  letter=lambda w, D: [(w(0, 'parent') - .1, sting(.35)), (.2, X('paper', .25)), (w(1, 'the') - .1, X('paper', .3)), (w(1, 'shaking') + .3, X('crumple', .2, .7)), (w(1, 'shaking'), scratch(.12)), (w(1, 'follow'), ding(1318, .2))]),
 4: dict(
- arrive=lambda w, D: [(.2 + i * .28, thud(.35)) for i in range(int((w(1, 'everybody') - .4) / .28))] + [(w(1, 'everybody') - .1, X('scratch', .4)), (.3, X('bird', .10))] + [(w(1, 'everybody') + x, pop(.35)) for x in (.02, .16, .3, .42)],
+ arrive=lambda w, D: [(.12, X('creak', .5)), (.42, X('crash', .8)), (.44, thud(1.0)), (.15, steps(12, .09, .4)), (.1, X('yelp', .15, .8))] + [(.2 + i * .28, thud(.35)) for i in range(int((w(1, 'everybody') - .4) / .28))] + [(w(1, 'everybody') - .1, X('scratch', .4)), (.3, X('bird', .10))] + [(w(1, 'everybody') + x, pop(.35)) for x in (.02, .16, .3, .42)],
  normal=lambda w, D: CUE[1]['five'](w, D),
  bell=lambda w, D: [(w(0, 'walked') - .4, X('creak', .4)), (w(0, 'walked') - .25, wood(.4)), (w(0, 'walked') + .15, X('braam', .22, 1.2)), (w(0, 'walked') + .1, bellring(1.5, .3)), (w(1, 'just') - .1, boing(.25)), (w(1, 'nervous'), bellring(.35, .14))],
  chairs=lambda w, D: [(w(0, 'principal') + .3, wood(.35)), (w(0, 'teachers') + .02, wood(.35)), (w(0, 'teachers') + .16, wood(.35))] + [(D - 1.25 + i * .09, boing(.3)) for i in range(3)],
@@ -104,7 +104,7 @@ CUE = {1: dict(
  see=lambda w, D: [(.1, X('popper', .4)), (.25, X('clap', .24, 1.6)), (w(0, 'she') + .05, pop(.35)), (w(0, 'normal'), ding(1568, .22))],
  drop=lambda w, D: [(.02, phone(.5)), (w(0, 'boss') - .4, clink(.3)), (w(0, 'boss') + 1.3, heart(.6)), (w(1, 'grandma'), zipdn(.4)), (w(1, 'grandma') + 1.43, X('glass', .7)), (w(1, 'grandma') + 1.45, X('pot', .5)), (w(1, 'she') + .02, gasp()), (w(1, 'follow'), ding(1318, .2))]),
 5: dict(
- table=lambda w, D: [(x, tick(.2)) for x in np.arange(.2, w(1, "somebody's") - .3, .09)] + [(w(1, "somebody's") + i * .833, thud(.9)) for i in range(int((D - w(1, "somebody's")) / .833))] + [(w(1, 'mom'), X('sting', .35, 1.6))],
+ table=lambda w, D: [(.22, thud(1.3)), (.22, X('sub', .7)), (.82, thud(1.3)), (.82, X('sub', .7)), (1.16, X('glass', .7)), (1.47, thud(1.3)), (1.47, X('sub', .7)), (2.27, thud(1.2)), (3.07, thud(1.2)), (.3, clink(.3)), (.9, clink(.3))] + [(x, tick(.2)) for x in np.arange(.2, w(1, "somebody's") - .3, .09)] + [(w(1, "somebody's") + i * .833, thud(.9)) for i in range(int((D - w(1, "somebody's")) / .833))] + [(w(1, 'mom'), X('sting', .35, 1.6))],
  normal=lambda w, D: CUE[1]['five'](w, D),
  door=lambda w, D: [(w(0, 'door') + .02, X('doorheavy', .5, 1.4)), (w(0, 'door') + .3, X('braam', .4)), (w(0, 'door') + .02, wood(.6)), (w(0, 'door') + .1, whoosh(.5, .5)), (w(0, 'door') + .7, sting(.3))] + [(w(0, 'everybody') + i * .16, wood(.7)) for i in range(3)] + [(w(0, 'everybody') + .4, gasp())],
  word=lambda w, D: [(w(0, 'whispered') - .35, X('rewind', .3)), (w(0, 'whispered') + .1, X('buzzer', .16, .35)), (w(1, 'in') + .5, X('doorheavy', .5, 1.)), (w(1, 'in') + .6, sting(.4)), (w(1, 'she') - .1, whoosh())],
@@ -115,7 +115,7 @@ CUE = {1: dict(
  see=lambda w, D: [(.05, pop(.25)), (w(0, 'normal'), ding(1568, .22))],
  photo=lambda w, D: [(w(0, 'photo') + .4, X('paper', .3)), (w(0, 'wait') + .25, X('scratch', .5)), (w(1, 'is'), whoosh(.3, .2)), (w(1, 'officer') + .05, sting(.5)), (w(1, 'follow'), ding(1318, .2))]),
 6: dict(
- arrest=lambda w, D: [(0, X('skid3', .6, 1.2)), (.1, X('screech', .3)), (0, cops(2.2, .17)), (w(0, 'arrested') + .35, sting(.4)), (w(1, 'it') - .1, X('chains', .3))] + [(w(1, 'it') + x, clink(.2)) for x in np.arange(.2, 2.2, .27)] + [(w(1, 'help') + .85, X('ratchet', .5)), (w(1, 'help') + 1.0, X('lock', .5)), (w(1, 'help') + 1.3, zipdn(.2))],
+ arrest=lambda w, D: [(0, X('skid3', .9, 1.2)), (.12, X('skid7', .7, .8)), (.02, whoosh(.34, .5)), (.36, thud(1.4)), (.36, X('sub', .6)), (.54, thud(.9)),  (.1, X('screech', .3)), (0, cops(2.2, .17)), (w(0, 'arrested') + .35, sting(.4)), (w(1, 'it') - .1, X('chains', .3))] + [(w(1, 'it') + x, clink(.2)) for x in np.arange(.2, 2.2, .27)] + [(w(1, 'help') + .85, X('ratchet', .5)), (w(1, 'help') + 1.0, X('lock', .5)), (w(1, 'help') + 1.3, zipdn(.2))],
  normal=lambda w, D: CUE[1]['five'](w, D),
  tin=lambda w, D: [(.2, wood(.9)), (.42, wood(.8)), (w(0, 'opened') + .2, clink(.35)), (w(0, 'ate') + .05, X('eat', .35)), (w(0, 'ate') + .4, X('eat2', .32)), (w(0, 'ate') + .8, X('eat', .3)), (D - .7, wood(.8)), (D - .45, wood(.7))],
  witness=lambda w, D: [(w(0, 'nobody') + x, pop(.3)) for x in (-.1, -.02, .06, .14, .22, .3)] + [(w(1, 'one') - .1, whoosh()), (w(1, 'one'), steps(6, .14, .25)), (w(1, 'life'), sting(.22))],
