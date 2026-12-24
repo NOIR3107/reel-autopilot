@@ -1,7 +1,7 @@
 """Scene timing from the picked voice lines: tl2.json (frames + cues for scene2.py) and lines2.json (when every line plays, seconds from the end of the opening)."""
 import json
 L={o['i']:o for o in json.load(open('rest.json'))}
-S=[('pull',2.5,[],[(.1,0)]),('heavy',3.25,[1.9],[(.1,1),(1.9,2)]),('motor',4.1,[],[(.1,3),(1.5,4)]),('balance',5.,[0,2.85],[(.1,5),(2.45,6)]),('swing',3.,[1.4],[(.1,7)]),('rails',2.4,[],[(.1,8)]),
+S=[('pull',2.5,[],[(.1,0)]),('heavy',3.25,[1.9],[(.1,1),(1.9,2)]),('motor',1.45,[],[(.1,3)]),('strain',2.65,[],[(.05,4)]),('balance',5.,[0,2.85],[(.1,5),(2.45,6)]),('swing',3.,[1.4],[(.1,7)]),('rails',2.4,[],[(.1,8)]),
 ('six',4.1,[1.35,2.3],[(.1,9),(2.,10)]),('fall',2.9,[1.1],[(.1,11)]),('spring',3.5,[.9,2.45],[(.1,12),(2.1,13)]),('snap',4.9,[.35,1.25,3.35],[(.1,14),(2.75,15)]),('safe',4.3,[],[(.15,'otis'),(2.8,16)]),('final',5.2,[],[(.3,17)])]
 tl=[];ln=[];T=0
 for id,d,cue,ls in S:

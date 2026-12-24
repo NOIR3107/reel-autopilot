@@ -62,7 +62,12 @@ def wires(top,lines): # steel ropes hanging from the wheel: list of (x,z_end)
     for x,z in lines:
         for i in range(NR): out.append([(x,-.27+i*.108,top),(x,-.27+i*.108,z)])
     return out
-WM=metal('wire','#8d949a',.35,1.,.05,.1)
+def wirerope():                                                                  # twisted steel rope whose strands travel: go(distance, x of the wheel): left of the wheel runs up, right runs down
+    m=N('wire'); c=m.n('TexCoord'); sp=m.n('SeparateXYZ'); m.l(c.outputs['Object'],sp.inputs[0]); a,b=m.n('Value'),m.n('Value'); x,y,z=sp.outputs
+    side=m.math('SIGN',m.math('SUBTRACT',x,b.outputs[0]),0.); run=m.math('ADD',z,m.math('MULTIPLY',side,a.outputs[0])); w=m.math('SINE',m.math('ADD',m.math('MULTIPLY',run,42.),m.math('MULTIPLY',m.math('ADD',x,y),70.)),0.); h=m.math('ADD',m.math('MULTIPLY',w,.5),.5)
+    m.l(m.ramp(h,[(.1,'#596066'),(.7,'#a0a7ac')]),m.b.inputs['Base Color']); m.b.inputs['Metallic'].default_value=.9; m.b.inputs['Roughness'].default_value=.38; return m.m,a.outputs[0],b.outputs[0]
+WM,_ph,_cx=wirerope(); FRAY=metal('fray','#8d949a',.35,1.,.05,.1)
+def go(d,cx=99.): _ph.default_value=d; _cx.default_value=cx
 class Lines:
     def __init__(s): s.o=[]
     def set(s,P,r=.024,mat=None):
@@ -119,7 +124,7 @@ q_=lambda k,d: CUE.get(k,d)
 KEEP=dict(area=area,sun=sun,world=world,shaft=shaft)
 NR=6
 def mk(name):
-    global COL,NR; NR=1 if name in('motor','balance','swing','rails') else 6   # one rope until the narrator says "use six"
+    global COL,NR; NR=1 if name in('motor','strain','balance','swing','rails') else 6   # one rope until the narrator says "use six"
     globals().update(KEEP); COL=bpy.data.collections.new(name); sc.collection.children.link(COL); return SETS_DEF[name]()
 def s_pull():
     exec(SRC[H1:H2].replace("COL=BUCK; ","").replace("BUCK.objects","COL.objects"),globals()); man=Cut([f'pull{i}' for i in range(4)],1300,1500,1.12); rp=Rope(); world(.6); area((-1,-6,3),(.6,0,0),3,160,'#ffe2b8')
@@ -131,43 +136,48 @@ def yard():
     box((60,40,.1),COB,(0,8,-.05),bev=0) if False else None; g=box((60,.1,40),COB,(0,0,0),bev=0); g.rotation_euler=(-math.pi/2,0,0); g.location=(0,8,-.05); box((60,.4,5.2),RED,(0,7,2.6),bev=0); box((60,.6,.25),STONE,(0,7,5.3)); city(50); world(1.); sun(4.4,(50,6,-36),'#ffe0b4')
 def s_heavy():
     yard(); [beam((q,.9,0),(q,.9,7.2),.36,.36,OAK,.025) for q in(-2.1,3.35)]; beam((-2.7,.9,7.35),(4.0,.9,7.35),.42,.42,OAK,.025); beam((-2.1,.9,5.9),(-.9,.9,7.15),.18,.2,OAK); beam((3.35,.9,5.9),(2.2,.9,7.15),.18,.2,OAK)
-    pu=lathe([(.05,-.08),(.12,-.1),(.5,-.09),(.54,-.07),(.44,-.02),(.44,.02),(.54,.07),(.5,.09),(.12,.1),(.05,.08)],OLD,(.45,.1,6.45),(math.pi/2,0,0),seg=64); [box((.09,.03,1.1),IRON,(.45,.1+s*.16,6.75),bev=.005) for s in(-1,1)]; rod((.45,-.1,6.45),(.45,.3,6.45),.05,STEEL)
+    pu=lathe([(.05,-.08),(.12,-.1),(.5,-.09),(.54,-.07),(.44,-.02),(.44,.02),(.54,.07),(.5,.09),(.12,.1),(.05,.08)],OLD,(.45,.1,6.45),(math.pi/2,0,0),seg=64); [box((.76,.07,.02),OAK,(0,0,.105),(0,0,a*math.pi/4),.005,pu) for a in range(4)]; [box((.09,.03,1.1),IRON,(.45,.1+s*.16,6.75),bev=.005) for s in(-1,1)]; rod((.45,-.1,6.45),(.45,.3,6.45),.05,STEEL)
     c=Cab(4); man=Cut(['hang0','hang1'],1300,1500,1.12); r1=Rope(); crate=[box((.5,.5,.5),PINE,(3.4,1.6,.25),(0,0,.3)),box((.6,.6,.6),PINE,(-3.6,1.8,.3),(0,0,-.2))]
     def tick(t):
-        k=q_('heavy',[1.7])[0]; dz=.03*math.sin(t*13)*(t>.8); c.at(0,.35+dz,.006*math.sin(t*6)); c.mood(0); man.show('hang0' if int(t*4)%2 else 'hang1'); sw=.16*math.sin(t*3.6); man.o.location=(2.02+sw*.6,-.7,.75-dz*4); man.o.rotation_euler=(0,sw*.5,0); arc=[(.45-math.cos(math.pi*i/10)*.47,.1,6.45+math.sin(math.pi*i/10)*.47) for i in range(11)]; h=(2.02+sw*.3,-.52,2.72-dz*4)
-        r1.set([(-.02,0,3.0+dz),(-.02,.1,4.5)]+arc+[(1.2,-.1,5.),(2.02+sw*.3,-.62,2.72-dz*4),(2.04+sw*.6,-.6,2.2),(2.1+sw*2,-.58,1.2),(2.05+sw*3,-.55,.3)],n=300,k=1.25); look((mx(2.6,1.4,sm(t/5)),mx(-15.4,-14.,sm(t/5)),2.6),(.62,0,3.45),37,(.6,-.4,1.8),2.2); return {'w':V((0,-.8,3.05))}
+        k=q_('heavy',[1.7])[0]; u=max(0,t-.62); f=.75-3.2*u*u if u<.484 else .10*math.exp(-(u-.484)*5)*abs(math.sin((u-.484)*11)); dz=f+.02*math.sin(t*13)*(u>.6); pu.rotation_euler=(math.pi/2,dz/.47,0); c.at(0,.35+dz,.006*math.sin(t*6)); c.mood(0); man.show('hang0' if int(t*4)%2 else 'hang1'); sw=.16*math.sin(t*3.6); sw*=min(1,u*2); man.o.location=(2.02+sw*.6,-.7,.77-dz); man.o.rotation_euler=(0,sw*.5,0); arc=[(.45-math.cos(math.pi*i/10)*.47,.1,6.45+math.sin(math.pi*i/10)*.47) for i in range(11)]; h=0
+        r1.set([(-.02,0,3.0+dz),(-.02,.1,4.5)]+arc+[(1.2,-.1,5.),(2.02+sw*.3,-.62,2.72-dz),(2.04+sw*.6,-.6,2.2-dz),(2.1+sw*2,-.58,1.2-dz*.9),(2.05+sw*3,-.55,.3-dz*.25)],n=300,k=1.25); look((mx(2.6,1.4,sm(t/5)),mx(-15.4,-14.,sm(t/5)),2.6),(.62,0,3.45),37,(.6,-.4,1.8),2.2); return {'w':V((0,-.8,3.05))}
     return tick
 def roof(H): box((9,7,.3),STONE,(0,1.5,H-.15),bev=0); [box((9,.35,.8),RED,(0,4.8,H+.4),bev=0),box((9.1,.45,.12),STONE,(0,4.8,H+.86)),box((.35,6.6,.8),RED,(4.6,1.6,H+.4),bev=0),box((.35,6.6,.8),RED,(-4.6,1.6,H+.4),bev=0)]
 def s_motor():
     H=0; roof(H); city(40); world(1.); sun(4.4,(48,10,-32),'#ffe0b4'); E,wh=motor(True,0,1.5); man=Cut(['fan0','fan1'],1300,1500,1.05); man.o.location=(1.86,-.75,.02); ln=Lines(); hole=box((2.3,1.2,.02),plain('hole','#0c0a09',.9),(0,0,.012),bev=0); a=area((0,.2,1.6),(0,-3,1.5),.6,60,'#ff6a2a'); PF=[plain(f'puff{i}','#d8d4cc',1.) for i in(0,)]; pf=[lathe([(0,-.16),(.1,-.13),(.16,0),(.1,.13),(0,.16)],PF[0],seg=16) for i in range(0)]
     def tick(t):
-        j=.012*math.sin(t*70); E.location=(j,0,1.5+j*.7); wh.rotation_euler=(0,t*.5+.03*math.sin(t*30),0); man.show('fan%d'%(int(t*8)%2)); ln.set(over(0,1.5)+wires(1.5,[(-.95,-.5),(.95,-.5)]),.03); a.data.energy=60+30*math.sin(t*20); look((mx(2.9,2.1,sm(t/5)),mx(-8.6,-7.4,sm(t/5)),mx(3.5,3.0,sm(t/5))),(.62,.2,1.3),40,(0,-.4,1.5),2.4); return {'m':V((0,1.2,2.4))}
+        j=.012*math.sin(t*70); E.location=(j,0,1.5+j*.7); wh.rotation_euler=(0,t*1.5+.02*math.sin(t*30),0); go(t*1.42,0); man.show('fan%d'%(int(t*8)%2)); ln.set(over(0,1.5)+wires(1.5,[(-.95,-.5),(.95,-.5)]),.03); a.data.energy=60+30*math.sin(t*20); look((mx(2.9,2.1,sm(t/5)),mx(-8.6,-7.4,sm(t/5)),mx(3.5,3.0,sm(t/5))),(.62,.2,1.3),40,(0,-.4,1.5),2.4); return {'m':V((0,1.2,2.4))}
     return tick
-def s_balance():
-    H=shaft(3); world(1.); city(50); sun(3.6,(46,12,-30),'#ffe4bd'); E,wh=motor(False,.42,H+1.65); c=Cab(4); w=weight(); ln=Lines(); nap=Cut(['nap'],1300,1500,1.0); nap.o.location=(2.9,-.5,H+.1); box((2.2,1.6,.1),STONE,(2.9,0,H+.02)); area((.4,-6,H+2),(.4,0,H-3),4,380,'#fff0d8')
+def s_strain(): return s_balance(False)
+def s_balance(bal=True):
+    H=shaft(3); world(1.); city(50); sun(3.6,(46,12,-30),'#ffe4bd'); E,wh=motor(not bal,.42,H+1.65); c=Cab(4); w=weight() if bal else empty(); ln=Lines(); nap=Cut(['nap'] if bal else ['fan0','fan1'],1300,1500,1.0); hot=None if bal else area((.42,.2,H+1.7),(.42,-3,H+1.6),.6,70,'#ff6a2a'); nap.o.location=(2.9,-.5,H+.1); box((2.2,1.6,.1),STONE,(2.9,0,H+.02)); area((.4,-6,H+2),(.4,0,H-3),4,380,'#fff0d8')
+    def strain(t):
+        z=4.4+.42*t+.05*math.sin(t*7.5); j=.014*math.sin(t*70); E.location=(.42+j,0,H+1.65+j*.7); nap.show('fan%d'%(int(t*8)%2)); c.at(-.32,z,.008*math.sin(t*9)); c.e.scale=(.92,.92,.92); c.mood(1); wh.rotation_euler=(0,z*1.05,0); go(z,.42); hot.data.energy=70+35*math.sin(t*20)
+        ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45),(1.37,H-7)])); look((mx(-1.9,-1.2,sm(t/3)),-12.2,8.6),(.8,0,mx(7.7,8.,sm(t/3))),40,(0,-.8,7),4); return {}
+    if not bal: return strain
     def tick(t):
-        k=sm((t-q_('balance',[0,2.9])[1]+.2)/3.) if t>0 else 0; z=mx(1.2,5.3,sm(t/6.5)); wz=8.6-(z-1.2)*1.35; app=sm((t-.9)/.5); c.at(-.45 if False else -.32,z); c.e.scale=(.92,.92,.92); c.mood(0); w.location=(1.42+(1-app)*3,.2,wz); wh.rotation_euler=(0,-(z)*1.05,0); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45)])+(wires(H+1.65,[(1.37,wz+1.2)]) if app>.98 else [])); look((.8,mx(-15.5,-17,sm(t/6)),6.4),(.5,0,mx(5.6,6.6,sm(t/6))),40,(0,-.8,5),4); return {'w':V((1.4,-.2,wz)),'c':V((-.3,-.8,z+1))}
+        k=sm((t-q_('balance',[0,2.9])[1]+.2)/3.) if t>0 else 0; z=mx(1.2,5.3,sm(t/6.5)); wz=8.2-(z-1.2); app=sm((t-.9)/.5); c.at(-.45 if False else -.32,z); c.e.scale=(.92,.92,.92); c.mood(0); w.location=(1.42+(1-app)*3,.2,wz); wh.rotation_euler=(0,z*1.05,0); go(z,.42); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45)])+(wires(H+1.65,[(1.37,wz+1.2)]) if app>.98 else [])); look((.8,mx(-15.5,-17,sm(t/6)),6.4),(.5,0,mx(5.6,6.6,sm(t/6))),40,(0,-.8,5),4); return {'w':V((1.4,-.2,wz)),'c':V((-.3,-.8,z+1))}
     return tick
 def s_swing():
     H=shaft(4,rooms=True,people=False); world(1.); sun(3.,(40,14,-28),'#ffe4bd'); piv=empty(); piv.location=(.4,0,14.5); c=Cab(4); c.e.parent=piv; ln=Lines(); area((.4,-7,7),(.4,0,6),4,420,'#fff0d8'); D=[V((R.uniform(-1,1),R.uniform(-1.4,.3),R.uniform(-.3,1.6))) for _ in range(70)]; DM=plaster('chips','#a59e92')
     def tick(t):
-        T0=q_('swing',[.9])[0]; a=.115*math.sin((t+.35)*3.1)*sm((t+.5)/1.2); a=max(-.098,min(.098,a)); piv.rotation_euler=(0,a,0); c.e.location=(0,0,-9.5); c.mood(1); ln.set([[(piv.location[0]+math.sin(a)*0,-.27+i*.108,14.5),(piv.location[0]-math.sin(a)*6.9,-.27+i*.108,14.5-math.cos(a)*6.9)] for i in range(NR)])
+        T0=q_('swing',[.9])[0]; a=.115*math.sin((t+.35)*3.1)*sm((t+.5)/1.2); a=max(-.098,min(.098,a)); piv.rotation_euler=(0,a,0); up=.5*t-.7; go(up); c.e.location=(0,0,-9.5+up); c.mood(1); ln.set([[(piv.location[0]+math.sin(a)*0,-.27+i*.108,14.5),(piv.location[0]-math.sin(a)*(6.9-up),-.27+i*.108,14.5-math.cos(a)*(6.9-up))] for i in range(NR)])
         for k in(-1,0,1,2,3): 
             h=(math.pi/2+k*math.pi)/3.1-.35-.13; u=t-h; s=1 if k%2 else -1
-            if 0<u<.8: bits([[V((.4+s*(2.1 if s>0 else 2.05)-s*abs(v.x)*u*1.2,-.7+v.y*u*1.5,7.2+v.z*u*2-3.*u*u+v.x*.8))+V((0,0,.02*j)) for j in(0,1)] for v in D],.022*(1-u*.7),DM)
-        look((.4+.3*math.sin(t),mx(-9.6,-8.8,sm(t/3)),6.4),(.4,0,6.25),44,(.4,-.8,6),3); return {}
+            if 0<u<.8: bits([[V((.4+s*(2.1 if s>0 else 2.05)-s*abs(v.x)*u*1.2,-.7+v.y*u*1.5,6.5+.5*h+v.z*u*2-3.*u*u+v.x*.8))+V((0,0,.02*j)) for j in(0,1)] for v in D],.022*(1-u*.7),DM)
+        look((.4+.3*math.sin(t),mx(-9.6,-8.8,sm(t/3)),6.4+up),(.4,0,6.25+up),44,(.4,-.8,6+up),3); return {}
     return tick
 def s_rails():
     H=shaft(4,people=False); world(1.); sun(3.,(40,14,-28),'#ffe4bd'); e=empty(); rails(-1.05,1.85,0,H,e); c=Cab(4); ln=Lines(); area((.4,-7,7),(.4,0,6),4,420,'#fff0d8'); sh=[]
     for q in(-1,1):
         for z in(-.12,2.6): sh.append(box((.16,.3,.14),BRASS,(q*1.27,0,z),bev=.02,parent=c.e)); [lathe([(0,-.03),(.07,-.03),(.07,.03),(0,.03)],BLACK,(q*1.33,yy,z),(0,0,0),24,c.e) for yy in(-.11,.11)]
     def tick(t):
-        d=1-min(1,(t/.42))**2 if t<.42 else .0+.0*t; e.location=(0,0,d*9+(.05*math.exp(-(t-.42)*9)*math.cos((t-.42)*50) if t>.42 else 0)); z=5+1.6*sm((t-.7)/2.5); c.at(.4,z); c.mood(0 if t>.7 else 1); ln.set(wires(16,[(.4,z+2.6)])); k=sm((t-.9)/1.2); look((mx(.4,-.6,k),mx(-8.8,-5.2,k),mx(6.4,z+2.6,k)),(mx(.4,-.45,k),0,mx(6.25,z+1.9,k)),44,(mx(.4,-.9,k),-.4,6),3); return {'r':V((-1.05,-.1,z+2.9))}
+        d=1-min(1,(t/.42))**2 if t<.42 else .0+.0*t; e.location=(0,0,d*9+(.05*math.exp(-(t-.42)*9)*math.cos((t-.42)*50) if t>.42 else 0)); z=4.6+.3*t+1.6*sm((t-.7)/2.5); go(z); c.at(.4,z); c.mood(0 if t>.7 else 1); ln.set(wires(16,[(.4,z+2.6)])); k=sm((t-.9)/1.2); look((mx(.4,-.6,k),mx(-8.8,-5.2,k),mx(z+1.4,z+2.6,k)),(mx(.4,-.45,k),0,mx(z+1.25,z+1.9,k)),44,(mx(.4,-.9,k),-.4,6),3); return {'r':V((-1.05,-.1,z+2.9))}
     return tick
 def s_six():
     roof(0); city(40); world(1.); sun(4.4,(48,10,-32),'#ffe0b4'); E,wh=motor(False,0,1.5); ln=Lines(); br=Lines(); box((2.3,1.2,.02),plain('hole','#0c0a09',.9),(0,0,.012),bev=0); RP=Rope()
     def tick(t):
-        S=q_('six',[1.35,2.2])[0]; wh.rotation_euler=(0,-t*.35,0); U=q_('six',[1.35,2.2])[1]; sn=S<t<U; n=0 if sn else 1 if t<U else min(6,1+int((t-U)/.07)); A=over(0,1.5)[:n]; B=wires(1.5,[(-.95,-.5)])[:n]+wires(1.5,[(.95,-.5)])[:n]; ln.set(A+B,.034)
+        S=q_('six',[1.35,2.2])[0]; U=q_('six',[1.35,2.2])[1]; g=t if t<S else S+2.6*(1-math.exp(-(t-S)*1.6)) if t<U else S+2.6*(1-math.exp(-(U-S)*1.6))+(t-U); wh.rotation_euler=(0,g*.9,0); go(g*.855,0); sn=S<t<U; n=0 if sn else 1 if t<U else min(6,1+int((t-U)/.07)); A=over(0,1.5)[:n]; B=wires(1.5,[(-.95,-.5)])[:n]+wires(1.5,[(.95,-.5)])[:n]; ln.set(A+B,.034)
         if sn:
             u=min(1.,(t-S)*4); w=.05*math.sin(t*22)*math.exp(-(t-S)*2.5); FR=random.Random(4); tp=[(.95,-.27,1.5),(.96+w*.4,-.3,1.28),(1.0+w,-.36,1.1)]; bt=[(.95,-.27,-.5),(.95,-.28,.1),(.98-w*.4,-.33,.42)]; br.set([over(0,1.5)[0]+[tuple(p) for p in catmull(tp,14)],[tuple(p) for p in catmull(bt,14)],[(-.95,-.27,1.5),(-.95,-.27,-.5)]],.034)
             def fan(p,up):                                                       # a cut wire rope opens into curling strands
@@ -175,7 +185,7 @@ def s_six():
                 for j in range(9):
                     g=j*.7+FR.uniform(-.2,.2); q=FR.uniform(.7,1.1)*u; ln_=FR.uniform(.34,.5); L.append([(p[0]+math.cos(g)*.02+(math.cos(g)*.26+.10)*q*(k/12)**1.7+w*k/12,p[1]+math.sin(g)*.02+(math.sin(g)*.2-.14)*q*(k/12)**1.7,p[2]+up*(ln_*k/12-.2*q*(k/12)**2.4)) for k in range(13)])
                 return L
-            bits([[V(f[k]),V(f[k+1])] for p,up in((tp[-1],-1),(bt[-1],1)) for f in fan(p,up) for k in range(12)],.0115,WM)
+            bits([[V(f[k]),V(f[k+1])] for p,up in((tp[-1],-1),(bt[-1],1)) for f in fan(p,up) for k in range(12)],.0115,FRAY)
             if t-S<.5: v=t-S; bits([[V((1.0,-.36,.8))+d*(v+.012+.035*j)*2.2+V((0,0,-2.5*v*v)) for j in(0,1)] for _ in range(60) for d in[V((FR.uniform(-1,1.2),FR.uniform(-1.4,.2),FR.uniform(-1.,1.3)))]],.0055*(1-1.6*v),SPARK)
         else: br.set([])
         look((mx(3.0,2.3,sm(t/4)),mx(-5.6,-5.0,sm(t/4)),mx(2.2,1.7,sm(t/4))),(.55,-.1,1.15),40,(.95,-.35,1.0),2.); return {'s':V((.95,-.3,1.0))}
@@ -183,24 +193,24 @@ def s_six():
 def s_fall():
     H=shaft(6,people=False); world(1.); sun(3.,(40,14,-28),'#ffe4bd'); rails(-1.05,1.85,0,H); c=Cab(4); ln=Lines(); area((.4,-6,1),(.4,0,9),4,500,'#fff0d8',c.e); RR_=[(R.uniform(-.5,.5),R.uniform(-.6,.3),R.uniform(.8,1.7)) for _ in range(6)]
     def tick(t):
-        S=q_('fall',[.75])[0]; u=max(0,t-S); z=15-(.2*u+2.4*u*u if u else 0)*1.; c.at(.4,z,.02*math.sin(t*20)*(u>0)); c.mood(2 if u>.12 else 0,.5*sm(u/.5),t); y0=z+2.6
+        S=q_('fall',[.75])[0]; u=max(0,t-S); z=15-(.2*u+2.4*u*u if u else .7*(S-t)); go(z); c.at(.4,z,.02*math.sin(t*20)*(u>0)); c.mood(2 if u>.12 else 0,.5*sm(u/.5),t); y0=z+2.6
         if not u: ln.set(wires(24,[(.4,y0)]))
-        else: ln.set([[tuple(p) for p in catmull([(.4,-.27+i*.108,y0),(.4+a*.3*(1+math.sin(t*9+i)*.4),-.27+i*.108+b*.3,y0+h*.5),(.4+a*(1+math.sin(t*7+i)*.3),b*.8,y0+h)],14)] for i,(a,b,h) in enumerate(RR_)]+[[tuple(p) for p in catmull([(.4,-.27+i*.108,24),(.4+a*.2,-.27+i*.108,20),(.4+a*.7+.1*math.sin(t*8+i),b*.5,18.4+h)],14)] for i,(a,b,h) in enumerate(RR_)])
-        zc=z if u else 15; look((1.0,-7.6,zc-2.6+.04*math.sin(t*50)*(u>0)),(.4,0,zc+1.7),50,(.4,-.8,zc+1),3); return {}
+        else: ln.set([[tuple(p) for p in catmull([(.4,-.27+i*.108,y0),(.4+a*.3*(1+math.sin(t*9+i)*.4),-.27+i*.108+b*.3,y0+h*.5),(.4+a*(1+math.sin(t*7+i)*.3),b*.8,y0+h)],14)] for i,(a,b,h) in enumerate(RR_)]+[[tuple(p) for p in catmull([(.4,-.27+i*.108,24),(.4+a*.2,-.27+i*.108,20),(.4+a*.7+.1*math.sin(t*8+i),b*.5,18.4+h)],14)] for i,(a,b,h) in enumerate(RR_)],.024,FRAY)
+        zc=z; look((1.0,-7.6,zc-2.6+.04*math.sin(t*50)*(u>0)),(.4,0,zc+1.7),50,(.4,-.8,zc+1),3); return {}
     return tick
 def springset():
     global SPX; H=shaft(5,xl=-1.62+.4,xr=1.62+.4,people=False); world(1.); sun(3.2,(38,16,-26),'#ffe4bd'); rack(.4-1.56,-1,0,H); rack(.4+1.56,1,0,H); c=Cab(4); c.e.scale=(.96,1,1); sp=Spring(c.e,CH2+.34); ln=Lines(); area((.4,-5,2.5),(.4,0,2.8),3,240,'#fff0d8',c.e); return c,sp,ln
 def s_spring():
     c,sp,ln=springset()
     def tick(t):
-        P=q_('spring',[.9,2.4]); z=6.6; k=sm((t-.15)/.45); drop=(1-k)*1.6; b=mx(.0,.42,sm((t-P[1]+.1)/.35)); c.at(.4,z); c.mood(0); sp.z=CH2+.34+drop; sp.set(b+.02*math.exp(-max(0,t-P[1]-.3)*6)*math.sin(t*40)*(t>P[1])); ln.set([[(.4+(i-2.5)*.03,-.1+i*.04,z+sp.z+b+.02),(.4+(i-2.5)*.03,-.1+i*.04,z+9)] for i in range(6)],.02); look((mx(1.5,.8,sm(t/4)),mx(-7.4,-6.7,sm(t/4)),z+3.7),(.4,0,z+2.35),42,(.4,-.2,z+2.9),2.6); return {'s':V((.4,-.2,z+sp.z+b))}
+        P=q_('spring',[.9,2.4]); z=6.6-.55*(3.5-t); go(z); k=sm((t-.15)/.45); drop=(1-k)*1.6; b=mx(.0,.42,sm((t-P[1]+.1)/.35)); c.at(.4,z); c.mood(0); sp.z=CH2+.34+drop; sp.set(b+.02*math.exp(-max(0,t-P[1]-.3)*6)*math.sin(t*40)*(t>P[1])); ln.set([[(.4+(i-2.5)*.03,-.1+i*.04,z+sp.z+b+.02),(.4+(i-2.5)*.03,-.1+i*.04,z+9)] for i in range(6)],.02); look((mx(1.5,.8,sm(t/4)),mx(-7.4,-6.7,sm(t/4)),z+3.7),(.4,0,z+2.35),42,(.4,-.2,z+2.9),2.6); return {'s':V((.4,-.2,z+sp.z+b))}
     return tick
 def s_snap():
     c,sp,ln=springset(); D=[V((R.uniform(-1,1),R.uniform(-1.6,.2),R.uniform(-.1,1.8))) for _ in range(110)]
     def tick(t):
-        P=q_('snap',[.35,1.1,3.0]); C,K,S=P; z0=6.6; f=min(t,K)-C; z=z0-(max(0,f)*.55 if t<K else (K-C)*.55)+(0 if t<K else .05*math.exp(-(t-K)*8)*math.sin((t-K)*40)); b=.42*(1-sm((t-K+.08)/.08)); c.at(.4,z); c.mood(0 if t<C else 2 if t<K else 1 if t<S else 3,.25*sm((t-C)/.4) if C<t<K else 0,t); sp.set(b); y0=z+sp.z+b+.02
+        P=q_('snap',[.35,1.1,3.0]); C,K,S=P; z0=6.6; f=min(t,K)-C; go(z0+.55*min(t,C)); z=z0+.55*min(t,C)-.62*max(0,f)**2+(0 if t<K else .05*math.exp(-(t-K)*8)*math.sin((t-K)*40)); b=.42*(1-sm((t-K+.08)/.08)); c.at(.4,z); c.mood(0 if t<C else 2 if t<K else 1 if t<S else 3,.25*sm((t-C)/.4) if C<t<K else 0,t); sp.set(b); y0=z+sp.z+b+.02
         if t<C: ln.set([[(.4+(i-2.5)*.03,-.1+i*.04,y0),(.4+(i-2.5)*.03,-.1+i*.04,z+9)] for i in range(6)],.02)
-        else: u=t-C; ln.set([[tuple(p) for p in catmull([(.4+(i-2.5)*.03,-.1+i*.04,y0),(.4+(i-2.5)*.09,-.12+i*.03,y0+.4),(.4+(i-2.5)*(.16+.1*min(1,u)),-.2+i*.02,y0+.75-.25*min(1,u*1.5)+.03*i)],14)] for i in range(6)],.02)
+        else: u=t-C; ln.set([[tuple(p) for p in catmull([(.4+(i-2.5)*.03,-.1+i*.04,y0),(.4+(i-2.5)*.09,-.12+i*.03,y0+.4),(.4+(i-2.5)*(.16+.1*min(1,u)),-.2+i*.02,y0+.75-.25*min(1,u*1.5)+.03*i)],14)] for i in range(6)],.02,FRAY)
         if K<t<K+.7: v=t-K; bits([[V((.4+s*(1.45-abs(p.x)*(v+j*.02)*1.3),-.2+p.y*(v+j*.02)*1.2,z+sp.z+p.z*(v+j*.02)*1.3-3*(v+j*.02)**2)) for j in(0,1)] for i,p in enumerate(D) for s in[1 if i%2 else -1]],.009*(1-v/.75)+.001,SPARK)
         kz=sm((t-K-.35)/.9); sh=.09*math.exp(-(t-K)*7)*(t>K); look((mx(1.0,.7,kz)+sh*math.sin(t*70),mx(-6.7,-8.6,kz),mx(z0+3.7,z+2.7,kz)+sh*math.cos(t*61)),(.4,0,mx(z+2.35,z+1.6,kz)),42,(.4,-.3,z+2.),2.6); return {}
     return tick
@@ -214,9 +224,9 @@ def s_safe():
 def s_final():
     H=shaft(4,L=3.6,Rr=3.4); world(1.); city(55); sun(4.2,(50,8,-34),'#ffe0b4'); g=box((80,.1,60),COB,bev=0); g.rotation_euler=(-math.pi/2,0,0); g.location=(0,8,-.32); E,wh=motor(False,.42,H+1.65); c=Cab(4); w=weight(); rails(-1.55,.92,0,H); ln=Lines(); roofb=[box((3.6,3,.3),STONE,(-3.9,.5,H+.1),bev=0),box((3.4,3,.3),STONE,(4.6,.5,H+.1),bev=0)]; area((.4,-9,H),(.4,0,H-6),6,900,'#fff0d8')
     def tick(t):
-        z=mx(1.2,8.4,sm(t/5.2)); wz=11.4-(z-1.2)*1.2; c.at(-.32,z); c.e.scale=(.92,.92,.92); c.mood(3,0,t); w.location=(1.42,.2,wz); wh.rotation_euler=(0,-z*1.05,0); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45),(1.37,wz+1.2)])); k=sm(t/4.5); look((mx(1.0,2.8,k),mx(-15,-27,k),mx(6,8.6,k)),(.45,0,mx(4.6,7.9,k)),42,(0,-.8,6),5); return {'t':V((.45,0,H+4.4))}
+        z=mx(1.2,8.4,sm(t/5.2)); wz=11.-(z-1.2); go(z,.42); c.at(-.32,z); c.e.scale=(.92,.92,.92); c.mood(3,0,t); w.location=(1.42,.2,wz); wh.rotation_euler=(0,z*1.05,0); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45),(1.37,wz+1.2)])); k=sm(t/4.5); look((mx(1.0,2.8,k),mx(-15,-27,k),mx(6,8.6,k)),(.45,0,mx(4.6,7.9,k)),42,(0,-.8,6),5); return {'t':V((.45,0,H+4.4))}
     return tick
-SETS_DEF=dict(pull=s_pull,heavy=s_heavy,motor=s_motor,balance=s_balance,swing=s_swing,rails=s_rails,six=s_six,fall=s_fall,spring=s_spring,snap=s_snap,safe=s_safe,final=s_final)
+SETS_DEF=dict(strain=s_strain,pull=s_pull,heavy=s_heavy,motor=s_motor,balance=s_balance,swing=s_swing,rails=s_rails,six=s_six,fall=s_fall,spring=s_spring,snap=s_snap,safe=s_safe,final=s_final)
 exec(SRC[H2:H4]); import time
 from bpy_extras.object_utils import world_to_camera_view as wcv
 def run():
