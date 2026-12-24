@@ -1,0 +1,17 @@
+{
+ "style": "clip",
+ "topic": "Birthday race 1",
+ "hook": "Car 18 just blew up!",
+ "file": "clips/birthday-race-1.mp4",
+ "date": "2026-12-24",
+ "caption": "Your birthday is your car. 🏎️🎂\n\n31 dates. 1 race. And car 18 already blew up. Sorry, 18s.\n\nComment the date you were born on (1 to 31). Your car gets a boost in the next race 👇\n\n#birthday #racing #animation #simulation #reels",
+ "slot": 10,
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.4,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}

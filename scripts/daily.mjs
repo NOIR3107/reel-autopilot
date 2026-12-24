@@ -135,8 +135,10 @@ try {
   // The ad is designed at 36s and played 1.2x to land on 30s. Then re-encode to Instagram's spec:
   // standard-range 4:2:0 H.264, AAC 48 kHz, index at the front.
   const speed = script.style === 'ad' ? ['-filter_complex', '[0:v]setpts=PTS/1.2[v];[0:a]atempo=1.2[a]', '-map', '[v]', '-map', '[a]', '-r', '30'] : [];
-  sh('ffmpeg', ['-y', '-v', 'error', '-i', `${tmp}/raw.mp4`, ...speed, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-crf', '20', '-maxrate', '12M', '-bufsize', '24M', '-preset', 'medium',
-    '-c:a', 'aac', '-ar', '48000', '-b:a', '160k', '-movflags', '+faststart', entry.file]);
+  // Ready-made clips are already in that format: they go up untouched, a second squeeze only blurs them (Neel, Dec 24 2026).
+  if (script.style === 'clip') fs.copyFileSync(`${tmp}/raw.mp4`, entry.file);
+  else sh('ffmpeg', ['-y', '-v', 'error', '-i', `${tmp}/raw.mp4`, ...speed, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-crf', '16', '-maxrate', '16M', '-bufsize', '32M', '-preset', 'medium',
+    '-c:a', 'aac', '-ar', '48000', '-b:a', '192k', '-movflags', '+faststart', entry.file]);
   entry.seconds = Number(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', entry.file]).trim());
 
   // Nothing goes out unless its first 5 seconds score 90+ (Neel, Dec 23 2026). Held reels stay in the queue to be fixed.
