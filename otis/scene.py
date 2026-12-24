@@ -181,7 +181,7 @@ def spring(b,y0): # b: how far the middle is pulled up
     for s in(-1,1): o=box((.2,.12,.075),REDI,(s*(half-.02),.6,3.33),bev=.008,parent=LIFT); SPR.append(o)
     o=box((.17,.2,.2),IRON,(0,.6,3.3+b),bev=.01,parent=LIFT); SPR.append(o)
 # people
-O=Cut([f'o{i}' for i in range(7)],1300,1500,1.12,LIFT); O.o.location=(-.05,-.3,0)
+O=Cut([f'o{i}' for i in range(7)]+[f'ow{i}' for i in range(8)],1300,1500,1.12,LIFT); O.o.location=(-.05,-.3,0)
 AX=Cut([f'x{i}' for i in range(7)],1300,1500); AX.o.location=(PXX,.08,8.64); AF=Cut([f'x{i}f' for i in range(7)],1300,1500); AF.o.location=(PXX,-.06,8.64)
 AXE=bpy.data.objects.new('axe',None); HALLC.objects.link(AXE)
 hd=catmull([(-.16,0,-.02),(.1,0,.012),(.6,0,-.008),(1.15,0,.0),(1.48,0,.0)],40); curve([[tuple(p) for p in hd]],.019,HAND,6,parent=AXE)
@@ -193,7 +193,7 @@ HEAD=axehead(); AXK=json.load(open(f'{HERE}/axe.json'))
 CR=[]; WHO=[q for k in range(4) for q in R.sample(range(9),9)]
 for r in range(4):
     for i in range(9):
-        q=WHO[r*9+i]; c=Cut([f'f{q}_{m}' for m in range(3)],760,1200,1.0+R.random()*.14); x=-6.4+i*1.6+(r%2)*.8+R.uniform(-.2,.2); y=2.6+r*1.6+R.uniform(-.25,.25); c.o.location=(x,y,0); CR.append((c,q,R.random(),x,y))
+        q=WHO[r*9+i]; c=Cut([f'f{q}_{m}' for m in range(4)],760,1200,1.0+R.random()*.14); x=-6.4+i*1.6+(r%2)*.8+R.uniform(-.2,.2); y=2.6+r*1.6+R.uniform(-.25,.25); c.o.location=(x,y,0); CR.append((c,q,R.random(),x,y))
 R1,R2=Rope(),Rope(); FV=[(V((R.uniform(-1,1),R.uniform(-1.2,.6),R.uniform(-.5,1.2)))*R.uniform(.8,4.5),R.uniform(0,6),R.uniform(-9,9)) for _ in range(170)]; FX=[]; DV=[V((R.uniform(-2,2),R.uniform(-2.4,.2),R.uniform(-.2,2))) for _ in range(90)]
 def bits(L,r,mat):
     global FX; 
@@ -242,8 +242,9 @@ def frame(t):
     s=simT(t); d=2.9*s*s; y=6.05-d+jolt(t)*.08; aft=t>=CUT; held=sm(sg(t,CATCH,CATCH+.1)); LIFT.location=(0,0,y); LIFT.rotation_euler=(0,(.03*sm(s/.3)*(1-held)-jolt(t)*.02) if aft else -.005*math.sin(t*9),0)
     pull=.3 if not aft else .3*(1-held*.92)-.02*sm(s/.2); spring(pull+jolt(t)*.03,y); tw=int(t*15)/15; k=min(6,round(sg(t,CUT-.2,CUT)**1.5*6)); AX.show(f'x{k}'); AF.show(f'x{k}f'); q=AXK[k]; AXE.location=(q[0],.01,q[1]-.05); AXE.rotation_euler=(0,-q[2],0); HEAD.rotation_euler=(0,0 if k<3 else math.pi,0) if False else (0,math.pi*0,0)
     O.show(f'o{min(6,round(sg(tw,CUT+.1,CUT+.75)*6))}'); m=0 if not aft else 1 if t<CATCH+.4 else 2
+    if m==2 or CUT+1<t<CATCH: O.show(f'ow{int(t*(12 if m==2 else 5))%8}')
     ca=mx(-.16+t*.05,.55,sm(sg(t,CUT+.1,ZOOM+.6))); yaw=ca*.8
-    for c,q,rn,x,yy in CR: c.show(f'f{q}_{m}'); c.o.rotation_euler=(-.16,0,yaw); c.o.location[2]=(.25*rn*math.sin(math.pi*cl(s/.35)) if m==1 else abs(math.sin((t+rn)*8))*.18 if m==2 else 0)
+    for c,q,rn,x,yy in CR: c.show(f'f{q}_{3 if m==2 and int(t*7+rn*9)%2 else m}'); j=abs(math.sin((t+rn)*8)) if m==2 else 0; w_=(.93+.1*min(1,j*2)) if m==2 else 1+.012*math.sin(t*4+rn*9); c.o.scale=(2-w_,1,w_); c.o.rotation_euler=(-.16,0,yaw); c.o.location[2]=(.25*rn*math.sin(math.pi*cl(s/.35)) if m==1 else abs(math.sin((t+rn)*8))*.18 if m==2 else 0)
     O.o.rotation_euler=(0,0,yaw); AX.o.rotation_euler=AF.o.rotation_euler=(0,0,yaw*.25)
     b=y+3.45+pull
     if not aft: R1.set([(0,.6,b-.05),(0,.55,(b+11)/2),(.0,.34,11.1),(0,.3,PZ)]+[(.33-math.cos(math.pi*i/6)*.33,.3,PZ+math.sin(math.pi*i/6)*.33) for i in range(1,7)]+[(.67,.3,PZ-.8),(.9,1.2,9)]); 
@@ -262,4 +263,10 @@ from bpy_extras.object_utils import world_to_camera_view as wcv
 for i,t in fr:
     f=f'{OUT}/{i:04d}.jpg'
     if os.path.exists(f): continue
-    a=time.time(); P=frame(t); bpy.context.view_layer.update(); json.dump({k:[(lambda q:[q.x,1-q.y])(wcv(sc,CAM,v))][0] for k,v in P.items()},open(f'{OUT}/{i:04d}.json','w')); r.filepath=f; bpy.ops.render.render(write_still=True); print('FRAME',i,round(time.time()-a,1),'s',flush=True)
+    a=time.time(); K=[]; side=lambda q: max(q,NEXT) if t>=NEXT else min(q,NEXT-1e-4)
+    for q in(side(max(0,t-1/30)),side(t+1/30),t): P=frame(q); K.append({o.name:(tuple(o.location),tuple(o.rotation_euler),tuple(o.scale)) for o in sc.objects})
+    for o in sc.objects:                                                          # motion blur: key every moving object one frame either side
+        A,B,C=(k.get(o.name) for k in K)
+        if A is None or B is None or (A==C and B==C) or math.dist(A[0],C[0])>4 or math.dist(B[0],C[0])>4: continue
+        for fr_,v in((9,A),(11,B),(10,C)): o.location,o.rotation_euler,o.scale=v; [o.keyframe_insert(p,frame=fr_) for p in('location','rotation_euler','scale')]
+    r.use_motion_blur=True; r.motion_blur_shutter=.55; sc.frame_set(10); bpy.context.view_layer.update(); json.dump({k:[(lambda q:[q.x,1-q.y])(wcv(sc,CAM,v))][0] for k,v in P.items()},open(f'{OUT}/{i:04d}.json','w')); r.filepath=f; bpy.ops.render.render(write_still=True); [o.animation_data_clear() for o in sc.objects if o.animation_data]; print('FRAME',i,round(time.time()-a,1),'s',flush=True)
