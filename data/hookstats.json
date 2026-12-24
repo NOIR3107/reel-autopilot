@@ -298,7 +298,7 @@
     "views": 248,
     "reach": 175,
     "shares": 2,
-    "likes": 14
+    "likes": 13
   },
   {
     "date": "2026-11-05",
@@ -438,7 +438,7 @@
     "views": 313,
     "reach": 226,
     "shares": 2,
-    "likes": 17
+    "likes": 16
   },
   {
     "date": "2026-11-09",
@@ -776,7 +776,7 @@
     "views": 1971,
     "reach": 1691,
     "shares": 5,
-    "likes": 54
+    "likes": 53
   },
   {
     "date": "2026-11-29",
@@ -1119,11 +1119,11 @@
     "file": "media/2026-12-12.mp4",
     "permalink": "https://www.instagram.com/reel/Dg115y2N1e3/",
     "reels_skip_rate": 26.2,
-    "ig_reels_avg_watch_time": 19180,
-    "views": 34968,
-    "reach": 31542,
+    "ig_reels_avg_watch_time": 19179,
+    "views": 35021,
+    "reach": 31589,
     "shares": 0,
-    "likes": 234
+    "likes": 235
   },
   {
     "date": "2026-12-13",
@@ -1226,9 +1226,9 @@
     "file": "media/2026-12-16-2.mp4",
     "permalink": "https://www.instagram.com/reel/DhA45NUQSv7/",
     "reels_skip_rate": 64,
-    "ig_reels_avg_watch_time": 5725,
+    "ig_reels_avg_watch_time": 5708,
     "views": 146,
-    "reach": 132,
+    "reach": 133,
     "shares": 0,
     "likes": 10
   },
@@ -1240,10 +1240,10 @@
     "seconds": 46.314,
     "file": "media/2026-12-17.mp4",
     "permalink": "https://www.instagram.com/reel/DhCtHO9NfZe/",
-    "reels_skip_rate": 30,
-    "ig_reels_avg_watch_time": 14294,
-    "views": 1682,
-    "reach": 1516,
+    "reels_skip_rate": 30.1,
+    "ig_reels_avg_watch_time": 14277,
+    "views": 1683,
+    "reach": 1520,
     "shares": 0,
     "likes": 22
   },
@@ -1256,9 +1256,9 @@
     "file": "media/2026-12-17-2.mp4",
     "permalink": "https://www.instagram.com/reel/DhDdJifAV9C/",
     "reels_skip_rate": 53.4,
-    "ig_reels_avg_watch_time": 5918,
+    "ig_reels_avg_watch_time": 5974,
     "views": 152,
-    "reach": 131,
+    "reach": 132,
     "shares": 0,
     "likes": 9
   },
@@ -1270,8 +1270,8 @@
     "seconds": 44.949,
     "file": "media/2026-12-18.mp4",
     "permalink": "https://www.instagram.com/reel/DhFSbYmgAuj/",
-    "reels_skip_rate": 27.9,
-    "ig_reels_avg_watch_time": 12825,
+    "reels_skip_rate": 28,
+    "ig_reels_avg_watch_time": 12815,
     "views": 1301,
     "reach": 1159,
     "shares": 0,
@@ -1363,7 +1363,7 @@
     "reels_skip_rate": 31,
     "ig_reels_avg_watch_time": 15241,
     "views": 3203,
-    "reach": 2941,
+    "reach": 2942,
     "shares": 0,
     "likes": 40
   },
@@ -1375,10 +1375,10 @@
     "seconds": 57.1,
     "file": "media/2026-12-21-2.mp4",
     "permalink": "https://www.instagram.com/reel/DhNw0RLzlZP/",
-    "reels_skip_rate": 81.3,
-    "ig_reels_avg_watch_time": 3689,
-    "views": 141,
-    "reach": 125,
+    "reels_skip_rate": 81.5,
+    "ig_reels_avg_watch_time": 3675,
+    "views": 142,
+    "reach": 127,
     "shares": 0,
     "likes": 6
   },
@@ -1390,10 +1390,10 @@
     "seconds": 45.504,
     "file": "media/2026-12-22.mp4",
     "permalink": "https://www.instagram.com/reel/DhPlVpPqR93/",
-    "reels_skip_rate": 30.6,
-    "ig_reels_avg_watch_time": 16695,
-    "views": 2200,
-    "reach": 1933,
+    "reels_skip_rate": 30.7,
+    "ig_reels_avg_watch_time": 16658,
+    "views": 2232,
+    "reach": 1964,
     "shares": 0,
     "likes": 25
   },
@@ -1405,11 +1405,42 @@
     "seconds": 33.514,
     "file": "media/2026-12-22-2.mp4",
     "permalink": "https://www.instagram.com/reel/DhQVKzFzIUu/",
-    "reels_skip_rate": 71.3,
-    "ig_reels_avg_watch_time": 6687,
-    "views": 233,
-    "reach": 199,
+    "reels_skip_rate": 72.8,
+    "ig_reels_avg_watch_time": 6214,
+    "views": 297,
+    "reach": 253,
     "shares": 2,
     "likes": 8
+  },
+  {
+    "date": "2026-12-23",
+    "part": 1,
+    "style": "swarm",
+    "hook": "Who wins?",
+    "seconds": 41.685,
+    "file": "media/2026-12-23.mp4",
+    "permalink": "https://www.instagram.com/reel/DhSJ-VbB9JH/",
+    "reels_skip_rate": 31.1,
+    "ig_reels_avg_watch_time": 15500,
+    "views": 2481,
+    "reach": 2247,
+    "shares": 0,
+    "likes": 22
+  },
+  {
+    "date": "2026-12-23",
+    "part": 2,
+    "style": "clip",
+    "hook": "Someone just shot at my grandma. The bullet got scared.",
+    "seconds": 69.888,
+    "file": "media/2026-12-23-2.mp4",
+    "permalink": "https://www.instagram.com/reel/DhTIFaVB0JR/",
+    "reels_skip_rate": null,
+    "error": "Instagram /18042445292661429/insights: {\"message\":\"Unsupported get request. Object with ID '18042445292661429' does not ",
+    "ig_reels_avg_watch_time": null,
+    "views": null,
+    "reach": null,
+    "shares": null,
+    "likes": null
   }
 ]
