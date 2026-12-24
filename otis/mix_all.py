@@ -67,10 +67,12 @@ def snap(t,g=1.,pan=.1): at(t,R('hammer_01',.8*g,None,.8),R('bfh1_metal_hit_02',
 def creak(t,g=.3,rate=1.,pan=0.,k=''): at(t,R('wood_squeak_01',g*.9,None,.55+.5*rate),pan=pan); at(t+.05,R('creak3',g*.5,None,.5+.6*rate),pan=pan)
 def reel(t,s,g=.3,rate=1.,pan=0.,a=.4): at(t,R('fly-fish-reel',g,s,rate,a,.03,.08),pan=pan) # a pulley turning
 def people(t,line,g=.3,who='abcd',rate=1.,spread=.7,late=.05,**k): # shouts recorded for this reel, one voice per passenger
-    F=[(w,f'{cut.D}lift-sh-{w}/line_{line:02d}.wav') for w in who]; F=[(w,f) for w,f in F if os.path.exists(f)]
-    for j,(w,f) in enumerate(F):
-        if f not in BANK: y,_=librosa.load(f,sr=SR); y,_=librosa.effects.trim(y,top_db=32); BANK[f]=y[None]/max(1e-4,np.sqrt((y**2).mean())*4.5)
-        y=BANK[f][0]; N=int(len(y)/rate); y=np.interp(np.arange(N)*rate,np.arange(len(y)),y) if rate!=1 else y; at(t+j*late,y,g=g,pan=(j/(max(1,len(F)-1))*2-1)*spread if len(F)>1 else 0,**k)
+    C=VOX[line][:max(2,len(who))]                                                # only takes that a listening check recognised as real voices
+    for j,(f,r0) in enumerate(C):
+        if f not in BANK: y,_=librosa.load(f if '/' in f else f'{cut.D}lift-sh-{f[0]}/line_{int(f[1:]):02d}.wav',sr=SR); y,_=librosa.effects.trim(y,top_db=32); BANK[f]=y[None]/max(1e-4,np.sqrt((y**2).mean())*4.5)
+        y=BANK[f][0]; N=int(len(y)/(rate*r0)); y=np.interp(np.arange(N)*rate*r0,np.arange(len(y)),y); at(t+j*late,y,g=g,pan=(j/(max(1,len(C)-1))*2-1)*spread if len(C)>1 else 0,**k)
+SCF,SCM=[X2+f'rob/sounds/lavender-cc0-sounds/warfork-cc0/sounds/players/{q}/falldeath.ogg' for q in('female','male')]; BR=X2+'ef/Owlish/Sound Effects Pack/Human/freakedbreath.opus'
+VOX={0:[('b5',1.12),('a9',1.1),('b5',.84),(SCF,1.2)],1:[(SCF,1.),(SCM,1.08),(SCF,.84),(SCM,1.3)],2:[('a3',1.05),('b3',1.),('a3',1.25),('b3',.85)],3:[('a3',1.),('b3',1.),('a3',1.22),('b3',.86)],4:[('b3',1.12),('a3',.9),('d10',1.12),('a10',1.15)],5:[('b5',1.),('b5',.8),('a9',.92)],6:[(BR,1.3),(BR,1.)],8:[('c8',1.),('b8',1.),('d8',1.)],9:[('d9',1.),('a9',1.),('d9',1.18)],10:[('d10',1.),('a10',1.)],11:[(BR,1.),(BR,1.25)]}
 def motor(t,s,g=.25,r0=.8,r1=.8,wob=0,pan=0.):
     y=R('sfx100v2_loop_machine_04',1.,s*1.9+.5,1.,loop=1)[0]; x=T_(s); r=np.interp(x,[0,s],[r0,r1])*(1+wob*np.sin(P*1.25*x)); ps=np.cumsum(r); y=np.interp(np.minimum(ps,len(y)-1),np.arange(len(y)),y); hum=sum(np.sin(P*np.cumsum(50*h*r)/SR)*a for h,a in((1,.5),(2,.35),(4,.12))); at(t,(lp(y,3200)+hum*.10)*np.minimum(1,x/.12)*np.minimum(1,(s-x)/.15)*g,pan=pan)
 def steam(t,g=.25,k='sfx100v2_air_01',rate=1.,pan=.2): at(t,R(k,g,None,rate),pan=pan)
@@ -95,7 +97,7 @@ people(z+.5,5,.13,'ab',late=.3)
 z=Z['balance']; motor(z,1.2,.3,.62,.6,.12); at(z+.62,air(.6,900,240,.5),pan=.7); at(z+.8,R('chain_03',.3),pan=.5); slam(z+1.18,.8,.35,.8); at(z+1.2,R('chain_01',.35),pan=.4); motor(z+1.25,E['balance']-z-1.3,.12,.7,.9); people(z+1.75,8,.2,'bc',late=.18); at(z+1.3,air(3.4,420,640,.07,.4)); [at(z+1.6+k*.5,R('rolling',.08,.4),pan=-.1) for k in range(6)]; at(z+3.05,R('bright-bell-chime',.10),pan=.2)
 # ================================================================ swing: left, right, left
 z=Z['swing']; at(z,air(.4,300,1300,.45),pan=.5)
-for h,p in((.33,.75),(1.27,-.75),(2.2,.75)): slam(z+h,.95,p); at(z+h,R('bfh1_wood_hit_01',.5,None,.75),R('bfh1_rock_falling_06',.4),pan=p); at(z+h+.12,R('bfh1_rock_falling_02',.22),pan=p); at(z+h+.2,air(.75,420,1200,.42),pan=-p*.4); creak(z+h+.3,.3,.52,0); at(z+h+.25,groan(.6,80,.22,int(h*10)))
+for h,p in((.33,.75),(1.27,-.75),(2.2,.75)): q=.5 if h==1.27 else 1.; slam(z+h,.95*q,p); at(z+h,R('bfh1_wood_hit_01',.5*q,None,.75),R('bfh1_rock_falling_06',.4*q),pan=p); at(z+h+.12,R('bfh1_rock_falling_02',.22),pan=p); at(z+h+.2,air(.75,420,1200,.42),pan=-p*.4); creak(z+h+.3,.3,.52,0); at(z+h+.25,groan(.6,80,.22,int(h*10)))
 people(z+.36,0,.24,late=.05); people(z+1.3,5,.2,'bd',late=.08); people(z+2.24,1,.16,'ac',late=.06)
 # ================================================================ rails
 z=Z['rails']; at(z,R('fast-metal-whoosh',.45,None,.6),air(.44,3400,500,.5)); slam(z+.42,1.1,-.6,.3); at(z+.45,R('impactPlate_heavy_000',.6,None,.7),pan=.65); at(z+.43,R('bell_01',.12,None,.38),wet=2.); at(z+.8,R('Ratchet Muted 3',.18,.7),pan=-.4); motor(z+.55,1.85,.10,.8,.95); [at(z+1.05+k*.28,R('Ratchet Muted 5',.13,.2),pan=-.5) for k in range(5)]; people(z+.85,8,.14,'a')
@@ -106,12 +108,12 @@ for k in range(6): at(z+U+k*.07,R('impactPlate_heavy_001',.42+.03*k,None,.72+.07
 at(z+U+.45,R('metal_spring_02',.22,None,.5)); motor(z+U+.5,E['six']-z-U-.5,.2,.8,.95)
 # ================================================================ fall
 z=Z['fall']; S=Q['fall'][0]; f=z+S; motor(z,S,.08,.8,.85); [snap(f+k*.035,[1.1,.5,.6][k],[0,-.4,.4][k]) for k in range(3)]; L=E['fall']-f
-at(f+.12,R('players/female/falldeath',.34,None,1.),pan=-.45); at(f+.2,R('players/male/falldeath',.26,None,1.05),pan=.45); at(f+.3,R('Human/SCREAM',.2,None,1.12),pan=.1); people(f+.08,1,.26,late=.04); people(f+.9,9,.24,'bd',late=.1)
-at(f+.05,air(L+.1,240,1900,.75,.6,2.2)); at(f+.05,R('tornado',.35,L,1.3,8.,.3,.05,0,1)); [at(f+.3+k*.13,R('impactMetal_heavy_00%d'%(k%5),.16+.012*k,None,.6+.03*k),pan=.7*(-1)**k) for k in range(11)]; x=T_(max(.2,L-.25)); at(f+.25,hp(np.sin(P*np.cumsum(1900+500*np.sin(P*6.1*x)+300*rg.standard_normal(len(x)).cumsum()/np.sqrt(len(x)))/SR),900)*lp(np.abs(rg.standard_normal(len(x))),30)*np.minimum(1,x/.3)*.022,pan=.6)
+at(f+.12,R('players/female/falldeath',.95,None,1.),pan=-.45); at(f+.2,R('players/male/falldeath',.62,None,1.05),pan=.45); at(f+.3,R('Human/SCREAM',.55,None,1.12),pan=.1); people(f+.08,1,.26,late=.04); people(f+.9,9,.24,'bd',late=.1)
+at(f+.05,air(L+.1,240,1900,.45,.6,2.2)); at(f+.05,R('tornado',.35,L,1.3,8.,.3,.05,0,1)); [at(f+.3+k*.13,R('impactMetal_heavy_00%d'%(k%5),.09+.006*k,None,.6+.03*k),pan=.7*(-1)**k) for k in range(11)]; x=T_(max(.2,L-.25)); at(f+.25,hp(np.sin(P*np.cumsum(1900+500*np.sin(P*6.1*x)+300*rg.standard_normal(len(x)).cumsum()/np.sqrt(len(x)))/SR),900)*lp(np.abs(rg.standard_normal(len(x))),30)*np.minimum(1,x/.3)*.022,pan=.6)
 # ================================================================ spring
 z=Z['spring']; at(z-.03,R('tornado',.05,.2,1.)); motor(z,3.4,.07,.8,.85); at(z+.12,air(.5,2600,500,.5)); slam(z+.6,.9,0,.7); people(z+.66,11,.2,'ac',late=.14); at(z+.62,R('metal_spring_02',.3,None,.6)); bnd=Q['spring'][1]; at(z+bnd-.12,groan(.7,96,.34,30)); at(z+bnd-.05,R('metal_spring_01',.4,None,.55)); creak(z+bnd,.34,.5); x=T_(.6)
 # ================================================================ snap -> slow motion -> the bite
-z=Z['snap']; C=Q['snap'][0]; at(z+C-.3,groan(.32,70,.3,31)); [snap(z+C+k*.03,[1.15,.5][k],[0,.4][k]) for k in range(2)]; people(z+C+.06,1,.26,late=.03); at(z+C+.1,R('players/female/falldeath',.26,.8),pan=-.4); at(z+C+.05,air(.85,300,1500,.6,.6,1.8)); at(z+C+.32,R('metal_spring_01',.6,None,.9)); at(Z['teeth']-.25,air(.32,3000,200,.55))
+z=Z['snap']; C=Q['snap'][0]; at(z+C-.3,groan(.32,70,.3,31)); [snap(z+C+k*.03,[1.15,.5][k],[0,.4][k]) for k in range(2)]; people(z+C+.06,1,.26,late=.03); at(z+C+.1,R('players/female/falldeath',.6,.85),pan=-.4); at(z+C+.05,air(.85,300,1500,.6,.6,1.8)); at(z+C+.32,R('metal_spring_01',.6,None,.9)); at(Z['teeth']-.25,air(.32,3000,200,.55))
 z=Z['teeth']; K=Q['teeth'][0]; g=R('players/female/falldeath',.16,1.1,.42,.1); at(z+.02,lp(g,1400),pan=-.3); at(z+.05,lp(R('players/male/falldeath',.16,1.05,.45,.1),1100),pan=.2); [at(z+t,sub(.62,66,36,.4),wet=.3) for t in(.10,.34,.72,.93)]
 [at(z+K-.27*k,R('impactPlate_heavy_002',.34-.04*k,None,.42),pan=.6) for k in(1,2,3,4) if K-.27*k>0]; at(z,lp(R('tornado',.4,K,.5,12.,.1,.03,0,1),900)); at(z+K-1.0,R('accelerating-cinematic-riser',.22,1.02,1.75,0,.02,.01)); at(z+K-.7,groan(.7,48,.35,33))
 slam(z+K,1.5,.35,1.2); at(z+K,R('explosive-impact-whoosh',.35,1.6,.9),R('Ratchet Harsh 3',.35,.22,.6),pan=.4); at(z+K,sub(1.,70,30,1.2),wet=.3); at(z+K+.01,R('ship_ram_ship',.35,1.4,1.1)); at(z+K+.02,R('spell_fire_03',.34,.9,1.25),pan=.5); at(z+K+.03,R('crackleelectricityloop',.2,.6,1.2,loop=1),pan=.4)
@@ -126,8 +128,10 @@ en=np.convolve(np.abs(vo),np.ones(4800)/4800,'same')>.012; k=int(.10*SR); talk=n
 HIT=[CUT,CATCH+.1,Z['heavy']+1.12,Z['motor']+.24,Z['balance']+1.18,Z['swing']+.33,Z['swing']+1.27,Z['swing']+2.2,Z['rails']+.42,Z['six']+Q['six'][0],f,Z['spring']+.6,sn,kt]; near=np.min([np.where(tt>=h-.01,np.exp(-(tt-h)*5.5),0)*-1 for h in HIT],0)*-1   # 1 on a hit, fading
 fx=DRY.copy()
 for k_,b in BUS.items(): ir=ROOM[k_]; fx+=np.array([fftconvolve(b[c],ir[c])[:n+SR] for c in(0,1)])
-fx=hp(fx[:,:n],28); fx=np.tanh(fx/.8)*.8; fx*=1-talk*(.62-.42*near); mu*=1-.42*talk
-FXG=float(os.environ.get('FXG','.78')); out=vo*1.7*np.ones((2,1))+fx*FXG+mu; g=en
+fx=hp(fx[:,:n],28); fx=np.tanh(fx/.8)*.8; fx*=1-talk*(.68-.30*near); mu*=1-.42*talk
+for i_ in(7,15):                                                                  # the word "room" was getting lost under the crash
+    l=[q for q in LN if q['i']==i_][0]; w=[t for x,t in RS[i_]['words'] if 'room' in x][0]; c0=OFF+l['at']+w; q=np.interp(tt,[c0-.12,c0-.04,c0+.38,c0+.5],[1,.42,.42,1]); fx*=q; mu*=q
+FXG=float(os.environ.get('FXG','.92')); out=vo*1.7*np.ones((2,1))+fx*FXG+mu; g=en
 rms=lambda x: np.sqrt((x**2).mean()); print('voice over everything else %.1f dB'%(20*np.log10(rms(vo[g]*1.7)/rms((fx*FXG+mu)[:,g].mean(0)))))
 v_=rms(vo[g]*1.7); out*=.14/v_
 from numpy.lib.stride_tricks import sliding_window_view
