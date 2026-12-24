@@ -52,13 +52,13 @@ kick=lambda t,t0,a=.08,f=52,d=8: a*math.exp(-(t-t0)*d)*math.sin((t-t0)*f) if t>t
 eo=lambda x: 1-(1-cl(x))**3
 back=lambda x: 1+2.7*(cl(x)-1)**3+1.7*(cl(x)-1)**2                                # arrives with a small overshoot
 class Puffs:                                                                      # round cartoon dust: grows fast, drifts, shrinks away
-    def __init__(s,n,mat='#d9cdb8'): s.m=plain('puff'+mat,mat,1.); s.o=[lathe([(0,-1),(.5,-.87),(.87,-.5),(1,0),(.87,.5),(.5,.87),(0,1)],s.m,(0,0,-50),seg=20) for _ in range(n)]; q=random.Random(n*7+3); s.r=[(q.uniform(-1,1),q.uniform(-1,.3),q.uniform(0,1),q.uniform(.6,1.2),q.uniform(0,.12)) for _ in s.o]
+    def __init__(s,n,mat='d'): s.o=[Cut([f'dust{mat}{i%3}'],560,560).o for i in range(n)]; q=random.Random(n*7+3); s.r=[(q.uniform(-1,1),q.uniform(-1,.3),q.uniform(0,1),q.uniform(.6,1.2),q.uniform(0,.12)) for _ in s.o]
     def burst(s,u,c,spread=(1.2,.8,.4),size=.16,life=.8,rise=.3):                 # u seconds after the hit
         for o,(a,b,h,k,d) in zip(s.o,s.r):
-            v=(u-d)/(life*k); on=0<v<1; o.location=(c[0]+a*spread[0]*eo(v),c[1]+b*spread[1]*eo(v),c[2]+h*spread[2]*eo(v)+rise*max(0,v)**1.3) if on else (0,0,-50); q=size*k*(eo(v*3.5) if v<.3 else 1)*(1-max(0,(v-.35)/.65)**1.4) if on else .001; o.scale=(q,q,q)
+            v=(u-d)/(life*k); on=0<v<1; o.location=(c[0]+a*spread[0]*eo(v),c[1]+b*spread[1]*eo(v),c[2]+h*spread[2]*eo(v)+rise*max(0,v)**1.3) if on else (0,0,-50); q=2.6*size*k*(eo(v*3.5) if v<.3 else 1)*(1-max(0,(v-.35)/.65)**1.4) if on else .001; o.rotation_euler=(-.05,a*2.2+v*b*1.5,.12); o.scale=(q,q,q)
     def steam(s,t,c,rate=.55,size=.2,rise=1.7):                                  # keeps coming
         for i,(o,(a,b,h,k,d)) in enumerate(zip(s.o,s.r)):
-            v=((t/(rate*2)+(i*.618)%1)%1); o.location=(c[0]+a*.6*v+.12*a+.3*v,c[1]+b*.2*v,c[2]+rise*v); q=size*k*eo(v*3)*(1-v**2.2)+.001; o.scale=(q,q,q)
+            v=((t/(rate*2)+(i*.618)%1)%1); o.location=(c[0]+a*.6*v+.12*a+.3*v,c[1]+b*.2*v,c[2]+rise*v); q=2.6*size*k*eo(v*3)*(1-v**2.2)+.001; o.rotation_euler=(-.05,a*2+v*1.2,.12); o.scale=(q,q,q)
 def weight():
     E=empty()
     for q in(-1,1): box((.1,.2,2.3),BLACK,(q*.44,0,0),bev=.01,parent=E)
@@ -149,7 +149,7 @@ def mk(name):
     for i,o in enumerate(list(COL.objects)): o.name=f'{name}-{i}'                    # wood grain and shading follow the object's name: keep names the same on every machine
     return k
 def s_pull():                                                                     # four heaves, hand over hand
-    exec(SRC[H1:H2].replace("COL=BUCK; ","").replace("BUCK.objects","COL.objects"),globals()); man=Cut([f'pull{i}' for i in range(8)],1300,1500,1.12); rp=Rope(); world(.6); area((-1,-6,3),(.6,0,0),3,160,'#ffe2b8'); hv=[.12,.67,1.22,1.77]; pf=Puffs(7,'#cbb594')
+    exec(SRC[H1:H2].replace("COL=BUCK; ","").replace("BUCK.objects","COL.objects"),globals()); man=Cut([f'pull{i}' for i in range(8)],1300,1500,1.12); rp=Rope(); world(.6); area((-1,-6,3),(.6,0,0),3,160,'#ffe2b8'); hv=[.12,.67,1.22,1.77]; pf=Puffs(7,'b')
     def tick(t):
         g=[eo((t-h)/.34)-.10*sm((t-h-.34)/.16) for h in hv]; G=sum(g)/.9; u=[cl((t-h)/.34) for h in hv]; effort=max(math.sin(math.pi*x) for x in u); z=-.2+.225*G; lift=z+.2; jerk=sum(kick(t,h+.3,.05,24,6) for h in hv)
         man.show(f'pull{int(sum(eo(x) for x in u)*4+.001)%8}'); man.o.location=(1.32+.05*effort,-.35,-2.0); man.o.rotation_euler=(0,.05+.10*effort,.05); man.o.scale=(1+.05*effort,1,1-.07*effort); BK.location=(-.31,0,z+jerk*.4); BK.rotation_euler=(jerk*1.4,.07*math.sin(t*5.2)+jerk,.2); BP.rotation_euler=(math.pi/2,lift/.31,0); arc=[(math.cos(math.pi-math.pi*i/10)*.31,0,1.75+math.sin(math.pi*i/10)*.31) for i in range(11)]; pf.burst(t-.45,(.95,-.6,-1.98),(.9,.4,.15),.1,.9)
@@ -167,13 +167,13 @@ def s_heavy():
     return tick
 def roof(H): box((9,7,.3),STONE,(0,1.5,H-.15),bev=0); [box((9,.35,.8),RED,(0,4.8,H+.4),bev=0),box((9.1,.45,.12),STONE,(0,4.8,H+.86)),box((.35,6.6,.8),RED,(4.6,1.6,H+.4),bev=0),box((.35,6.6,.8),RED,(-4.6,1.6,H+.4),bev=0)]
 def s_motor():
-    H=0; roof(H); city(40); world(1.); sun(4.4,(48,10,-32),'#ffe0b4'); E,wh=motor(True,0,1.5); man=Cut([f'fan{k}' for k in range(8)],1300,1500,1.05); man.o.location=(1.86,-.75,.02); pf=Puffs(12,'#c9c6c0'); ln=Lines(); hole=box((2.3,1.2,.02),plain('hole','#0c0a09',.9),(0,0,.012),bev=0); a=area((0,.2,1.6),(0,-3,1.5),.6,60,'#ff6a2a'); PF=[plain(f'puff{i}','#d8d4cc',1.) for i in(0,)]
+    H=0; roof(H); city(40); world(1.); sun(4.4,(48,10,-32),'#ffe0b4'); E,wh=motor(True,0,1.5); man=Cut([f'fan{k}' for k in range(8)],1300,1500,1.05); man.o.location=(1.86,-.75,.02); pf=Puffs(12,'g'); ln=Lines(); hole=box((2.3,1.2,.02),plain('hole','#0c0a09',.9),(0,0,.012),bev=0); a=area((0,.2,1.6),(0,-3,1.5),.6,60,'#ff6a2a'); PF=[plain(f'puff{i}','#d8d4cc',1.) for i in(0,)]
     def tick(t):
         j=.014*math.sin(t*70); dr=1-back(t/.34); E.location=(j,0,1.5+j*.7+2.6*dr); g=1.9*max(0,t-.3)**1.25; wh.rotation_euler=(0,g+.02*math.sin(t*30),0); go(g*.95,0); man.show(f'fan{int(t*15)%8}'); man.o.scale=(1,1,1+.02*math.sin(t*11)); pf.steam(t,(.1,.9,2.5)) if t>.55 else pf.burst(t-.24,(0,-.6,.15),(2.2,.8,.3),.2,.5); kk=kick(t,.22,.12); ln.set([[(x,y,z+2.6*dr) for x,y,z in q] for q in over(0,1.5)]+wires(1.5+2.6*dr,[(-.95,-.5),(.95,-.5)]),.03); a.data.energy=60+30*math.sin(t*20); look((mx(2.9,2.0,sm(t/3)),mx(-8.6,-7.2,sm(t/3)),mx(3.5,3.0,sm(t/3))+kk),(.62,.2,1.3+kk),40,(0,-.4,1.5),2.4); return {'m':V((0,1.2,2.4))}
     return tick
 def s_strain(): return s_balance(False)
 def s_balance(bal=True):
-    H=shaft(3); world(1.); city(50); sun(3.6,(46,12,-30),'#ffe4bd'); E,wh=motor(not bal,.42,H+1.65); c=Cab(4); w=weight() if bal else empty(); ln=Lines(); nap=Cut([f'nap{k}' for k in range(4)] if bal else [f'fan{k}' for k in range(8)],1300,1500,1.0); pf=Puffs(12,'#c9c6c0'); hot=None if bal else area((.42,.2,H+1.7),(.42,-3,H+1.6),.6,70,'#ff6a2a'); nap.o.location=(2.9,-.5,H+.1); box((2.2,1.6,.1),STONE,(2.9,0,H+.02)); area((.4,-6,H+2),(.4,0,H-3),4,380,'#fff0d8')
+    H=shaft(3); world(1.); city(50); sun(3.6,(46,12,-30),'#ffe4bd'); E,wh=motor(not bal,.42,H+1.65); c=Cab(4); w=weight() if bal else empty(); ln=Lines(); nap=Cut([f'nap{k}' for k in range(4)] if bal else [f'fan{k}' for k in range(8)],1300,1500,1.0); pf=Puffs(12,'g'); hot=None if bal else area((.42,.2,H+1.7),(.42,-3,H+1.6),.6,70,'#ff6a2a'); nap.o.location=(2.9,-.5,H+.1); box((2.2,1.6,.1),STONE,(2.9,0,H+.02)); area((.4,-6,H+2),(.4,0,H-3),4,380,'#fff0d8')
     def strain(t):
         hv=[.1,.95,1.8]; z=4.3+sum(.42*eo((t-h)/.4)-.07*sm((t-h-.4)/.25) for h in hv)+.012*math.sin(t*42); j=.018*math.sin(t*70); pf.steam(t+2,(.6,.9,H+2.7)); E.location=(.42+j,0,H+1.65+j*.7); nap.show(f'fan{int(t*15)%8}'); c.at(-.32,z,.012*math.sin(t*9)); c.e.scale=(.92,.92,.92); c.mood(1,0,t); wh.rotation_euler=(0,z*1.05,0); go(z,.42); hot.data.energy=70+35*math.sin(t*20)
         ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45),(1.37,H-7)])); look((mx(-1.9,-1.2,sm(t/3)),-12.2,8.6),(.8,0,mx(7.7,8.,sm(t/3))),40,(0,-.8,7),4); return {}
@@ -239,7 +239,7 @@ def s_snap():                                                                   
         kk=kick(t,C,.12); look((mx(1.0,.7,sm(t))+kk,-6.7+.5*sm(f/.8),z+3.5+.2*f+kk),(.4,0,z+2.45),42,(.4,-.3,z+2.6),2.6); return {}
     ln2=Lines(); return tick
 def s_teeth():                                                                    # slow motion, close: the end slides out and bites
-    c,sp,ln=springset(); D=[V((R.uniform(.2,1.3),R.uniform(-1.6,.3),R.uniform(-.9,1.6))) for _ in range(170)]; pf=Puffs(8,'#b9a890'); area((1.2,-2.2,3.4),(1.8,0,2.8),.8,70,'#ffe9c8',c.e)
+    c,sp,ln=springset(); D=[V((R.uniform(.2,1.3),R.uniform(-1.6,.3),R.uniform(-.9,1.6))) for _ in range(170)]; pf=Puffs(8,'d'); area((1.2,-2.2,3.4),(1.8,0,2.8),.8,70,'#ffe9c8',c.e)
     def tick(t):
         K=q_('teeth',[1.08])[0]; f=t-K; dn=.75*(min(0,f)); z=6.02-dn if f<0 else 6.02+.045*math.exp(-f*9)*math.sin(f*46); b=.42*(1-sm(t/(K*.55)))*0+(.30*(1-sm(t/K)) if f<0 else 0); c.at(.4,z,kick(t,K,.012,60,8)); c.mood(2 if f<0 else 4,.4,t); sp.set(b); go(z)
         if f>=0:
