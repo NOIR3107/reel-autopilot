@@ -5,6 +5,7 @@ on:
     inputs:
       dir: {description: 'Folder holding scene.py', required: true}
       script: {description: 'Scene script in that folder', default: 'scene.py'}
+      start: {description: 'First frame', default: '0'}
       frames: {description: 'Total frames', required: true}
       samples: {description: 'Samples per pixel', default: '28'}
       width: {description: 'Width in pixels', default: '1080'}
@@ -24,9 +25,9 @@ jobs:
         with: {python-version: '3.13'}
       - run: |
           pip install -q bpy==5.3.1 && sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
-      - env: {D: '${{ inputs.dir }}', X: '${{ inputs.script }}', F: '${{ inputs.frames }}', S: '${{ inputs.samples }}', W: '${{ inputs.width }}', P: '${{ matrix.p }}'}
+      - env: {D: '${{ inputs.dir }}', X: '${{ inputs.script }}', START: '${{ inputs.start }}', F: '${{ inputs.frames }}', S: '${{ inputs.samples }}', W: '${{ inputs.width }}', P: '${{ matrix.p }}'}
         run: |
-          A=$((F * P / 20)); B=$((F * (P + 1) / 20)); [ $A = $B ] && exit 0
+          A=$((START + F * P / 20)); B=$((START + F * (P + 1) / 20)); [ $A = $B ] && exit 0
           python "$D/$X" "$W" "$S" /tmp/o "$A-$B" 2>&1 | grep "FRAME\|Error\|line "; ls /tmp/o | wc -l
           cd /tmp/o && git init -q -b out && git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com && git add . && git commit -qm "frames $A-$B"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:blender-$D-$P"

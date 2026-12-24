@@ -129,8 +129,8 @@ def mk(name):
 def s_pull():
     exec(SRC[H1:H2].replace("COL=BUCK; ","").replace("BUCK.objects","COL.objects"),globals()); man=Cut([f'pull{i}' for i in range(4)],1300,1500,1.12); rp=Rope(); world(.6); area((-1,-6,3),(.6,0,0),3,160,'#ffe2b8')
     def tick(t):
-        u=t; z=-.75+1.35*sm(u/2.6)+.02*math.sin(u*9); lift=z+.75; k=int(u*7)%4; man.show(f'pull{k}'); man.o.location=(1.32,-.35,-2.0); man.o.rotation_euler=(0,0,.05); BK.location=(-.31,0,z); BK.rotation_euler=(0,.05*math.sin(t*3),.2); BP.rotation_euler=(math.pi/2,lift/.31,0); arc=[(math.cos(math.pi-math.pi*i/10)*.31,0,1.75+math.sin(math.pi*i/10)*.31) for i in range(11)]
-        rp.set([(-.31,0,z+.72),(-.31,0,1.3)]+arc+[(.36,-.05,1.4),(1.12,-.38,-.45),(1.13,-.4,-.95),(1.05,-.45,-1.7),(.8,-.6,-1.98),(.4,-.7,-1.98)],n=260,k=.72); look((mx(.95,.5,sm(t)),mx(-5.2,-7.3,sm(t*1.4)),mx(1.1,.7,sm(t))),(mx(.05,.5,sm(t*1.4)),0,mx(.78,.35,sm(t*1.4))),36,(.2,-.2,0),2.6); return {}
+        u=t; z=-.2+.9*sm(u/2.4)+.02*math.sin(u*9); lift=z+.2; k=int(u*7)%4; man.show(f'pull{k}'); man.o.location=(1.32,-.35,-2.0); man.o.rotation_euler=(0,0,.05); BK.location=(-.31,0,z); BK.rotation_euler=(0,.05*math.sin(t*3),.2); BP.rotation_euler=(math.pi/2,lift/.31,0); arc=[(math.cos(math.pi-math.pi*i/10)*.31,0,1.75+math.sin(math.pi*i/10)*.31) for i in range(11)]
+        rp.set([(-.31,0,z+.72),(-.31,0,(z+2.47)/2)]+arc+[(.36,-.05,1.4),(1.12,-.38,-.45),(1.13,-.4,-.95),(1.05,-.45,-1.7),(.8,-.6,-1.98),(.4,-.7,-1.98)],n=260,k=.72); look((mx(.95,.5,sm(t)),mx(-5.2,-7.3,sm(t*1.4)),mx(1.1,.7,sm(t))),(mx(.05,.5,sm(t*1.4)),0,mx(.78,.35,sm(t*1.4))),36,(.2,-.2,0),2.6); return {}
     return tick
 def yard():
     box((60,40,.1),COB,(0,8,-.05),bev=0) if False else None; g=box((60,.1,40),COB,(0,0,0),bev=0); g.rotation_euler=(-math.pi/2,0,0); g.location=(0,8,-.05); box((60,.4,5.2),RED,(0,7,2.6),bev=0); box((60,.6,.25),STONE,(0,7,5.3)); city(50); world(1.); sun(4.4,(50,6,-36),'#ffe0b4')

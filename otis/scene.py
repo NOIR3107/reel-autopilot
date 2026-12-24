@@ -235,10 +235,10 @@ def frame(t):
     global FX,COL
     COL=HALLC if t<NEXT else BUCK
     for o in FX: d=o.data; bpy.data.objects.remove(o); bpy.data.curves.remove(d)
-    FX=[]; hall=t<NEXT; HALLC.hide_render=not hall; BUCK.hide_render=hall; bg.inputs[1].default_value=.95 if hall else .22
+    FX=[]; hall=t<NEXT; HALLC.hide_render=not hall; BUCK.hide_render=hall; bg.inputs[1].default_value=.95 if hall else .55
     if not hall:
-        u=t-NEXT; k=sm(sg(t,NEXT-.1,NEXT+.35)); lift=u*.1; z=.12+lift; BK.location=(-.31,0,z); BK.rotation_euler=(0,.03*math.sin(t*2.2),.2); BP.rotation_euler=(math.pi/2,lift/.31+.3,0); arc=[(math.cos(math.pi-math.pi*i/10)*.31,0,1.75+math.sin(math.pi*i/10)*.31) for i in range(11)]
-        BR1.set([(-.31,0,z+.72),(-.31,0,1.2)]+arc+[(.32,0,1.1),(.37,-.06,.3),(.46,-.2,-.6),(.62,-.45,-1.9)],n=260,k=.72); look((mx(-.5,.95,k)-u*.05,-5.4+u*.16,mx(3.4,1.15,k)),(.05,0,mx(3.0,.78,k)),36,(-.2,-.2,.3),2.2); return {}
+        u=t-NEXT; k=sm(sg(t,NEXT-.1,NEXT+.35)); z=.72-.52*u; lift=z-.72; BK.location=(-.31,0,z); BK.rotation_euler=(0,.03*math.sin(t*2.2),.2); BP.rotation_euler=(math.pi/2,lift/.31+.3,0); arc=[(math.cos(math.pi-math.pi*i/10)*.31,0,1.75+math.sin(math.pi*i/10)*.31) for i in range(11)]
+        BR1.set([(-.31,0,z+.72),(-.31,0,(z+2.47)/2)]+arc+[(.32,0,1.1),(.37,-.06,.3),(.46,-.2,-.6),(.62,-.45,-1.9)],n=260,k=.72); look((mx(-.5,.95,k)-u*.05,-5.4+u*.16,mx(3.4,1.15,k)),(.05,0,mx(3.0,.78,k)),36,(-.2,-.2,.3),2.2); return {}
     s=simT(t); d=2.9*s*s; y=6.05-d+jolt(t)*.08; aft=t>=CUT; held=sm(sg(t,CATCH,CATCH+.1)); LIFT.location=(0,0,y); LIFT.rotation_euler=(0,(.03*sm(s/.3)*(1-held)-jolt(t)*.02) if aft else -.005*math.sin(t*9),0)
     pull=.3 if not aft else .3*(1-held*.92)-.02*sm(s/.2); spring(pull+jolt(t)*.03,y); tw=int(t*15)/15; k=min(6,round(sg(t,CUT-.2,CUT)**1.5*6)); AX.show(f'x{k}'); AF.show(f'x{k}f'); q=AXK[k]; AXE.location=(q[0],.01,q[1]-.05); AXE.rotation_euler=(0,-q[2],0); HEAD.rotation_euler=(0,0 if k<3 else math.pi,0) if False else (0,math.pi*0,0)
     O.show(f'o{min(6,round(sg(tw,CUT+.1,CUT+.75)*6))}'); m=0 if not aft else 1 if t<CATCH+.4 else 2
