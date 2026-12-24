@@ -44,7 +44,15 @@
       "file": "clips/unneel-one-line.mp4",
       "topic": "missed-calls",
       "hook": "Will you pick up?",
-      "caption": "A plumber's phone fell in the sink. The job still got booked.\n\nKnow someone who can never pick up on the job? Send them this.\n\nWant it for your shop? Comment \"RING\" 👇\n\nConcept demo by Unneel Works.\n\n#plumbing #hvaclife #electrician #contractorlife #bluecollar"
+      "caption": "A plumber's phone fell in the sink. The job still got booked.\n\nKnow someone who can never pick up on the job? Send them this.\n\nWant it for your shop? Comment \"RING\" 👇\n\nConcept demo by Unneel Works.\n\n#plumbing #hvaclife #electrician #contractorlife #bluecollar",
+      "hook_test": {
+        "event": 2,
+        "event_at": 2.4,
+        "question": 2,
+        "context": 0,
+        "lone": 0,
+        "words_at": 0
+      }
     }
   ],
   "lastDate": "2026-12-23"
