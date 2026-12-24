@@ -12,8 +12,8 @@ assert.deepEqual([0, 1, 2, 3].map((d) => slotFor(`2026-11-0${d + 1}`, st)), [10,
 const locked = {start: '2026-11-01', locked_slot: 13, locked_on: '2026-11-15'};
 assert.equal(slotFor('2026-11-20', locked), 13);
 assert.ok(SLOTS.includes(slotFor('2026-12-10', locked)));
-assert.deepEqual(eastern(new Date('2026-07-01T17:30:00Z')), {date: '2026-07-01', hour: 13}); // summer, UTC-4
-assert.deepEqual(eastern(new Date('2026-12-01T03:30:00Z')), {date: '2026-11-30', hour: 22}); // winter, UTC-5
+assert.deepEqual(eastern(new Date('2026-07-01T17:30:00Z')), {date: '2026-07-01', hour: 13, minute: 30}); // summer, UTC-4
+assert.deepEqual(eastern(new Date('2026-12-01T03:30:00Z')), {date: '2026-11-30', hour: 22, minute: 30}); // winter, UTC-5
 
 // Every style's sample script passes; common mistakes are caught.
 const sample = (k) => JSON.parse(fs.readFileSync(new URL(`../test/samples/${k}.json`, import.meta.url)));
