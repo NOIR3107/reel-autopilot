@@ -20,7 +20,7 @@ jobs:
       matrix: {p: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "${{ inputs.dir }}\notis", fetch-depth: 1}
+        with: {sparse-checkout: "${{ inputs.dir }}\notis\nstories/kit", fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - run: |
@@ -32,4 +32,4 @@ jobs:
           A=$((START + F * P / 20)); B=$((START + F * (P + 1) / 20)); [ $A = $B ] && exit 0
           python "$D/$X" "$W" "$S" /tmp/o "$A-$B" 2>&1 | grep "FRAME\|Error\|line "; n=$(ls /tmp/o/*.jpg | wc -l); echo "$n frames"; [ "$n" = $((B - A)) ]
           cd /tmp/o && git init -q -b out && git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com && git add . && git commit -qm "frames $A-$B"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:blender-$D-${X%.py}-$START-$P"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:blender-${D//\//-}-${X%.py}-$START-$P"
