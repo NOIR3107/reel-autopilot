@@ -1,0 +1,18 @@
+[
+ {
+  "name": "arcade",
+  "prompt": "high-energy arcade racing game music, fast punchy electronic drums, driving synth bass, bright synth stabs, playful, exciting, instrumental",
+  "bpm": 150,
+  "key": "E minor",
+  "sec": 60,
+  "seed": 7
+ },
+ {
+  "name": "funk",
+  "prompt": "fast funky chase music, slap bass, punchy live drums, brass hits, cartoon racing comedy, energetic, instrumental",
+  "bpm": 144,
+  "key": "G minor",
+  "sec": 60,
+  "seed": 11
+ }
+]
