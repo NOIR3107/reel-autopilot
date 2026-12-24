@@ -11,6 +11,7 @@ import {Survival, survivalFrames} from './reels/Survival.jsx';
 import {Island, islandFrames} from './reels/Island.jsx';
 import {Race, raceFrames} from './reels/Race.jsx';
 import {Swarm, swarmFrames} from './reels/Swarm.jsx';
+import {Birthday, birthdayFrames} from './reels/Birthday.jsx';
 import {Merge, mergeFrames} from './reels/Merge.jsx';
 import {Brick, brickFrames} from './reels/Brick.jsx';
 import {HallmarkReel, hallmarkFrames} from './reels/HallmarkReel.jsx';
@@ -65,6 +66,8 @@ registerRoot(() => (
       calculateMetadata={({props}) => ({durationInFrames: mergeFrames(props)})} />
     <Composition id="swarm" component={Swarm} {...size} durationInFrames={1} defaultProps={{n: 1, seed: 1, end: 900, winner: 0, trio: [], verbs: []}}
       calculateMetadata={({props}) => ({durationInFrames: swarmFrames(props)})} />
+    <Composition id="birthday" component={Birthday} {...size} durationInFrames={1} defaultProps={{T: [], dur: 30, caps: []}}
+      calculateMetadata={({props}) => ({durationInFrames: birthdayFrames(props)})} />
     <Composition id="race" component={Race} {...size} durationInFrames={1} defaultProps={{end: 60, music: false}}
       calculateMetadata={({props}) => ({durationInFrames: raceFrames(props)})} />
     <Composition id="unneel" component={Unneel} {...size} durationInFrames={1} defaultProps={{cards: [], sec: 2}}
