@@ -253,7 +253,7 @@ def s_his(): # the flood climbs Bruno's wall until the wall goes
 def s_hers(): # hers lets it through, and Bruno too
     look((-3.4,-23.,4.4),(.1,0,3.35),50,(-2,-3,4),4.); stormset(.2); span(.2,ONEA,HOLES,parts='ring fill hring core para road'); RV=River(); JM=water(True); rn=rain(700,.24); L=Act(['nell_calm','nell_jump','nell_point'],(1.3,-.9,top(1.3)+.32),1.25); M=Act(['mayor_calm','mayor_shock'],(-.9,-.9,top(.9)+.25),1.25); BR=Act(['bruno_barrel','bruno_barrel1','bruno_shout'],(0,0,0),1.05); BA=Prop('wine_barrel_01',None,1.3,('Lid',)); GO=CUE[0] if CUE else 1.05
     for x,y,z,n,sp,up in((0,-8.5,.9,11000,2.1,3.8),(6,-6.6,.6,5000,1.5,3.4),(-6,-6.6,.6,6000,1.5,3.6),(4.6,-5.4,.7,2200,1.1,2.7),(-4.6,-5.4,.7,2200,1.1,2.7)): Spray((x,y,z),n,sp,-2,up,(1.8 if n>9500 else .7,.7,.3),.8)
-    mist([(0,-9.3,1.5,7.5,.6),(6,-7.6,1.3,5,.6),(-6,-7.6,1.3,5,.6),(2.6,-12,.9,5,.6),(-2.6,-12,.9,5,.6)],mistmat('#efe8da',.5)); Spray((-3.2,-12.2,.6),6000,2.,-1,5.4,(.8,.8,.2),.8,once=GO+1.02,size=1.3)
+    mist([(0,-9.3,2.7,7.5,.5),(6,-7.6,2.1,5,.6),(-6,-7.6,2.1,5,.6),(2.6,-12,2.5,5,.55),(-2.6,-12,2.5,5,.55)],mistmat('#efe8da',.5)); Spray((-3.2,-12.2,.6),6000,2.,-1,5.4,(.8,.8,.2),.8,once=GO+1.02,size=1.3)
     def pos(t): # out of the big left hole, down, then riding the water
         u=t-GO
         if u<0: return None

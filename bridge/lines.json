@@ -492,9 +492,38 @@
 ]
 },
 "bruno1": {
-"text": "Oh no. Oh no, no, no. Not my bridge!",
-"sec": 2.01,
-"words": []
+"text": "Oh no, no, no. My beautiful bridge!",
+"sec": 2.15,
+"words": [
+[
+"Oh,",
+0
+],
+[
+"no,",
+0.06999999284744263
+],
+[
+"no,",
+0.3100000023841858
+],
+[
+"no",
+0.5499999523162842
+],
+[
+"my",
+0.8700000047683716
+],
+[
+"beautiful",
+1.0299999713897705
+],
+[
+"bridge",
+1.4299999475479126
+]
+]
 },
 "mayor0": {
 "text": "Build one that stands, and this is yours.",
