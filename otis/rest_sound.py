@@ -31,7 +31,7 @@ z=Z['snap']; C,K,S=Q['snap']; at(z+C,X('snap',1.),X('whip',.8)); at(z+C+.05,gasp
 z=Z['safe']; c=X('crowd',.45,E['safe']-z+.3,1.,0,loop=1); at(z,c*np.interp(np.arange(len(c))/SR,[0,.1,1.5,E['safe']-z-.2,E['safe']-z+.3],[.4,1,.7,.5,0])); at(z-.05,whoosh(.3,.6)); at(z+2.75,X('wink',.3))
 z=Z['final']; at(z-.05,whoosh(.4,.6)); hum(z+.1,4.6,.06,.8); at(z+.3,cheer(1.4,.25)); at(z+4.7,ding(1318,.35)); at(z+4.85,ding(1046,.3))
 off=262/30; mu,_=librosa.load(cut.D+'ng-music/theme-sneaky.mp3',sr=SR,mono=True); o=int(off*SR); ref=mu[:int(8.72*SR)]; mu=np.tile(mu,3)[o:o+n]/np.sqrt((ref**2).mean())*.055
-f=Z['fall']+Q['fall'][0]; cc=Z['snap']; mu*=np.interp(tt,[0,f-.02,f+.02,E['fall'],E['fall']+.3,cc+.33,cc+.36,cc+1.2,cc+1.8,dur-.5,dur],[1,1,.1,.1,1,1,.1,.1,1.1,1.1,.5])
+f=Z['fall']+Q['fall'][0]; cc=Z['snap']; mu*=np.interp(tt,[0,f-.02,f+.02,E['fall'],E['fall']+.3,cc+.33,cc+.36,cc+2.7,cc+3.3,dur-.5,dur],[1,1,.1,.1,1,1,.1,.1,1.1,1.1,.5])
 hits=[Z['heavy']+1.1,Z['balance']+1.32,Z['swing']+1.04,Z['swing']+2.05,Z['rails']+.4,Z['six']+Q['six'][0],f,Z['spring']+.58,cc+C,cc+K]
 en=np.convolve(np.abs(vo),np.ones(4800)/4800,'same'); k=int(.12*SR); talk=np.convolve((en>.012).astype(float),np.ones(k)/k,'same'); far=np.min([np.abs(tt-h-.12) for h in hits],0)>.2
 fx=np.tanh(fx/.55)*.55*(1-talk*np.where(far,.5,.25)); mu*=1-.4*talk; m=vo*1.7+fx*.7+mu; g=en>.012; print('voice over the rest %.1f dB'%(20*np.log10(np.sqrt(((vo[g]*1.7)**2).mean())/np.sqrt(((fx*.7+mu)[g]**2).mean()))))

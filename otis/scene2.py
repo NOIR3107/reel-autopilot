@@ -125,7 +125,9 @@ KEEP=dict(area=area,sun=sun,world=world,shaft=shaft)
 NR=6
 def mk(name):
     global COL,NR; NR=1 if name in('motor','strain','balance','swing','rails') else 6   # one rope until the narrator says "use six"
-    globals().update(KEEP); COL=bpy.data.collections.new(name); sc.collection.children.link(COL); return SETS_DEF[name]()
+    globals().update(KEEP); R.seed(name); COL=bpy.data.collections.new(name); sc.collection.children.link(COL); k=SETS_DEF[name]()
+    for i,o in enumerate(list(COL.objects)): o.name=f'{name}-{i}'                    # wood grain and shading follow the object's name: keep names the same on every machine
+    return k
 def s_pull():
     exec(SRC[H1:H2].replace("COL=BUCK; ","").replace("BUCK.objects","COL.objects"),globals()); man=Cut([f'pull{i}' for i in range(4)],1300,1500,1.12); rp=Rope(); world(.6); area((-1,-6,3),(.6,0,0),3,160,'#ffe2b8')
     def tick(t):
@@ -156,7 +158,7 @@ def s_balance(bal=True):
         ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45),(1.37,H-7)])); look((mx(-1.9,-1.2,sm(t/3)),-12.2,8.6),(.8,0,mx(7.7,8.,sm(t/3))),40,(0,-.8,7),4); return {}
     if not bal: return strain
     def tick(t):
-        k=sm((t-q_('balance',[0,2.9])[1]+.2)/3.) if t>0 else 0; z=mx(1.2,5.3,sm(t/6.5)); wz=8.2-(z-1.2); app=sm((t-.9)/.5); c.at(-.45 if False else -.32,z); c.e.scale=(.92,.92,.92); c.mood(0); w.location=(1.42+(1-app)*3,.2,wz); wh.rotation_euler=(0,z*1.05,0); go(z,.42); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45)])+(wires(H+1.65,[(1.37,wz+1.2)]) if app>.98 else [])); look((.8,mx(-15.5,-17,sm(t/6)),6.4),(.5,0,mx(5.6,6.6,sm(t/6))),40,(0,-.8,5),4); return {'w':V((1.4,-.2,wz)),'c':V((-.3,-.8,z+1))}
+        k=sm((t-q_('balance',[0,2.9])[1]+.2)/3.) if t>0 else 0; z=1.2+.82*t; wz=8.2-(z-1.2); app=sm((t-.9)/.5); c.at(-.45 if False else -.32,z); c.e.scale=(.92,.92,.92); c.mood(0); w.location=(1.42+(1-app)*3,.2,wz); wh.rotation_euler=(0,z*1.05,0); go(z,.42); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45)])+(wires(H+1.65,[(1.37,wz+1.2)]) if app>.98 else [])); look((.8,mx(-15.5,-17,sm(t/6)),6.4),(.5,0,mx(5.6,6.6,sm(t/6))),40,(0,-.8,5),4); return {'w':V((1.4,-.2,wz)),'c':V((-.3,-.8,z+1))}
     return tick
 def s_swing():
     H=shaft(4,rooms=True,people=False); world(1.); sun(3.,(40,14,-28),'#ffe4bd'); piv=empty(); piv.location=(.4,0,14.5); c=Cab(4); c.e.parent=piv; ln=Lines(); area((.4,-7,7),(.4,0,6),4,420,'#fff0d8'); D=[V((R.uniform(-1,1),R.uniform(-1.4,.3),R.uniform(-.3,1.6))) for _ in range(70)]; DM=plaster('chips','#a59e92')
@@ -208,11 +210,11 @@ def s_spring():
 def s_snap():
     c,sp,ln=springset(); D=[V((R.uniform(-1,1),R.uniform(-1.6,.2),R.uniform(-.1,1.8))) for _ in range(110)]
     def tick(t):
-        P=q_('snap',[.35,1.1,3.0]); C,K,S=P; z0=6.6; f=min(t,K)-C; go(z0+.55*min(t,C)); z=z0+.55*min(t,C)-.62*max(0,f)**2+(0 if t<K else .05*math.exp(-(t-K)*8)*math.sin((t-K)*40)); b=.42*(1-sm((t-K+.08)/.08)); c.at(.4,z); c.mood(0 if t<C else 2 if t<K else 1 if t<S else 3,.25*sm((t-C)/.4) if C<t<K else 0,t); sp.set(b); y0=z+sp.z+b+.02
+        P=q_('snap',[.35,1.1,3.0]); C,K,S=P; z0=6.6; f=min(t,K)-C; go(z0+.55*min(t,C)); z=z0+.55*min(t,C)-.62*max(0,f)**2+(0 if t<K else .05*math.exp(-(t-K)*8)*math.sin((t-K)*40)); b=.42*(1-sm((t-K+.08)/.08)); c.at(.4,z); c.mood(0 if t<C else 2 if t<K else 1 if t<S else 3,.25*sm((t-C)/.4) if C<t<K else .03*abs(math.sin(t*16)) if K<t<S else 0,t); sp.set(b); y0=z+sp.z+b+.02
         if t<C: ln.set([[(.4+(i-2.5)*.03,-.1+i*.04,y0),(.4+(i-2.5)*.03,-.1+i*.04,z+9)] for i in range(6)],.02)
         else: u=t-C; ln.set([[tuple(p) for p in catmull([(.4+(i-2.5)*.03,-.1+i*.04,y0),(.4+(i-2.5)*.09,-.12+i*.03,y0+.4),(.4+(i-2.5)*(.16+.1*min(1,u)),-.2+i*.02,y0+.75-.25*min(1,u*1.5)+.03*i)],14)] for i in range(6)],.02,FRAY)
         if K<t<K+.7: v=t-K; bits([[V((.4+s*(1.45-abs(p.x)*(v+j*.02)*1.3),-.2+p.y*(v+j*.02)*1.2,z+sp.z+p.z*(v+j*.02)*1.3-3*(v+j*.02)**2)) for j in(0,1)] for i,p in enumerate(D) for s in[1 if i%2 else -1]],.009*(1-v/.75)+.001,SPARK)
-        kz=sm((t-K-.35)/.9); sh=.09*math.exp(-(t-K)*7)*(t>K); look((mx(1.0,.7,kz)+sh*math.sin(t*70),mx(-6.7,-8.6,kz),mx(z0+3.7,z+2.7,kz)+sh*math.cos(t*61)),(.4,0,mx(z+2.35,z+1.6,kz)),42,(.4,-.3,z+2.),2.6); return {}
+        kz=sm((t-K-.35)/.9); sh=.09*math.exp(-(t-K)*7)*(t>K); look((mx(1.0,.7,kz)+sh*math.sin(t*70),mx(-6.7,-8.6,kz)+.28*max(0,t-K-.35),mx(z0+3.7,z+2.7,kz)+sh*math.cos(t*61)),(.4,0,mx(z+2.35,z+1.6,kz)),42,(.4,-.3,z+2.),2.6); return {}
     return tick
 def s_safe():
     a=SRC.index('AX=Cut('); src=SRC[H0:H1]; exec(src.replace("sc=bpy.context.scene",""),globals()); A,B,Cx=globals()['AX'],globals()['AF'],globals()['AXE']; AXK=json.load(open(f'{HERE}/axe.json')); q=AXK[6]; AX.show('x6'); AF.show('x6f'); AXE.location=(q[0],.01,q[1]-.05); AXE.rotation_euler=(0,-q[2],0); R1.set([(0,.6,9.05),(.2,.5,9.5),(-.3,.32,9.8),(-.9,.1,9.6)],1,90)
@@ -224,7 +226,7 @@ def s_safe():
 def s_final():
     H=shaft(4,L=3.6,Rr=3.4); world(1.); city(55); sun(4.2,(50,8,-34),'#ffe0b4'); g=box((80,.1,60),COB,bev=0); g.rotation_euler=(-math.pi/2,0,0); g.location=(0,8,-.32); E,wh=motor(False,.42,H+1.65); c=Cab(4); w=weight(); rails(-1.55,.92,0,H); ln=Lines(); roofb=[box((3.6,3,.3),STONE,(-3.9,.5,H+.1),bev=0),box((3.4,3,.3),STONE,(4.6,.5,H+.1),bev=0)]; area((.4,-9,H),(.4,0,H-6),6,900,'#fff0d8')
     def tick(t):
-        z=mx(1.2,8.4,sm(t/5.2)); wz=11.-(z-1.2); go(z,.42); c.at(-.32,z); c.e.scale=(.92,.92,.92); c.mood(3,0,t); w.location=(1.42,.2,wz); wh.rotation_euler=(0,z*1.05,0); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45),(1.37,wz+1.2)])); k=sm(t/4.5); look((mx(1.0,2.8,k),mx(-15,-27,k),mx(6,8.6,k)),(.45,0,mx(4.6,7.9,k)),42,(0,-.8,6),5); return {'t':V((.45,0,H+4.4))}
+        z=mx(1.2,8.4,.55*sm(t/5.2)+.45*t/5.2); wz=11.-(z-1.2); go(z,.42); c.at(-.32,z); c.e.scale=(.92,.92,.92); c.mood(3,0,t); w.location=(1.42,.2,wz); wh.rotation_euler=(0,z*1.05,0); ln.set(over(.42,H+1.65)+wires(H+1.65,[(-.53,z+2.45),(1.37,wz+1.2)])); k=sm(t/4.5); look((mx(1.0,2.8,k),mx(-15,-27,k),mx(6,8.6,k)),(.45,0,mx(4.6,7.9,k)),42,(0,-.8,6),5); return {'t':V((.45,0,H+4.4))}
     return tick
 SETS_DEF=dict(strain=s_strain,pull=s_pull,heavy=s_heavy,motor=s_motor,balance=s_balance,swing=s_swing,rails=s_rails,six=s_six,fall=s_fall,spring=s_spring,snap=s_snap,safe=s_safe,final=s_final)
 exec(SRC[H2:H4]); import time
