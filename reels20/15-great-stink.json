@@ -1,0 +1,251 @@
+{
+ "n": 15,
+ "slug": "great-stink",
+ "title": "The Smell That Beat Parliament",
+ "one_line": "A summer river stink attacks Parliament until an engineer builds oversized hidden tunnels.",
+ "true_story": true,
+ "hook_line": "A smell is attacking the British government.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "A smell is attacking the British government."
+  },
+  {
+   "who": "narrator",
+   "text": "It comes from the river. London flushes into it. Summer is cooking it."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix one. Hang a wet curtain. Now they cannot see the smell coming."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix two. Pour white powder in the river. Now it stinks in white."
+  },
+  {
+   "who": "Lord Pomfrey",
+   "text": "Fix three. We move to the countryside!"
+  },
+  {
+   "who": "narrator",
+   "text": "The smell likes the countryside."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix four. Pass a law, very fast. Nothing works faster than a bad smell."
+  },
+  {
+   "who": "narrator",
+   "text": "An engineer named Bazalgette draws secret rivers made of brick."
+  },
+  {
+   "who": "Lord Pomfrey",
+   "text": "That big? Silly man."
+  },
+  {
+   "who": "narrator",
+   "text": "He builds them far bigger than London needs. Eighty two miles of new tunnel."
+  },
+  {
+   "who": "narrator",
+   "text": "The smell goes away. London grows, and grows. The tunnels still work today."
+  },
+  {
+   "who": "narrator",
+   "text": "One house still stinks. Guess who bought a small pipe."
+  },
+  {
+   "who": "narrator",
+   "text": "Never laugh at a big pipe."
+  }
+ ],
+ "words": 129,
+ "cast": [
+  {
+   "name": "Lord Pomfrey (invented)",
+   "look": "Very tall black top hat, huge side whiskers, plum tailcoat, round belly, gold cane"
+  },
+  {
+   "name": "Pip (invented clerk)",
+   "look": "Curly ginger hair, flat cap, long ink stained apron, wooden clothes peg on nose"
+  },
+  {
+   "name": "Joseph Bazalgette (real, never speaks)",
+   "look": "Bowler hat, thick moustache, brown waistcoat, rolled drawing and pencil"
+  }
+ ],
+ "shots": [
+  {
+   "s": 3.0,
+   "place": "Parliament chamber, green benches, tall windows",
+   "camera": "Low and fast, pulling backward down the aisle",
+   "moves": "Windows bang open at 0 seconds, a fat green smell cloud with grabbing hands pours in, papers fly, benches tip",
+   "action": "The cloud chases Lord Pomfrey and Pip straight at camera",
+   "gag": "Pomfrey's tall hat spins on his head and Pip's flat cap is sucked off",
+   "sound": "Window crash, roaring whoosh, yelps",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "London riverbank beside Parliament, hot yellow afternoon",
+   "camera": "Crane down from the clock tower to the water",
+   "moves": "River bubbles, pipes pour flat brown water, sun pulses, heat shimmer",
+   "action": "Pip leans over and his clothes peg pings off his nose",
+   "gag": "A fish in a tiny hat holds its own nose and climbs onto a post",
+   "sound": "Bubbling, sizzle, peg ping",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Chamber window",
+   "camera": "Medium, slow push in",
+   "moves": "Huge wet curtain swings and drips, cloud bulges through it",
+   "action": "Pip and Pomfrey haul the curtain across, the room goes dark and they walk into each other",
+   "gag": "Only eyes visible in the dark, then the cloud opens its own eyes between them",
+   "sound": "Wet slap, bonk, drip",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "London riverbank beside Parliament, hot yellow afternoon",
+   "camera": "Side view tracking the sacks",
+   "moves": "Sacks tumble, white powder billows, river swirls pale",
+   "action": "Pip tips sacks off the wall and the wind blows it all back",
+   "gag": "Pomfrey turns white like a statue and a pigeon lands on him",
+   "sound": "Sack thumps, poof, pigeon coo",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Country road with one hill and one cow (extra set)",
+   "camera": "Tracking beside a cart",
+   "moves": "Cart bounces, wheels spin, green cloud slides behind",
+   "action": "Pomfrey flees on a cart piled with benches, waves goodbye to London, then sees the cloud riding on the back",
+   "gag": "The cow puts on a clothes peg",
+   "sound": "Clopping, rattle, moo",
+   "lines": [
+    4,
+    5
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Parliament chamber",
+   "camera": "Quick whip pans",
+   "moves": "Stamps slam, paper blizzard, hands shoot up, cloud pokes everyone",
+   "action": "Members vote while holding noses and the law gets one giant stamp",
+   "gag": "The stamp lands on Pomfrey's hat and flattens it",
+   "sound": "Rapid stamping, shouts of aye",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Engineer's desk on the riverbank",
+   "camera": "Top down on the drawing, then tilt up",
+   "moves": "Plan unrolls down the quay, ink tunnels draw themselves, wind flaps paper",
+   "action": "Bazalgette sketches a tunnel circle, rubs it out and draws it much bigger while Pomfrey mocks",
+   "gag": "Pomfrey holds up a drinking straw as his better idea and the wind plays it like a whistle",
+   "sound": "Pencil scratch, paper unrolling, whistle",
+   "lines": [
+    7,
+    8
+   ]
+  },
+  {
+   "s": 6.0,
+   "place": "Giant round brick tunnel cutaway under the street (extra set)",
+   "camera": "Drops through the pavement and flies along the tunnel",
+   "moves": "Bricks fly into place in rings, shovels swing, street closes overhead",
+   "action": "Workers build the arch and Pomfrey falls through the pavement",
+   "gag": "He stands tiny in the huge tunnel and his echo says silly back at him",
+   "sound": "Brick clacks, shovels, echo",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "London riverbank beside Parliament, hot yellow afternoon, new stone embankment",
+   "camera": "Wide, rising timelapse",
+   "moves": "River turns blue, rows of houses and chimneys pop up, cutaway shows water rushing in the tunnel, clothes change to modern",
+   "action": "Pip takes off his peg, breathes in and smiles as a red bus rolls past",
+   "gag": "The fish takes off its hat and dives back in",
+   "sound": "Big breath, popping buildings, bus horn",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Small house front with a thin drain pipe",
+   "camera": "Push in on the door",
+   "moves": "Thin pipe swells and wobbles, door bulges, green cloud squeezes from the chimney",
+   "action": "Old Pomfrey, long white whiskers, opens the door and the cloud tumbles over him",
+   "gag": "His drain pipe is the drinking straw from shot 7",
+   "sound": "Creak, gurgle, boing",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "s": 3.0,
+   "place": "Same house, then Parliament window",
+   "camera": "Fast pull back and swing to the window",
+   "moves": "Cloud leaps from the house, flies across the river and hits the window",
+   "action": "The window starts to bang open exactly as in shot 1",
+   "gag": "Bazalgette calmly kicks a manhole lid shut without looking",
+   "sound": "Whoosh, window rattle",
+   "lines": [
+    12
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The 1858 Great Stink made MPs rush a bill through Parliament, and Bazalgette was asked to solve the sewage problem.",
+   "source": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/"
+  },
+  {
+   "claim": "His tunnels were far larger than originally needed, expecting the city to grow.",
+   "source": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/"
+  },
+  {
+   "claim": "82 miles of new brick lined sewers, covered into hidden flows, fed by 1,100 miles of drains.",
+   "source": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/"
+  },
+  {
+   "claim": "The Victorian brick tunnels are still part of London's sewer system.",
+   "source": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/"
+  }
+ ],
+ "unsure": [
+  "Wet curtains (soaked in chloride of lime) and lime poured into the Thames: widely told, but from background knowledge; only search result titles were seen, not page text. Check https://en.wikipedia.org/wiki/Great_Stink before posting.",
+  "'Twice as big' (doubled diameter) not confirmed; the script says 'far bigger than London needs'."
+ ],
+ "made_up": [
+  "Lord Pomfrey, Pip and all their lines",
+  "Moving to the countryside and the smell following",
+  "The smell as a chasing cloud, the fish, cow, pigeon",
+  "The straw, Pomfrey falling in the tunnel, his small pipe house",
+  "Bazalgette's actions in the shots"
+ ],
+ "caption": "London, 1858: the river stank so badly that Parliament rushed to fix it. The tunnels still work. Lord Pomfrey, his small pipe and the chasing cloud are our inventions. Would you have laughed at the big pipe?",
+ "hashtags": [
+  "#animation",
+  "#history",
+  "#london",
+  "#storytime",
+  "#comedy"
+ ],
+ "build_risk": "The living green smell cloud: it must chase, grab and squeeze through things while staying readable and funny. Build one reusable rig with a flat toon shader."
+}

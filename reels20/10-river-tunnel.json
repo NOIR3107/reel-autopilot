@@ -1,0 +1,301 @@
+{
+ "n": 10,
+ "slug": "river-tunnel",
+ "title": "Never laugh at a worm",
+ "one_line": "A river keeps flooding a tunnel, so an engineer copies a wood-eating worm to dig it.",
+ "true_story": true,
+ "hook_line": "The river is coming through the roof.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "The river is coming through the roof."
+  },
+  {
+   "who": "narrator",
+   "text": "Digging under it looks impossible."
+  },
+  {
+   "who": "Pratt",
+   "text": "Dig like a worm, then!"
+  },
+  {
+   "who": "narrator",
+   "text": "So one engineer does. A shipworm eats wood and walls up the hole behind it."
+  },
+  {
+   "who": "narrator",
+   "text": "He builds an iron worm. Thirty six little rooms. Dig a bit, push, brick."
+  },
+  {
+   "who": "narrator",
+   "text": "Then the river finds a hole."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix. Drop bags of clay on it."
+  },
+  {
+   "who": "narrator",
+   "text": "Now the diggers are scared. Fix. Throw a fancy dinner down there."
+  },
+  {
+   "who": "narrator",
+   "text": "The river comes too."
+  },
+  {
+   "who": "narrator",
+   "text": "The money runs out. They brick it up for years."
+  },
+  {
+   "who": "narrator",
+   "text": "They return. Now mud leaks gas."
+  },
+  {
+   "who": "Bert",
+   "text": "Who lit a lamp?"
+  },
+  {
+   "who": "narrator",
+   "text": "More floods. More clay. More bricks."
+  },
+  {
+   "who": "narrator",
+   "text": "It opens. People pay a penny to walk under a river. Even him."
+  },
+  {
+   "who": "Pratt",
+   "text": "It is only a worm hole."
+  },
+  {
+   "who": "narrator",
+   "text": "Trains still use it. Never laugh at a worm."
+  }
+ ],
+ "words": 129,
+ "cast": [
+  {
+   "name": "Engineer (Marc Brunel, silent)",
+   "look": "Short, white side hair, very tall black stovepipe hat, long tailcoat, magnifying glass"
+  },
+  {
+   "name": "Bert (invented digger)",
+   "look": "Big orange moustache, flat cap, rolled sleeves, braces, oversized shovel"
+  },
+  {
+   "name": "Mr. Pratt (invented doubter)",
+   "look": "Tall and thin, very tall grey top hat, purple coat, monocle, cane"
+  },
+  {
+   "name": "Shipworm",
+   "look": "Long pink noodle body, two small white shell plates as a helmet, tiny eyes"
+  }
+ ],
+ "shots": [
+  {
+   "s": 3,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Low and wide, shaking, water rushes at the lens",
+   "moves": "Water wall, planks, swinging lamps, Bert's legs",
+   "action": "Roof bursts at 0.3 s. Bert runs at camera, then surfs a plank. (Water shot 1 of 2)",
+   "gag": "Bert's cap floats past, he grabs it and loses the plank",
+   "sound": "Crack, roar of water, yell",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Riverbank above the tunnel",
+   "camera": "Push in on Pratt, then tilt down to a floating plank",
+   "moves": "Pratt's coat and hat, bubbles, a shipworm on the plank",
+   "action": "Pratt laughs at the soaked Engineer and points at the worm",
+   "gag": "Pratt's tall hat gets a spout of river from below",
+   "sound": "Pop, laugh, splash",
+   "lines": [
+    1,
+    2
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Cutaway ship plank, giant close view",
+   "camera": "Macro, travels beside the worm",
+   "moves": "Worm head grinding, wood chips, white wall growing behind it",
+   "action": "Engineer's huge eye and magnifying glass follow the worm",
+   "gag": "Worm spits a chip that sticks on the glass",
+   "sound": "Crunching, scraping, tiny burp",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Side cutaway, slow track forward",
+   "moves": "Iron frame of 36 cells, boards, shovels, jacks, bricks flying into place",
+   "action": "Diggers in cells remove one board, dig, replace it; the whole frame inches forward",
+   "gag": "Bert gets bricked in by mistake and knocks to get out",
+   "sound": "Clank, shovel rhythm, ratchet, muffled knocks",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Close on one board, then whip pan back",
+   "moves": "Board bulging, thin jet, then mud burst",
+   "action": "Bert plugs the jet with a finger; more jets appear",
+   "gag": "He plugs the last one with his nose",
+   "sound": "Squeaks rising, then a boom",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 4,
+   "place": "River surface and riverbed (split level)",
+   "camera": "High on the boat, drops with the diving bell",
+   "moves": "Boat rocking, chain, bell sinking, clay bags falling",
+   "action": "Engineer in the diving bell tips bags into the hole; muddy water swirls (water shot 2 of 2)",
+   "gag": "One bag lands on Pratt's hat as he leans over to mock",
+   "sound": "Chain rattle, heavy thuds, squash",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Slow dolly down a long candlelit table",
+   "moves": "Candles, forks, a fiddler, drips falling faster",
+   "action": "Gentlemen dine; Bert eats in a diving helmet; at the end a wave rises behind the table",
+   "gag": "The table floats off with Pratt still eating on it",
+   "sound": "Violin, clinks, drip, drip, whoosh",
+   "lines": [
+    7,
+    8
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Locked front view of the entrance",
+   "moves": "Bricks stacking fast, calendar pages, cobwebs growing, spider",
+   "action": "Diggers wall up the tunnel while the Engineer waits",
+   "gag": "Engineer grows a long beard while holding one brick",
+   "sound": "Trowel slaps, ticking, wind",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Handheld close, then blown backwards",
+   "moves": "Wall breaking open, green bubbles, lamp flame, soot cloud",
+   "action": "Bert lights a lamp; soft green flash, everyone turns black with soot",
+   "gag": "Only eyes blink; Bert's smoking cap lands on Pratt",
+   "sound": "Hiss, match strike, foomp, cough",
+   "lines": [
+    10,
+    11
+   ]
+  },
+  {
+   "s": 3,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Fast montage from one locked angle",
+   "moves": "Splashes, clay bags, bricks, shield pushing",
+   "action": "Diggers bail, plug and brick in fast motion until light breaks at the far end",
+   "gag": "Bert's cap rides the bricks all the way across",
+   "sound": "Thuds, trowels, one bright chime",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Finished tunnel arches, gas lamps, stalls",
+   "camera": "Glide forward with visitors",
+   "moves": "Up to 8 visitors walking, a spinning penny, Pratt sneaking",
+   "action": "Pratt pays his penny with his collar pulled up to hide",
+   "gag": "The worm sits on the ticket desk and takes his penny",
+   "sound": "Coin, footsteps, barrel organ",
+   "lines": [
+    13,
+    14
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Brick tunnel under the river (main set)",
+   "camera": "Same low wide angle as shot 1",
+   "moves": "A modern train rushes through the arches, then a crack spreads overhead",
+   "action": "The train blows Pratt flat on the wall; the worm on his hat looks up; drip, then the crack bursts into the opening frame",
+   "gag": "Worm opens a tiny umbrella",
+   "sound": "Train horn, wind, drip, crack",
+   "lines": [
+    15
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Brunel's tunnelling shield was inspired by the shipworm",
+   "source": "https://www.rmg.co.uk/discover/behind-the-scenes/blog/brunels-inspiration-thames-tunnel"
+  },
+  {
+   "claim": "Shield of twelve frames with 36 cells, one worker each",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  },
+  {
+   "claim": "Floods in 1827, 1828 and several from 1837 to 1840",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  },
+  {
+   "claim": "A diving bell was used and bags of clay thrown into the breach",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  },
+  {
+   "claim": "A banquet was held inside the tunnel after the first flood was repaired",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  },
+  {
+   "claim": "Sewage-laden water leaked in and its methane was ignited by miners' lamps",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  },
+  {
+   "claim": "Opened 25 March 1843; later visitors paid a penny",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  },
+  {
+   "claim": "Engineers had earlier judged an under-river tunnel impracticable",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  },
+  {
+   "claim": "The tunnel carries London Overground trains today",
+   "source": "https://en.wikipedia.org/wiki/Thames_Tunnel"
+  }
+ ],
+ "unsure": [
+  "Money running out and the tunnel being bricked up for years after 1828 is widely told but was not confirmed by the page read",
+  "Shipworm link rests on the search result title and common accounts; that page was not opened",
+  "The worm lining its burrow and the board-by-board digging method are from general knowledge",
+  "Timeline is compressed: gas trouble and later floods overlapped"
+ ],
+ "made_up": [
+  "Bert and Mr. Pratt, their lines and all gags",
+  "The worm insult and the worm appearing in later shots",
+  "Visual details of the dinner and the gas flash"
+ ],
+ "caption": "The true story of London's Thames Tunnel: a river that kept breaking in, and an engineer who copied a shipworm. The doubter, the digger and the gags are invented. Would you have gone back down?",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#history",
+  "#engineering",
+  "#animatedstory"
+ ],
+ "build_risk": "Water bursting through the tunnel roof in shot 1; it must look heavy and match the loop in the last shot. Next hardest is the 36-cell shield moving with diggers inside."
+}

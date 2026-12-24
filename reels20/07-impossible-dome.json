@@ -1,0 +1,253 @@
+{
+ "n": 7,
+ "slug": "impossible-dome",
+ "title": "The Roof Nobody Could Close",
+ "one_line": "A church has a giant hole, and one mocked man domes it with no frame.",
+ "true_story": true,
+ "hook_line": "It is raining inside this church.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "It is raining inside this church."
+  },
+  {
+   "who": "narrator",
+   "text": "The roof has a giant hole. For decades."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix one. A wooden frame. The hole is too big. Snap."
+  },
+  {
+   "who": "narrator",
+   "text": "One man says, use no wood. They call him a fool and carry him out."
+  },
+  {
+   "who": "Big Hat Bruno",
+   "text": "Buffoon!"
+  },
+  {
+   "who": "narrator",
+   "text": "He comes back. But the bricks slide. So he stands some up, in zigzags."
+  },
+  {
+   "who": "narrator",
+   "text": "Now it is too heavy. So he builds two thin domes, one inside another."
+  },
+  {
+   "who": "narrator",
+   "text": "Now the bricks are too far down. So an ox walks circles and lifts them."
+  },
+  {
+   "who": "narrator",
+   "text": "The ox hates turning around. So a switch makes the rope go down instead."
+  },
+  {
+   "who": "narrator",
+   "text": "The dome stays up. A stone tower plugs the last hole."
+  },
+  {
+   "who": "narrator",
+   "text": "Now it only rains on the man who laughed."
+  },
+  {
+   "who": "Nina",
+   "text": "Buffoon."
+  }
+ ],
+ "words": 119,
+ "cast": [
+  {
+   "name": "Filippo (Brunelleschi, never speaks)",
+   "look": "Small, bald, big nose, red floppy cap, brown tunic, egg-shaped dome model"
+  },
+  {
+   "name": "Big Hat Bruno",
+   "look": "Invented doubter. Very tall black hat, curled beard, long purple robe, measuring rod and scroll"
+  },
+  {
+   "name": "Nina",
+   "look": "Invented water girl. Two braids, yellow headscarf, green apron, tiny bucket"
+  },
+  {
+   "name": "Ox",
+   "look": "Wide, sleepy, curved horns, straw hat with ear holes"
+  }
+ ],
+ "shots": [
+  {
+   "s": 3.5,
+   "place": "Church floor under the open drum (main set)",
+   "camera": "Starts tight on Bruno's face, whips up to the round hole",
+   "moves": "Sheet of rain falls, puddle spreads, pew floats past, Bruno's hat brim fills",
+   "action": "A thunderclap and a slab of water slams onto Bruno as he reads his scroll",
+   "gag": "His tall hat flattens into a pancake, then pops back up and squirts him",
+   "sound": "Thunder at frame one, water slam, hat squeak",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Church floor",
+   "camera": "Fast crane up through the rain to the hole, clouds rushing",
+   "moves": "Rain, clouds, pigeons, buckets overflowing",
+   "action": "Nina runs with a tiny bucket under the huge hole; Bruno holds his scroll over his head",
+   "gag": "A fish swims in the bucket",
+   "sound": "Rain roar, pigeon flap, plink in bucket",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Top of the drum, walls ringing the hole",
+   "camera": "Orbit, then drop with the debris",
+   "moves": "Wooden arch frame swings in, bends, splinters; planks tumble",
+   "action": "Bruno proudly taps the frame with his rod; it snaps under one pigeon",
+   "gag": "The last plank lands upright and bonks his hat over his eyes",
+   "sound": "Creak, loud wood crack, planks clattering, pigeon coo",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Church floor, big doors",
+   "camera": "Track backward ahead of the carried man",
+   "moves": "Two guards march, Filippo's legs pedal in the air, he hugs an egg-shaped dome model",
+   "action": "Filippo sketches a dome with no frame; guards lift him by the armpits and carry him out; Bruno points",
+   "gag": "Filippo keeps drawing on a guard's back while being carried",
+   "sound": "Boots, crowd laugh, door slam",
+   "lines": [
+    3,
+    4
+   ]
+  },
+  {
+   "s": 6.0,
+   "place": "Top of the drum, rising brick ring",
+   "camera": "Low close push along the bricks, then pull up",
+   "moves": "Filippo pops up over the wall; bricks slide, then upright bricks click in and stop them in a zigzag",
+   "action": "Filippo returns, rows slide toward Bruno, Filippo stands bricks on end and the sliding stops",
+   "gag": "The last sliding brick stops one inch from Bruno's nose, then taps it",
+   "sound": "Door bang, wet slither, sharp clicks locking",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Cutaway of the dome wall",
+   "camera": "Side view, slice opens like a cake while camera slides in",
+   "moves": "Heavy wall sags, then splits into two curving shells that rise; workers climb stairs between",
+   "action": "Filippo pulls the thick wall apart into two thin ones; Nina runs up the gap",
+   "gag": "Bruno gets caught in the gap, only hat and feet showing",
+   "sound": "Groan, stone slide, footsteps on stairs, muffled yelp",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 6.0,
+   "place": "Church floor with giant wooden hoist (extra set reuse)",
+   "camera": "Spiral up following the rope from ox to top",
+   "moves": "Ox walks a circle, big gears turn, drum winds rope, brick basket rises",
+   "action": "Ox pulls; Bruno sits on the brick pile to mock and is lifted into the air",
+   "gag": "Bruno rockets upward clinging to the rope while the ox chews calmly",
+   "sound": "Ox moo, gear ratchet, rope creak, rising whistle",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Hoist base",
+   "camera": "Close on the ox face, then whip to the gear lever and up the rope",
+   "moves": "Lever flips, gears swap, ox keeps the same direction, rope reverses, basket drops",
+   "action": "Ox refuses to turn and gives a hard stare; Filippo flips the lever; Bruno plunges",
+   "gag": "Bruno splashes into a mortar tub and comes out a grey statue with a hat",
+   "sound": "Snort, clunk, fast rope whirr, wet splat",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Top of the dome, Florence roofs behind",
+   "camera": "Wide circling drone, time-lapse sky",
+   "moves": "Shells close ring by ring, stone lantern drops onto the top, birds scatter",
+   "action": "The dome closes; Filippo and Nina lower the little stone tower like a bottle cork",
+   "gag": "Grey Bruno, still crusted, pokes his rod at the dome to prove it will fall; the rod snaps",
+   "sound": "Bricks tapping fast, heavy stone thunk, bells",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Same church floor and doors as shot 1",
+   "camera": "Matches shot 1 framing through the open doorway, ends tight on Bruno's face",
+   "moves": "Rain pours outside only, doors swing, Nina sweeps the last puddle out onto Bruno",
+   "action": "Inside is dry; Bruno stands outside under the dome's gutter; Nina shuts the door on him after saying the line",
+   "gag": "His hat flattens again exactly as in shot 1; Nina hands him his own word back",
+   "sound": "Door creak, rain, hat squeak, door slam, thunder that leads into the loop",
+   "lines": [
+    10,
+    11
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The hole over the cathedral was left for decades and let in rain",
+   "source": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  },
+  {
+   "claim": "The dome was built without conventional ground-based scaffolding",
+   "source": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  },
+  {
+   "claim": "Overseers called Brunelleschi a buffoon and a babbler and had him forcibly ejected from the assembly",
+   "source": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  },
+  {
+   "claim": "Herringbone brickwork was woven into the dome",
+   "source": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  },
+  {
+   "claim": "The dome has two concentric shells, one inside the other",
+   "source": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  },
+  {
+   "claim": "An ox-powered hoist had a clutch that reversed direction without turning the oxen around",
+   "source": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  },
+  {
+   "claim": "Cathedral consecrated in 1436; the lantern on top was started about a decade later",
+   "source": "https://www.nationalgeographic.com/magazine/article/Il-Duomo"
+  }
+ ],
+ "unsure": [
+  "How much the herringbone pattern alone stops bricks sliding is debated; narration only says it locks the rest",
+  "A wooden frame was judged impractical; the snapping frame is a cartoon of that, no real frame collapsed",
+  "Two shells saving weight is the usual explanation, not checked word for word in the source",
+  "The lantern was finished after Brunelleschi died; shot 9 compresses the time"
+ ],
+ "made_up": [
+  "Big Hat Bruno and Nina",
+  "All spoken character lines and gags",
+  "The collapsing test frame",
+  "Filippo and Nina placing the lantern themselves",
+  "Rain soaking people in the church"
+ ],
+ "caption": "Florence had a church with a giant hole in its roof. Brunelleschi domed it with no wooden frame underneath. The big facts are real. Bruno, Nina and the soggy gags are invented.",
+ "hashtags": [
+  "#history",
+  "#animation",
+  "#architecture",
+  "#florence",
+  "#storytime"
+ ],
+ "build_risk": "The dome growing brick by brick with sliding and locking herringbone rows; use instanced bricks with scripted paths, not physics."
+}

@@ -1,0 +1,273 @@
+{
+ "n": 19,
+ "slug": "giant-ball",
+ "title": "The Seasick Tower",
+ "one_line": "A swaying tower makes everyone seasick until a giant hanging ball fights back.",
+ "true_story": false,
+ "hook_line": "Everyone in this office is seasick.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Everyone in this office is seasick."
+  },
+  {
+   "who": "narrator",
+   "text": "There is no sea. Just a very tall tower."
+  },
+  {
+   "who": "narrator",
+   "text": "June, the engineer, makes it stiffer. More concrete."
+  },
+  {
+   "who": "narrator",
+   "text": "It still sways. The doors are gone."
+  },
+  {
+   "who": "narrator",
+   "text": "She makes it heavier. A rooftop pool."
+  },
+  {
+   "who": "narrator",
+   "text": "Now the pool is seasick too."
+  },
+  {
+   "who": "narrator",
+   "text": "She adds giant steel braces. It still dances."
+  },
+  {
+   "who": "narrator",
+   "text": "So June hangs a huge steel ball near the top."
+  },
+  {
+   "who": "Mr. Crane",
+   "text": "A ball? What are you, five?"
+  },
+  {
+   "who": "narrator",
+   "text": "Tower goes left. Lazy ball goes right."
+  },
+  {
+   "who": "narrator",
+   "text": "Too right. It goes through the wall."
+  },
+  {
+   "who": "narrator",
+   "text": "So June adds giant pistons to slow it."
+  },
+  {
+   "who": "narrator",
+   "text": "The coffee stops moving."
+  },
+  {
+   "who": "narrator",
+   "text": "A real tower in Taiwan has one. 660 tonnes."
+  },
+  {
+   "who": "Mr. Crane",
+   "text": "It's for my balance."
+  },
+  {
+   "who": "June",
+   "text": "What are you, five?"
+  },
+  {
+   "who": "narrator",
+   "text": "To stop a tower, swing a ball."
+  }
+ ],
+ "words": 121,
+ "cast": [
+  {
+   "name": "June",
+   "look": "Engineer: yellow hard hat, red ponytail, orange overalls, big wrench"
+  },
+  {
+   "name": "Mr. Crane",
+   "look": "Doubting owner: tall black top hat, monocle, curly moustache, purple suit, bucket"
+  },
+  {
+   "name": "Office workers",
+   "look": "Two or three extras: ties, headsets, green cheeks"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4.0,
+   "place": "Office near the top of the tower (main set), big windows, city far below",
+   "camera": "Low and wide, locked to the floor, so the city outside tilts left and right",
+   "moves": "Desks, chairs, papers, water cooler and workers all slide; the horizon tips",
+   "action": "At frame one a rolling chair with green-faced Mr. Crane shoots at the camera, a water cooler crashes, workers slide after him",
+   "gag": "Mr. Crane's top hat slides off, and he chases it with a bucket",
+   "sound": "Loud creak, rolling wheels, crash, queasy groan",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Outside the tower, high up",
+   "camera": "Fast pull back through the window to show the whole tower",
+   "moves": "Tower bends side to side, flags and clouds rush, a gull flaps",
+   "action": "The tower swings; green faces press on the windows in turn",
+   "gag": "The gull tries to land on the roof and misses twice",
+   "sound": "Wind howl, deep steel groan, gull squawk",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Office",
+   "camera": "Push in on June, then tilt to the doorway",
+   "moves": "Concrete pours, pillars swell, floor still tilts",
+   "action": "June slaps a trowel; walls grow thick and swallow the doors; the room still slides",
+   "gag": "Mr. Crane walks into the spot where the door was and flattens his hat",
+   "sound": "Wet slop, thud, creak",
+   "lines": [
+    2,
+    3
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Roof",
+   "camera": "High angle, rocking with the tower",
+   "moves": "A crane lowers a small pool; water sloshes (water shot 1)",
+   "action": "June fills the pool; the next sway throws a wave over Mr. Crane",
+   "gag": "A rubber duck in the pool turns green and floats past him",
+   "sound": "Splash, slosh, duck squeak",
+   "lines": [
+    4,
+    5
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Outside the tower",
+   "camera": "Side view, slow rise up the facade",
+   "moves": "Huge steel X braces swing in and clamp on; tower keeps swaying",
+   "action": "Braces bang into place one by one, June gives a thumbs up, the tower leans again",
+   "gag": "A window cleaner is bolted in behind a brace and keeps wiping",
+   "sound": "Clang, clang, clang, long groan",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Open hall near the top, tall steel frame (second set)",
+   "camera": "Start on June, tilt up to reveal the ball",
+   "moves": "Gold ball of stacked plates descends on thick cables and sways; hall tilts",
+   "action": "June pulls a lever and the ball drops into place; Mr. Crane points and laughs",
+   "gag": "The ball's shadow swallows Mr. Crane mid laugh and his monocle pops",
+   "sound": "Cable strain, huge boom, snorting laugh",
+   "lines": [
+    7,
+    8
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Cutaway of the tower from outside",
+   "camera": "Straight on, flat view so the two directions read at once",
+   "moves": "Tower leans left while the ball lags and swings right, then reverses, sway shrinking",
+   "action": "Two bold arrows show tower and ball; June conducts like an orchestra",
+   "gag": "Mr. Crane sways with the tower while the ball sticks out its own slow rhythm beside him",
+   "sound": "Slow whoosh, soft deep tock on each swing",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Ball hall",
+   "camera": "Handheld, whip pan following the ball",
+   "moves": "Ball swings too far, smashes a wall panel, wind and papers rush in",
+   "action": "The ball bursts out and back; everyone ducks",
+   "gag": "It comes back wearing Mr. Crane's top hat, squashed flat",
+   "sound": "Whoosh, giant crunch, yelp",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Ball hall",
+   "camera": "Close on pistons, then on June",
+   "moves": "Thick pistons lock under the ball and pump slowly; swing calms",
+   "action": "June kicks the last piston into place",
+   "gag": "Oil squirts a perfect soot-black moustache onto Mr. Crane",
+   "sound": "Hydraulic hiss, clunk",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Office, then window pull out to the whole tower",
+   "camera": "Macro on a full coffee cup, then pull back outside",
+   "moves": "Coffee surface goes flat; workers stand up; the ball small and gently swinging in the cutaway floor above",
+   "action": "Workers cheer, one pours the bucket into the plant pot",
+   "gag": "The plant turns green and wobbles",
+   "sound": "Quiet, one cup clink, cheer",
+   "lines": [
+    12,
+    13
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Office",
+   "camera": "Medium two shot, then drift to the window",
+   "moves": "Mr. Crane walks stiffly, a tiny steel ball swinging from his hat; June tilts her head",
+   "action": "He explains the hat; June answers with his own insult",
+   "gag": "His hat ball swings the wrong way and bonks him on the nose",
+   "sound": "Tiny tick, bonk",
+   "lines": [
+    14,
+    15
+   ]
+  },
+  {
+   "s": 3.0,
+   "place": "Office, same framing as shot 1",
+   "camera": "Low wide, the big ball swinging past a hole in the ceiling",
+   "moves": "The ball swings once, chair starts to creep toward camera",
+   "action": "Mr. Crane in the chair begins to roll, matching the first frame",
+   "gag": "He grabs his hat ball as if it is a brake",
+   "sound": "Tock, rising creak into the first crash",
+   "lines": [
+    16
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Taipei 101 in Taiwan has a 660 tonne tuned mass damper hung from the 92nd floor, between floors 87 and 92",
+   "source": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper"
+  },
+  {
+   "claim": "It is a pendulum that moves opposite to the building's sway and pushes against dampers (pistons)",
+   "source": "https://www.guinnessworldrecords.com/world-records/774616-largest-tuned-mass-damper"
+  }
+ ],
+ "unsure": [
+  "The ball's exact build (stacked steel plates, gold paint) was not checked; it is used only as a visual",
+  "Pool, braces and concrete failing is a comedy simplification; real towers do use stiffness, mass and bracing, and they help"
+ ],
+ "made_up": [
+  "The seasick office, June and Mr. Crane",
+  "All the failed fixes",
+  "The ball breaking through the wall",
+  "The hat ball ending"
+ ],
+ "caption": "Made-up story, real idea: Taipei 101 really does hang a 660 tonne ball near the top to fight its sway. Would you stand next to it?",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#engineering",
+  "#comedy",
+  "#skyscraper"
+ ],
+ "build_risk": "The tilting office: many props and characters sliding together while the horizon tips, plus keeping the ball visibly swinging opposite the tower."
+}

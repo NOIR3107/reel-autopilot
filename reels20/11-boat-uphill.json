@@ -1,0 +1,248 @@
+{
+ "n": 11,
+ "slug": "boat-uphill",
+ "title": "How do you make a boat climb a hill?",
+ "one_line": "Gus keeps failing to get his boat uphill until a balanced giant wheel does it.",
+ "true_story": false,
+ "hook_line": "Your boat is sliding down the hill. Run.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Your boat is sliding down the hill. Run."
+  },
+  {
+   "who": "Mort",
+   "text": "Boats can't climb! Buy a donkey!"
+  },
+  {
+   "who": "narrator",
+   "text": "Gus ties a longer rope. Now the boat drags Gus."
+  },
+  {
+   "who": "narrator",
+   "text": "So he builds a ramp and winch. The bottom scrapes off."
+  },
+  {
+   "who": "narrator",
+   "text": "Boats float. So Gus builds two gates, adds water, and up he floats."
+  },
+  {
+   "who": "narrator",
+   "text": "One step. The hill needs eleven."
+  },
+  {
+   "who": "narrator",
+   "text": "Gus grows a beard."
+  },
+  {
+   "who": "narrator",
+   "text": "So, one giant lift. Too heavy."
+  },
+  {
+   "who": "narrator",
+   "text": "So he hangs a second tub opposite. They balance."
+  },
+  {
+   "who": "Mort",
+   "text": "One has no boat! It will tip!"
+  },
+  {
+   "who": "narrator",
+   "text": "No. A boat pushes away its own weight in water. Both tubs weigh the same."
+  },
+  {
+   "who": "narrator",
+   "text": "A small motor turns it. Scotland really built one."
+  },
+  {
+   "who": "narrator",
+   "text": "Mort buys the donkey."
+  },
+  {
+   "who": "narrator",
+   "text": "A boat can climb. If something else goes down."
+  }
+ ],
+ "words": 117,
+ "cast": [
+  {
+   "name": "Gus",
+   "look": "Big white head, tall blue captain hat, striped sweater, short beard that grows, coil of rope"
+  },
+  {
+   "name": "Mort",
+   "look": "Tall thin, floppy straw hat, curly moustache, patched brown waistcoat, rides a grey donkey, carries a carrot on a stick"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4,
+   "place": "Main set: steep green hill",
+   "camera": "Low, facing uphill, shaking, pulling back fast",
+   "moves": "Boat slides down at camera, rope whips, grass and pebbles fly",
+   "action": "Rope snaps at 0.3 s. Gus sprints ahead of the boat",
+   "gag": "Gus's captain hat hangs in mid air, then drops as the hull passes",
+   "sound": "Loud snap, wood grinding, yell",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 3,
+   "place": "Main set: steep green hill",
+   "camera": "Side, whip pan to Mort",
+   "moves": "Boat skids to a stop, Mort bounces on donkey, donkey chews",
+   "action": "Mort laughs and points at flattened Gus",
+   "gag": "Donkey eats the brim of Gus's hat",
+   "sound": "Crash, bray",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Main set: steep green hill",
+   "camera": "Side tracking down the slope",
+   "moves": "Boat rolls back, Gus is towed on his belly",
+   "action": "Gus ties on a longer rope and pulls; the boat wins",
+   "gag": "Gus ploughs a neat trench past Mort",
+   "sound": "Rope creak, long skid",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Main set: steep green hill with wooden ramp and winch",
+   "camera": "Rising crane up the ramp",
+   "moves": "Winch drum spins, boat climbs, planks peel off the hull",
+   "action": "Gus cranks proudly without looking back",
+   "gag": "Boat arrives as a deck and mast only, cargo of rubber ducks bouncing downhill",
+   "sound": "Ratchet clicks, ripping wood, squeaks",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 6,
+   "place": "Extra set: one stone canal lock set into the hill (water shot 1)",
+   "camera": "Three quarter from above, slow push in",
+   "moves": "Gates swing shut, water gushes in, boat rises",
+   "action": "Gus opens a sluice with a long key; boat floats up level with him",
+   "gag": "Mort peeks over the wall and rises on a floating barrel, donkey looking on",
+   "sound": "Gate thud, rushing water",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Main set: steep green hill with a staircase of 11 stone locks, gates shut, no water visible",
+   "camera": "Fast tilt and pull back up the whole hill",
+   "moves": "Gates bang open and shut in sequence, Gus runs between them",
+   "action": "Gus sees how many are left and sags",
+   "gag": "Mort holds a sign with tally marks and adds one with glee",
+   "sound": "Gate bangs speeding up, sigh",
+   "lines": [
+    5,
+    6
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Extra set: canal basin at hill foot, giant crane lift",
+   "camera": "Low angle looking up",
+   "moves": "Cable stretches, winch smokes, tall steel tub barely lifts then drops",
+   "action": "Gus pulls a huge lever; the crane bends and the winch explodes in soot",
+   "gag": "Beard and face turn black, only eyes blink",
+   "sound": "Metal groan, bang, coughing",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Same basin, two steel tubs on a giant two arm wheel",
+   "camera": "Wide, slow orbit",
+   "moves": "Second tub swings in on the far arm, the wheel settles level",
+   "action": "Gus hooks the second tub on and lifts his hands; nothing falls",
+   "gag": "Gus balances a teacup on the arm, it stays",
+   "sound": "Clank, soft chime",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 6.5,
+   "place": "Same wheel, cutaway view into one tub (water shot 2)",
+   "camera": "Close on tubs, then split level with both",
+   "moves": "Boat glides in, exactly its weight in water spills out the open end, two giant dial needles match",
+   "action": "Mort screams his warning from below; dials stay equal",
+   "gag": "The spilled water lands exactly on Mort and fills his hat",
+   "sound": "Splash, two identical dings",
+   "lines": [
+    9,
+    10
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Same wheel, full view, closed tubs, water hidden",
+   "camera": "Wide low, rising with the boat",
+   "moves": "Wheel turns half a circle, one tub up with boat, one down; Gus sips tea on deck",
+   "action": "Gus flicks a tiny switch on a toy sized motor",
+   "gag": "An electric kettle is plugged into the same socket and boils calmly",
+   "sound": "Low hum, gear rumble, kettle click",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Main set: steep green hill",
+   "camera": "Same low angle as shot 1, facing uphill",
+   "moves": "Mort's own little boat slides down, rope tied to the fleeing donkey's empty harness",
+   "action": "Mort sprints at camera; Gus waves from the top",
+   "gag": "Mort's hat hangs in mid air exactly like Gus's; the cut loops to shot 1",
+   "sound": "Snap, bray, grinding wood",
+   "lines": [
+    12,
+    13
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Early canals used double slipways; in 984 Qiao Weiyue replaced troublesome ones with a two gate pound lock",
+   "source": "https://en.wikipedia.org/wiki/Lock_(water_navigation)"
+  },
+  {
+   "claim": "The Falkirk Wheel in Scotland is a rotating boat lift opened in 2002 (page found by search, text not read)",
+   "source": "https://www.lindahall.org/about/news/scientist-of-the-day/the-falkirk-wheel"
+  },
+  {
+   "claim": "It balances two water filled gondolas, and floating boats displace their own weight, so it needs little power (page found by search, text not read)",
+   "source": "https://practical.engineering/blog/2025/11/17/the-hidden-engineering-behind-the-falkirk-wheel"
+  }
+ ],
+ "unsure": [
+  "Falkirk details rest on background knowledge plus search result titles; page text was not read",
+  "Eleven is the number of old locks commonly said to have linked the two Falkirk canals; check before posting. The wheel does not do the whole climb alone (extra locks above it)",
+  "The kettle gag alludes to the often quoted figure of about eight kettles of energy per turn; no number is spoken",
+  "Weights match only if both tubs hold the same water level"
+ ],
+ "made_up": [
+  "Gus, Mort, the donkey and every accident",
+  "The single man inventing each step; the real ideas are centuries apart",
+  "The failed crane lift"
+ ],
+ "caption": "How do you get a boat up a hill? Gus is made up. His donkey critic too. Canal locks and Scotland's Falkirk Wheel are very real.",
+ "hashtags": [
+  "#animation",
+  "#engineering",
+  "#howitworks",
+  "#storytime",
+  "#comedy"
+ ],
+ "build_risk": "The Falkirk Wheel half turn: both tubs must stay level while the arms rotate, with the boat and water displacement cutaway reading clearly."
+}

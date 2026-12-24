@@ -1,0 +1,252 @@
+{
+ "n": 5,
+ "slug": "push-dont-break",
+ "title": "The building that would not hang up",
+ "one_line": "A busy phone office is moved and turned while everyone inside keeps working.",
+ "true_story": true,
+ "hook_line": "Stop that ball. This building is still answering the phone.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Stop that ball. This building is still answering the phone."
+  },
+  {
+   "who": "narrator",
+   "text": "The owners want a bigger one here. But these phones cannot stop."
+  },
+  {
+   "who": "narrator",
+   "text": "So a man says, move it."
+  },
+  {
+   "who": "Grubb",
+   "text": "Buildings don't walk."
+  },
+  {
+   "who": "narrator",
+   "text": "It weighs eleven thousand tons. So they put it on rollers."
+  },
+  {
+   "who": "narrator",
+   "text": "Men pump jacks. It creeps, slower than a snail."
+  },
+  {
+   "who": "narrator",
+   "text": "Now the phone cables will snap. So they add long, loose ones."
+  },
+  {
+   "who": "narrator",
+   "text": "Now the front door keeps leaving. So the sidewalk goes with it."
+  },
+  {
+   "who": "narrator",
+   "text": "Now it must turn. So they turn it, with everyone inside."
+  },
+  {
+   "who": "narrator",
+   "text": "Grubb waits for one spilled coffee. He waits a month."
+  },
+  {
+   "who": "Grubb",
+   "text": "My lunch! Come back!"
+  },
+  {
+   "who": "Dot",
+   "text": "Why are you running? Buildings don't walk."
+  },
+  {
+   "who": "narrator",
+   "text": "So don't break it. Push it."
+  }
+ ],
+ "words": 113,
+ "cast": [
+  {
+   "name": "Dot",
+   "look": "telephone operator, round black bob, big headset with mouthpiece, green 1930 dress, patch cord in hand"
+  },
+  {
+   "name": "Grubb",
+   "look": "invented doubter and wrecker, short and wide, black bowler hat, huge moustache, braces, red lunch box"
+  },
+  {
+   "name": "Pike",
+   "look": "invented planner, tall and thin, flat cap, round glasses, waistcoat, rolled blueprint"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4.0,
+   "place": "1930 city street in front of the brick office block",
+   "camera": "low, behind the wrecking ball, rushing at a window, hard stop inches short",
+   "moves": "ball swings, dust shakes off bricks, window rattles, Dot's cord whips",
+   "action": "Ball flies at a window where Dot is taking a call; she holds up one finger to make it wait; Pike yanks the crane lever",
+   "gag": "The ball politely waits, swaying, at her finger",
+   "sound": "chain whoosh, phone ringing, metal screech",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "switchboard room (extra set 1)",
+   "camera": "fast push along the switchboard",
+   "moves": "hands plugging cords, lamps blinking, ball swaying outside",
+   "action": "Dot and two copies of her plug calls; Grubb points at the floor plan of a bigger building",
+   "gag": "Grubb puts his lunch box on the outside windowsill and a lamp lights as if it is calling",
+   "sound": "ringing, plugs clicking",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "1930 city street in front of the brick office block",
+   "camera": "whip pan from Pike to Grubb",
+   "moves": "blueprint unrolls and flaps, Grubb's belly shakes",
+   "action": "Pike draws an arrow moving the building; Grubb laughs",
+   "gag": "Grubb laughs so hard his bowler hat spins",
+   "sound": "paper snap, big laugh",
+   "lines": [
+    2,
+    3
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "under the building",
+   "camera": "ground level, tracking along the rollers",
+   "moves": "jacks lift, rollers slide in, building groans, dust puffs",
+   "action": "Workers slot rollers under the walls; Pike checks a level",
+   "gag": "Grubb leans on a jack and gets pumped up into the air",
+   "sound": "deep groan, iron clanks",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "under the building and street",
+   "camera": "close on a snail, building edge behind it",
+   "moves": "men pump jacks in rhythm, wall creeps, snail races",
+   "action": "Building creeps forward past painted marks on the road",
+   "gag": "A snail overtakes the building and looks back",
+   "sound": "ratchet clicks in rhythm, whistle",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "trench behind the building",
+   "camera": "follow a cable from wall to ground",
+   "moves": "cable stretches tight and twangs, then thick loops uncoil",
+   "action": "Tight cable about to snap; Pike feeds in loose coils while Dot keeps talking above",
+   "gag": "The spare loop lassos Grubb by the ankle",
+   "sound": "string twang, rope slither",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "1930 city street in front of the brick office block",
+   "camera": "side view, door sliding left out of frame",
+   "moves": "door drifts, hinged plank walkway drags along, workers walk on it",
+   "action": "A worker steps at the door and misses; Pike bolts on a moving walkway",
+   "gag": "Grubb walks through where the door was and ends up in a mud barrel",
+   "sound": "splat, wooden rumble",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "1930 city street in front of the brick office block",
+   "camera": "high crane shot, slowly orbiting",
+   "moves": "whole building pivots, rollers in a fan shape, shadows sweep, Dot waves from window",
+   "action": "Building swings a quarter turn on curved tracks",
+   "gag": "Pigeons on the roof shuffle round to keep facing the same way",
+   "sound": "long creak, pigeons, ringing",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "office window sill and desk (extra set 2)",
+   "camera": "locked close-up of a full coffee cup, view outside sliding past",
+   "moves": "scenery slides behind, calendar pages flip, Grubb's eyes follow",
+   "action": "Grubb stares at the cup through the window, waiting for a spill",
+   "gag": "The cup never ripples; Grubb grows a beard and a spider web",
+   "sound": "ticking, pages flapping",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "1930 city street in front of the brick office block",
+   "camera": "tracking sideways with the running Grubb",
+   "moves": "lunch box on the sill rides away, Grubb runs, walkway bounces",
+   "action": "Grubb chases his lunch as the wall turns away from him",
+   "gag": "His trousers snag on a roller and stretch like the cable",
+   "sound": "running feet, fabric stretch",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "1930 city street in front of the brick office block",
+   "camera": "Dot at the window, then pull back to the finished turned building and a new crane",
+   "moves": "Dot leans out, building settles, new ball swings in",
+   "action": "Dot hands Grubb the lunch and gives his own line back; a new ball swings at the window, Pike and Grubb both grab it and push",
+   "gag": "Grubb, the wrecker, now stops the ball with his own flattened hat",
+   "sound": "window slide, chain whoosh, phone ring",
+   "lines": [
+    11,
+    12
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Indiana Bell in Indianapolis planned to demolish and rebuild for more space, but moved the building instead: rotated 90 degrees on rollers with jacks, 11,000 tons, 14 Oct to 15 Nov 1930",
+   "source": "https://indianahistory.org/blog/instead-of-moving-mountains-they-moved-a-building/"
+  },
+  {
+   "claim": "About 15 inches per hour",
+   "source": "https://indianahistory.org/blog/instead-of-moving-mountains-they-moved-a-building/"
+  },
+  {
+   "claim": "Service continued; cables spliced with plenty of slack; employees could not tell it was moving",
+   "source": "https://indianahistory.org/blog/instead-of-moving-mountains-they-moved-a-building/"
+  },
+  {
+   "claim": "A steel sidewalk was built so people could get in and out",
+   "source": "https://indianahistory.org/blog/instead-of-moving-mountains-they-moved-a-building/"
+  }
+ ],
+ "unsure": [
+  "'Sidewalk goes with it': the source confirms a steel sidewalk, not in so many words that it travelled with the building",
+  "Eight storeys comes from the brief; the page read does not state it for the moved building",
+  "About 600 workers appears in a fact-check headline only; not used in the script",
+  "Exact path (shift plus quarter turn) is simplified on screen"
+ ],
+ "made_up": [
+  "Dot, Grubb and Pike and everything they say",
+  "The wrecking ball and crane (demolition was only a plan)",
+  "The man who says 'move it' as a single person",
+  "The coffee, lunch box, snail and all gags"
+ ],
+ "caption": "In 1930, a phone company in Indianapolis turned its whole building 90 degrees while people worked inside. The move is real. Grubb, his lunch and the wrecking ball are our inventions. Would you have stayed at your desk?",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#animatedstory",
+  "#history",
+  "#engineering"
+ ],
+ "build_risk": "The whole building pivoting on fanned rollers with the walkway, cables and Dot in the window all staying attached and reading clearly as slow yet lively."
+}

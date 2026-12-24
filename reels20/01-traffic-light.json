@@ -1,0 +1,55 @@
+{"n":1,"slug":"traffic-light","title":"The Lamp That Blew Up","one_line":"The first traffic light explodes, and it takes about fifty years to fix the idea.","true_story":true,
+"hook_line":"The first traffic light just exploded.",
+"lines":[
+{"who":"narrator","text":"The first traffic light just exploded."},
+{"who":"narrator","text":"Here is why London needed it. Too many horses. Nobody stops."},
+{"who":"narrator","text":"So a policeman waves his arms. The horses do not care."},
+{"who":"narrator","text":"Fix one. A tall pole with arms, like on a railway."},
+{"who":"cabman","text":"I do not stop for a stick."},
+{"who":"narrator","text":"At night, nobody can see the stick."},
+{"who":"narrator","text":"Fix two. A gas lamp on top. Red means stop. Green means go."},
+{"who":"narrator","text":"It works. Then the gas leaks."},
+{"who":"narrator","text":"London says no more. In America, they try electricity. One looks like a birdhouse."},
+{"who":"narrator","text":"But red jumps straight to green. Crunch."},
+{"who":"narrator","text":"So a policeman in Detroit adds yellow. It means get ready."},
+{"who":"narrator","text":"Years later, the light comes back to London."},
+{"who":"cabman","text":"I will wait."},
+{"who":"narrator","text":"He saw what the last one did."}
+],
+"words":122,
+"cast":[
+{"name":"Constable","look":"invented policeman: tall domed helmet, huge walrus moustache, dark tunic with brass buttons, whistle"},
+{"name":"Cabman","look":"invented doubter: tall battered top hat, red scarf, long caped coat, whip; ends with a long grey beard"},
+{"name":"Horse","look":"flat ink horse with blinkers and a smug face, pulls a two-wheel cab"},
+{"name":"Tinkerer","look":"invented American: flat cap, round glasses, apron, screwdriver"}
+],
+"shots":[
+{"s":3.5,"place":"Gas-lit London street outside Parliament, dusk","camera":"low, fast push in, shake on the blast","moves":"lamp box bursts at 0.3 s, constable flies toward camera, helmet spins, horses rear, smoke rolls","action":"Constable lands sitting, black with soot; cabman points and laughs","gag":"the helmet lands on the horse","sound":"huge bang, whistle squeak, horse neigh, cabman laugh","lines":[0]},
+{"s":4.5,"place":"Same street, daytime before","camera":"wide tracking across the road","moves":"cabs charge both ways, walkers leap, papers fly","action":"Constable is spun like a top between cabs","gag":"a gentleman's hat is flattened by a wheel while still on the ground he dove from","sound":"hooves, wheels, shouts, bell","lines":[1]},
+{"s":4.0,"place":"Same street","camera":"medium, circling constable","moves":"arms windmill, cabs whip past, moustache blows","action":"Constable signals stop; cabman drives straight by","gag":"horse steals the constable's whistle as it passes","sound":"whistle that fades off with the horse, hooves","lines":[2]},
+{"s":5.0,"place":"Same street","camera":"tilt up a rising iron pole","moves":"green pole shoots up, two red arms clank out, cabs keep rolling","action":"Constable cranks the arm; cabman sneers as he passes","gag":"the arm drops and lifts off the cabman's top hat","sound":"iron clank, crank ratchet, hat whoosh","lines":[3,4]},
+{"s":4.0,"place":"Same street, night, fog","camera":"side view, quick pan","moves":"fog drifts, cabs barrel out of darkness, arm waves uselessly","action":"Cab hits the pole and it wobbles; constable clings on","gag":"cabman hangs his wet scarf on the arm","sound":"wood thud, metal boing, owl","lines":[5]},
+{"s":5.0,"place":"Same street, night","camera":"rise to the lamp, then wide","moves":"lamp flares red then green, horses skid and then trot","action":"Cabman stops, grinding his teeth; constable bows","gag":"horse stops so hard the cabman slides onto its back","sound":"gas pop, skid, polite applause","lines":[6]},
+{"s":4.5,"place":"Same street, base of pole","camera":"slow push to the constable's nose, then snap wide","moves":"gas wisps curl from the pavement, lamp swells, constable sniffs","action":"Lamp bursts again, matching shot 1","gag":"only the moustache is left clean white on a soot face","sound":"hiss, sniff, silence half a beat, bang","lines":[7]},
+{"s":6.0,"place":"Extra set: sunny American street corner","camera":"whip pan in, orbit the box","moves":"cap man hammers, box on a pole flashes, early motor car jerks up","action":"Tinkerer proudly flips a switch; a bird moves in","gag":"the bird pecks the switch and the car lurches","sound":"hammer, electric buzz, chirp, car horn","lines":[8]},
+{"s":4.0,"place":"Same American corner","camera":"high angle on the crossing","moves":"light snaps colour, two cars race in from both sides","action":"Cars bump noses and pop into accordion shapes","gag":"the bird flies off with a tiny suitcase","sound":"click, screech, crunch, spring boing","lines":[9]},
+{"s":4.5,"place":"Same American corner with taller signal","camera":"crane down three lamps","moves":"policeman climbs, screws in a yellow lamp, cars slow smoothly","action":"Cars stop neatly side by side; drivers tip hats","gag":"he paints the yellow with mustard from his sandwich, then bites the brush","sound":"squeak of bulb, soft brakes, chime","lines":[10]},
+{"s":5.0,"place":"London street, years later, same spot","camera":"slow pull back from the cabman","moves":"electric light turns red then green, motor cars stream past, cobwebs sway, beard blows","action":"Old cabman sits stopped on green, umbrella raised as a shield; constable, old too, waves him on","gag":"green light, honking cars, he does not move; the horse wears a helmet","sound":"honks, clock tick, horse sigh","lines":[11,12]},
+{"s":3.0,"place":"Same spot","camera":"close on the lamp, same framing as shot 1 start","moves":"lamp flickers, tiny spark, cabman ducks, horse backs up","action":"Cabman hides under his hat as the bulb sparks","gag":"horse ducks behind the cabman","sound":"fizz rising into the bang of shot 1","lines":[13]}
+],
+"facts":[
+{"claim":"A gas-lit semaphore signal with red arms and red and green lamps, worked by a police officer, stood near Parliament from December 1868; proposed by railway manager J. P. Knight","source":"https://www.smithsonianmag.com/history/when-street-light-first-came-london-disaster-ensued-180970965/"},
+{"claim":"A gas leak under the pavement filled the hollow pillar, it exploded and burned the constable's face; it was removed","source":"https://www.smithsonianmag.com/history/when-street-light-first-came-london-disaster-ensued-180970965/"},
+{"claim":"Police-worked signals were back in London by 1925","source":"https://www.smithsonianmag.com/history/when-street-light-first-came-london-disaster-ensued-180970965/"},
+{"claim":"Salt Lake City policeman Lester Wire built an early electric signal in a birdhouse-like box, about 1912","source":"https://en.wikipedia.org/wiki/Lester_Wire"},
+{"claim":"Detroit policeman William Potts added the yellow light, about 1920","source":"https://en.wikipedia.org/wiki/William_Potts_(inventor)"}
+],
+"unsure":[
+"Lester Wire and William Potts claims: the links came up in search but the page text was not read; open both before posting",
+"Some accounts say the London constable died; unconfirmed, so left out",
+"London did not literally ban signals; 'London says no more' compresses that it was not replaced"
+],
+"made_up":["the cabman, his lines and his long wait","the constable's and tinkerer's looks","all gags, including the horse, the bird and the mustard","the arm-waving step and the night problem that leads to the lamp (the real signal had arms and lamps from the start)"],
+"caption":"The first traffic light blew up. True story, cartoon details: the stubborn cabman and the gags are invented. Would you trust it?",
+"hashtags":["#animation","#history","#storytime","#animatedstory","#comedy"],
+"build_risk":"The two gas explosions: smoke, fire flash, flying constable and rearing horses that still read clearly on a phone"}

@@ -1,0 +1,52 @@
+{"n":9,"slug":"lighthouse","title":"The rock that ate lighthouses","one_line":"Men keep building on a sea rock until one tower copies an oak tree.","true_story":true,
+"hook_line":"The sea is eating this lighthouse.",
+"lines":[
+{"who":"narrator","text":"The sea is eating this lighthouse."},
+{"who":"narrator","text":"It saves ships from this rock."},
+{"who":"doubter","text":"Nice snack. The sea is still hungry."},
+{"who":"narrator","text":"He makes it bigger. A French raider kidnaps him."},
+{"who":"narrator","text":"The French king sends him back. Ships need light."},
+{"who":"narrator","text":"Then a giant storm takes the whole tower."},
+{"who":"narrator","text":"The next man builds a smooth one out of wood. Waves slide around it."},
+{"who":"narrator","text":"It works for almost fifty years. Then it catches fire."},
+{"who":"narrator","text":"The keeper throws water up. It comes back down."},
+{"who":"narrator","text":"The third man copies an oak tree. Wide at the bottom."},
+{"who":"narrator","text":"He locks the stones together like a puzzle."},
+{"who":"narrator","text":"The sea hits it for over a hundred years. The tower wins."},
+{"who":"narrator","text":"Then the rock under it wears away. So they move it."},
+{"who":"doubter","text":"My sandwich!"},
+{"who":"narrator","text":"The sea is still hungry."}
+],
+"words":127,
+"cast":[
+{"name":"Narrator","look":"voice only, calm dry American"},
+{"name":"Doubter","look":"invented old fisherman, yellow rain hat, huge grey beard, striped sweater, sandwich that never gets eaten"},
+{"name":"Builder One","look":"tall curly wig, long red coat, rolled plan"},
+{"name":"Builder Two and keeper","look":"one rig: green coat, flat three-corner hat, wooden bucket"},
+{"name":"Builder Three","look":"small round man, blue coat, white tied wig, holds an acorn"}
+],
+"shots":[
+{"s":4.0,"place":"the rock, storm","camera":"low, fast push in","moves":"giant wave, tower bending, planks flying, builder swinging","action":"A wave with a mouth-like curl bites the top off the wooden tower while Builder One hangs from the weather vane.","gag":"The wave spits out a single window frame like a bone.","sound":"huge boom at 0.3 s, wood crack, gulls scream","lines":[0]},
+{"s":5.0,"place":"cliff top on shore","camera":"medium, slow orbit","moves":"beard and coat in wind, sandwich flapping, distant ship mast tipping behind the cliff","action":"Builder One points at the rock. A broken ship mast slides past behind them. The fisherman mocks the plan.","gag":"The wind steals the lettuce out of his sandwich.","sound":"wind, ship horn, wood crunch","lines":[1,2]},
+{"s":4.5,"place":"the rock at low tide, sky background, sea out of frame","camera":"tilt up the growing tower, then whip pan","moves":"stone blocks stacking, raider sail sliding in, hook swinging","action":"The tower pops up wider and taller. A hook on a rope lifts the builder by his coat and yanks him away.","gag":"His wig stays in mid air, then follows him.","sound":"stacking clunks, rope zip, accordion sting","lines":[3]},
+{"s":4.0,"place":"French throne room (small extra set)","camera":"static wide, quick zoom on stamp","moves":"king waving, guard carrying builder like luggage, curtains swaying","action":"An unnamed cartoon king stamps a tag on the builder and has him carried back out.","gag":"The tag reads RETURN TO SENDER.","sound":"stamp thud, footsteps, short trumpet","lines":[4]},
+{"s":4.0,"place":"cliff top, night storm, sea out of frame","camera":"over the fisherman's shoulder, shaking","moves":"rain, lightning, lamp flickering far off, loose planks tumbling past","action":"The far lamp goes dark in a lightning flash. Morning light snaps on and the rock is bare.","gag":"The tower's front door lands upright next to the fisherman and he knocks on it.","sound":"thunder, long creak, silence, two knocks","lines":[5]},
+{"s":4.5,"place":"the rock at low tide","camera":"circle around the smooth cone","moves":"wooden cone rising plank ring by plank ring, builder sanding, spray puffs sliding off","action":"Builder Two polishes a perfectly smooth wooden tower. A puff of spray slides around it and hits the fisherman in a rowboat.","gag":"The fisherman's beard becomes a wet mop.","sound":"sanding, whoosh, splat","lines":[6]},
+{"s":5.0,"place":"lantern room interior, night","camera":"pull back from a candle to the whole room","moves":"candle flames, calendar pages flying, smoke, fire crawling across the roof","action":"Calendar pages race past while the keeper ages a long grey beard. A candle flame licks the ceiling.","gag":"The keeper calmly warms his hands before he notices.","sound":"paper flutter, fire crackle, alarm bell","lines":[7]},
+{"s":3.5,"place":"lantern room interior","camera":"straight up POV then down","moves":"water flying up and falling, bucket, smoke","action":"The keeper flings a bucket of water straight up. All of it lands back on him and he escapes down the ladder, sooty.","gag":"The bucket lands on his head as a helmet.","sound":"slosh, splash, bonk","lines":[8]},
+{"s":6.5,"place":"workshop yard with one big oak (small extra set)","camera":"push from oak trunk into matching tower drawing, then top view of stones","moves":"oak swaying, stone pieces sliding and clicking into a ring, fisherman pulling at a block","action":"Builder Three holds his drawing against the oak. Cut stones slot into each other like puzzle pieces with marble pegs. The fisherman tries to pull one out.","gag":"The last puzzle piece locks the fisherman's beard into the wall.","sound":"leaf rustle, deep stone clicks, beard yank yelp","lines":[9,10]},
+{"s":6.0,"place":"the rock at low tide, sky time-lapse","camera":"locked wide, then crane down to the base","moves":"clouds racing, seasons flashing, tower steady, crack zigzagging through the rock, crane lifting the top away","action":"The stone tower stands as years fly by. The rock below cracks. Men lift the tower top onto a barge cart and leave the stump.","gag":"The tower rolls through town wearing a luggage tag while the fisherman, now very old, gapes.","sound":"clock ticks, crack, cart wheels, brass band far off","lines":[11,12]},
+{"s":4.0,"place":"the rock stump, storm returns","camera":"same low fast push as shot 1","moves":"giant wave, gulls, fisherman's hat spinning","action":"The fisherman sits on the empty stump to eat at last. The same wave curls in and bites the sandwich out of his hands.","gag":"The wave burps up his yellow hat onto his head, backwards.","sound":"gulp, burp, same boom as the opening","lines":[13,14]}
+],
+"facts":[
+{"claim":"First tower was wooden, on the Eddystone rocks off England, lit 1698; the great storm of 1703 destroyed it","source":"https://en.wikipedia.org/wiki/Eddystone_Lighthouse"},
+{"claim":"A French privateer seized Winstanley; Louis XIV ordered his release, saying France was at war with England, not humanity","source":"https://en.wikipedia.org/wiki/Eddystone_Lighthouse"},
+{"claim":"Rudyerd's timber tower was a smooth cone to resist wind and waves, lasted nearly 50 years and burned in 1755","source":"https://en.wikipedia.org/wiki/Eddystone_Lighthouse"},
+{"claim":"Smeaton modelled a granite tower on an oak tree, with dovetail joints and marble dowels, first lit 1759","source":"https://en.wikipedia.org/wiki/Eddystone_Lighthouse"},
+{"claim":"It stood over 100 years, was replaced because the rock under it was eroding, and its upper part was rebuilt on Plymouth Hoe","source":"https://en.wikipedia.org/wiki/Eddystone_Lighthouse"}
+],
+"unsure":["'Makes it bigger': the fetched page only confirms the first tower was changed to a twelve-sided stone-clad exterior; the enlargement is from background knowledge","The keeper throwing water upward is from the traditional account, not checked on the fetched page","Candles as the light source and fire start are not checked; narration only says it catches fire","'Saves ships from this rock' is background knowledge","End year of Smeaton's tower is given as both 1877 and 1882, so narration says over a hundred years"],
+"made_up":["The doubting fisherman, his sandwich and his lines","All visual gags, including the return tag, the door knock and the biting wave","Looks of the builders and the king"],
+"caption":"One small rock kept beating lighthouses, until an engineer copied an oak tree. True story. The grumpy fisherman, his sandwich and the gags are invented.",
+"hashtags":["#animation","#storytime","#history","#engineering","#lighthouse"],
+"build_risk":"The biting wave in shots 1 and 11 (the only open-water shots); build once and reuse."}

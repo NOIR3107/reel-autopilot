@@ -1,0 +1,271 @@
+{
+ "n": 12,
+ "slug": "12-parachute",
+ "title": "The Hole That Fixed The Parachute",
+ "one_line": "A falling inventor builds a parachute one bad fix at a time.",
+ "true_story": false,
+ "hook_line": "This man is falling. His umbrella just quit.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "This man is falling. His umbrella just quit."
+  },
+  {
+   "who": "Baker",
+   "text": "You have a hole in your head!"
+  },
+  {
+   "who": "narrator",
+   "text": "Fix one. A bigger umbrella. His bed sheet."
+  },
+  {
+   "who": "narrator",
+   "text": "The sheet does not open. It wraps him up."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix two. Tie the corners to his belt."
+  },
+  {
+   "who": "narrator",
+   "text": "It opens! He floats. Then he swings."
+  },
+  {
+   "who": "narrator",
+   "text": "Straight through the baker's window."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix three. Add weight. One large ham."
+  },
+  {
+   "who": "narrator",
+   "text": "Now he swings harder. With ham."
+  },
+  {
+   "who": "narrator",
+   "text": "Trapped air spills out one side, then the other."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix four. Cut a hole in the top."
+  },
+  {
+   "who": "Baker",
+   "text": "A hole? It will drop like a rock!"
+  },
+  {
+   "who": "narrator",
+   "text": "No. Air slips out the hole. The swinging calms down."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix five. Fold it into a bag."
+  },
+  {
+   "who": "narrator",
+   "text": "Now the baker wants to try. With an umbrella."
+  },
+  {
+   "who": "Inventor",
+   "text": "You need a hole in your head."
+  }
+ ],
+ "words": 123,
+ "cast": [
+  {
+   "name": "Inventor",
+   "look": "Big ginger moustache, round goggles, small green top hat, long mustard coat, umbrella"
+  },
+  {
+   "name": "Baker",
+   "look": "Huge belly, very tall white baker hat, striped apron, rolling pin"
+  }
+ ],
+ "shots": [
+  {
+   "s": 3.5,
+   "place": "Air beside the stone tower",
+   "camera": "Close on his face, falling with him, then whip up to the umbrella",
+   "moves": "Tower stones rush past, coat and moustache flap, umbrella snaps inside out, pigeons scatter",
+   "action": "Inventor drops, clutching the umbrella",
+   "gag": "Umbrella flips with a loud pop and his hat stays hanging in mid air",
+   "sound": "Wind roar, umbrella snap, yelp",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Town square below the stone tower",
+   "camera": "Low angle from the hay cart, then push to the baker's window",
+   "moves": "Hay bursts up, loaves bounce, baker waves a rolling pin",
+   "action": "Inventor lands in hay; Baker leans out and mocks him",
+   "gag": "Hat arrives late and lands on the pitchfork, flattened",
+   "sound": "Hay whump, baker laughing",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Tower top",
+   "camera": "Orbit around him",
+   "moves": "Sheet billows, laundry line whips, pigeon tugs a corner",
+   "action": "He pulls the sheet off his bed by the tower door and leaps",
+   "gag": "A sleeping cat rides off the bed with the sheet and hops off just in time",
+   "sound": "Cloth rip, cat meow, jump whoosh",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Air beside the tower",
+   "camera": "Spinning top view",
+   "moves": "Sheet twists round him, legs kick, stones rush past",
+   "action": "He falls wrapped up and bounces off a shop awning into hay",
+   "gag": "Only his feet and hat stick out, like a filled roll",
+   "sound": "Flapping, muffled shout, boing",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Tower top, then air",
+   "camera": "Fast close on knots, then wide as the sheet opens",
+   "moves": "Hands tie ropes, sheet fills with a bang, town turns slowly below",
+   "action": "He jumps and floats, smiling",
+   "gag": "He ties one rope to the baker's long loaf by mistake, and it floats too",
+   "sound": "Knot squeak, big cloth boom, soft music",
+   "lines": [
+    4,
+    5
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Town square below the stone tower",
+   "camera": "Side on, pendulum in frame, then inside the bakery",
+   "moves": "Inventor swings in wide arcs, shutters bang, flour cloud",
+   "action": "He swings through one window and out the other",
+   "gag": "Comes out white with flour, wearing the baker's tall hat",
+   "sound": "Creaking ropes, glass-free wooden bang, puff",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Tower top, then air",
+   "camera": "Wide, camera tilting with each swing",
+   "moves": "Ham on a rope swings the opposite way, pigeons dodge, weathervane spins",
+   "action": "He jumps hugging a ham; it makes things worse",
+   "gag": "A dog chases the ham back and forth across the square",
+   "sound": "Heavy creak, barking, whooshes",
+   "lines": [
+    7,
+    8
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Under the open sheet, then beside it",
+   "camera": "Look up inside the canopy, then pull out",
+   "moves": "Painted wind puffs roll under the cloth and spill from each edge in turn, tipping it",
+   "action": "Inventor hangs, green in the face, watching the air",
+   "gag": "A pigeon caught under the canopy swings with him, also green",
+   "sound": "Air gusts, queasy groan",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Tower top",
+   "camera": "Close on scissors, then on the baker below",
+   "moves": "Scissors snip a round hole, cloth circle flutters down",
+   "action": "He cuts the top of the sheet; Baker shouts up",
+   "gag": "The cut circle lands on the baker's face",
+   "sound": "Loud snip, shout, flap",
+   "lines": [
+    10,
+    11
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Air above the square",
+   "camera": "Slow wide, level and steady for the first time",
+   "moves": "Sheet drifts straight down, a thin puff rises through the hole",
+   "action": "Inventor floats down calmly and lands on his feet",
+   "gag": "He pours tea on the way down without spilling",
+   "sound": "Gentle wind, teacup clink",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Town square below the stone tower",
+   "camera": "Snappy overhead",
+   "moves": "Sheet folds itself in big flips, straps buckle",
+   "action": "He stuffs it into a leather backpack and sits on it to close it",
+   "gag": "The dog gets packed too and crawls out",
+   "sound": "Fold snaps, buckle click, bark",
+   "lines": [
+    13
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Tower top, then air, matching shot 1",
+   "camera": "Same close falling frame as shot 1",
+   "moves": "Umbrella pops inside out, stones rush past, baker's apron flaps",
+   "action": "Baker drops past with an umbrella; Inventor drifts beside him wearing the open holed sheet",
+   "gag": "Baker's tall hat hangs in mid air exactly like the first hat; cut on the pop",
+   "sound": "Umbrella snap, wind roar",
+   "lines": [
+    14,
+    15
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Lenormand made the first recorded public parachute jump in 1783",
+   "source": "https://en.wikipedia.org/wiki/Parachute"
+  },
+  {
+   "claim": "Garnerin descended with a frameless silk parachute in 1797",
+   "source": "https://en.wikipedia.org/wiki/Parachute"
+  },
+  {
+   "claim": "Early flat round parachutes swung badly; a hole at the top vents air and reduces the swinging; Lalande introduced a vent in 1804",
+   "source": "https://en.wikipedia.org/wiki/Parachute"
+  },
+  {
+   "claim": "Kotelnikov invented the first knapsack parachute in 1911; Broadwick folded his into a backpack in 1907",
+   "source": "https://en.wikipedia.org/wiki/Parachute"
+  }
+ ],
+ "unsure": [
+  "Who had the first backpack parachute: earlier bagged versions existed, so no person or date is named on screen",
+  "Who first suggested the vent; no real person is named in the story"
+ ],
+ "made_up": [
+  "Inventor, baker and all their lines",
+  "One person doing every step",
+  "Bed sheet, ham, bakery, and every accident"
+ ],
+ "caption": "He is made up. So is the ham. But real parachutes did swing wildly, and a hole in the top helped calm them. Would you jump with a holey sheet? Cartoon only, do not try this.",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#animatedstory",
+  "#comedy",
+  "#invention"
+ ],
+ "build_risk": "The sheet parachute: cloth that wraps, opens, swings, gets a hole and folds. Use separate hand-keyed meshes for each state instead of one cloth simulation."
+}

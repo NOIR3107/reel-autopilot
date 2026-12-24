@@ -1,0 +1,257 @@
+{
+ "n": 2,
+ "slug": "train-brake",
+ "title": "The Train That Stops When It Breaks",
+ "one_line": "A runaway train defeats brakemen until air brakes are built to stop when broken.",
+ "true_story": true,
+ "hook_line": "This train cannot stop. That cow will not move.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "This train cannot stop. That cow will not move."
+  },
+  {
+   "who": "Pete",
+   "text": "I've got it!"
+  },
+  {
+   "who": "narrator",
+   "text": "Pete runs along the roof, turning brake wheels. One car. Then the next. Too slow."
+  },
+  {
+   "who": "narrator",
+   "text": "So they hire more Petes. Now the Petes are in the way."
+  },
+  {
+   "who": "narrator",
+   "text": "George Westinghouse has an idea. Air. One handle stops every car."
+  },
+  {
+   "who": "Mr. Grubb",
+   "text": "Stop a train with air? Try a sneeze."
+  },
+  {
+   "who": "narrator",
+   "text": "It works. Until the air hose snaps. No air, no brakes."
+  },
+  {
+   "who": "narrator",
+   "text": "So he flips it. Now air holds the brakes off. Lose the air, and they slam on."
+  },
+  {
+   "who": "narrator",
+   "text": "Mr. Grubb cuts the hose to prove it fails."
+  },
+  {
+   "who": "narrator",
+   "text": "The train stops. Mr. Grubb does not."
+  },
+  {
+   "who": "Mr. Grubb",
+   "text": "Achoo."
+  },
+  {
+   "who": "narrator",
+   "text": "Now when it breaks, it stops."
+  }
+ ],
+ "words": 109,
+ "cast": [
+  {
+   "name": "Pete",
+   "look": "Lanky brakeman, flat cap, striped overalls, red neckerchief, big leather gloves"
+  },
+  {
+   "name": "George Westinghouse",
+   "look": "Broad inventor, huge walrus moustache, bowler hat, waistcoat, wrench. Silent"
+  },
+  {
+   "name": "Mr. Grubb",
+   "look": "Invented doubter: short and round, very tall top hat, fur collar coat, cigar, polka dot handkerchief"
+  },
+  {
+   "name": "Cow",
+   "look": "Flat ink cow with a bell, always chewing"
+  }
+ ],
+ "shots": [
+  {
+   "s": 3.5,
+   "place": "Main set: downhill track through a rocky valley",
+   "camera": "Low, on the rails, backing away fast from the loco; cow's rump in the foreground",
+   "moves": "Loco charges, wheels spark, cars rattle, smoke streams, cow chews and swishes tail",
+   "action": "Whistle screams as the train bears down on a cow standing on the track. Pete pops up on the first roof.",
+   "gag": "The cow glances at the train and goes back to chewing",
+   "sound": "Loud whistle from frame one, wheels screeching, one calm moo",
+   "lines": [
+    0,
+    1
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Car roofs, same valley",
+   "camera": "Side tracking shot at roof height",
+   "moves": "Scenery rushes by, coat flaps, brake wheel spins, cars sway",
+   "action": "Pete cranks a wheel, leaps the gap, cranks the next while the car behind unwinds itself",
+   "gag": "His cap flies off and lands on the wheel he just left, which spins it away",
+   "sound": "Ratchet clicks, boots thumping, wind",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Car roofs",
+   "camera": "Front view looking back along the train",
+   "moves": "Six Petes scramble, arms windmilling, tunnel arch rushes closer",
+   "action": "Petes collide over one wheel, then all dive flat as the tunnel arrives",
+   "gag": "The tunnel scrapes off six caps into a neat stack on the last Pete",
+   "sound": "Bonks, yelps, tunnel whoosh",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Loco cab",
+   "camera": "Inside the cab, slow push on a big brass handle",
+   "moves": "Cab shakes, coal bounces, pressure needle swings, cow grows in the window",
+   "action": "Westinghouse fits a pipe along the train and grips one handle",
+   "gag": "His huge moustache is sucked into the open pipe end and pops out curled",
+   "sound": "Pipe clanks, air hiss",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Loco cab",
+   "camera": "Two shot, Grubb leaning in from the tender",
+   "moves": "Grubb's top hat wobbles, cigar smoke whips back, cow still approaching",
+   "action": "Grubb mocks the handle with a fake sneeze into a polka dot handkerchief",
+   "gag": "His own fake sneeze blows the handkerchief back onto his face",
+   "sound": "Fake sneeze, rattling cab",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Main set track",
+   "camera": "Wide side view, then whip down to the coupling",
+   "moves": "All wheels lock with sparks, Petes slide forward; then a hose whips like a snake and the train rolls again",
+   "action": "The whole train brakes at once, the hose snaps, the brakes let go and the train lurches toward the cow",
+   "gag": "The cow has moved one step closer to watch",
+   "sound": "Big hiss, screech, snap, rising rumble",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 6.5,
+   "place": "Under one car, cutaway view",
+   "camera": "Close on a tank under the car, slow orbit",
+   "moves": "Blue air flows into tank and pipe, spring shoe held off the turning wheel, then air drains and shoe slams on",
+   "action": "Westinghouse adds a tank under each car. Simple cutaway shows air holding the shoe off, then a leak slamming it on",
+   "gag": "A mouse sitting on the brake shoe gets a surprise ride into the wheel side and hangs on, hat flattened",
+   "sound": "Soft hiss, then a heavy clunk",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Coupling between the last two cars",
+   "camera": "Close on Grubb's giant scissors, over his shoulder",
+   "moves": "Track streaks below, coat tails flap, scissors open and close",
+   "action": "Grubb grins at the cow and snips the hose",
+   "gag": "Scissors are comically bigger than he is",
+   "sound": "Wind, big snip",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Main set track",
+   "camera": "Wide side view",
+   "moves": "Every wheel locks, cars jerk, Pete hangs on to a wheel, Grubb flies forward in an arc",
+   "action": "The train stops dead. Grubb sails over the loco",
+   "gag": "His top hat stays hanging in the air a beat before dropping",
+   "sound": "Hiss, screech, slide whistle",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Track in front of the loco",
+   "camera": "Low two shot: Grubb and cow, loco nose just behind",
+   "moves": "Grubb slides in the mud, cow chews, steam puffs, hat drops",
+   "action": "The train has stopped an inch from the cow. Grubb lands sooty and soaked and sneezes",
+   "gag": "His sneeze is what finally makes the cow walk off",
+   "sound": "Splat, sneeze, moo",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Main set: valley, one car with a fresh break",
+   "camera": "Back to the opening low rail angle",
+   "moves": "A coupling pops, loose car rolls, shoes slam on, cow swishes tail",
+   "action": "A car breaks loose behind the cow and stops by itself. Then the loco whistle blows, matching the first frame",
+   "gag": "The cow does not even look",
+   "sound": "Pop, clunk, whistle that runs into the opening whistle",
+   "lines": [
+    11
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Before air brakes, brakemen turned hand brake wheels car by car, moving between cars, and could fall or be crushed",
+   "source": "https://www.ebsco.com/research-starters/history/westinghouse-patents-his-air-brake"
+  },
+  {
+   "claim": "Trying to brake together on the engineer's signal gave uneven timing",
+   "source": "https://www.ebsco.com/research-starters/history/westinghouse-patents-his-air-brake"
+  },
+  {
+   "claim": "Westinghouse used compressed air to brake the train; an early test train stopped in time for a man fallen on the track",
+   "source": "https://www.ebsco.com/research-starters/history/westinghouse-patents-his-air-brake"
+  },
+  {
+   "claim": "People doubted that air could stop a train (Vanderbilt is reported to have; not quoted or shown)",
+   "source": "https://www.ebsco.com/research-starters/history/westinghouse-patents-his-air-brake"
+  },
+  {
+   "claim": "In the improved system, losing compressed air makes the train stop by itself",
+   "source": "https://www.ebsco.com/research-starters/history/westinghouse-patents-his-air-brake"
+  },
+  {
+   "claim": "The first straight air system failed if a hose broke; the automatic version keeps a reservoir on each car",
+   "source": "https://en.wikipedia.org/wiki/Railway_air_brake"
+  }
+ ],
+ "unsure": [
+  "Brakemen running on the roofs: widely told, but the fetched page only says they worked at the ends of cars and jumped between them",
+  "The Wikipedia source for hose failure and per-car tanks was found in search but not opened",
+  "The cutaway is simplified: real cars use a triple valve, and air from the car's tank pushes the shoes on"
+ ],
+ "made_up": [
+  "This train, the cow and the chase",
+  "Pete, extra Petes, Mr. Grubb and all their lines",
+  "The hose cutting, the sneeze and every gag"
+ ],
+ "caption": "Trains once needed men to brake them car by car. George Westinghouse's air brake changed that, and his better version stops the train when air is lost. The inventions are real. The cow, Pete and Mr. Grubb are made up.",
+ "hashtags": [
+  "#animation",
+  "#history",
+  "#trains",
+  "#storytime",
+  "#invention"
+ ],
+ "build_risk": "Several Petes leaping across swaying, moving car roofs with solid foot contact"
+}

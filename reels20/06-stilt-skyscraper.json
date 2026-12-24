@@ -1,0 +1,269 @@
+{
+ "n": 6,
+ "slug": "06-stilt-skyscraper",
+ "title": "The Tower On Stilts",
+ "one_line": "A skyscraper on stilts has a hidden weakness, and welders fix it at night.",
+ "true_story": true,
+ "hook_line": "This skyscraper stands on stilts. Here comes the wind.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "This skyscraper stands on stilts. Here comes the wind."
+  },
+  {
+   "who": "narrator",
+   "text": "Why stilts? A church owns that corner. So the tower steps over it."
+  },
+  {
+   "who": "narrator",
+   "text": "Now it sways. Fix: a giant sliding block on the roof."
+  },
+  {
+   "who": "narrator",
+   "text": "The block needs power. Storms love cutting power."
+  },
+  {
+   "who": "narrator",
+   "text": "Then a student asks about wind hitting the corners."
+  },
+  {
+   "who": "boss",
+   "text": "A student? Go do your homework."
+  },
+  {
+   "who": "narrator",
+   "text": "The engineer does the homework. The joints are bolted, not welded. Too weak."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix: weld steel plates on. But people work here. So, only at night."
+  },
+  {
+   "who": "narrator",
+   "text": "Halfway done, a hurricane heads for New York."
+  },
+  {
+   "who": "narrator",
+   "text": "They add backup power, plan an escape, and weld faster."
+  },
+  {
+   "who": "narrator",
+   "text": "The storm turns away. The tower gets fixed. People learn this seventeen years later."
+  },
+  {
+   "who": "narrator",
+   "text": "So do your homework. Someone may be sitting on it."
+  }
+ ],
+ "words": 124,
+ "cast": [
+  {
+   "name": "The Engineer",
+   "look": "Tall, wild grey hair, round glasses, brown suit, rolled blueprints"
+  },
+  {
+   "name": "The Boss (invented rival)",
+   "look": "Short and round, black top hat, pinstripe suit, big cigar-shaped pen"
+  },
+  {
+   "name": "The Student",
+   "look": "Ponytail, striped sweater, round backpack, model tower and pencil"
+  },
+  {
+   "name": "The Welder",
+   "look": "Huge flip-down mask, leather apron, thick gloves, torch"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4.0,
+   "place": "Main set: city corner with the tower on four mid-side stilts and the small church under one corner",
+   "camera": "Low angle from the street, fast push-in, tower fills the frame",
+   "moves": "Wind streaks, tower leans and creaks, papers and hats fly, church bell swings",
+   "action": "A huge gust slams the tower at frame one; the boss grips a lamp post and flaps like a flag, engineer clutches rolled plans",
+   "gag": "The boss's top hat flies off; a hot dog cart rolls past with its owner chasing it",
+   "sound": "Loud wind boom at 0.3 s, steel groan, bell clang",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Main set: city corner with the tower on four mid-side stilts and the small church under one corner",
+   "camera": "Crane move from church door up to the underside of the tower",
+   "moves": "Stilts drop in one by one, church door swings, pigeons flap",
+   "action": "An old church lady plants her broom; the tower lifts its legs and steps over her roof",
+   "gag": "She sweeps a giant steel foot off her doorstep",
+   "sound": "Stomps, broom swish, choir note",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Rooftop set with the slanted roof opened like a box",
+   "camera": "Side view, camera sways with the building",
+   "moves": "Giant concrete block glides on an oil film; tower tilts one way, block goes the other",
+   "action": "Engineer pushes a lever; block slides past",
+   "gag": "The block scoots the boss across the floor on his office chair",
+   "sound": "Low rumble, hydraulic hiss, chair wheels",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Rooftop set",
+   "camera": "Close on a huge wall plug, then whip pan to the block",
+   "moves": "Lightning flashes, plug sparks, block stops dead, room tilts",
+   "action": "A storm cloud with a smug face reaches in and pulls the plug",
+   "gag": "Engineer's coffee slides uphill of nothing into the boss's shoe",
+   "sound": "Thunder, zap, power-down whine",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Office set: desk, big phone, window showing the swaying skyline",
+   "camera": "Split push-in from a ringing phone to the engineer",
+   "moves": "Phone jumps on the desk, student's pencil flicks, blinds swing, model tower wobbles",
+   "action": "Student holds a model tower and blows on its corner; it tips. Boss grabs the phone and sneers",
+   "gag": "The model lands upside down on the boss's head",
+   "sound": "Phone ring, puff of breath, clatter",
+   "lines": [
+    4,
+    5
+   ]
+  },
+  {
+   "s": 6.0,
+   "place": "Office set",
+   "camera": "Overhead of the desk, then crash zoom into one joint on a blueprint",
+   "moves": "Pages flip, pencil races, adding machine tape spills, drawing of a bolt rattles and pops",
+   "action": "Engineer calculates all night while the boss yawns",
+   "gag": "The paper tape wraps the boss like a mummy",
+   "sound": "Scribbling, ka-chunk of adding machine, bolt ping",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Interior floor set: desks and an open wall showing a steel joint",
+   "camera": "Slow dolly along the desks as the window light flips from day to night",
+   "moves": "Clock hands spin, typists leave, wall panel swings off, welding sparks shower, shadows jump",
+   "action": "Welder in a big mask welds a plate over the bolts; at dawn the wall snaps shut",
+   "gag": "A typist sits down to a smoking chair and hops up with a sooty skirt",
+   "sound": "Typewriters, then welding crackle, rooster",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Main set: city corner with the tower on four mid-side stilts and the small church under one corner",
+   "camera": "Wide shot, camera tilting as clouds rush in",
+   "moves": "Swirling hurricane with a face rolls in, trees bend, newspapers stuck on strike signs, tower sways",
+   "action": "Welder hangs from a half finished joint, engineer points at the sky",
+   "gag": "Newspaper sellers hold blank strike signs while the biggest story blows past them",
+   "sound": "Rising roar, sirens far off",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Main set: city corner with the tower on four mid-side stilts and the small church under one corner",
+   "camera": "Fast tracking shot along the street and up the tower",
+   "moves": "Generator shudders and smokes, maps unroll, sparks fall faster",
+   "action": "Engineer cranks a generator, church lady hands out umbrellas, welder uses two torches",
+   "gag": "The boss tries to sneak away and the generator cable yanks him back",
+   "sound": "Engine putter, torch hiss, ticking clock",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Main set: city corner with the tower on four mid-side stilts and the small church under one corner",
+   "camera": "Hero orbit around the tower, then drop to the street",
+   "moves": "Hurricane spins away, sun comes out, last plate glows, calendar pages whirl",
+   "action": "Storm shrugs and leaves; everyone cheers; hair and beards grow long as the calendar flies",
+   "gag": "Seventeen years later a paper boy hands the boss a newspaper and he does a spit take with a long grey beard",
+   "sound": "Whoosh, spark sizzle, pages flapping, spit",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Main set: city corner with the tower on four mid-side stilts and the small church under one corner",
+   "camera": "Same low angle and push-in as shot one",
+   "moves": "A new gust hits, the tower holds still, the boss flaps again",
+   "action": "Boss sits at a tiny school desk under a stilt doing homework; student watches, arms folded; wind starts up and takes his pages",
+   "gag": "His homework flies into the sky and his hat follows, matching the first frame",
+   "sound": "Pencil snap, wind boom that matches shot one",
+   "lines": [
+    11
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The tower stands on four stilts at the middle of its sides; St. Peter's church has its own building at the northwest corner and the agreement ruled out corner columns",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "A tuned mass damper strongly affects stability; a power failure would disable it",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "A student's inquiry about diagonal (quartering) winds is credited with prompting the review",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "Joints designed as welded were changed to bolted",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "Welded reinforcement was installed at night from August 1978 while offices stayed in use",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "Hurricane Ella headed toward New York with the work about half done, then turned out to sea",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "Backup generators were added and evacuation plans made without publicity; newspapers were on strike",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  },
+  {
+   "claim": "Repairs finished October 1978; the story became public in 1995",
+   "source": "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis"
+  }
+ ],
+ "unsure": [
+  "Who the student was and whether they spoke to the engineer directly is disputed",
+  "Whether the engineer knew of the bolt change earlier is disputed",
+  "A later NIST review found the diagonal wind risk was smaller than feared, so the script never says it would have fallen",
+  "Wikipedia was the only page read"
+ ],
+ "made_up": [
+  "The rival boss and every line he says",
+  "The church lady and all gags",
+  "The visible swaying, gust, cartoon storm and block scooting a chair",
+  "Looks of the engineer, student and welder",
+  "The student blowing on a model",
+  "The boss doing homework"
+ ],
+ "caption": "A real New York tower on stilts, a student's question, and secret night welding in 1978. The boss, his insults and the gags are invented. Would you have picked up that phone?",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#engineering",
+  "#newyork",
+  "#animatedstory"
+ ],
+ "build_risk": "The tower sway with the sliding roof block and matching moving people, plus the hurricane cloud"
+}

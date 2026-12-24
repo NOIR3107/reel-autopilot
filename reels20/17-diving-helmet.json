@@ -1,0 +1,240 @@
+{
+ "n": 17,
+ "slug": "17-diving-helmet",
+ "title": "Bucket Head",
+ "one_line": "Sunken gold forces a diver from a bucket to a helmet, while a mocker ends up wearing the bucket.",
+ "true_story": false,
+ "hook_line": "Your gold just fell through your boat.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Your gold just fell through your boat."
+  },
+  {
+   "who": "narrator",
+   "text": "Now it sits where nobody can breathe."
+  },
+  {
+   "who": "Crane",
+   "text": "Only a bucket head would go down there."
+  },
+  {
+   "who": "narrator",
+   "text": "So Gus wears a bucket. It holds air. Air floats. So does Gus."
+  },
+  {
+   "who": "narrator",
+   "text": "He adds rocks and a long pipe. But the sea squeezes his chest. He cannot suck air down."
+  },
+  {
+   "who": "narrator",
+   "text": "So he sits under a giant bell. Soon the air goes bad."
+  },
+  {
+   "who": "narrator",
+   "text": "Dot sends down barrels of fresh air. But Gus cannot leave the bell."
+  },
+  {
+   "who": "narrator",
+   "text": "So she builds a helmet and a pump. One rule. Never bend over."
+  },
+  {
+   "who": "narrator",
+   "text": "Gus bends over."
+  },
+  {
+   "who": "narrator",
+   "text": "He tries again, very politely, and gets the gold."
+  },
+  {
+   "who": "Crane",
+   "text": "Mine!"
+  },
+  {
+   "who": "Gus",
+   "text": "Your turn, bucket head."
+  }
+ ],
+ "words": 108,
+ "cast": [
+  {
+   "name": "Gus",
+   "look": "Short, round, huge red beard, striped shirt, knitted cap with bobble; prop: bucket"
+  },
+  {
+   "name": "Dot",
+   "look": "Girl inventor, two stiff braids, round goggles, leather apron; prop: big wrench"
+  },
+  {
+   "name": "Crane",
+   "look": "Very tall, thin, top hat, monocle, long purple tailcoat; prop: teacup and umbrella"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4.0,
+   "place": "Main set: wooden boat deck",
+   "camera": "Low, tight on the chest, then straight down the hole",
+   "moves": "Chest drops, planks burst, water spouts, Gus's cap flies, gulls scatter",
+   "action": "At 0.3 s the chest of gold smashes through the deck. Gus dives after it and catches only the lid handle, which snaps off. Gold glints as it sinks.",
+   "gag": "Gus is left proudly holding just the handle",
+   "sound": "Huge wood crack, splash, coins jingling away",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Main set: wooden boat deck",
+   "camera": "Over the hole, pushing down to the gold, then whip up to Crane",
+   "moves": "Water sloshes, chest shrinks into the dark, boat rocks, Crane's coat flaps",
+   "action": "Gus sticks his face in the water, comes up gasping with a fish on his nose. Crane strolls up, sipping tea, and taps Gus with his umbrella.",
+   "gag": "Fish on nose; Crane's tea stays level while the boat rocks",
+   "sound": "Gasp, fish slap, teacup clink",
+   "lines": [
+    1,
+    2
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Main set: wooden boat deck, then just under the hull",
+   "camera": "Side view at the waterline",
+   "moves": "Gus jumps, legs kick, bucket bobs, bubbles stream",
+   "action": "Gus jams a bucket on his head and leaps in. The bucket shoots back up like a cork and carries him, hanging by the chin, past Crane.",
+   "gag": "He pops up so high he lands in Crane's chair, on Crane",
+   "sound": "Bonk, cork pop, chair crunch",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 6.5,
+   "place": "Set 2: sea floor (dry set, blue fog, drifting specks, bubbles, no fluid sim)",
+   "camera": "Full body side view, tilting up the long pipe",
+   "moves": "Pipe wiggles, rocks swing on his belt, chest squashes, cheeks puff, crab walks",
+   "action": "Weighted with rocks, Gus stands near the gold and sucks on a very long garden pipe. His chest squeezes flat, his face goes purple, he drops the rocks and rockets up.",
+   "gag": "A crab watches, then puts on a tiny thimble as a helmet",
+   "sound": "Strained slurp, squeaky squeeze, whoosh",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Set 2: sea floor (dry set, blue fog, drifting specks, bubbles, no fluid sim)",
+   "camera": "Wide, slow push in under the rim of the bell",
+   "moves": "Huge bell lowers on a chain, sand puffs, Gus yawns, candle shrinks",
+   "action": "A church bell drops over Gus, trapping air. He sits dry on a stool inside. The candle shrinks, he turns green and sleepy.",
+   "gag": "The bell rings when he hiccups and his hat spins",
+   "sound": "Deep bong, yawns, candle hiss",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Set 2: sea floor (dry set, blue fog, drifting specks, bubbles, no fluid sim)",
+   "camera": "Inside the bell looking out",
+   "moves": "Barrels swing down on ropes, one breaks free and shoots up, hose spits bubbles, gold glitters just out of reach",
+   "action": "Barrels of air land by the bell. Gus refills, perks up, then stretches one foot toward the chest, holding his breath, and cannot reach.",
+   "gag": "A runaway barrel launches upward; cut sound of Crane yelling above",
+   "sound": "Gurgle, barrel thunk, distant 'oof'",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 6.0,
+   "place": "Main set: wooden boat deck",
+   "camera": "Medium, orbiting Dot and the pump",
+   "moves": "Dot hammers, sparks, pump wheel turns, hose jerks and fills, Gus wobbles under the weight",
+   "action": "Dot bolts a copper helmet with a window onto Gus, open at the bottom over a canvas jacket. Crane works the pump handle for a share, grumbling. Dot wags a finger and mimes bending, then crosses her arms.",
+   "gag": "Helmet was clearly once a tea urn; the tap still drips on Gus",
+   "sound": "Hammer clangs, pump wheeze, drip",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Set 2: sea floor (dry set, blue fog, drifting specks, bubbles, no fluid sim)",
+   "camera": "Close on the helmet window",
+   "moves": "Water rises inside the window, Gus's eyes widen, bubbles burst from below, legs flail",
+   "action": "Gus reaches the chest and bends right over. Water rushes up into the helmet. He snaps upright and it drains back to his chin.",
+   "gag": "A small fish is now inside the window, looking at him",
+   "sound": "Glug, rush of water, pump wheezing faster",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Set 2: sea floor (dry set, blue fog, drifting specks, bubbles, no fluid sim)",
+   "camera": "Side view, locked, comic slow squat",
+   "moves": "Gus lowers like a butler, back dead straight, sand swirls, crab salutes, chest rises on rope",
+   "action": "Keeping his head level, Gus squats, pinches the chest onto the rope hook and gives it a tug.",
+   "gag": "He sticks out a pinky like he is holding a teacup, Crane's own pose",
+   "sound": "Tiny violin, rope creak, tug twang",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Main set: wooden boat deck",
+   "camera": "Wide of deck, then tight on Crane",
+   "moves": "Chest swings aboard, Crane drops the pump and runs, sits on chest, planks bend and crack, Gus climbs up dripping",
+   "action": "Crane hugs the chest and shouts. His weight plus the gold breaks the deck. Chest and Crane plunge through, same hole shape.",
+   "gag": "Top hat stays in mid air for a beat, then follows",
+   "sound": "Creak, giant crack, splash",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 3.0,
+   "place": "Main set: wooden boat deck",
+   "camera": "Same angle as shot 1",
+   "moves": "Hole sloshes, Crane bobs up, bucket drops onto his head, gold glints sinking",
+   "action": "Gus calmly drops the bucket on Crane's head and walks off. Last frame: a new chest on the deck edge starts to tip, matching the first frame.",
+   "gag": "Bucket rings, Crane's monocle pops out through a rust hole",
+   "sound": "Bonk, creak that runs into the opening crack",
+   "lines": [
+    11
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Breathing through a long pipe fails beyond about a metre because water pressure on the chest is too great to inhale against",
+   "source": "https://van.physics.illinois.edu/ask/listing/2253"
+  },
+  {
+   "claim": "Diving bells were resupplied with weighted barrels of air (Halley)",
+   "source": "https://www.wikipedia.org/wiki/Wet_bell"
+  },
+  {
+   "claim": "Early pumped helmets open at the bottom (Deane type) could flood if the diver bent over",
+   "source": "https://www.dhmjournal.com/images/IndividArticles/29June/Bevan_SPUMSJ.29.2.109-114.pdf"
+  }
+ ],
+ "unsure": [
+  "Sources were only seen as search result links; the pages were not opened",
+  "The story is made up, so no history claim appears in the script",
+  "The brief allows water in at most 2 shots; the sea floor shots here are meant as a dry set with fog and bubbles. Real water surface is in shots 1, 2, 3, 10, 11, so keep it a simple animated plane"
+ ],
+ "made_up": [
+  "All characters and events",
+  "The gold, the order of fixes, the tea urn helmet and the deck collapse"
+ ],
+ "caption": "Gold on the sea floor. One man, one bucket, many bad ideas. A made-up story, loosely inspired by how people learned to work underwater. Would you wear the bucket?",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#animatedstory",
+  "#comedy",
+  "#invention"
+ ],
+ "build_risk": "The water: hole splash and waterline view, plus the water level rising inside the helmet window"
+}

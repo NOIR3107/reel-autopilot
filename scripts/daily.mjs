@@ -37,15 +37,16 @@ const clipLeft = !!clips(read(MORNING.clip, {}));
 const parts = [...(fs.existsSync(fileFor(1)) || morningStyle ? [1] : []), ...(fs.existsSync(fileFor(2)) || clipLeft ? [2] : []), ...extra];
 const s0 = slotFor(now.date, state);
 // India first: 3 ET = 1:30 PM IST and 10 ET = 8:30 PM IST (Nov 25 2026: the strongest hours for Indian reach)
-const slots = extra.length ? [9, 12, 15, 18, 21] : [3, 10];
+// an extra reel with its own slot (the 10 AM IST story reel, slot 23.5) leaves the usual two times alone
+const slots = extra.some((n) => read(fileFor(n), {}).slot == null) ? [9, 12, 15, 18, 21] : [3, 10];
 const part = DRY ? 1 : process.env.PART ? Number(process.env.PART) : parts.find((n) => !doneWith(n)) ?? 0; // PART: post that one now (manual)
 const queueFile = fileFor(part || 1);
-// slot follows the part number, so the island keeps its evening time; a queued script can set its own "slot" (US Eastern hour)
+// slot follows the part number, so the island keeps its evening time; a queued script can set its own "slot" (US Eastern hour, 23.5 = 11:30 PM = 10 AM IST in winter)
 const slot = read(queueFile, {}).slot ?? slots[Math.min(part || 1, slots.length) - 1];
 
 let stop = null;
 if (!part) stop = 'all of today\'s reels are done';
-else if (!FORCE && !DRY && now.hour < slot) stop = `not time yet (reel ${part} at ${slot}:00 ET, now ${now.hour}:00 ET)`;
+else if (!FORCE && !DRY && now.hour + now.minute / 60 < slot) stop = `not time yet (reel ${part} at ${slot}:00 ET, now ${now.hour}:00 ET)`;
 // With no evening script, the evening reel is that day's Neelville episode (written from data/island.json).
 const clipSecond = part === 2 && !process.env.PART && !fs.existsSync(queueFile) && clipLeft;
 const island = part === 2 && !fs.existsSync(queueFile) && !clipSecond && fs.existsSync(`${ROOT}data/island.json`);

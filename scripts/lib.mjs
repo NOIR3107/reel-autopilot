@@ -10,9 +10,9 @@ export const loadPosts = () => read('data/posts.json', []);
 
 // Date and hour in US Eastern, whatever timezone the runner is in.
 export function eastern(d = new Date()) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'})
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
     .formatToParts(d).map((x) => [x.type, x.value]));
-  return {date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour)};
+  return {date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour), minute: Number(p.minute)};
 }
 export const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 

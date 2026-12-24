@@ -1,0 +1,280 @@
+{
+ "n": 20,
+ "slug": "sea-clock",
+ "title": "The carpenter and the sea clock",
+ "one_line": "A mocked carpenter builds a clock that survives the sea and tells ships where they are.",
+ "true_story": true,
+ "hook_line": "The rocks are miles away!",
+ "lines": [
+  {
+   "who": "captain",
+   "text": "The rocks are miles away!"
+  },
+  {
+   "who": "narrator",
+   "text": "They are not. At sea, nobody can tell how far east or west they are."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix this, win a fortune. A carpenter tries."
+  },
+  {
+   "who": "expert",
+   "text": "Stick to chairs, carpenter."
+  },
+  {
+   "who": "narrator",
+   "text": "His idea: a clock set to home time. Compare it with the sun."
+  },
+  {
+   "who": "narrator",
+   "text": "But waves make clocks go crazy."
+  },
+  {
+   "who": "narrator",
+   "text": "So he builds one with springs. It is enormous."
+  },
+  {
+   "who": "narrator",
+   "text": "He keeps making it better. One clock takes nineteen years."
+  },
+  {
+   "who": "narrator",
+   "text": "Then he shrinks it into a fat pocket watch. At sea, it works."
+  },
+  {
+   "who": "expert",
+   "text": "Pure luck!"
+  },
+  {
+   "who": "narrator",
+   "text": "They pay him half, and take the watch."
+  },
+  {
+   "who": "narrator",
+   "text": "Years later, he gets more money. Still not all of it."
+  },
+  {
+   "who": "narrator",
+   "text": "The expert still steers by the sky. Today, it is cloudy."
+  },
+  {
+   "who": "narrator",
+   "text": "The carpenter sends him a chair."
+  },
+  {
+   "who": "narrator",
+   "text": "Know the time, miss the rock."
+  }
+ ],
+ "words": 127,
+ "cast": [
+  {
+   "name": "carpenter (John Harrison, silent)",
+   "look": "Brown tricorn hat, grey tied hair, leather apron, rolled sleeves, hand saw; later a long white beard"
+  },
+  {
+   "name": "expert (invented)",
+   "look": "Towering white wig, tiny round glasses, long purple coat, brass telescope"
+  },
+  {
+   "name": "captain (invented)",
+   "look": "Huge bicorn hat, navy coat with brass buttons, big moustache, rolled map"
+  }
+ ],
+ "shots": [
+  {
+   "s": 5,
+   "place": "Sea beside black rocks, grey dusk (water shot 1 of 2)",
+   "camera": "Low, on the rock, ship rushing at lens, then whip to captain",
+   "moves": "Ship surges, spray, sails snap, captain's coat flaps",
+   "action": "Captain points proudly the wrong way, shouting. At 1.2 s the bow slams the rock and the deck jumps.",
+   "gag": "His map flies up and sticks to his face",
+   "sound": "Huge wood CRUNCH, splash, bell clanging",
+   "lines": [
+    0,
+    1
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Carpenter's workshop (main set)",
+   "camera": "Push in past flying wood shavings",
+   "moves": "Plane slides, shavings curl, soggy captain drips",
+   "action": "Dripping captain slaps a prize notice on the bench; the carpenter's eyes go wide and his saw keeps going.",
+   "gag": "Saw cuts straight through the bench and it collapses",
+   "sound": "Paper slap, sawing, crash",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Carpenter's workshop (main set)",
+   "camera": "Low angle up at the expert, then pan to carpenter",
+   "moves": "Wig bounces, telescope swings, chair wobbles",
+   "action": "Expert barges in, looks down his nose and pokes a half-built chair with his telescope.",
+   "gag": "The chair leg drops off onto his toe and he hops",
+   "sound": "Door bang, clonk, yelp",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Carpenter's workshop (main set)",
+   "camera": "Overhead on bench, swoop to the window sun",
+   "moves": "Chalk draws by itself under his hand, clock hands spin, sunbeam slides",
+   "action": "Carpenter shows two clock faces, home time and sun time, and a chalk arrow grows across a map between them.",
+   "gag": "The arrow runs off the map and up the expert's coat",
+   "sound": "Chalk scratching, ticking",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Ship's cabin, a box room that rocks, no sea visible",
+   "camera": "Camera fixed to the world so the room swings",
+   "moves": "Room tilts hard, pendulum whirls, stool slides",
+   "action": "A tall pendulum clock goes wild while the carpenter chases it.",
+   "gag": "Pendulum hooks the expert's wig and swings it round",
+   "sound": "Creaks, mad chiming, BOING",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Carpenter's workshop (main set)",
+   "camera": "Pull back and back to reveal the size",
+   "moves": "Brass balls rock, springs bounce, gears turn, floor sags",
+   "action": "Carpenter winds a giant brass clock that fills the room; it keeps steady while he leans on it.",
+   "gag": "Floor gives way and the clock drops a step, flattening the expert's hat",
+   "sound": "Deep tick, groan of boards, thud",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Carpenter's workshop (main set)",
+   "camera": "Slow orbit as time races past",
+   "moves": "Window light flashes day and night, calendar pages fly, beard grows",
+   "action": "Carpenter files tiny parts while clock after clock appears behind him.",
+   "gag": "His beard gets caught in the gears and reels his face in",
+   "sound": "Fast ticking, paper flutter, ratchet",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Ship's cabin, a box room that rocks, no sea visible",
+   "camera": "Extreme close on watch, then out to faces",
+   "moves": "Balance wheel flickers, cabin rocks, lantern swings",
+   "action": "A fat pocket watch ticks calmly while everything else tumbles. The carpenter's son holds it up and points; land bumps into the window right where he said.",
+   "gag": "Expert, sure it was too soon, gets a face full of palm leaves through the window",
+   "sound": "Fast crisp tick, gull, leafy smack",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Panel hall: long table, tall windows",
+   "camera": "Track along table to a close up of the watch",
+   "moves": "Coins slide, expert's finger wags, hook on a stick reaches in",
+   "action": "Expert laughs it off, pushes half a pile of coins forward and hooks the watch away.",
+   "gag": "He bites a coin to show off and his false teeth stay on it",
+   "sound": "Snort, coin clatter, yoink whistle",
+   "lines": [
+    9,
+    10
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Panel hall: long table, tall windows",
+   "camera": "Crane down from tall windows",
+   "moves": "Calendar pages blow, old carpenter shuffles in, coin sacks swing",
+   "action": "White-haired carpenter receives more sacks, counts them and raises one eyebrow.",
+   "gag": "The last sack holds one tiny coin and a moth",
+   "sound": "Thump, thump, tiny plink, flutter",
+   "lines": [
+    11
+   ]
+  },
+  {
+   "s": 6,
+   "place": "Sea beside black rocks, grey dusk (water shot 1 of 2) (water shot 2 of 2); same set as shot 1",
+   "camera": "Start on a cloud, drop to the wreck, end low on the rock with a new ship rushing at lens",
+   "moves": "Cloud rolls, expert's ship lurches, chair bobs on a rope, ship 1 sails in",
+   "action": "Expert squints at cloud through telescope and runs onto the rock. A chair floats to him; he sits, soaked. Cut to the first low angle: a ship swerves past the rock at the last second.",
+   "gag": "Seaweed lands where his wig was as the chair sinks a little",
+   "sound": "CRUNCH, splash, squelch, calm tick, whoosh",
+   "lines": [
+    12,
+    13,
+    14
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Harrison was a carpenter by trade and a self-taught clockmaker.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  },
+  {
+   "claim": "The problem was finding longitude at sea; rewards were offered for solving it.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  },
+  {
+   "claim": "H3 was begun in 1740 and worked on for 19 years.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  },
+  {
+   "claim": "H4 is a sea watch that ticks five times a second.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  },
+  {
+   "claim": "The 1761 Jamaica trial seemed to go well; William Harrison predicted an earlier landfall at Madeira.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  },
+  {
+   "claim": "The Commissioners judged the test insufficient; in 1765 they offered 10,000 pounds up front and 10,000 later.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  },
+  {
+   "claim": "H4 was handed to Maskelyne in 1766 for further testing.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  },
+  {
+   "claim": "Parliament later gave generous compensation, but not all Harrison felt he was owed.",
+   "source": "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
+  }
+ ],
+ "unsure": [
+  "Shipwrecks are shown generically; no specific wreck (such as Scilly 1707) is claimed, as it was not checked in page text.",
+  "H4's error on the Jamaica voyage is left out; not confirmed.",
+  "That H1 to H3 used springs and were very large, and that H4 looks like a large pocket watch, is general knowledge not stated on the fetched page.",
+  "The page does not say experts mocked Harrison, so the mocking expert is invented and unnamed.",
+  "'They take the watch' compresses the 1765 ruling and the 1766 handover."
+ ],
+ "made_up": [
+  "The captain and the expert, and all spoken character lines",
+  "The chair insult, the chair rescue and the final wreck",
+  "All visual gags",
+  "The expert calling the result luck",
+  "The exact staging of the trials and payments; the son's landfall call happened at Madeira, the palm leaves are a cartoon"
+ ],
+ "caption": "A carpenter took on the sea's hardest puzzle with a clock. John Harrison was real, and so was the long fight to get paid. The captain, the snooty expert, the chair and the gags are invented.",
+ "hashtags": [
+  "#animation",
+  "#history",
+  "#storytime",
+  "#animatedstory",
+  "#comedy"
+ ],
+ "build_risk": "The giant brass clock with moving balls, springs and gears; keep it to a few large readable parts. Next hardest: the ship hitting rocks in water."
+}

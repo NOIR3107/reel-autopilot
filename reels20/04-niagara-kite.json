@@ -1,0 +1,250 @@
+{
+ "n": 4,
+ "slug": "niagara-kite",
+ "title": "The kite that started a bridge",
+ "one_line": "A boy's kite carries the first string across the Niagara gorge for a bridge.",
+ "true_story": true,
+ "hook_line": "One string has to cross this gorge. Not like that.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "One string has to cross this gorge. Not like that."
+  },
+  {
+   "who": "narrator",
+   "text": "The river is wild. The other side is far. A bridge needs a first line."
+  },
+  {
+   "who": "Carl",
+   "text": "Cannons fix everything."
+  },
+  {
+   "who": "narrator",
+   "text": "They do not. So there is a prize. Fly a kite across, and win."
+  },
+  {
+   "who": "Carl",
+   "text": "A kite? That is a toy."
+  },
+  {
+   "who": "narrator",
+   "text": "A boy named Homan flies from Canada. At midnight, the kite lands. Then, snap."
+  },
+  {
+   "who": "narrator",
+   "text": "Now he is stuck. Ice stops the boat home for eight days."
+  },
+  {
+   "who": "narrator",
+   "text": "He fixes the kite and tries again. This time, the string holds."
+  },
+  {
+   "who": "narrator",
+   "text": "The string pulls a cord. The cord pulls a rope. The rope pulls a wire cable."
+  },
+  {
+   "who": "narrator",
+   "text": "The cable carries an iron basket. Soon there is a bridge."
+  },
+  {
+   "who": "Carl",
+   "text": "Is this thing safe?"
+  },
+  {
+   "who": "narrator",
+   "text": "Relax. It all started with a toy."
+  },
+  {
+   "who": "narrator",
+   "text": "All it takes is one string."
+  }
+ ],
+ "words": 130,
+ "cast": [
+  {
+   "name": "Homan",
+   "look": "Boy, big flat cap, long red scarf, short jacket, red kite with a tail"
+  },
+  {
+   "name": "Carl",
+   "look": "Invented doubter: tall top hat, huge moustache, striped waistcoat, ramrod"
+  },
+  {
+   "name": "Engineer",
+   "look": "Stands for Charles Ellet, silent: stovepipe hat, long blue coat, rolled plans"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4.0,
+   "place": "Canadian cliff edge (main set)",
+   "camera": "Low, right behind the cannon, then whip pan along the flying rope into the gorge",
+   "moves": "Cannon recoils, rope coil whips out, ball drops, coats flap",
+   "action": "Carl fires a ball with a rope at the far side. It falls far short and the rope drags him to the edge by his ankle.",
+   "gag": "His top hat stays in mid air a beat, then follows him",
+   "sound": "Boom at 0.3 s, rope zipping, yelp, far splash",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Canadian cliff edge (main set)",
+   "camera": "Crane up and back to show the whole gap (river shot 1)",
+   "moves": "Rapids churn, mist drifts, Carl swings and climbs, engineer's papers flutter",
+   "action": "Engineer holds a tiny rope end against the huge gap and looks across",
+   "gag": "A bird lands on the cannon barrel and it droops",
+   "sound": "Roaring water, wind, rope creak",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Canadian cliff edge (main set)",
+   "camera": "Medium two shot, slow push in",
+   "moves": "Smoke rolls, poster slaps in wind, Carl stuffs a second charge",
+   "action": "Carl, sooty, pats the cannon. It fires backwards. Engineer nails up a PRIZE poster with a kite drawn on it.",
+   "gag": "Carl's face and moustache are black, hat flattened",
+   "sound": "Cough, pop, hammer taps",
+   "lines": [
+    2,
+    3
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Canadian cliff edge (main set)",
+   "camera": "Over Carl's shoulder onto the boy, then tilt up with the kite",
+   "moves": "Kite unrolls and tugs, boy runs, Carl bends laughing",
+   "action": "Homan marches past with his kite. Carl mocks him.",
+   "gag": "The kite tail slaps Carl across the mouth on the last word",
+   "sound": "Carl's laugh, paper snap, running feet",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Canadian cliff edge (main set), night",
+   "camera": "Follow the string from the boy's hands out into moonlight",
+   "moves": "Kite dips and climbs, lantern swings, string bows then whips",
+   "action": "Kite creeps across and lands on the far cliff. The string snaps and falls limp.",
+   "gag": "The limp string drops in a neat pile on the sleeping Carl's face",
+   "sound": "Wind, clock strikes twelve, sharp twang",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Ferry dock below the cliff, grey day",
+   "camera": "Wide, sideways track; calendar pages in foreground (river shot 2)",
+   "moves": "Ice blocks grind and bump, boat rocks in place, snow blows, pages tear off",
+   "action": "Boy sits on his bag beside the stuck boat, tapping his foot, days flying by",
+   "gag": "An icicle grows from his cap to the ground",
+   "sound": "Ice groaning, wind, page flicks",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Canadian cliff edge (main set)",
+   "camera": "Behind the boy, fast push along the string to the far side",
+   "moves": "Kite bobs, string hums, engineer jumps and waves on the far cliff",
+   "action": "Boy flies the patched kite again. Far side hands tie the string to a tree.",
+   "gag": "A squirrel on the tree gets tied in with it and shakes a fist",
+   "sound": "Rising whistle of wind, knot squeak, cheer",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 6.0,
+   "place": "Canadian cliff edge (main set) and American cliff edge (same cliff set, mirrored)",
+   "camera": "Side view, camera rides each new line across the gap, one cut per size",
+   "moves": "Cord, rope, then cable slide across; winch spins; big drum unwinds",
+   "action": "Workers (3) haul each thicker line. Carl grabs one to show off.",
+   "gag": "Carl is dragged along the ground, each line thicker, his hat thinner",
+   "sound": "Rhythmic heave, winch clanks, deep cable thrum",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Canadian cliff edge (main set)",
+   "camera": "Ride alongside the iron basket, then pull back to reveal the finished footbridge",
+   "moves": "Basket rolls and sways on cable, planks drop into place one by one",
+   "action": "Engineer rides the basket out. Planks clack in behind until a bridge stands.",
+   "gag": "Engineer's tall hat blows off and lands on the squirrel",
+   "sound": "Pulley whirr, plank clacks, gulls",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "American cliff edge (same cliff set, mirrored)",
+   "camera": "Tight on the basket, gentle swing",
+   "moves": "Basket rocks, Carl's knees shake, rope creaks, mist blows past",
+   "action": "Carl, now forced to cross, clings to the basket rim. Homan flies his kite beside him.",
+   "gag": "The kite tail taps Carl on the mouth again",
+   "sound": "Creaking, teeth chatter",
+   "lines": [
+    10,
+    11
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Canadian cliff edge (main set)",
+   "camera": "Pull in from the finished bridge to one string in the boy's hand, matching the first frame's angle on the cannon",
+   "moves": "Kite tugs, string tightens, Carl wheels the cannon back in",
+   "action": "Homan holds up the string. Carl lights the fuse again behind him.",
+   "gag": "Fuse sizzles, cut on the instant before the boom",
+   "sound": "Fuse hiss that runs into the opening boom",
+   "lines": [
+    12
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "A cash prize was offered for flying a kite with a line across the Niagara gorge (January 1848).",
+   "source": "https://history.nebraska.gov/publications/homan-j-walsh-and-kite-helped-build-bridge"
+  },
+  {
+   "claim": "Homan J. Walsh flew from the Canadian side; the kite reached the American side around midnight and the line broke.",
+   "source": "https://history.nebraska.gov/publications/homan-j-walsh-and-kite-helped-build-bridge"
+  },
+  {
+   "claim": "River ice stopped the ferry and kept him in Canada for eight days.",
+   "source": "https://history.nebraska.gov/publications/homan-j-walsh-and-kite-helped-build-bridge"
+  },
+  {
+   "claim": "On the next try the string held, then pulled a cord, a rope and a wire cable.",
+   "source": "https://history.nebraska.gov/publications/homan-j-walsh-and-kite-helped-build-bridge"
+  }
+ ],
+ "unsure": [
+  "Iron basket on the cable: from general knowledge, not checked in this session (search and fetch limit used). Check before posting.",
+  "That the kite itself came down on the far side intact and how he repaired it: the source says he retrieved it; 'fixes the kite' is softened detail.",
+  "Rocket, cannon and steamer proposals were not confirmed, so the narrator never claims them; the cannon is a gag."
+ ],
+ "made_up": [
+  "Carl, his cannon and all his lines",
+  "All visual gags including the squirrel",
+  "The exact staging of the dock, the workers and Carl's basket ride"
+ ],
+ "caption": "1848: how do you get the first line across the Niagara gorge? With a kite. The boy and the kite are real. Carl, his cannon and the gags are made up.",
+ "hashtags": [
+  "#animation",
+  "#history",
+  "#storytime",
+  "#engineering",
+  "#niagarafalls"
+ ],
+ "build_risk": "The lines crossing the gorge: kite string, then cord, rope and cable sagging and swaying believably over a long span while characters pull them."
+}

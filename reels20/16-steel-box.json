@@ -1,0 +1,262 @@
+{
+ "n": 16,
+ "slug": "steel-box",
+ "title": "The Trucker Who Would Not Wait",
+ "one_line": "A trucker sick of slow ship loading invents the shipping container, one disaster at a time.",
+ "true_story": true,
+ "hook_line": "Day two. This ship still loads one bale at a time.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "Day two. This ship still loads one bale at a time."
+  },
+  {
+   "who": "narrator",
+   "text": "So the trucker has an idea. Put the whole truck on the ship."
+  },
+  {
+   "who": "Gus",
+   "text": "A truck on a boat? Cute."
+  },
+  {
+   "who": "narrator",
+   "text": "It fits. But wheels waste room. And wheels roll."
+  },
+  {
+   "who": "narrator",
+   "text": "So he takes off the wheels. Only the box goes."
+  },
+  {
+   "who": "Gus",
+   "text": "Boxes are for shoes."
+  },
+  {
+   "who": "narrator",
+   "text": "Now he stacks the boxes. The bottom one goes crunch."
+  },
+  {
+   "who": "narrator",
+   "text": "So he makes the corners strong. The stack stands. Then it slides."
+  },
+  {
+   "who": "narrator",
+   "text": "So the corners get locks. Twist. Click."
+  },
+  {
+   "who": "narrator",
+   "text": "Now it is too heavy to carry. So, a crane."
+  },
+  {
+   "who": "narrator",
+   "text": "In 1956, his first ship sails with fifty eight boxes."
+  },
+  {
+   "who": "narrator",
+   "text": "Days of loading turn into hours. Gus has nothing to carry."
+  },
+  {
+   "who": "Gus",
+   "text": "I sell shoes now."
+  },
+  {
+   "who": "narrator",
+   "text": "Never make a trucker wait."
+  }
+ ],
+ "words": 122,
+ "cast": [
+  {
+   "name": "The trucker (modelled on Malcom McLean, never named or quoted)",
+   "look": "Flat flying cap, rolled sleeves, braces, brown trousers, big wrench"
+  },
+  {
+   "name": "Gus (invented dockhand)",
+   "look": "Red knit beanie, walrus moustache, striped shirt, braces, bale hook"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4.5,
+   "place": "Pier: old truck beside a moored ship",
+   "camera": "Low and close on the truck hood, fast pull back at the impact",
+   "moves": "Rope snapping, falling bale, bouncing truck, flying cap, swinging hook, gulls",
+   "action": "At 0.5 s the sling rope snaps and a giant cotton bale slams onto the hood. The trucker's cap shoots up. Gus already hooks the next bale.",
+   "gag": "The hood folds, the horn sticks, the cap lands on a gull that flies off with it",
+   "sound": "Rope twang, huge thud, stuck horn, gull squawk",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Pier and loading ramp",
+   "camera": "Side tracking shot with the truck",
+   "moves": "Truck wheels, ramp flexing, bouncing bales, trucker's arms",
+   "action": "The trucker points at the ship, jumps in and drives the whole truck up the ramp.",
+   "gag": "Gus jumps aside with a bale and ends up sitting in a fish barrel",
+   "sound": "Engine rev, ramp creak, splash of fish",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Ship deck",
+   "camera": "Medium on Gus, whip pan to the trucks",
+   "moves": "Rocking deck, rolling trucks, swaying ropes",
+   "action": "Gus laughs. The ship tips, the truck rolls on its wheels and chases him across the deck. Huge empty gaps show under each truck.",
+   "gag": "Gus runs while still laughing, moustache blown back",
+   "sound": "Laugh, rumbling wheels, yelp",
+   "lines": [
+    2,
+    3
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Pier",
+   "camera": "Front, slow push in",
+   "moves": "Spinning wrench, wheels bouncing away, truck body dropping",
+   "action": "The trucker whips the bolts off. The wheels roll away and the bare box drops flat. He pats it proudly.",
+   "gag": "A runaway wheel circles and knocks Gus over like a bowling pin",
+   "sound": "Ratchet, clang, bowling crash",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 3.0,
+   "place": "Pier",
+   "camera": "Close on Gus, snap to the box",
+   "moves": "Gus wagging a shoe box, box sliding behind him",
+   "action": "Gus holds up his own small shoe box and sneers.",
+   "gag": "The big box nudges him and his shoe box pops open: one smelly sock",
+   "sound": "Sneer, scrape, pop",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Pier box yard",
+   "camera": "Tilt up with the stack, then crash down",
+   "moves": "Boxes landing, walls buckling, dust puffing",
+   "action": "A winch drops box on box on box. The bottom one folds like paper.",
+   "gag": "Gus's lunch was inside the bottom box and squirts out flat onto his face",
+   "sound": "Booms, metal groan, wet splat",
+   "lines": [
+    6
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Ship deck at sea",
+   "camera": "Wide, tilting with the waves",
+   "moves": "Waves, rocking deck, stack sliding, trucker and Gus skating",
+   "action": "Thick corner posts snap on and the stack holds. A wave tips the deck and the whole stack skates to one side.",
+   "gag": "Trucker and Gus sprint in place as the stack glides after them",
+   "sound": "Clunk, wave roar, long screech",
+   "lines": [
+    7
+   ]
+  },
+  {
+   "s": 4.0,
+   "place": "Ship deck",
+   "camera": "Macro on one corner, pull back",
+   "moves": "Lock turning, box jolting, ship rolling",
+   "action": "The trucker turns a handle and a twist lock bites into the corner hole. The next wave hits and nothing moves.",
+   "gag": "Gus's braces are caught in the lock and twang him back",
+   "sound": "Twist, heavy click, elastic twang",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 5.0,
+   "place": "Pier with a tall gantry crane",
+   "camera": "Low angle rising with the box",
+   "moves": "Crane trolley, swinging cables, rising box, Gus dangling",
+   "action": "Gus strains to lift one corner and turns red. A crane swoops in and plucks the box up.",
+   "gag": "Gus hangs on and goes up too, legs pedalling",
+   "sound": "Grunt, motor whine, cable hum",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Ship leaving the pier",
+   "camera": "Wide side view, camera drifts with the ship",
+   "moves": "Water wake, ship moving, flags, gulls, trucker waving",
+   "action": "A single neat layer of boxes on deck. The ship pulls away. The trucker waves from the rail.",
+   "gag": "The gull from shot 1 is still wearing the cap",
+   "sound": "Ship horn, water, gulls",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Pier, empty of bales",
+   "camera": "Orbit around Gus on a lone crate",
+   "moves": "Crane moving boxes fast behind him, clock hands spinning, Gus twiddling hook",
+   "action": "The crane loads boxes in a blur. Gus sits with his bale hook and nothing to hook. He opens a shoe stall made from his own shoe boxes.",
+   "gag": "His first customer is a centipede puppet holding many shoes",
+   "sound": "Fast clanks, ticking, sad whistle",
+   "lines": [
+    11,
+    12
+   ]
+  },
+  {
+   "s": 3.5,
+   "place": "Pier: same framing as shot 1",
+   "camera": "Low and close on the truck hood",
+   "moves": "Crane swinging, box lowering, trucker drumming fingers, rope snapping on last frame",
+   "action": "The trucker waits one second, taps the wheel, then honks. Gus tosses up a shoe box and the sling rope above the truck creaks and snaps, cutting into shot 1.",
+   "gag": "The hood has just been polished and shines before the next hit",
+   "sound": "Finger taps, honk, rope creak, twang",
+   "lines": [
+    13
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "In 1937 McLean, a trucker, grew irritated waiting while longshoremen slowly loaded cargo; the cargo on that trip was cotton bales",
+   "source": "https://onlinepubs.trb.org/onlinepubs/trnews/trnews246containerrevolution.pdf"
+  },
+  {
+   "claim": "Ideal X left Port Newark for Houston on April 26, 1956 carrying 58 truck trailer bodies detached from their wheels",
+   "source": "https://onlinepubs.trb.org/onlinepubs/trnews/trnews246containerrevolution.pdf"
+  },
+  {
+   "claim": "Cranes and containers cut port stays from days and weeks to hours",
+   "source": "https://onlinepubs.trb.org/onlinepubs/trnews/trnews246containerrevolution.pdf"
+  },
+  {
+   "claim": "Later ships stacked containers in racks",
+   "source": "https://onlinepubs.trb.org/onlinepubs/trnews/trnews246containerrevolution.pdf"
+  }
+ ],
+ "unsure": [
+  "The 1937 waiting story is McLean's own later recollection; some historians are sceptical (from background knowledge, not checked)",
+  "Corner fittings and twist locks are credited to engineer Keith Tantlinger (background knowledge; the fetched source does not mention them), so 'he' in the script compresses a team effort",
+  "The order of fixes is simplified: the real first voyage did not stack boxes, and McLean did not necessarily try whole trucks at sea"
+ ],
+ "made_up": [
+  "Gus and all his lines",
+  "Every accident and gag (falling bale, rolling trucks, crushed and sliding boxes)",
+  "Testing each step one after another on one pier"
+ ],
+ "caption": "A trucker hated waiting at the dock. In 1956 his ship sailed with 58 steel boxes. The idea is real. Gus, his jokes and the disasters are cartoon inventions. Who makes you wait?",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#history",
+  "#inventions",
+  "#comedy"
+ ],
+ "build_risk": "The box stack crushing and then sliding across a tilting deck with two characters running ahead of it"
+}

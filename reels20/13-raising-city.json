@@ -1,0 +1,280 @@
+{
+ "n": 13,
+ "slug": "raising-city",
+ "title": "The city that jacked itself out of the mud",
+ "one_line": "Chicago lifts buildings out of the mud with hand screws while a mocker stays stuck.",
+ "true_story": true,
+ "hook_line": "The mud is eating Chicago.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "The mud is eating Chicago."
+  },
+  {
+   "who": "narrator",
+   "text": "It eats wagons. Boots. Mr. Grimsby."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix one. Wooden boards. The mud eats the boards."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix two. Drain pipes. But the ground is too low and flat."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix three. Put pipes on top, and bury them. The street goes up."
+  },
+  {
+   "who": "narrator",
+   "text": "Now every front door is in a hole."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix four. Lift the buildings. Big screws, turned by hand."
+  },
+  {
+   "who": "Grimsby",
+   "text": "Lift a hotel? Lift my hat first."
+  },
+  {
+   "who": "narrator",
+   "text": "One man turns too fast. The wall cracks."
+  },
+  {
+   "who": "narrator",
+   "text": "Fix five. A whistle. Everyone turns together, just a little."
+  },
+  {
+   "who": "narrator",
+   "text": "The hotel is full. Nobody checks out."
+  },
+  {
+   "who": "narrator",
+   "text": "Five hundred men lift it, six feet. Guests keep eating soup."
+  },
+  {
+   "who": "narrator",
+   "text": "One guest only notices the front steps getting steeper."
+  },
+  {
+   "who": "Grimsby",
+   "text": "My hat. Lift my hat."
+  },
+  {
+   "who": "narrator",
+   "text": "Chicago got up. Grimsby did not."
+  }
+ ],
+ "words": 126,
+ "cast": [
+  {
+   "name": "Narrator",
+   "look": "voice only, calm dry American"
+  },
+  {
+   "name": "Builder",
+   "look": "invented woman, flat cap, rolled sleeves, leather apron, giant jackscrew on shoulder, brass whistle"
+  },
+  {
+   "name": "Grimsby",
+   "look": "invented doubter, tall top hat, big curled mustache, checked coat, cane"
+  },
+  {
+   "name": "Hotel guest",
+   "look": "round bald head, bow tie, napkin, newspaper"
+  }
+ ],
+ "shots": [
+  {
+   "s": 3,
+   "place": "Muddy street in front of a brick hotel",
+   "camera": "Low, at mud level, fast push in",
+   "moves": "Wagon lurches and drops, mud splashes the lens, horse pulls, hotel sign shakes",
+   "action": "Grimsby's wagon plunges into mud with him on it",
+   "gag": "Mud swallows the wagon but leaves his top hat floating",
+   "sound": "Huge wet GLORP, horse whinny, wood crack",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Same street",
+   "camera": "Side track along the street",
+   "moves": "Boots left behind, man hops in socks, Grimsby sinks to his chest, hat bobs",
+   "action": "Townsfolk lose things one by one; Builder strides up with a giant screw on her shoulder",
+   "gag": "A man steps out of both boots and keeps walking",
+   "sound": "Suction pops, squelches",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Same street",
+   "camera": "Top down, then drop to knee height",
+   "moves": "Boards slap down, tilt, sink, bubbles rise",
+   "action": "Builder lays boards; Grimsby climbs on one",
+   "gag": "Far end flips up and slaps mud on Grimsby's face; the board sinks",
+   "sound": "Clack, slurp, burp bubble",
+   "lines": [
+    2
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Cutaway of the street",
+   "camera": "Camera dives into a side cut of the ground",
+   "moves": "Water creeps the wrong way in a pipe, pipe fills, Builder frowns",
+   "action": "Builder lays a flat buried pipe that will not drain",
+   "gag": "Pipe spits a fish into Grimsby's hat",
+   "sound": "Gurgle, spit, plop",
+   "lines": [
+    3
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Same street",
+   "camera": "Crane up",
+   "moves": "Pipes roll onto the road, dirt pours, street level rises past windows",
+   "action": "Builder's two helpers shovel; street climbs",
+   "gag": "Grimsby is buried to the chin, lamp post shrinks beside him",
+   "sound": "Rolling iron, pouring dirt",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Hotel front, door now below street",
+   "camera": "Tilt down from street into the doorway",
+   "moves": "Lady walks out and drops from view, parasol pops up, more hats stack",
+   "action": "Guests step out the door into a dirt wall",
+   "gag": "A tower of three hats rises from the hole",
+   "sound": "Falling whistle, thud, parasol fwump",
+   "lines": [
+    5
+   ]
+  },
+  {
+   "s": 5,
+   "place": "Trench under the hotel",
+   "camera": "Slow glide along a long row of jackscrews, then whip to Grimsby",
+   "moves": "Screws spin, men crank, Builder sets the last screw, Grimsby waves arms",
+   "action": "Builder reveals the screws; Grimsby mocks her from the mud",
+   "gag": "His hat sits higher than his mouth; a screw nudges him",
+   "sound": "Ratcheting metal, creaks",
+   "lines": [
+    6,
+    7
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Trench and hotel front",
+   "camera": "Snap zoom on one wall",
+   "moves": "One corner jumps up, crack zigzags, chimney leans, soot puffs",
+   "action": "An eager helper cranks alone at top speed",
+   "gag": "Soot covers the helper, only eyes blink",
+   "sound": "Fast clicking, loud CRACK, poof",
+   "lines": [
+    8
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "Trench",
+   "camera": "Front on, symmetrical",
+   "moves": "All arms turn in the same beat, wall settles level, crack closes",
+   "action": "Builder blows her whistle on each turn",
+   "gag": "Grimsby accidentally turns in time too, then pretends he did not",
+   "sound": "Whistle, unison clunk, rhythm",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 5.5,
+   "place": "Hotel dining room with window, then exterior",
+   "camera": "Calm interior, then pull out through the window to show the whole hotel rising",
+   "moves": "Street outside slides down the window, soup spoons move, men crank below",
+   "action": "Guests eat and a waiter pours while the hotel climbs",
+   "gag": "A guest sips calmly while his window view drops away",
+   "sound": "Spoon clinks over deep creaks",
+   "lines": [
+    10,
+    11
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Hotel front steps",
+   "camera": "Low angle up very steep steps",
+   "moves": "Guest climbs, steps have grown taller, he uses an umbrella as a climbing pick",
+   "action": "One puzzled guest climbs into his hotel",
+   "gag": "He reaches the top and collapses, still holding his newspaper",
+   "sound": "Huffing, wooden creaks",
+   "lines": [
+    12
+   ]
+  },
+  {
+   "s": 4,
+   "place": "Street and old mud hole beside the raised hotel",
+   "camera": "Start high on the proud hotel, fall back down to the mud as in shot 1",
+   "moves": "Builder spins one jackscrew, hat rises on it, Grimsby stays, mud bubbles",
+   "action": "Grimsby begs; Builder lifts only his hat up to street level",
+   "gag": "His insult granted: the hat is lifted first and only; GLORP again",
+   "sound": "Whistle, ratchet, final GLORP",
+   "lines": [
+    13,
+    14
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "In the 1850s Chicago sat on low swampy ground with poor drainage and standing water",
+   "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"
+  },
+  {
+   "claim": "Drains were laid and the street level raised over them; buildings were jacked up to match with jackscrews",
+   "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"
+  },
+  {
+   "claim": "The Tremont House, a brick hotel, was raised 6 feet with guests staying inside, by 500 men working in trenches",
+   "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"
+  },
+  {
+   "claim": "A patron noticed the front steps were becoming steeper every day",
+   "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"
+  },
+  {
+   "claim": "Businesses in a raised Lake Street block stayed open during the lift",
+   "source": "https://en.wikipedia.org/wiki/Raising_of_Chicago"
+  }
+ ],
+ "unsure": [
+  "Screw count for the hotel not confirmed, so the script gives none",
+  "Turning together on a whistle signal is the popular account, not confirmed by a fetched source",
+  "Hotel lift was about 1861, just after the 1850s; the script gives no date",
+  "Wooden boards on the mud and a single cracked wall are comic staging"
+ ],
+ "made_up": [
+  "Grimsby, the Builder and all their lines",
+  "Boards, drain fish, hat tower, cracked wall and other gags",
+  "The 'fix one to five' order is a simplification"
+ ],
+ "caption": "Chicago really did lift buildings out of the mud, even a hotel with guests inside. Grimsby, the builder and the gags are made up. Would you stay for the soup?",
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#history",
+  "#engineering",
+  "#chicago"
+ ],
+ "build_risk": "The whole hotel rising evenly over a trench of turning screws while the street and window view stay consistent; keep mud as an animated surface, not a fluid sim."
+}

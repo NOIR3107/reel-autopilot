@@ -1,0 +1,54 @@
+{"n":3,"slug":"elephant-bridge","title":"Send In The Elephants","one_line":"Elephants test a road hanging from cables while a ferry owner swears it will fall.","true_story":true,
+"hook_line":"This road is hanging in the air. Here come twenty one elephants.",
+"lines":[
+{"who":"narrator","text":"This road is hanging in the air. Here come twenty one elephants."},
+{"who":"Crabb","text":"That is not a bridge! That is a swing!"},
+{"who":"narrator","text":"Mister Crabb sells boat rides. Here is why he is worried."},
+{"who":"narrator","text":"To hang a road, you need tall towers. In a river."},
+{"who":"narrator","text":"So men dig under the water, inside giant boxes full of air."},
+{"who":"narrator","text":"Now, a rope. One big enough is too heavy to lift."},
+{"who":"narrator","text":"So they build it up there, thousands of thin wires."},
+{"who":"narrator","text":"They hang the road. It wobbles."},
+{"who":"narrator","text":"So they make it stiff, with a metal frame."},
+{"who":"narrator","text":"Then they add slanted wires, straight from the towers."},
+{"who":"narrator","text":"It opens. People are still not sure. So, elephants."},
+{"who":"narrator","text":"The bridge holds."},
+{"who":"Pip","text":"Nice swing, Mister Crabb."},
+{"who":"narrator","text":"Never trust a new bridge. Ask an elephant."}
+],
+"words":124,
+"cast":[
+{"name":"Mister Crabb","look":"Invented ferry owner. Very tall black top hat, huge orange sideburns, long green coat, carries a tin sign with a boat drawing"},
+{"name":"Pip","look":"Invented young bridge worker. Flat cap, striped shirt, suspenders, oversized wrench, coil of wire on one shoulder"},
+{"name":"The lead elephant","look":"Big grey elephant in the same ink style, tiny red fez, red blanket with tassels"}
+],
+"shots":[
+{"s":4.5,"place":"Bridge walkway, 1884, stone tower behind, fog below","camera":"Low at plank level, elephant foot slams down right in front of lens, then tilts up","moves":"Planks bounce, cables shiver, elephants march forward, Crabb is thrown in the air","action":"Foot lands at 0.3 s. A line of elephants comes at the camera. Crabb bounces and clutches his hat","gag":"The stomp launches Crabb, his hat stays in the air a beat longer","sound":"Huge STOMP, cable twang, trumpet","lines":[0]},
+{"s":3.5,"place":"Same walkway","camera":"Push in on Crabb, elephants growing behind him","moves":"Crabb waves his sign, road sways, elephants keep walking","action":"Crabb shouts at the elephants","gag":"An elephant takes his sign with its trunk and fans itself","sound":"Creaks, shout, trumpet","lines":[1]},
+{"s":4.0,"place":"Riverbank with Crabb's little ferry, bridge behind (water shot 1)","camera":"Quick pull back, a whip pan acts as the rewind","moves":"Ferry rocks, coins jingle, scaffolding shrinks off the bridge","action":"Time runs back. Crabb counts coins, then sees two towers start to rise","gag":"Each new tower block makes one coin jump out of his hand into the river","sound":"Tape rewind, coins, splashes","lines":[2]},
+{"s":4.0,"place":"Middle of the river at a tower site (water shot 2)","camera":"Crane down from tower top to waterline","moves":"Stone blocks swing on a crane, waves slap, Pip rides a block","action":"Pip tries to build a tower on the water and the first block sinks","gag":"The block sinks and leaves Pip's cap floating, Pip pops up wearing a fish","sound":"Splash, bubbles, crane chain","lines":[3]},
+{"s":4.5,"place":"Inside the underwater box, cutaway, lamp light","camera":"Slide sideways along the cut open box","moves":"Pip digs fast, mud flies, stone piles on the roof, box sinks a notch","action":"Pip and two workers shovel while the box drops lower","gag":"Pip's voice bubble and cheeks puff in the thick air, his cap swells like a balloon","sound":"Shovels, air hiss, deep thud","lines":[4]},
+{"s":4.5,"place":"Foot of a tower, a giant fat rope on the ground","camera":"Low, tracking along the rope up to the tiny tower top","moves":"Six workers heave, rope barely lifts, Pip slides backwards","action":"They try to haul one giant rope up and it drags them all down","gag":"The rope flattens Crabb's hat while he laughs","sound":"Straining, rope groan, flat PLOP","lines":[5]},
+{"s":4.5,"place":"Tower top, sky around","camera":"Orbit around the cable as it grows thicker","moves":"A wheel zips back and forth laying wire, bundle fattens, birds flap","action":"Pip catches the wheel each pass and sends it back","gag":"One pass wraps up Crabb's hat, it travels across the river and back","sound":"Zip, zip, zip, rising hum","lines":[6]},
+{"s":4.0,"place":"Half built deck hanging from the cables","camera":"Handheld, rolling with the deck","moves":"Deck ripples like a blanket, wheelbarrow rolls, Pip slides","action":"A gust hits. Pip surfs the deck on his wrench","gag":"Pip's lunch sandwich jumps, he catches it on the next wave","sound":"Wind, wobble boing, clatter","lines":[7]},
+{"s":5.5,"place":"Same deck","camera":"Fast crane up to show the web of wires","moves":"Metal frame snaps in piece by piece, slanted wires shoot from tower to deck","action":"Pip bolts the frame, then plucks the slanted wires. Wobble stops","gag":"The last wire catches Crabb by his coat tail and lifts him slightly","sound":"Clank, clank, harp strum, sudden quiet then a bird","lines":[8,9]},
+{"s":6.0,"place":"Finished walkway","camera":"Start on an empty road, then rush back as elephants fill it","moves":"Ribbon falls, nervous walkers tiptoe, then elephants and two camels march through","action":"Back to the first moment. Everyone holds their breath. The road holds","gag":"A camel chews the top off Crabb's top hat","sound":"Drums, stomps in rhythm, cheer","lines":[10,11]},
+{"s":5.0,"place":"Bridge walkway at sunset","camera":"Pull back from Crabb, ending low at plank level like shot 1","moves":"Crabb swings on a loose loop of rope, elephants pass, foot comes down at lens","action":"Crabb is stuck swinging under a cable. Pip waves. Elephant foot lands and loops to shot 1","gag":"Crabb is the only thing on the bridge that swings","sound":"Creak, creak, then STOMP","lines":[12,13]}
+],
+"facts":[
+{"claim":"On May 17, 1884, P. T. Barnum led 21 elephants across the Brooklyn Bridge to prove it was stable","source":"https://www.history.com/articles/brooklyn-bridge"},
+{"claim":"The bridge opened on May 24, 1883, a year before the elephant walk","source":"https://www.history.com/articles/brooklyn-bridge"},
+{"claim":"Tower foundations were dug inside sunken wood and steel caissons kept dry with pressurized air, weighed down by granite","source":"https://www.history.com/articles/brooklyn-bridge"},
+{"claim":"Each of the four main cables is made of 19 strands of 278 wires, and the cables help hold up the deck","source":"https://www.history.com/articles/brooklyn-bridge"}
+],
+"unsure":[
+"Not checked, from background knowledge: the travelling wheel that carried the wire across",
+"Not checked for this bridge: the stiffening frame and the slanted stays from the towers (the fetched page only mentions trusses in Roebling's earlier designs)",
+"The step order is simplified; the elephants were not shown to be the fix for any engineering fault",
+"Camel count (17 is often quoted) was not confirmed, so no number is spoken"
+],
+"made_up":["Mister Crabb and his ferry business","Pip","Every gag, including the bouncing road under the elephants, the sinking block and the giant rope attempt","All character lines","The elephant's fez and blanket"],
+"caption":"In 1884, twenty one elephants walked over the Brooklyn Bridge to show it was safe. That part is true. Mister Crabb, Pip and their troubles are invented. Would you have gone first?",
+"hashtags":["#animation","#history","#brooklynbridge","#storytime","#engineering"],
+"build_risk":"Elephants walking convincingly in ink style on a bouncing deck with hanging cables; keep at most six on screen and reuse one walk cycle"
+}
