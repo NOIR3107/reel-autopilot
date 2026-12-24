@@ -1721,5 +1721,34 @@
     "media_id": "18121689434157368",
     "permalink": "https://www.instagram.com/reel/DhUvb2lqtum/",
     "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"A0j3rPjK_THL6ABU5kTwR6g\"}"
+  },
+  {
+    "date": "2026-12-24",
+    "part": 2,
+    "slot": 10,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Birthday race 1",
+    "hook": "Car 18 just blew up!",
+    "caption": "Your birthday is your car. 🏎️🎂\n\n31 dates. 1 race. And car 18 already blew up. Sorry, 18s.\n\nComment the date you were born on (1 to 31). Your car gets a boost in the next race 👇\n\n#birthday #racing #animation #simulation #reels",
+    "file": "media/2026-12-24-2.mp4",
+    "seconds": 28.866667,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 66.48,
+        "start_motion": 0.65,
+        "still": 0,
+        "sound_at": 0,
+        "late": 15.51
+      }
+    },
+    "media_id": "18114915364924967",
+    "permalink": "https://www.instagram.com/reel/DhVetCUJps6/",
+    "story_id": "17877010422646797"
   }
 ]
