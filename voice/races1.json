@@ -1,0 +1,162 @@
+[
+ {
+  "key": "months1__0",
+  "room": 2.2,
+  "text": "July just kicked December out!",
+  "say": "Shouting in shock and disbelief, half laughing. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__1",
+  "room": 2.2,
+  "text": "In December! How rude.",
+  "say": "Outraged gasp on December, then dry and offended. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__2",
+  "room": 3.6,
+  "text": "Twelve birth months, one shrinking ring. Find yours!",
+  "say": "Fast, bright, excited, inviting the viewer in. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__3",
+  "room": 3.2,
+  "text": "April and May team up, and August goes flying!",
+  "say": "Fast play-by-play, rising to a scream on flying. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__4",
+  "room": 3.2,
+  "text": "And October? October is just... hiding.",
+  "say": "Suddenly calm and confused, whispering the word hiding. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__5",
+  "room": 3.0,
+  "text": "Three left! July, March, and October!",
+  "say": "Loud, tense, announcing finalists in a stadium. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__6",
+  "room": 3.8,
+  "text": "July charges! March charges! Oh, they hit each other!",
+  "say": "Breathless, faster and faster, then a big pained wince. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__7",
+  "room": 2.6,
+  "text": "October wins! By doing nothing!",
+  "say": "Ecstatic scream, then baffled laughter. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__8",
+  "room": 3.6,
+  "text": "Next battle, the month with the most votes becomes a giant.",
+  "say": "Low, ominous, like a movie trailer, huge on giant. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "months1__9",
+  "room": 2.8,
+  "text": "Quick, comment your birth month! Because...",
+  "say": "Urgent, playful, left hanging unfinished at the end. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__0",
+  "room": 2.6,
+  "text": "Alexander just tripped over his own name!",
+  "say": "Shouting in shock, bursting into laughter. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__1",
+  "room": 2.8,
+  "text": "Nine letters. That's a lot of shoes.",
+  "say": "Deadpan, amused, dry. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__2",
+  "room": 4.0,
+  "text": "The longer your name, the longer your caterpillar. Count yours!",
+  "say": "Fast, bright, excited, inviting the viewer in. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__3",
+  "room": 2.8,
+  "text": "Mia has three letters, so Mia is fast!",
+  "say": "Impressed, quick, rising excitement. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__4",
+  "room": 3.2,
+  "text": "But way too short for that gap. Bye, Mia!",
+  "say": "Worried, then a cheerful fading goodbye. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__5",
+  "room": 3.8,
+  "text": "Wait. Isabella has eight letters. She is the bridge!",
+  "say": "Slow realisation, then amazed and triumphant. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__6",
+  "room": 3.4,
+  "text": "And everybody runs right over her. Sorry, Isabella!",
+  "say": "Laughing, fast, then a guilty apology. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__7",
+  "room": 1.5,
+  "text": "Oliver wins it!",
+  "say": "Screaming at the finish line, ecstatic. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__8",
+  "room": 3.8,
+  "text": "Next race, the name length with the most votes gets roller skates.",
+  "say": "Teasing, excited, like revealing a prize. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "length1__9",
+  "room": 3.8,
+  "text": "So count your letters, and comment the number! Careful, because...",
+  "say": "Urgent, playful, left hanging unfinished at the end. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
