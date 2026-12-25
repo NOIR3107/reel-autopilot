@@ -1,0 +1,702 @@
+[
+{
+"key": "Aiden-n0",
+"take": 0,
+"ok": 1.0,
+"clear": 3.21,
+"sec": 2.3506666666666667,
+"pitch": 10.474999999999998,
+"swing": 8.951947212219238,
+"heard": "The car stops. Your passenger does not"
+},
+{
+"key": "Aiden-n0",
+"take": 1,
+"ok": 1.0,
+"clear": 3.25,
+"sec": 3.227333333333333,
+"pitch": 2.8500000000000023,
+"swing": 7.594554424285889,
+"heard": "The car stops. Your passenger does not"
+},
+{
+"key": "Aiden-n0",
+"take": 2,
+"ok": 1.0,
+"clear": 3.23,
+"sec": 2.574666666666667,
+"pitch": 6.8699999999999966,
+"swing": 8.405242919921875,
+"heard": "The car stops. Your passenger does not"
+},
+{
+"key": "Aiden-n1",
+"take": 0,
+"ok": 1.0,
+"clear": 2.67,
+"sec": 2.8273333333333333,
+"pitch": 10.919999999999998,
+"swing": 7.145537853240967,
+"heard": "He is an egg. You need an idea."
+},
+{
+"key": "Aiden-n1",
+"take": 1,
+"ok": 1.0,
+"clear": 2.96,
+"sec": 3.206,
+"pitch": 5.139999999999999,
+"swing": 6.212925434112549,
+"heard": "He is an egg. You need an idea."
+},
+{
+"key": "Aiden-n1",
+"take": 2,
+"ok": 1.0,
+"clear": 3.04,
+"sec": 3.0513333333333335,
+"pitch": 10.315,
+"swing": 7.258788108825684,
+"heard": "He is an egg. You need an idea."
+},
+{
+"key": "Aiden-n2",
+"take": 0,
+"ok": 1.0,
+"clear": 3.08,
+"sec": 2.9,
+"pitch": 10.769999999999996,
+"swing": 6.632213115692139,
+"heard": "Now he slides out underneath like soap."
+},
+{
+"key": "Aiden-n2",
+"take": 1,
+"ok": 0.967741935483871,
+"clear": 2.79,
+"sec": 2.3453333333333335,
+"pitch": 15.274999999999997,
+"swing": 6.483524799346924,
+"heard": "Now he slides out underneath, like so."
+},
+{
+"key": "Aiden-n2",
+"take": 2,
+"ok": 1.0,
+"clear": 2.99,
+"sec": 2.596,
+"pitch": 12.024999999999999,
+"swing": 6.782419204711914,
+"heard": "Now he slides out underneath, like soap."
+},
+{
+"key": "Aiden-n3",
+"take": 0,
+"ok": 1.0,
+"clear": 3.03,
+"sec": 2.116,
+"pitch": 13.059999999999999,
+"swing": 6.314505577087402,
+"heard": "The buckle punches lunch out of him."
+},
+{
+"key": "Aiden-n3",
+"take": 1,
+"ok": 1.0,
+"clear": 2.94,
+"sec": 2.4966666666666666,
+"pitch": 5.299999999999999,
+"swing": 5.919498920440674,
+"heard": "The buckle punches lunch out of him."
+},
+{
+"key": "Aiden-n3",
+"take": 2,
+"ok": 1.0,
+"clear": 2.96,
+"sec": 2.036,
+"pitch": 10.974999999999998,
+"swing": 6.102287769317627,
+"heard": "The buckle punches lunch out of him."
+},
+{
+"key": "Aiden-n4",
+"take": 0,
+"ok": 1.0,
+"clear": 3.32,
+"sec": 2.95,
+"pitch": 18.784999999999997,
+"swing": 6.985739707946777,
+"heard": "The straps make a V. He stays."
+},
+{
+"key": "Aiden-n4",
+"take": 1,
+"ok": 1.0,
+"clear": 3.21,
+"sec": 3.8653333333333335,
+"pitch": 13.04,
+"swing": 8.548624038696289,
+"heard": "The straps make a V He stays"
+},
+{
+"key": "Aiden-n4",
+"take": 2,
+"ok": 1.0,
+"clear": 3.34,
+"sec": 2.9873333333333334,
+"pitch": 19.42,
+"swing": 8.40219497680664,
+"heard": "The straps make a V. He stays"
+},
+{
+"key": "Aiden-n5",
+"take": 0,
+"ok": 1.0,
+"clear": 3.22,
+"sec": 5.215333333333334,
+"pitch": 19.62,
+"swing": 6.4640045166015625,
+"heard": "They could keep it for themselves. Instead, every rival may use it free."
+},
+{
+"key": "Aiden-n5",
+"take": 1,
+"ok": 1.0,
+"clear": 3.47,
+"sec": 5.389333333333333,
+"pitch": 16.200000000000003,
+"swing": 6.843814849853516,
+"heard": "They could keep it for themselves. Instead, every rival may use it free."
+},
+{
+"key": "Aiden-n5",
+"take": 2,
+"ok": 1.0,
+"clear": 3.4,
+"sec": 5.327333333333334,
+"pitch": 12.3,
+"swing": 6.9705610275268555,
+"heard": "They could keep it for themselves. Instead, every rival may use it. Free."
+},
+{
+"key": "Ryan-n0",
+"take": 0,
+"ok": 1.0,
+"clear": 3.01,
+"sec": 3.2306666666666666,
+"pitch": 19.2,
+"swing": 8.373285293579102,
+"heard": "The car stops. Your passenger does not."
+},
+{
+"key": "Ryan-n0",
+"take": 1,
+"ok": 1.0,
+"clear": 2.71,
+"sec": 2.9,
+"pitch": 10.609999999999985,
+"swing": 7.366105556488037,
+"heard": "The car stops. Your passenger does not"
+},
+{
+"key": "Ryan-n0",
+"take": 2,
+"ok": 1.0,
+"clear": 3.14,
+"sec": 2.8306666666666667,
+"pitch": 9.274999999999999,
+"swing": 7.152687072753906,
+"heard": "The car stops. Your passenger does not"
+},
+{
+"key": "Ryan-n1",
+"take": 0,
+"ok": 0.9767441860465116,
+"clear": 2.98,
+"sec": 4.1,
+"pitch": 14.590000000000002,
+"swing": 10.705564498901367,
+"heard": "E is an egg. You need an idea."
+},
+{
+"key": "Ryan-n1",
+"take": 1,
+"ok": 1.0,
+"clear": 2.82,
+"sec": 3.3906666666666667,
+"pitch": 13.499999999999996,
+"swing": 9.742314338684082,
+"heard": "He is an egg. You need an idea."
+},
+{
+"key": "Ryan-n1",
+"take": 2,
+"ok": 1.0,
+"clear": 3.14,
+"sec": 4.425333333333334,
+"pitch": 16.200000000000003,
+"swing": 10.069137573242188,
+"heard": "He is an egg. You need an idea."
+},
+{
+"key": "Ryan-n2",
+"take": 0,
+"ok": 1.0,
+"clear": 2.98,
+"sec": 2.676,
+"pitch": 15.800000000000002,
+"swing": 7.074513912200928,
+"heard": "Now he slides out underneath, like soap"
+},
+{
+"key": "Ryan-n2",
+"take": 1,
+"ok": 1.0,
+"clear": 3.06,
+"sec": 3.236,
+"pitch": 17.799999999999997,
+"swing": 8.808518409729004,
+"heard": "Now he slides out underneath like soap"
+},
+{
+"key": "Ryan-n2",
+"take": 2,
+"ok": 1.0,
+"clear": 3.06,
+"sec": 4.42,
+"pitch": 11.819999999999999,
+"swing": 7.8260626792907715,
+"heard": "Now he slides out underneath like soap!"
+},
+{
+"key": "Ryan-n3",
+"take": 0,
+"ok": 0.9473684210526315,
+"clear": 3.08,
+"sec": 2.26,
+"pitch": 6.154999999999998,
+"swing": 5.940801620483398,
+"heard": "The buckle punches lunch out of em."
+},
+{
+"key": "Ryan-n3",
+"take": 1,
+"ok": 1.0,
+"clear": 3.23,
+"sec": 2.086,
+"pitch": 16.520000000000003,
+"swing": 9.022553443908691,
+"heard": "The buckle punches lunch out of him."
+},
+{
+"key": "Ryan-n3",
+"take": 2,
+"ok": 0.9508196721311475,
+"clear": 3.14,
+"sec": 3.3733333333333335,
+"pitch": 14.184999999999999,
+"swing": 8.442808151245117,
+"heard": "The buckle punches the lunch out of him."
+},
+{
+"key": "Ryan-n4",
+"take": 0,
+"ok": 1.0,
+"clear": 2.87,
+"sec": 2.8306666666666667,
+"pitch": 17.139999999999997,
+"swing": 8.208439826965332,
+"heard": "The straps make a V He stays"
+},
+{
+"key": "Ryan-n4",
+"take": 1,
+"ok": 1.0,
+"clear": 2.66,
+"sec": 2.26,
+"pitch": 9.389999999999999,
+"swing": 7.586130142211914,
+"heard": "The straps make a V. He stays!"
+},
+{
+"key": "Ryan-n4",
+"take": 2,
+"ok": 1.0,
+"clear": 2.96,
+"sec": 2.9106666666666667,
+"pitch": 21.299999999999994,
+"swing": 7.452231407165527,
+"heard": "The straps make a V he stays"
+},
+{
+"key": "Ryan-n5",
+"take": 0,
+"ok": 1.0,
+"clear": 2.98,
+"sec": 9.46,
+"pitch": 17.599999999999998,
+"swing": 10.673613548278809,
+"heard": "They could keep it for themselves. Instead, every rival may use it. Free."
+},
+{
+"key": "Ryan-n5",
+"take": 1,
+"ok": 1.0,
+"clear": 3.38,
+"sec": 6.852666666666667,
+"pitch": 17.519999999999996,
+"swing": 8.346216201782227,
+"heard": "They could keep it for themselves. Instead, every rival may use it. Free."
+},
+{
+"key": "Ryan-n5",
+"take": 2,
+"ok": 1.0,
+"clear": 3.28,
+"sec": 5.625333333333334,
+"pitch": 20.165000000000003,
+"swing": 8.66240119934082,
+"heard": "They could keep it for themselves. Instead, every rival may use it free."
+},
+{
+"key": "design-n0",
+"take": 0,
+"ok": 1.0,
+"clear": 3.32,
+"sec": 2.784666666666667,
+"pitch": 6.239999999999997,
+"swing": 7.6071929931640625,
+"heard": "The car stops. Your passenger does not."
+},
+{
+"key": "design-n0",
+"take": 1,
+"ok": 1.0,
+"clear": 3.37,
+"sec": 2.7986666666666666,
+"pitch": 16.259999999999998,
+"swing": 7.941873073577881,
+"heard": "The car stops. Your passenger does not."
+},
+{
+"key": "design-n0",
+"take": 2,
+"ok": 1.0,
+"clear": 3.05,
+"sec": 2.434,
+"pitch": 8.900000000000002,
+"swing": 6.477849960327148,
+"heard": "The car stops! Your passenger does not!"
+},
+{
+"key": "design-n1",
+"take": 0,
+"ok": 1.0,
+"clear": 3.15,
+"sec": 3.6473333333333335,
+"pitch": 15.0,
+"swing": 8.646615028381348,
+"heard": "He is an egg. You need an idea."
+},
+{
+"key": "design-n1",
+"take": 1,
+"ok": 0.9130434782608695,
+"clear": 3.27,
+"sec": 2.3346666666666667,
+"pitch": 11.309999999999999,
+"swing": 7.798991680145264,
+"heard": "Here's an egg. You need an idea."
+},
+{
+"key": "design-n1",
+"take": 2,
+"ok": 1.0,
+"clear": 3.24,
+"sec": 2.44,
+"pitch": 17.74,
+"swing": 8.238357543945312,
+"heard": "He is an egg. You need an idea."
+},
+{
+"key": "design-n2",
+"take": 0,
+"ok": 1.0,
+"clear": 2.69,
+"sec": 2.616,
+"pitch": 10.61,
+"swing": 7.802159786224365,
+"heard": "Now he slides out underneath, like soap."
+},
+{
+"key": "design-n2",
+"take": 1,
+"ok": 1.0,
+"clear": 2.76,
+"sec": 3.058,
+"pitch": 25.79999999999999,
+"swing": 7.41193151473999,
+"heard": "Now he slides out underneath, like soap!"
+},
+{
+"key": "design-n2",
+"take": 2,
+"ok": 1.0,
+"clear": 3.16,
+"sec": 2.732666666666667,
+"pitch": 5.425000000000002,
+"swing": 6.755402565002441,
+"heard": "Now he slides out underneath, like soap?"
+},
+{
+"key": "design-n3",
+"take": 0,
+"ok": 0.9508196721311475,
+"clear": 3.15,
+"sec": 2.08,
+"pitch": 15.600000000000001,
+"swing": 6.41215181350708,
+"heard": "Ugh, the buckle punches lunch out of him."
+},
+{
+"key": "design-n3",
+"take": 1,
+"ok": 0.9454545454545454,
+"clear": 3.32,
+"sec": 2.0113333333333334,
+"pitch": 16.924999999999997,
+"swing": 7.182882785797119,
+"heard": "Buckle punches lunch out of him."
+},
+{
+"key": "design-n3",
+"take": 2,
+"ok": 1.0,
+"clear": 3.23,
+"sec": 1.65,
+"pitch": 18.020000000000003,
+"swing": 6.173457145690918,
+"heard": "The buckle punches lunch out of him."
+},
+{
+"key": "design-n4",
+"take": 0,
+"ok": 1.0,
+"clear": 2.93,
+"sec": 3.6826666666666665,
+"pitch": 13.25,
+"swing": 7.545597076416016,
+"heard": "The straps make a V He stays"
+},
+{
+"key": "design-n4",
+"take": 1,
+"ok": 1.0,
+"clear": 3.37,
+"sec": 2.7986666666666666,
+"pitch": 7.1450000000000005,
+"swing": 7.822462558746338,
+"heard": "The straps make a V. He stays!"
+},
+{
+"key": "design-n4",
+"take": 2,
+"ok": 1.0,
+"clear": 3.45,
+"sec": 3.5153333333333334,
+"pitch": 21.1,
+"swing": 7.149336814880371,
+"heard": "The straps make a V. He stays!"
+},
+{
+"key": "design-n5",
+"take": 0,
+"ok": 1.0,
+"clear": 3.37,
+"sec": 5.156666666666666,
+"pitch": 18.375,
+"swing": 7.949999809265137,
+"heard": "They could keep it for themselves. Instead, every rival may use it. Free."
+},
+{
+"key": "design-n5",
+"take": 1,
+"ok": 1.0,
+"clear": 3.39,
+"sec": 4.98,
+"pitch": 19.529999999999998,
+"swing": 8.531882286071777,
+"heard": "They could keep it for themselves. Instead, every rival may use it. Free!"
+},
+{
+"key": "design-n5",
+"take": 2,
+"ok": 1.0,
+"clear": 3.39,
+"sec": 5.264666666666667,
+"pitch": 18.679999999999996,
+"swing": 7.978652000427246,
+"heard": "They could keep it for themselves. Instead, every rival may use it. Free."
+},
+{
+"key": "c-grubb0",
+"take": 0,
+"ok": 0.9523809523809523,
+"clear": 3.36,
+"sec": 2.759333333333333,
+"pitch": 16.4,
+"swing": 9.17945384979248,
+"heard": "Belts! Belts are for pants!"
+},
+{
+"key": "c-grubb0",
+"take": 1,
+"ok": 1.0,
+"clear": 3.54,
+"sec": 3.5433333333333334,
+"pitch": 22.510000000000005,
+"swing": 10.01605224609375,
+"heard": "A belt? Belts are for pants."
+},
+{
+"key": "c-grubb0",
+"take": 2,
+"ok": 1.0,
+"clear": 3.4,
+"sec": 2.6473333333333335,
+"pitch": 16.22,
+"swing": 9.136614799499512,
+"heard": "A belt? Belts are for pants."
+},
+{
+"key": "c-grubb0",
+"take": 3,
+"ok": 1.0,
+"clear": 3.35,
+"sec": 2.9246666666666665,
+"pitch": 8.589999999999996,
+"swing": 9.166418075561523,
+"heard": "A belt? Belts are for pants!"
+},
+{
+"key": "c-grubb1",
+"take": 0,
+"ok": 1.0,
+"clear": 3.15,
+"sec": 1.5166666666666666,
+"pitch": 9.429999999999996,
+"swing": 6.360782146453857,
+"heard": "I will take one."
+},
+{
+"key": "c-grubb1",
+"take": 1,
+"ok": 1.0,
+"clear": 3.45,
+"sec": 1.0953333333333333,
+"pitch": 4.100000000000001,
+"swing": 9.627057075500488,
+"heard": "I will take one."
+},
+{
+"key": "c-grubb1",
+"take": 2,
+"ok": 1.0,
+"clear": 3.13,
+"sec": 1.222,
+"pitch": 12.64,
+"swing": 8.116496086120605,
+"heard": "I will take one."
+},
+{
+"key": "c-grubb1",
+"take": 3,
+"ok": 1.0,
+"clear": 2.49,
+"sec": 1.458,
+"pitch": 12.349999999999994,
+"swing": 6.743420124053955,
+"heard": "I will take one!"
+},
+{
+"key": "c-bruno",
+"take": 0,
+"ok": 0.88,
+"clear": 1.99,
+"sec": 7.415333333333334,
+"pitch": 10.694999999999999,
+"swing": 6.778166770935059,
+"heard": "Oh no, no, no! My beautiful prince!"
+},
+{
+"key": "c-bruno",
+"take": 1,
+"ok": 1.0,
+"clear": 3.16,
+"sec": 4.496666666666667,
+"pitch": 9.000000000000002,
+"swing": 9.753583908081055,
+"heard": "Oh, no, no, no my beautiful bridge"
+},
+{
+"key": "c-bruno",
+"take": 2,
+"ok": 1.0,
+"clear": 2.89,
+"sec": 3.36,
+"pitch": 4.579999999999995,
+"swing": 9.941594123840332,
+"heard": "Oh, no, no, no! My beautiful bridge!"
+},
+{
+"key": "c-bruno",
+"take": 3,
+"ok": 1.0,
+"clear": 2.92,
+"sec": 4.1193333333333335,
+"pitch": 4.980000000000002,
+"swing": 7.802353858947754,
+"heard": "Oh no, no, no, my beautiful bridge"
+},
+{
+"key": "c-otis",
+"take": 0,
+"ok": 1.0,
+"clear": 2.98,
+"sec": 0.7433333333333333,
+"pitch": 4.995,
+"swing": 9.931912422180176,
+"heard": "Cut the rope!"
+},
+{
+"key": "c-otis",
+"take": 1,
+"ok": 1.0,
+"clear": 2.5,
+"sec": 0.6846666666666666,
+"pitch": 3.840000000000001,
+"swing": 8.51402759552002,
+"heard": "Cut the rope!"
+},
+{
+"key": "c-otis",
+"take": 2,
+"ok": 1.0,
+"clear": 3.23,
+"sec": 0.87,
+"pitch": 6.779999999999996,
+"swing": 11.308266639709473,
+"heard": "Cut the rope!"
+},
+{
+"key": "c-otis",
+"take": 3,
+"ok": 1.0,
+"clear": 2.63,
+"sec": 0.8713333333333333,
+"pitch": 5.750000000000001,
+"swing": 9.96255874633789,
+"heard": "Cut the rope!"
+}
+]
