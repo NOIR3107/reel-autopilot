@@ -1,0 +1,17 @@
+name: Birthday count
+# Counts the birthdays commented on the newest birthday race. Posts nothing.
+on:
+  workflow_dispatch:
+concurrency: {group: birthdays, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: git config user.name "reel-bot" && git config user.email "reel-bot@users.noreply.github.com"
+      - run: node scripts/birthdays.mjs
+        env: {IG_TOKEN: '${{ secrets.IG_TOKEN }}'}
