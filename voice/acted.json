@@ -1,0 +1,842 @@
+[
+ {
+  "key": "elevator__h0",
+  "room": 2.68,
+  "text": "In eighteen fifty-four, this man had his own rope cut!",
+  "say": "Hushed disbelief, building to shock on the last three words. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__h1",
+  "room": 0.95,
+  "text": "And he lived!",
+  "say": "Quick, amazed, delighted. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__h2",
+  "room": 1.75,
+  "text": "You're about to invent how he did it.",
+  "say": "Conspiratorial, excited, quick, with a grin. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__h3",
+  "room": 1.6,
+  "text": "This is a bucket on a rope.",
+  "say": "Playful, deadpan, quick, as if it is very silly. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__0",
+  "room": 2.4,
+  "text": "Pull one side, and the other side goes up!",
+  "say": "Cheerful, quick, demonstrating a magic trick, rising on up. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__1",
+  "room": 1.7,
+  "text": "Now make it a hundred times heavier!",
+  "say": "Mischievous, quick, evil little grin, leaning on hundred. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__2",
+  "room": 1.4,
+  "text": "Nobody can pull that!",
+  "say": "Straining with effort, quick, breathless. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__3",
+  "room": 1.35,
+  "text": "So you add a motor.",
+  "say": "Quick, bright idea, pleased with yourself. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__4",
+  "room": 2.62,
+  "text": "It works, but it lifts all the weight, every time.",
+  "say": "Happy for one second, then tired and exasperated, quick. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__5",
+  "room": 2.28,
+  "text": "So you hang a heavy weight on the other side!",
+  "say": "Quick, sly, sharing a clever trick. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__6",
+  "room": 2.58,
+  "text": "Now they balance, and the motor barely works.",
+  "say": "Relieved, relaxed, smiling, quick. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__7",
+  "room": 2.9,
+  "text": "But on a long rope... the room swings!",
+  "say": "Ominous first, then seasick and wobbly on swings. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__8",
+  "room": 2.3,
+  "text": "So you add steel rails.",
+  "say": "Firm, confident, solid. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__9",
+  "room": 1.82,
+  "text": "But what if the rope snaps?",
+  "say": "Sudden fear, gasping, quick. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__10",
+  "room": 2.12,
+  "text": "Use six! Even one can hold the room.",
+  "say": "Quick, cocky, proud. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__11",
+  "room": 2.8,
+  "text": "But what if all six snap?",
+  "say": "Whispered horror, slow, wide eyes. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__12",
+  "room": 1.93,
+  "text": "So you put a bent steel spring on top.",
+  "say": "Quick, focused, clever. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__13",
+  "room": 1.42,
+  "text": "The rope keeps it bent.",
+  "say": "Quick, quiet, tense. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__14",
+  "room": 2.62,
+  "text": "No rope? It snaps flat, straight into the teeth!",
+  "say": "Excited, fast and punchy, like a sports commentator. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__15",
+  "room": 2.35,
+  "text": "And the room stops.",
+  "say": "Astonished relief, slow breath out, quiet triumph. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__16",
+  "room": 1.72,
+  "text": "That's why he smiled.",
+  "say": "Warm, knowing, a little chuckle. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__17",
+  "room": 4.6,
+  "text": "Congratulations! You just invented the safe elevator!",
+  "say": "Joyful, proud, like a game show host announcing a winner. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "elevator__o0",
+  "room": 0.8,
+  "text": "Cut the rope!",
+  "say": "Shouting a bold command across a huge crowd, fearless.",
+  "takes": 6,
+  "design": "A brave showman inventor in eighteen fifty-four, strong stage voice, American."
+ },
+ {
+  "key": "elevator__o1",
+  "room": 2.55,
+  "text": "All safe, gentlemen! All safe!",
+  "say": "Shouting in triumph to a cheering crowd, arms wide, laughing with joy.",
+  "takes": 6,
+  "design": "A brave showman inventor in eighteen fifty-four, strong stage voice, American."
+ },
+ {
+  "key": "bridge__narrator0",
+  "room": 3.4,
+  "text": "This river eats bridges! Three so far.",
+  "say": "Dramatic horror-movie trailer, then dry and amused on three so far. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__mayor0",
+  "room": 2.7,
+  "text": "Build one that stands, and this is yours!",
+  "say": "Grand announcement, dangling a prize, delighted with himself.",
+  "takes": 6,
+  "design": "A jolly round town mayor, plummy, grand, theatrical, warm, cartoonish."
+ },
+ {
+  "key": "bridge__narrator1",
+  "room": 3.2,
+  "text": "Trees jam against the legs... and the river pushes!",
+  "say": "Tension building fast, alarmed on pushes. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator2",
+  "room": 1.88,
+  "text": "So Nell builds one with no legs.",
+  "say": "Quick, impressed, admiring. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator3",
+  "room": 2.4,
+  "text": "But half an arch can't stand!",
+  "say": "Worried, then wincing as it falls. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator4",
+  "room": 3.2,
+  "text": "So she holds it up with wood, until the last stone.",
+  "say": "Determined, careful, suspense building to the last stone. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator5",
+  "room": 1.85,
+  "text": "Now it holds itself!",
+  "say": "Amazed, joyful. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator6",
+  "room": 3.6,
+  "text": "But the sides are too heavy! They squeeze the middle out!",
+  "say": "Panic, straining, going up in pitch. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator7",
+  "room": 2.15,
+  "text": "Bruno says, add more stone.",
+  "say": "Mocking, rolling your eyes, imitating a big dumb man. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator8",
+  "room": 1.88,
+  "text": "Nell... cuts holes.",
+  "say": "Sly, quiet, delighted surprise. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__bruno0",
+  "room": 3.0,
+  "text": "That is not a bridge, Nell! That is a cheese!",
+  "say": "Mocking, bursting with laughter.",
+  "takes": 6,
+  "design": "A huge gruff bridge builder with a deep booming voice, cartoonish and dramatic."
+ },
+ {
+  "key": "bridge__narrator9",
+  "room": 1.5,
+  "text": "Then the flood comes.",
+  "say": "Dark, ominous, quick, low. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator10",
+  "room": 3.32,
+  "text": "His bridge stops the water. So the water stops his bridge!",
+  "say": "Tense, then a hard, punchy, satisfied second sentence. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__narrator11",
+  "room": 1.18,
+  "text": "Hers lets it through!",
+  "say": "Quick, thrilled, triumphant. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bridge__bruno1",
+  "room": 2.8,
+  "text": "Oh no, no, no! My beautiful bridge!",
+  "say": "Heartbroken, wailing, almost crying, quick.",
+  "takes": 6,
+  "design": "A huge gruff bridge builder with a deep booming voice, cartoonish and dramatic."
+ },
+ {
+  "key": "bridge__narrator12",
+  "room": 3.4,
+  "text": "Sometimes the strongest part... is the part you leave out.",
+  "say": "Warm, wise, moved, a smile at the end. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator0",
+  "room": 3.7,
+  "text": "The car stops. Your passenger does not!",
+  "say": "Start calm, then burst into shock and excitement on the last words, like watching a crash happen. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator1",
+  "room": 3.0,
+  "text": "He is an egg. You need an idea.",
+  "say": "Dry, amused, sharing a secret, with a little smile. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator2",
+  "room": 1.95,
+  "text": "First, a strap over his legs.",
+  "say": "Quick, confident, hopeful. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__grubb0",
+  "room": 2.4,
+  "text": "A belt? Belts are for pants!",
+  "say": "Outraged and mocking, bursting into a scoffing laugh.",
+  "takes": 6,
+  "design": "A pompous rich old American villain in a top hat, nasal, theatrical, cartoonish."
+ },
+ {
+  "key": "seat-belt__narrator3",
+  "room": 2.9,
+  "text": "His legs stay. The rest folds in half!",
+  "say": "Pleased, then wincing in horror. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator4",
+  "room": 1.92,
+  "text": "So you strap his chest instead.",
+  "say": "Quick, determined, trying again. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator5",
+  "room": 2.55,
+  "text": "Now he slides out underneath, like soap!",
+  "say": "Trying not to laugh, delighted, playful. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator6",
+  "room": 2.28,
+  "text": "Use both straps! Buckle them on his belly.",
+  "say": "Quick, sure of yourself, eager. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator7",
+  "room": 2.65,
+  "text": "The buckle punches lunch out of him!",
+  "say": "Wincing in sympathy, half laughing, as if it hurts to watch. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator8",
+  "room": 3.2,
+  "text": "So move the buckle down, beside his hip.",
+  "say": "Careful, focused, like defusing a bomb. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator9",
+  "room": 3.7,
+  "text": "The straps make a V... He stays!",
+  "say": "Slow building suspense, then a triumphant shout of relief. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator10",
+  "room": 2.43,
+  "text": "This is Volvo's belt, from nineteen fifty-nine.",
+  "say": "Proud, bright, quick, unveiling something important. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator11",
+  "room": 1.66,
+  "text": "They could keep it for themselves.",
+  "say": "Quick, low, tempting, greedy whisper. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator12",
+  "room": 3.2,
+  "text": "Instead, every rival may use it. Free!",
+  "say": "Moved, proud, landing hard on free. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__grubb1",
+  "room": 2.9,
+  "text": "I will take one.",
+  "say": "Grumbling, ashamed, muttering under his breath.",
+  "takes": 6,
+  "design": "A pompous rich old American villain in a top hat, nasal, theatrical, cartoonish."
+ },
+ {
+  "key": "seat-belt__narrator13",
+  "room": 3.1,
+  "text": "He wears his belt now. Not on his pants!",
+  "say": "Teasing, then cracking up. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "seat-belt__narrator14",
+  "room": 2.1,
+  "text": "Click it! Because the car stops.",
+  "say": "Friendly but serious, quick, a wink. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator0",
+  "room": 3.7,
+  "text": "This man is falling! His umbrella just quit.",
+  "say": "Shouting in panic, then flat deadpan on the second sentence. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__baker0",
+  "room": 2.2,
+  "text": "You have a hole in your head!",
+  "say": "Roaring, scolding, outraged.",
+  "takes": 6,
+  "design": "A big loud village baker, deep, hot-tempered, cartoonish and theatrical, big belly laugh."
+ },
+ {
+  "key": "parachute__narrator1",
+  "room": 3.05,
+  "text": "Fix one! A bigger umbrella. His bed sheet!",
+  "say": "Eager inventor energy, proud of a terrible idea. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator2",
+  "room": 3.1,
+  "text": "The sheet does not open! It wraps him up!",
+  "say": "Alarm rising, almost laughing. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator3",
+  "room": 2.5,
+  "text": "Fix two! Tie the corners to his belt.",
+  "say": "Quick, determined, not giving up. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator4",
+  "room": 2.98,
+  "text": "It opens! He floats... Then he swings!",
+  "say": "Joy, then dreamy, then sudden alarm. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator5",
+  "room": 2.9,
+  "text": "Straight through the baker's window!",
+  "say": "Horrified delight, like watching a disaster. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator6",
+  "room": 2.65,
+  "text": "Fix three! Add weight. One large ham.",
+  "say": "Quick, very serious about something ridiculous. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator7",
+  "room": 3.0,
+  "text": "Now he swings harder! With ham.",
+  "say": "Yelling, then deadpan on with ham. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator8",
+  "room": 3.7,
+  "text": "Trapped air spills out one side, then the other!",
+  "say": "Curious, figuring out a mystery, swinging with the words. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator9",
+  "room": 2.65,
+  "text": "Fix four! Cut a hole in the top.",
+  "say": "Bold, a crazy brilliant idea, whispering the second half. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__baker1",
+  "room": 2.85,
+  "text": "A hole? It will drop like a rock!",
+  "say": "Disbelief, bellowing, laughing at him.",
+  "takes": 6,
+  "design": "A big loud village baker, deep, hot-tempered, cartoonish and theatrical, big belly laugh."
+ },
+ {
+  "key": "parachute__narrator10",
+  "room": 4.35,
+  "text": "No! Air slips out the hole... The swinging calms down.",
+  "say": "Excited no, then soft, soothing and slow, peaceful. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator11",
+  "room": 3.2,
+  "text": "Fix five! Fold it into a bag.",
+  "say": "Triumphant, neat and proud. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__narrator12",
+  "room": 3.1,
+  "text": "Now the baker wants to try! With an umbrella.",
+  "say": "Gleeful, then oh dear, knowing it ends badly. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "parachute__inventor0",
+  "room": 2.0,
+  "text": "You need a hole in your head!",
+  "say": "Teasing, laughing, sweet revenge.",
+  "takes": 6,
+  "design": "A scruffy hopeful young inventor, light bright voice, cheeky, cartoonish."
+ },
+ {
+  "key": "train-brake__narrator0",
+  "room": 3.6,
+  "text": "This train cannot stop! That cow will not move!",
+  "say": "Shouting in rising panic. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__pete0",
+  "room": 2.8,
+  "text": "Relax, everyone! I have got it!",
+  "say": "Overconfident, shouting over the wind, cheerful.",
+  "takes": 6,
+  "design": "A cocky eager young American railway boy, bright lively voice, cartoonish."
+ },
+ {
+  "key": "train-brake__narrator1",
+  "room": 3.4,
+  "text": "Pete runs along the roof, turning brake wheels!",
+  "say": "Breathless, racing, like a sports commentator. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__narrator2",
+  "room": 3.4,
+  "text": "One car. Then the next. Too slow!",
+  "say": "Impatient, sighing, then shouting. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__narrator3",
+  "room": 4.2,
+  "text": "So they hire more Petes! Now the Petes are in the way.",
+  "say": "Bright great idea, then exhausted and exasperated. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__narrator4",
+  "room": 4.8,
+  "text": "George Westinghouse has an idea. Air! One handle stops every car!",
+  "say": "Mysterious, an excited whisper on air, then triumphant. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__grubb0",
+  "room": 3.4,
+  "text": "Stop a train with air? Try a sneeze!",
+  "say": "Mocking, disgusted, bursting into a snorting laugh.",
+  "takes": 6,
+  "design": "A pompous rich old American villain in a top hat, nasal, theatrical, cartoonish."
+ },
+ {
+  "key": "train-brake__narrator5",
+  "room": 4.8,
+  "text": "It works! Until the air hose snaps... No air, no brakes!",
+  "say": "Cheering, then dread, then full panic. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__narrator6",
+  "room": 3.5,
+  "text": "So he flips it! Now air holds the brakes off.",
+  "say": "A brilliant twist, thrilled, explaining clearly. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__narrator7",
+  "room": 2.8,
+  "text": "Lose the air, and they slam on!",
+  "say": "Building, then slamming down hard on slam on. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__narrator8",
+  "room": 3.4,
+  "text": "Mister Grubb cuts the hose, to prove it fails.",
+  "say": "Gossiping, amused, knowing he is about to regret it. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__narrator9",
+  "room": 3.6,
+  "text": "The train stops! Mister Grubb does not.",
+  "say": "Shouting, then perfectly dry. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "train-brake__grubb1",
+  "room": 2.6,
+  "text": "Ah... ah... achoo! Bless me.",
+  "say": "A huge sneeze, then sulking and pitiful.",
+  "takes": 6,
+  "design": "A pompous rich old American villain in a top hat, nasal, theatrical, cartoonish."
+ },
+ {
+  "key": "train-brake__narrator10",
+  "room": 3.0,
+  "text": "Now when it breaks... it stops.",
+  "say": "Warm, satisfied, admiring, a smile on the last word. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator0",
+  "room": 3.4,
+  "text": "Your gold just fell through your boat!",
+  "say": "Shouting in shock, laughing in disbelief. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator1",
+  "room": 3.2,
+  "text": "Now it sits where nobody can breathe...",
+  "say": "Hushed, spooky, deep under the sea. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__crane0",
+  "room": 3.4,
+  "text": "Only a bucket head would go down there!",
+  "say": "Sneering, superior, a nasty little laugh.",
+  "takes": 6,
+  "design": "A snobbish thin old sea captain, dry sneering aristocratic voice, theatrical, cartoonish."
+ },
+ {
+  "key": "bucket-head__narrator2",
+  "room": 2.2,
+  "text": "So Gus wears a bucket!",
+  "say": "Delighted, cannot believe it. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator3",
+  "room": 3.6,
+  "text": "It holds air! Air floats... So does Gus.",
+  "say": "Clever, then uh-oh, then deadpan. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator4",
+  "room": 2.6,
+  "text": "He adds rocks, and a long pipe!",
+  "say": "Eager, undefeated, quick. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator5",
+  "room": 2.8,
+  "text": "But the sea squeezes his chest!",
+  "say": "Strained, squeezed voice, struggling. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator6",
+  "room": 2.6,
+  "text": "He cannot suck air down!",
+  "say": "Gasping, desperate, out of breath. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator7",
+  "room": 2.8,
+  "text": "So he sits under a giant bell!",
+  "say": "Grand, silly and proud. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator8",
+  "room": 2.6,
+  "text": "Soon the air goes bad...",
+  "say": "Queasy, holding your nose, disgusted. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator9",
+  "room": 3.0,
+  "text": "Dot sends down barrels of fresh air!",
+  "say": "Rescue on the way, cheering. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator10",
+  "room": 2.8,
+  "text": "But Gus cannot leave the bell.",
+  "say": "Frustrated, so close and yet so far. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator11",
+  "room": 3.0,
+  "text": "So she builds a helmet, and a pump!",
+  "say": "Thrilled, a genius moment. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator12",
+  "room": 2.8,
+  "text": "One rule. Never bend over.",
+  "say": "Very serious warning, slow and low. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator13",
+  "room": 2.4,
+  "text": "Gus... bends over.",
+  "say": "Defeated sigh, of course he did. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__narrator14",
+  "room": 4.4,
+  "text": "He tries again, very politely, and gets the gold!",
+  "say": "Tiptoeing carefully, then exploding with joy. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 4,
+  "voice": "Aiden"
+ },
+ {
+  "key": "bucket-head__crane1",
+  "room": 3.4,
+  "text": "That gold is mine! All of it is mine!",
+  "say": "Greedy, screeching, triumphant villain.",
+  "takes": 6,
+  "design": "A snobbish thin old sea captain, dry sneering aristocratic voice, theatrical, cartoonish."
+ },
+ {
+  "key": "bucket-head__gus0",
+  "room": 2.4,
+  "text": "Your turn, bucket head!",
+  "say": "Cheerful, teasing, sweet revenge.",
+  "takes": 6,
+  "design": "A big friendly bearded sailor, warm rough voice, simple and cheerful, cartoonish."
+ }
+]
