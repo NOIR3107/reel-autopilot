@@ -1750,5 +1750,34 @@
     "media_id": "18114915364924967",
     "permalink": "https://www.instagram.com/reel/DhVetCUJps6/",
     "story_id": "17877010422646797"
+  },
+  {
+    "date": "2026-12-25",
+    "part": 1,
+    "slot": 3,
+    "hour": 5,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Birthday race 2",
+    "hook": "Car 11 just got a rocket!",
+    "caption": "94 of you voted. 11 took the rocket. Nobody picked 14. 😭\n\nComment your birthday (just the day, 1 to 31). One vote per person. The most votes gets the rocket in the next race. 🚀\n\n#simulation #race #birthday #animation #f1",
+    "file": "media/2026-12-25.mp4",
+    "seconds": 26.7,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 63.6,
+        "start_motion": 0.61,
+        "still": 0,
+        "sound_at": 0,
+        "late": 51.13
+      }
+    },
+    "media_id": "18046085705644667",
+    "permalink": "https://www.instagram.com/reel/DhXjo4MIhDc/",
+    "story_id": "18136541164690665"
   }
 ]
