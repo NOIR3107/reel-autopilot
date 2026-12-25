@@ -1779,5 +1779,34 @@
     "media_id": "18046085705644667",
     "permalink": "https://www.instagram.com/reel/DhXjo4MIhDc/",
     "story_id": "18136541164690665"
+  },
+  {
+    "date": "2026-12-25",
+    "part": 2,
+    "slot": 10.95,
+    "hour": 11,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Letter race 1",
+    "hook": "Car M just got eaten!",
+    "caption": "The monster eats whoever is last. 😭\n\nComment the first letter of your name to save it. One vote per person. Next race it hunts a letter nobody voted for.\n\nFollow to see who gets eaten. 👀\n\n#simulation #race #animation #funny #f1",
+    "file": "media/2026-12-25-2.mp4",
+    "seconds": 26.2,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 62.46,
+        "start_motion": 0.57,
+        "still": 0,
+        "sound_at": 0,
+        "late": 50.49
+      }
+    },
+    "media_id": "18037054607881948",
+    "permalink": "https://www.instagram.com/reel/DhYK5P0iCjX/",
+    "story_id": "18102947723477146"
   }
 ]
