@@ -1,0 +1,13 @@
+treasure_chest/1k
+wine_barrel_01/1k
+wooden_stool_01/1k
+wooden_crate_01/1k
+dutch_ship_large_01/1k
+ship_pinnace/1k
+rock_moss_set_02/1k
+namaqualand_boulder_02/1k
+rocky_terrain_02/2k
+coast_sand_01/1k
+Lantern_01/1k
+kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_2k.hdr
+brown_mud_leaves_01/1k
