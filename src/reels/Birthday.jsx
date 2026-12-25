@@ -6,14 +6,14 @@ import '@fontsource/montserrat/900.css';
 import {simulate, rng, cl, sm, mix, seg, FPS, N, HALF, SEG, BLOW, BUMPS} from './birthdaySim.mjs';
 
 export const birthdayFrames = (p) => Math.round(p.dur * FPS);
-const INK = '#1b1426', HI = '#ffd23f', TAU = Math.PI * 2, K = 2; // sprites are drawn at twice their size
-const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
-const sprite = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const g = c.getContext('2d'); g.scale(K, K); g.translate(w / 2, h / 2); g.lineJoin = g.lineCap = 'round'; fn(g); c.w = w; c.h = h; return c; };
-const put = (g, s, x, y, a = 0, k = 1) => { g.save(); g.translate(x, y); if (a) g.rotate(a); g.drawImage(s, -s.w * k / 2, -s.h * k / 2, s.w * k, s.h * k); g.restore(); };
+export const INK = '#1b1426', HI = '#ffd23f', TAU = Math.PI * 2, K = 2; // sprites are drawn at twice their size
+export const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+export const sprite = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const g = c.getContext('2d'); g.scale(K, K); g.translate(w / 2, h / 2); g.lineJoin = g.lineCap = 'round'; fn(g); c.w = w; c.h = h; return c; };
+export const put = (g, s, x, y, a = 0, k = 1) => { g.save(); g.translate(x, y); if (a) g.rotate(a); g.drawImage(s, -s.w * k / 2, -s.h * k / 2, s.w * k, s.h * k); g.restore(); };
 const PAIRS = ['#ff4d5e #ffe9d6', '#2f9bff #ffe14d', '#ff9f1c #2a2f6b', '#26c485 #fff4c2', '#a45cff #ffd23f', '#ff6fb5 #3b2a6b', '#18c7d9 #ff5a3c', '#f4d35e #d7263d', '#f2f2f2 #e63946', '#3a5bdc #ff9fd6', '#8bd346 #1f4e5f', '#ff7043 #fff176'].map((s) => s.split(' '));
-const col = (n) => { const [a, b] = PAIRS[(n * 5) % 12]; return n % 2 ? [a, b] : [b === '#fff4c2' ? '#ffe08a' : a, b]; };
+export const col = (n) => { const [a, b] = PAIRS[(n * 5) % 12]; return n % 2 ? [a, b] : [b === '#fff4c2' ? '#ffe08a' : a, b]; };
 
-function car(n, state) { // chunky toy racer from above, nose up. state: 0 fine, 1 burnt, 2 patched up
+export function car(n, state) { // chunky toy racer from above, nose up. state: 0 fine, 1 burnt, 2 patched up
   const [a, b] = state === 1 ? ['#4a4450', '#6b6472'] : col(n);
   return sprite(150, 210, (g) => {
     const wheel = (x, y, h) => { g.fillStyle = '#2b2433'; g.strokeStyle = INK; g.lineWidth = 5; rr(g, x - 13, y - h / 2, 26, h, 8); g.fill(); g.stroke(); g.strokeStyle = '#5b5266'; g.lineWidth = 3; for (let i = -1; i < 2; i++) { g.beginPath(); g.moveTo(x - 7, y + i * h / 4); g.lineTo(x + 7, y + i * h / 4); g.stroke(); } };
@@ -30,9 +30,9 @@ function car(n, state) { // chunky toy racer from above, nose up. state: 0 fine,
     if (state === 2) for (const [x, y, q] of [[-22, -4, .6], [20, 62, -.5], [8, -66, .3]]) { g.save(); g.translate(x, y); g.rotate(q); g.fillStyle = '#f3c79a'; g.lineWidth = 3; rr(g, -15, -6, 30, 12, 6); g.fill(); g.stroke(); g.fillStyle = '#d9a06f'; g.fillRect(-5, -4, 10, 8); g.restore(); }
   });
 }
-const blob = (r, a, b) => sprite(r * 2.6, r * 2.6, (g) => { g.lineWidth = 5; g.strokeStyle = INK; const c = (f) => { for (let i = 0; i < 7; i++) { const q = i / 7 * TAU; g.beginPath(); g.arc(Math.cos(q) * r * .52, Math.sin(q) * r * .52, r * .46, 0, TAU); f(); } }; c(() => g.stroke()); g.fillStyle = a; c(() => g.fill()); g.beginPath(); g.arc(0, 0, r * .7, 0, TAU); g.fill(); g.fillStyle = b; g.beginPath(); g.arc(-r * .2, -r * .24, r * .4, 0, TAU); g.fill(); });
+export const blob = (r, a, b) => sprite(r * 2.6, r * 2.6, (g) => { g.lineWidth = 5; g.strokeStyle = INK; const c = (f) => { for (let i = 0; i < 7; i++) { const q = i / 7 * TAU; g.beginPath(); g.arc(Math.cos(q) * r * .52, Math.sin(q) * r * .52, r * .46, 0, TAU); f(); } }; c(() => g.stroke()); g.fillStyle = a; c(() => g.fill()); g.beginPath(); g.arc(0, 0, r * .7, 0, TAU); g.fill(); g.fillStyle = b; g.beginPath(); g.arc(-r * .2, -r * .24, r * .4, 0, TAU); g.fill(); });
 let S = null;
-function sprites() {
+export function sprites() {
   if (S) return S;
   const r = rng(9);
   S = {car: [...Array(N)].map((_, i) => car(i + 1, 0)), burnt: car(18, 1), patched: car(18, 2), smoke: blob(40, '#8d8696', '#aaa3b3'), dark: blob(40, '#4b4454', '#6a6275'), fire: blob(40, '#ff7a1a', '#ffd23f'), dust: blob(40, '#efe7da', '#ffffff'),
@@ -45,7 +45,7 @@ function sprites() {
   S.rand = [...Array(4096)].map(() => r());
   return S;
 }
-function label(g, txt, x, y, size, o = {}) { // outlined text, optional box
+export function label(g, txt, x, y, size, o = {}) { // outlined text, optional box
   g.save(); g.translate(x, y); if (o.a) g.rotate(o.a); if (o.k !== undefined) g.scale(o.k, o.k);
   g.font = `italic 900 ${size}px Montserrat`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; const w = g.measureText(txt).width;
   if (o.box) { g.fillStyle = o.box; g.strokeStyle = INK; g.lineWidth = 9; rr(g, -w / 2 - size * .32, -size * .64, w + size * .64, size * 1.24, size * .26); g.stroke(); g.fill(); g.fillStyle = o.ink ?? INK; g.fillText(txt, 0, size * .03); }
@@ -53,20 +53,8 @@ function label(g, txt, x, y, size, o = {}) { // outlined text, optional box
   g.restore();
 }
 
-function draw(g, f, p) {
-  const s = sprites(), sim = simulate(p.T, p.dur), T = p.T, t = f / FPS, fr = sim.frames[f], D = sim.dist[f], {segs, L} = sim;
-  const cx = (Y) => 200 * Math.sin(Y / L * TAU * 4) + 95 * Math.sin(Y / L * TAU * 9 + 1), at = (n) => fr[n - 1];
-  // camera: [progress it looks at, zoom], blended from cue to cue
-  const c18 = at(18), home = sim.frames[0][17].p, A = 1.42, wide = .9;
-  let cp = home - 60, z = A;
-  const go = (t0, len, P, Z) => { const k = sm(seg(t, t0, t0 + len)); cp = mix(cp, P, k); z = mix(z, Z, k); };
-  if (t > BLOW && t < T[8]) { cp = mix(cp, c18.p - 40, sm(seg(t, BLOW, BLOW + .35))); z = mix(z, 2.15, sm(seg(t, BLOW + .3, T[2] - .3))); }
-  go(T[2] - .32, .55, -175, wide); go(T[3] - .3, .7, 640, 1.42); go(T[4] - .2, .5, at(27).p + 90, 1.38); go(T[5] - .2, .45, at(4).p + 150, 1.35); go(T[6] - .1, .8, 330, 1.12); go(T[7] + .5, .8, -110, .92);
-  go(T[8] - .15, .35, at(18).p + 170, 1.3); go(T[9] - .1, .7, -150, .94); go(p.dur - .75, .75, home - 60, A);
-  const cy = D + cp, shake = [[BLOW, 40, .7], [sim.oilAt + .1, 16, .5], [T[5] + .3, 12, .8], [T[8], 14, .8], [T[2] - 1.25, 20, .5]].reduce((a, [q, k, d]) => a + (t > q && t < q + d ? k * (1 - (t - q) / d) ** 2 : 0), 0);
-  const camX = cx(cy) * .9 + (t > BLOW && t < T[2] ? (c18.q) * .5 * sm(seg(t, BLOW, BLOW + .6)) : 0), FY = 880;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#2f8f68'; g.fillRect(0, 0, 1080, 1920);
-  g.save(); g.translate(540 + Math.sin(f * 2.9) * shake, FY + Math.cos(f * 3.7) * shake); g.scale(z, z); g.translate(-camX, 0);
+// grass, kerbs, road, trees, tyres and fans; the canvas is already moved to the camera
+export function road(g, s, {segs}, {cx, cy, z, camX, FY, t}) {
   const sy = (Y) => cy - Y, i0 = Math.floor((cy - (1920 - FY) / z) / SEG) - 3, i1 = Math.ceil((cy + FY / z) / SEG) + 3, R = (i, k) => s.rand[(((i % segs) + segs) % segs * 7 + k) % 4096];
   // grass stripes, sand, road, kerbs
   for (let i = i0; i <= i1; i++) if (Math.floor((((i % segs) + segs) % segs) / 8) % 2) { g.fillStyle = '#35996f'; g.fillRect(camX - 1100, sy((i + 1) * SEG) - 1, 2200, SEG + 2); }
@@ -82,6 +70,29 @@ function draw(g, f, p) {
       if (o < .62) put(g, s.tree[Math.floor(o * 40) % 3], X, y, o * 6, .8 + q * .5); else if (o < .85) put(g, s.bush, X, y); else if (zone !== 1) put(g, s.gift[Math.floor(o * 60) % 3], X, y, o * 3, 1.1); }
     if (zone === 1 && m % 2 === 0) for (const d of [-1, 1]) put(g, s.tyre, x + d * (HALF + 178), y, 0, .85);
   }
+  return {sy, i0, i1};
+}
+export function captions(g, caps, t) {
+  const cap = caps.find((c) => t >= c.t && t < c.e); if (cap) { const size = cap.size ?? 84, y0 = cap.y ?? 1450; g.font = `italic 900 ${size}px Montserrat`; const lines = [[]]; let w = 0; const sp = size * .3;
+    for (const q of cap.w) { const m = g.measureText(q.w).width; if (w + m > 900 && lines.at(-1).length) { lines.push([]); w = 0; } lines.at(-1).push({...q, m}); w += m + sp; }
+    const k = mix(.82, 1, sm((t - cap.t + (cap.t < .1 ? 1 : 0)) / .1)); g.save(); g.translate(540, y0); g.scale(k, k);
+    lines.forEach((ln, i) => { const W = ln.reduce((a, q) => a + q.m + sp, -sp); let x = -W / 2; const y = (i - (lines.length - 1) / 2) * size * 1.28; for (const q of ln) { const on = q.hi && t >= q.t; label(g, q.w, x + q.m / 2, y, size, on ? {box: HI, a: -.02, k: 1 + .14 * (1 - sm((t - q.t) / .14))} : {}); x += q.m + sp; } }); g.restore(); }
+}
+function draw(g, f, p) {
+  const s = sprites(), sim = simulate(p.T, p.dur), T = p.T, t = f / FPS, fr = sim.frames[f], D = sim.dist[f], {segs, L} = sim;
+  const cx = (Y) => 200 * Math.sin(Y / L * TAU * 4) + 95 * Math.sin(Y / L * TAU * 9 + 1), at = (n) => fr[n - 1];
+  // camera: [progress it looks at, zoom], blended from cue to cue
+  const c18 = at(18), home = sim.frames[0][17].p, A = 1.42, wide = .9;
+  let cp = home - 60, z = A;
+  const go = (t0, len, P, Z) => { const k = sm(seg(t, t0, t0 + len)); cp = mix(cp, P, k); z = mix(z, Z, k); };
+  if (t > BLOW && t < T[8]) { cp = mix(cp, c18.p - 40, sm(seg(t, BLOW, BLOW + .35))); z = mix(z, 2.15, sm(seg(t, BLOW + .3, T[2] - .3))); }
+  go(T[2] - .32, .55, -175, wide); go(T[3] - .3, .7, 640, 1.42); go(T[4] - .2, .5, at(27).p + 90, 1.38); go(T[5] - .2, .45, at(4).p + 150, 1.35); go(T[6] - .1, .8, 330, 1.12); go(T[7] + .5, .8, -110, .92);
+  go(T[8] - .15, .35, at(18).p + 170, 1.3); go(T[9] - .1, .7, -150, .94); go(p.dur - .75, .75, home - 60, A);
+  const cy = D + cp, shake = [[BLOW, 40, .7], [sim.oilAt + .1, 16, .5], [T[5] + .3, 12, .8], [T[8], 14, .8], [T[2] - 1.25, 20, .5]].reduce((a, [q, k, d]) => a + (t > q && t < q + d ? k * (1 - (t - q) / d) ** 2 : 0), 0);
+  const camX = cx(cy) * .9 + (t > BLOW && t < T[2] ? (c18.q) * .5 * sm(seg(t, BLOW, BLOW + .6)) : 0), FY = 880;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#2f8f68'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540 + Math.sin(f * 2.9) * shake, FY + Math.cos(f * 3.7) * shake); g.scale(z, z); g.translate(-camX, 0);
+  const {sy, i0, i1} = road(g, s, sim, {cx, cy, z, camX, FY, t});
   const X = (c, Y) => cx(Y) + c.q, world = (n, ff) => { const c = sim.frames[ff][n - 1], Y = sim.dist[ff] + c.p; return [cx(Y) + c.q, Y, c]; };
   // the oil
   const oilF = Math.round(sim.oilAt * FPS), [ox, oY] = world(27, Math.min(sim.F - 1, oilF));
@@ -128,11 +139,7 @@ function draw(g, f, p) {
   const fast = sim.slow(t) * (t > BLOW + .4 && t < T[2] - .3 ? 0 : 1); g.strokeStyle = '#ffffff'; g.lineWidth = 5; for (let i = 0; i < 16; i++) { const x = i % 2 ? 30 + s.rand[i] * 170 : 1050 - s.rand[i] * 170, y = ((s.rand[i + 30] * 2300 + f * 95) % 2500) - 300; g.globalAlpha = .28 * fast; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 210); g.stroke(); } g.globalAlpha = 1;
   const dim = .5 * sm(seg(t, T[6] - .05, T[6] + .3)) * (1 - sm(seg(t, T[7] - .1, T[7] + .2))); if (dim) { g.fillStyle = `rgba(20,12,40,${dim})`; g.fillRect(0, 0, 1080, 1920); }
   if (e >= 0 && e < .12) { g.fillStyle = `rgba(255,250,225,${.85 * (1 - e / .12)})`; g.fillRect(0, 0, 1080, 1920); }
-  // captions
-  const cap = p.caps.find((c) => t >= c.t && t < c.e); if (cap) { const size = cap.size ?? 84, y0 = cap.y ?? 1450; g.font = `italic 900 ${size}px Montserrat`; const lines = [[]]; let w = 0; const sp = size * .3;
-    for (const q of cap.w) { const m = g.measureText(q.w).width; if (w + m > 900 && lines.at(-1).length) { lines.push([]); w = 0; } lines.at(-1).push({...q, m}); w += m + sp; }
-    const k = mix(.82, 1, sm((t - cap.t + (cap.t < .1 ? 1 : 0)) / .1)); g.save(); g.translate(540, y0); g.scale(k, k);
-    lines.forEach((ln, i) => { const W = ln.reduce((a, q) => a + q.m + sp, -sp); let x = -W / 2; const y = (i - (lines.length - 1) / 2) * size * 1.28; for (const q of ln) { const on = q.hi && t >= q.t; label(g, q.w, x + q.m / 2, y, size, on ? {box: HI, a: -.02, k: 1 + .14 * (1 - sm((t - q.t) / .14))} : {}); x += q.m + sp; } }); g.restore(); }
+  captions(g, p.caps, t);
   function V0() { return sim.dist[f] - sim.dist[Math.round(BLOW * FPS)] > 0 ? Math.min(sim.dist[f] - sim.dist[Math.round(BLOW * FPS)], 300 * (1 - Math.exp(-3 * e))) : 0; }
 }
 

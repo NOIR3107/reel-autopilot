@@ -1,7 +1,7 @@
 [
  {
   "key": "birthday2__0",
-  "room": 9,
+  "room": 1.8,
   "text": "Car eleven just got a rocket!",
   "say": "Shouting in disbelief and joy, as it launches. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -9,7 +9,7 @@
  },
  {
   "key": "birthday2__1",
-  "room": 9,
+  "room": 2.4,
   "text": "Because you voted! Eleven got the most.",
   "say": "Thrilled, pointing at the viewer, quick. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -17,7 +17,7 @@
  },
  {
   "key": "birthday2__2",
-  "room": 9,
+  "room": 2.2,
   "text": "Ninety-four of you. One vote each!",
   "say": "Proud, fast, like announcing a score. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -25,7 +25,7 @@
  },
  {
   "key": "birthday2__3",
-  "room": 9,
+  "room": 2.6,
   "text": "Five, six and twenty-six are right behind!",
   "say": "Fast, tense, breathless race commentary. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -33,7 +33,7 @@
  },
  {
   "key": "birthday2__4",
-  "room": 9,
+  "room": 4.4,
   "text": "But nobody picked fourteen. So fourteen gets... square wheels.",
   "say": "Pitying at first, then deadpan, trying not to laugh on square wheels. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -41,7 +41,7 @@
  },
  {
   "key": "birthday2__5",
-  "room": 9,
+  "room": 2.6,
   "text": "And someone begged us to bring back eighteen.",
   "say": "Gossiping, amused, building up. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -49,7 +49,7 @@
  },
  {
   "key": "birthday2__6",
-  "room": 9,
+  "room": 1.3,
   "text": "Eighteen is back!",
   "say": "Triumphant shout, like a stadium announcer. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -57,7 +57,7 @@
  },
  {
   "key": "birthday2__7",
-  "room": 9,
+  "room": 1.8,
   "text": "Oh... never mind.",
   "say": "Flat, awkward, tiny voice, instantly disappointed. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -65,7 +65,7 @@
  },
  {
   "key": "birthday2__8",
-  "room": 9,
+  "room": 1.4,
   "text": "And eleven wins it!",
   "say": "Screaming at the finish line, ecstatic. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
@@ -73,7 +73,7 @@
  },
  {
   "key": "birthday2__9",
-  "room": 9,
+  "room": 3.6,
   "text": "Want that rocket? Comment your birthday. One vote each!",
   "say": "Teasing, inviting, excited, quick. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",

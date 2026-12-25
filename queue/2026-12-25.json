@@ -1,10 +1,18 @@
 {
  "style": "clip",
  "topic": "Birthday race 2",
- "hook": "(waiting for the birthday comments)",
+ "hook": "Car 11 just got a rocket!",
  "file": "clips/birthday-race-2.mp4",
  "date": "2026-12-25",
  "hold": true,
- "slot": 3,
- "caption": "(not ready)"
+ "slot": 10,
+ "caption": "94 of you voted. 11 took the rocket. Nobody picked 14. 😭\n\nComment your birthday (just the day, 1 to 31). One vote per person. The most votes gets the rocket in the next race. 🚀\n\n#simulation #race #birthday #animation #f1",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.36,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.06
+ }
 }
