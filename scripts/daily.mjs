@@ -39,7 +39,7 @@ const s0 = slotFor(now.date, state);
 // India first: 3 ET = 1:30 PM IST and 10 ET = 8:30 PM IST (Nov 25 2026: the strongest hours for Indian reach)
 // an extra reel with its own slot (the 10 AM IST story reel, slot 23.5) leaves the usual two times alone
 const slots = extra.some((n) => read(fileFor(n), {}).slot == null) ? [9, 12, 15, 18, 21] : [3, 10];
-const part = DRY ? 1 : process.env.PART ? Number(process.env.PART) : parts.find((n) => !doneWith(n)) ?? 0; // PART: post that one now (manual)
+const part = DRY ? 1 : process.env.PART ? Number(process.env.PART) : parts.find((n) => !doneWith(n) && !read(fileFor(n), {}).hold) ?? 0; // PART: post that one now (manual); a reel on hold is passed over, so it never blocks the later ones
 const queueFile = fileFor(part || 1);
 // slot follows the part number, so the island keeps its evening time; a queued script can set its own "slot" (US Eastern hour, 23.5 = 11:30 PM = 10 AM IST in winter)
 const slot = read(queueFile, {}).slot ?? slots[Math.min(part || 1, slots.length) - 1];
