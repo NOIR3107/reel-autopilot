@@ -1,10 +1,10 @@
 name: Second account
-# Posts one clip a day to the second Instagram account (secret IG_TOKEN_B). Run with "check" to only confirm the key works.
+# Posts two clips a day (10 AM and 6 PM US Eastern; the extra times are there because GitHub's timer runs late or skips) to the second Instagram account (secret IG_TOKEN_B). Run with "check" to only confirm the key works.
 on:
   workflow_dispatch:
-    inputs: {mode: {description: 'check or post', default: 'check'}}
+    inputs: {mode: {description: 'check, post or now', default: 'check'}}
   schedule:
-    - cron: '30 11 * * *' # 5:00 PM IST
+    - cron: '17 15,16,18,20,23,0,1,3 * * *'
 permissions: {contents: write}
 concurrency: {group: second, cancel-in-progress: false}
 jobs:

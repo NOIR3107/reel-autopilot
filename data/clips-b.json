@@ -53,6 +53,48 @@
         "lone": 0,
         "words_at": 0
       }
+    },
+    {
+      "file": "clips/unneel-slices.mp4",
+      "topic": "answer-first",
+      "hook": "How many pieces?",
+      "caption": "You just waited 6 seconds for a watermelon to become 1,024 pieces.\n\nYour customers won't wait like that. They'll move on to someone else.\n\nWe build websites and AI that answer first.\n\nComment \"FAST\" and we'll show you how 👇\n\nConcept demo by Unneel Works. The watermelon isn't real either.\n\n#oddlysatisfying #smallbusinessowner #contractorlife #plumbing #hvaclife",
+      "hook_test": {
+        "event": 2,
+        "event_at": 0.4,
+        "question": 2,
+        "context": 0,
+        "lone": 0,
+        "words_at": 0
+      }
+    },
+    {
+      "file": "clips/unneel-front-desk.mp4",
+      "topic": "front-desk",
+      "hook": "This call is about to die.",
+      "caption": "Busy on a job when the phone rings?\n\nMeet your new front desk. It texts back missed calls, takes bookings and puts the job on your calendar.\n\nWant one for your shop? Comment \"FIX\" 👇\n\nConcept demo by Unneel Works.\n\n#smallbusinessowner #contractorlife #plumbing #hvaclife #electrician",
+      "hook_test": {
+        "event": 2,
+        "event_at": 2.4,
+        "question": 2,
+        "context": 0,
+        "lone": 0,
+        "words_at": 0
+      }
+    },
+    {
+      "file": "clips/unneel-bullet.mp4",
+      "topic": "answer-first",
+      "hook": "Milliseconds to impact",
+      "caption": "You waited 6 seconds for a bullet to hit a watermelon.\n\nYour customers won't wait 6 seconds for you.\n\nWe build websites and AI that answer first.\n\nComment \"FAST\" and we'll show you how 👇\n\nConcept demo by Unneel Works. No fruit was harmed. It's all computer-made.\n\n#slowmotion #smallbusinessowner #contractorlife #plumbing #hvaclife",
+      "hook_test": {
+        "event": 2,
+        "event_at": 0.2,
+        "question": 2,
+        "context": 0,
+        "lone": 0,
+        "words_at": 0
+      }
     }
   ],
   "lastDate": "2026-12-24"
