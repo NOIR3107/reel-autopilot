@@ -1,0 +1,114 @@
+[
+ {
+  "key": "traffic-light__narrator0",
+  "room": 3.31,
+  "text": "The first traffic light just exploded!",
+  "say": "Burst out in disbelief, as if it blew up right behind you, big punch on exploded Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator1",
+  "room": 4.46,
+  "text": "London needed it. Too many horses... and nobody stops!",
+  "say": "Quick and gossipy, build up the chaos, then throw your hands up on nobody stops Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator2",
+  "room": 5.23,
+  "text": "So a policeman waves his arms. The horses do not care.",
+  "say": "Hopeful and grand on the policeman, then drop to a dry, amused deadpan on do not care Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator3",
+  "room": 4.08,
+  "text": "Fix one! A tall pole with railway arms.",
+  "say": "Proud announcement like a showman on fix one, then impressed, looking up at something tall Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator4",
+  "room": 4.08,
+  "text": "But at night... nobody can see the stick.",
+  "say": "Hushed and spooky at the start, then a guilty little giggle on nobody can see the stick Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator5",
+  "room": 5.23,
+  "text": "Fix two! Gas lamps. Red means stop, green means go... carefully.",
+  "say": "Excited again, stab the word stop, brighten on go, then a tiny nervous carefully Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator6",
+  "room": 3.31,
+  "text": "It works! Then... the gas leaks.",
+  "say": "Triumphant cheer on it works, then freeze, and whisper the gas leaks with dread Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator7",
+  "room": 4.85,
+  "text": "London gives up. America tries electricity! What could go wrong?",
+  "say": "Sulky sigh on London gives up, then sparkling and eager, the question dripping with irony Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator8",
+  "room": 3.69,
+  "text": "But red jumps straight to green. Crunch!",
+  "say": "Speed up, worried, and land on crunch with a wince you can hear Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator9",
+  "room": 4.46,
+  "text": "So a policeman in Detroit adds yellow. Get ready...",
+  "say": "Relieved and warm, admire the clever idea, then stretch get ready like a race starter Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator10",
+  "room": 3.69,
+  "text": "Over fifty years later, London tries again.",
+  "say": "Slow and grand like the end of a legend, then hopeful on tries again Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__narrator11",
+  "room": 3.69,
+  "text": "He saw what the last one did!",
+  "say": "Fond and amused, sharing a secret, nearly laughing on the last words Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "traffic-light__cabman0",
+  "room": 3.69,
+  "text": "I do not stop for a stick!",
+  "say": "Sneering and mighty offended, spit out the word stick with contempt",
+  "takes": 5,
+  "design": "male, about sixty, barrel-chested London cab driver, gravelly theatrical cartoonish voice, thick old Cockney accent, stubborn and proud"
+ },
+ {
+  "key": "traffic-light__cabman1",
+  "room": 2.15,
+  "text": "I will wait.",
+  "say": "Very old now, tiny and suspicious, slow, firm and frightened at once",
+  "takes": 5,
+  "design": "male, about sixty, barrel-chested London cab driver, gravelly theatrical cartoonish voice, thick old Cockney accent, stubborn and proud"
+ }
+]

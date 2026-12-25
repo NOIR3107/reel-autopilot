@@ -1,0 +1,122 @@
+[
+ {
+  "key": "boat-uphill__narrator0",
+  "room": 4.08,
+  "text": "Your boat is sliding down the hill. Run!",
+  "say": "Start fast and alarmed, as if you can see it coming at the listener, tiny pause, then bark the last word as an urgent warning Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator1",
+  "room": 4.08,
+  "text": "Gus ties a longer rope. It drags Gus!",
+  "say": "Hopeful and a little proud on the first sentence, then burst into laughing disbelief on the second Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator2",
+  "room": 4.46,
+  "text": "So he builds a winch. The bottom scrapes off.",
+  "say": "Confident and impressed at first, then wince and drop the last words like bad news Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator3",
+  "room": 5.23,
+  "text": "But boats float! Two gates, add water, and up he goes.",
+  "say": "A sudden bright idea, excited and quick, rising step by step all the way up to the last word Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator4",
+  "room": 3.31,
+  "text": "One step. The hill needs eleven.",
+  "say": "Triumphant on the first two words, then deflate completely, dreading the last word Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator5",
+  "room": 2.92,
+  "text": "Gus grows a second beard.",
+  "say": "Dry and tired, deadpan comedy, as if months have passed, lean on second Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator6",
+  "room": 3.31,
+  "text": "So, one giant lift! Too heavy.",
+  "say": "Grand and booming like a showman, then a quick embarrassed wince on the last two words Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator7",
+  "room": 4.08,
+  "text": "So he hangs a second tub opposite. Balance!",
+  "say": "Clever and curious, slowly building, then a soft amazed gasp of delight on the last word Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator8",
+  "room": 4.85,
+  "text": "No! A boat pushes out its own weight in water.",
+  "say": "Snap back a cheeky no, then explain it with wonder, leaning on own weight, like sharing a great secret Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator9",
+  "room": 2.92,
+  "text": "Both tubs weigh the same.",
+  "say": "Slow, satisfied and smug, every word a small victory, lean on same Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator10",
+  "room": 4.46,
+  "text": "A tiny motor turns it. Scotland really built one!",
+  "say": "Giggle at how tiny it is, then sincere amazement, lean on really Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator11",
+  "room": 2.92,
+  "text": "Mort still trusts his donkey.",
+  "say": "Mock pity, knowing exactly what is about to go wrong, lean on still Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__narrator12",
+  "room": 4.46,
+  "text": "A boat can climb... if something else goes down.",
+  "say": "Warm and wise at first, hold the pause, then a mischievous grin on the last words Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "boat-uphill__mort0",
+  "room": 3.31,
+  "text": "Boats can't climb! Buy a donkey!",
+  "say": "Cackling and mocking, throw the first sentence down the hill, then shout the advice like the smartest man alive",
+  "takes": 5,
+  "design": "A skinny old farmer, about seventy, nasal, creaky, gleeful know-it-all voice that cracks when he gets excited, theatrical, cartoonish, American country accent"
+ },
+ {
+  "key": "boat-uphill__mort1",
+  "room": 4.08,
+  "text": "That one has no boat! It will tip!",
+  "say": "Outraged and pointing, voice cracking with panic on the last sentence",
+  "takes": 5,
+  "design": "A skinny old farmer, about seventy, nasal, creaky, gleeful know-it-all voice that cracks when he gets excited, theatrical, cartoonish, American country accent"
+ }
+]

@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Story 5: train-brake",
+ "hook": "This train cannot stop. That cow will not move.",
+ "caption": "Trains once needed men on the roofs to brake them one car at a time. George Westinghouse's air brake changed that, and his better version stops the train when the air is lost. The invention is real. The cow, Pete and Mister Grubb are made up. Would you have stood in front of it?\n\n#animation #history #trains #storytime #invention",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.0,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.1
+ },
+ "file": "clips/story-05-train-brake.mp4",
+ "date": "2026-12-29",
+ "hold": true,
+ "slot": 23.5
+}
