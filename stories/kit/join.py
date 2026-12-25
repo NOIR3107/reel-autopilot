@@ -10,7 +10,7 @@ def one(i):
     for a,b,t in CAP:
         if a<=T<b: box(d,W/2,H*.775,[t],F('Bold',62 if F('Bold',62).getlength(t)<900 else 54))
     im.paste(ov,(0,0),ov); return np.asarray(im).tobytes()
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-i',B+'full.wav','-map','0:v','-map','1:a','-t',str(N_/30),'-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-preset','medium','-crf','17','-maxrate','14M','-bufsize','28M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',out],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-i',B+'full.wav','-map','0:v','-map','1:a','-t',str(N_/30),'-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-preset','medium','-crf','17','-maxrate','12M','-bufsize','24M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',out],stdin=subprocess.PIPE)
 with ThreadPoolExecutor(2) as ex:
     for i in range(0,N_,60):
         for b in ex.map(one,range(i,min(i+60,N_))): p.stdin.write(b)

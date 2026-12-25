@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Story 6: bucket-head",
+ "hook": "Your gold just fell through your boat.",
+ "caption": "Gold on the sea floor. One man, one bucket, many bad ideas. A made-up story, loosely inspired by how people learned to breathe underwater. Would you wear the bucket?\n\n#animation #storytime #animatedstory #comedy #invention",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.17,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.15
+ },
+ "file": "clips/story-06-bucket-head.mp4",
+ "date": "2026-12-30",
+ "hold": true,
+ "slot": 23.5
+}
