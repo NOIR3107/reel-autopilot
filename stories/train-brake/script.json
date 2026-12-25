@@ -1,0 +1,22 @@
+{
+ "narrator": [
+  "This train cannot stop. That cow will not move.",
+  "Pete runs along the roof, turning brake wheels.",
+  "One car. Then the next. Too slow.",
+  "So they hire more Petes. Now the Petes are in the way.",
+  "George Westinghouse has an idea. Air. One handle stops every car.",
+  "It works! Until the air hose snaps. No air, no brakes.",
+  "So he flips it. Now air holds the brakes off.",
+  "Lose the air, and they slam on.",
+  "Mister Grubb cuts the hose to prove it fails.",
+  "The train stops. Mister Grubb does not.",
+  "Now when it breaks, it stops."
+ ],
+ "pete": [
+  "Relax, everyone. I have got it."
+ ],
+ "grubb": [
+  "Stop a train with air? Try a sneeze!",
+  "Ah, achoo! Bless me."
+ ]
+}
