@@ -98,7 +98,7 @@ if (island) {
   write(queueFile, {...ep, date: day, next});
 }
 const script = read(queueFile, null);
-if (script?.hold && !FORCE) { console.log('script on hold (being finished by hand)'); process.exit(0); }
+if (script?.hold) { console.log('script on hold (being finished by hand)'); process.exit(0); } // a hold beats FORCE too: the morning backup job must never post what Neel has not approved
 const entry = {date: now.date, part, slot, hour: now.hour, status: script ? 'failed' : 'skipped'};
 posts.push(entry);
 if (!script) {
