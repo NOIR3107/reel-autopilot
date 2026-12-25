@@ -122,7 +122,8 @@ def fracture(bm0,L,R,seeds,amp,cuts):           # solid Voronoi pieces, rough in
         me=bpy.data.meshes.new(f'f{i}');bm.to_mesh(me);bm.free();out.append((me,c))
     return out
 MM,AM=melon_mat(),apple_mat()
-bmM,LM=ell(MR,160,96,melon_shape);me=bpy.data.meshes.new('melon');bmM.to_mesh(me);melon=obj('melon',me,MM)
+bmM,LM=ell(MR,*((44,26) if os.environ.get('WIRE') else (160,96)),melon_shape);me=bpy.data.meshes.new('melon');bmM.to_mesh(me);melon=obj('melon',me,MM)
+if MODE=='slice':melon_shape=lambda p:p;bmM,LM=ell(MR,*((40,24) if os.environ.get('WIRE') else (200,120)));me=bpy.data.meshes.new('melon2');bmM.to_mesh(me);me.materials.append(MM);melon.data=me
 AR=(.040,.040,.040);bmA,LA=ell(AR,96,64,apple_shape);me=bpy.data.meshes.new('apple');bmA.to_mesh(me);apple=obj('apple',me,AM)
 MC=V((MX,0,MR[2]-.004));AC=V((AX,0,.112));BASE=Matrix.Translation(MC)@Matrix.Rotation(YAW,4,'Z')@Matrix.Rotation(math.radians(9),4,'X')
 melon.matrix_world=BASE;apple.location=AC
@@ -141,7 +142,7 @@ def lathe(prof,seg,mt,name,groove=0):
 BL,BR=.088,.0118                              # bullet: tip at x=0, body back along -x
 pr=[(-BL,BR*.80),(-BL+.001,BR*.86),(-BL+.012,BR)]+[(-BL+.012+.030*i/24,BR*(.93 if 13<=i<=15 else 1)) for i in range(1,25)]
 for i in range(1,41):u=i/40;pr.append((-.046+.046*u,max(.0012,BR*(1-u**2.1)**.86)))
-bullet=lathe(pr,132,metal('copper','#d98a4e',.10),'bullet',1)
+bullet=lathe(pr[::6]+[pr[-1]] if os.environ.get('WIRE') else pr,24 if os.environ.get('WIRE') else 132,metal('copper','#d98a4e',.10),'bullet',1)
 # table: weathered planks running left-right, plus a block under the apple
 W1,W2=wood_mat('wood'),wood_mat('block',.8,2.2)
 def box(sx,sy,sz,loc,mt,bev=.003,rz=0):
@@ -167,7 +168,7 @@ def blobs(P,Rd,name,mt,sub=1,st=None,dirs=None):   # many small droplets as one 
 WAT=juice('water','#ffffff',1.);q=rng.normal(size=(900,3));q/=np.linalg.norm(q,axis=1,keepdims=True);q=q[(q[:,2]>-.35)];P=np.array([list(BASE@V((p[0]*MR[0]*1.0,p[1]*MR[1]*1.0,p[2]*MR[2]*1.0))) for p in(melon_shape(V(a)) for a in q)])
 dew=obj('dew',blobs(P,rng.gamma(2.0,.00055,len(P))+.0005,'dew',WAT,2))
 # ---------- bursts
-apf=fracture(bmA,LA,AR,ball(34,AR),.0026,4);mef=fracture(bmM,LM,MR,ball(120,MR),.0065,4)
+apf,mef=(fracture(bmA,LA,AR,ball(34,AR),.0026,4),fracture(bmM,LM,MR,ball(120,MR),.0065,4)) if MODE=='bullet' else ([],[])
 APO=[obj('ap',m,AM) for m,_ in apf];MEO=[obj('me',m,MM) for m,_ in mef]
 def kick(cs,ctr,hit,seed,sx):                   # outward from the shot line, stronger on the exit side
     r=np.random.default_rng(seed);o=[]
@@ -218,10 +219,93 @@ def pose(t):
     for o in MEO:o.hide_render=not hit
     mj.hide_render=mp.hide_render=not hit
     if hit:s=.018+.34*(1-math.exp(-u*3.4))+.045*u;burst(MEO,wM,kM,BASE.to_3x3().to_4x4(),s,.012);jet(mj,MJ,mjr,JM,s*1.25);jet(mp,PU,pur,PM,s*1.1)
+# ---------- slice mode: every cut splits every piece in two, 10 cuts = 1024 real pieces
+KT=[.30,1.05,1.70,2.30,2.85,3.35,3.80,4.20,4.55,4.85];AXS=[1,0,2,1,0,2,1,0,2,1];GAP={1:[.075,.036,.020,.0125],0:[.055,.026,.0135],2:[.040,.022,.0115]};BLOOM=.55   # after the last cut the cubes drift apart so the red shows   # fruit axes: y is the long one
+if MODE=='slice':
+    for o in(apple,bullet,block,aj,mj,mp):o.hide_render=True
+    def half(bm,ax,cut,side):
+        b=bm.copy();no=V([0,0,0]);no[ax]=side;co=V([0,0,0]);co[ax]=cut;r=bmesh.ops.bisect_plane(b,geom=b.verts[:]+b.edges[:]+b.faces[:],plane_co=co,plane_no=no,clear_outer=True)
+        e=[g for g in r['geom_cut'] if isinstance(g,bmesh.types.BMEdge)]
+        for g in e:g.smooth=False
+        for f in bmesh.ops.holes_fill(b,edges=e,sides=0)['faces']:f.smooth=False
+        return b
+    def middle(bm,ax):                              # plane that halves the piece's volume
+        v=np.array([v.co for v in bm.verts]);lo,hi=v[:,ax].min(),v[:,ax].max();tot=bm.calc_volume()
+        for _ in range(7):
+            m=(lo+hi)/2;h=half(bm,ax,m,1);q=h.calc_volume();h.free()
+            if q<tot/2:lo=m
+            else:hi=m
+        return (lo+hi)/2
+    import pickle;LV=[[]];cache=D+('/cutsw.pkl' if os.environ.get('WIRE') else '/cuts.pkl');cuts=pickle.load(open(cache,'rb')) if os.path.exists(cache) else {}
+    cur=[(bmM,())]
+    for lv,ax in enumerate(AXS):
+        nx=[]
+        for bm,bits in cur:
+            c=cuts.get(bits);c=cuts[bits]=middle(bm,ax) if c is None else c
+            for sd in(1,-1):nx.append((half(bm,ax,c,sd),bits+(-sd,)))
+            if lv:bm.free()
+        cur=nx;L=[]
+        for bm,bits in cur:me=bpy.data.meshes.new('p');bm.to_mesh(me);L.append((obj('p',me,MM),bits))
+        LV.append(L);print('level',lv+1,len(L),flush=True)
+    pickle.dump(cuts,open(cache,'wb'));assert len(LV[10])==1024
+    RND=np.random.default_rng(9).normal(size=(1024,4))
+    # chef's knife: edge at z=0 facing down, blade along x
+    kb=bmesh.new();pf=[(-.02,.0),(.10,-.002),(.17,.006),(.215,.034),(.20,.052),(-.02,.060)];a=[kb.verts.new((x,-.0009 if z>.012 else -.0002,z)) for x,z in pf];b=[kb.verts.new((x,.0009 if z>.012 else .0002,z)) for x,z in pf];kb.faces.new(a);kb.faces.new(b[::-1])
+    for i in range(6):kb.faces.new((a[i],b[i],b[(i+1)%6],a[(i+1)%6]))
+    me=bpy.data.meshes.new('k');kb.to_mesh(me);knife=obj('knife',me,metal('steel','#f2f4f8',.26))
+    hd=box(.115,.019,.030,(-.075,0,.040),wood_mat('handle',.35,3),.007);hd.parent=knife
+S.render.use_motion_blur=MODE=='slice';S.render.motion_blur_shutter=.3
+def knife_at(t):                                    # matrix of the blade for the cut nearest to t
+    i=min(range(10),key=lambda i:abs(KT[i]+.02-t));u=(t-KT[i])/max(.10,.25-.022*i);ax=AXS[i]
+    if abs(u)>1.25:return None
+    if ax==2:return SB@Matrix.Translation((.34*-u*1.25-.02,-.10,.118))@Matrix.Rotation(math.radians(90),4,'Z')@Matrix.Rotation(math.radians(90),4,'X')
+    q=Matrix.Translation((0,-.13,.118-u*.24)) if ax==0 else Matrix.Translation((-.13,0,.118-u*.24))
+    return SB@q@(Matrix.Rotation(math.radians(90),4,'Z') if ax==0 else Matrix())@Matrix.Rotation(math.radians(-9),4,'Y')
+SB=Matrix()
+def pose_slice(t):
+    global SB
+    hit=max(0,t-HIT);n=sum(t>=k for k in KT);g={}
+    for ax in(0,1,2):
+        ls=[i for i in range(n) if AXS[i]==ax];m=len(ls);G=GAP[ax]
+        if not m:g[ax]=[];continue
+        e=out((t-KT[ls[-1]])/.30);bl=1+BLOOM*(1-(1-cl((t-4.95)/1.1))**3);new=[(.5*G[m-1]*2**(m-1-j)) for j in range(m)];old=[(.5*G[m-2]*2**(m-2-j)) for j in range(m-1)]+[0] if m>1 else [0];g[ax]=[(i,bl*(a*(1-e)+b*e)) for i,a,b in zip(ls,old,new)]
+    lift=sum(v for _,v in g[2]);SB=Matrix.Rotation(math.radians(38+3.2*min(t,12)),4,'Z');base=SB@Matrix.Translation((0,0,MR[2]-.002+lift))
+    for i,L in enumerate(LV):
+        for k,(o,bits) in enumerate(L):
+            o.hide_render=i!=n
+            if i==n:
+                p=V([0,0,0])
+                for ax in g:
+                    for j,v in g[ax]:p[ax]+=v*bits[j]
+                M=base@Matrix.Translation(p)
+                if hit:
+                    s=1-math.exp(-hit*3.2)+.15*hit;d=V(o.data.vertices[0].co)+p;w=RND[k];q=SB.to_3x3()@(d*(3.2+w[0]*.5)+V(w[1:])*.05);M=Matrix.Translation(q*s+V((0,-.35*s,.10*s-.25*s*s)))@M@Matrix.Translation(o.data.vertices[0].co)@Matrix.Rotation(s*w[0]*3,4,V(w[1:]).normalized())@Matrix.Translation(-V(o.data.vertices[0].co))
+                o.matrix_world=M
+    melon.hide_render=stem.hide_render=dew.hide_render=n>0;melon.matrix_world=stem.matrix_world=base
+    f=S.frame_current;knife.animation_data_clear();ks=[knife_at(t+d/30) for d in(-1,0,1)];knife.hide_render=hd.hide_render=ks[1] is None or hit>0
+    if ks[1]:
+        for d,k in zip((-1,0,1),ks):
+            knife.matrix_world=k or ks[1];knife.keyframe_insert('location',frame=f+d);knife.rotation_mode='XYZ'
+        S.frame_set(f);knife.rotation_euler=ks[1].to_euler()
+    k=cl(t/5.2);wd=.50+.20*k+.13*out((t-4.95)/1.2)-.06*cl((t-6)/8)+.25*out(hit/1.1);dist=1.5;el=math.radians(24);S.view_settings.exposure=.12;z=.112+.028*k+.03*out((t-4.95)/1.2)
+    cam.location=(0,-dist*math.cos(el),z+dist*math.sin(el));cam.rotation_euler=(V((0,0,z-.016))-cam.location).to_track_quat('-Z','Y').to_euler();cd.lens=36/(wd/dist);cd.dof.focus_distance=dist-.09;cd.dof.aperture_fstop=2.8
+if MODE=='slice':
+    pose=pose_slice;dew.hide_render=True
+    for m in(dew,):m.matrix_world=Matrix.Translation((0,0,-9))
+def wire():
+    m=bpy.data.materials.new('wire');m.use_nodes=True;t=m.node_tree;t.nodes.clear();n=N(t);w=n('ShaderNodeWireframe',{0:1.5},use_pixel_size=True)
+    e=n('ShaderNodeEmission',{0:n.mix(w.outputs[0],lin('#F2F0EA'),lin('#0B0C1A'))});t.links.new(e.outputs[0],n('ShaderNodeOutputMaterial').inputs[0])
+    for o in list(C.objects):
+        if o.type=='MESH' and o is not bg:o.data.materials.clear();o.data.materials.append(m)
+    bg.hide_render=dew.hide_render=stem.hide_render=True;aj.hide_render=True;
+    for o in APO:o.hide_render=True
+    b=S.world.node_tree;b.nodes['Background'].inputs[1].default_value=1;[b.links.remove(l) for l in list(b.links) if l.to_node.name=='Background'];b.nodes['Background'].inputs[0].default_value=(*lin('#F2F0EA'),1)
+    S.view_settings.view_transform='Standard';S.view_settings.look='None';S.view_settings.exposure=0;cd.dof.use_dof=False;S.render.use_motion_blur=False
+WIRE=bool(os.environ.get('WIRE'))
 if __name__=='__main__':
     w,h=map(int,sys.argv[2].split('x'));os.makedirs(sys.argv[4],exist_ok=True)
     S.render.engine='CYCLES';y=S.cycles;y.device='CPU';y.samples=int(sys.argv[3]);y.use_adaptive_sampling=True;y.adaptive_threshold=.02;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE';y.max_bounces=8;y.transmission_bounces=6;y.sample_clamp_indirect=6;y.caustics_reflective=y.caustics_refractive=False
     S.render.resolution_x,S.render.resolution_y=w,h;S.render.use_persistent_data=True;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Punchy';S.view_settings.exposure=-.12
     S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=97
     for a in sys.argv[5:]:
-        t=float(a);pose(t);S.render.filepath=f'{sys.argv[4]}/{round(t*30):04d}.jpg';bpy.ops.render.render(write_still=True)
+        t=float(a);pose(t);WIRE and wire();S.render.filepath=f'{sys.argv[4]}/{round(t*30):04d}.jpg';bpy.ops.render.render(write_still=True)
