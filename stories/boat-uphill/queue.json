@@ -1,0 +1,7 @@
+{
+ "style": "clip",
+ "topic": "",
+ "hook": "Your boat is sliding down the hill. Run!",
+ "caption": "How do you get a boat up a hill? Gus, Mort and the donkey are made up. Canal locks and Scotland's Falkirk Wheel, the turning boat lift, are real. Half a turn uses about as much energy as boiling eight kettles. Would you ride it? #animation #storytime #animatedstory #comedy #engineering",
+ "hook_test": {"event": 2, "event_at": 0.3, "question": 2, "context": 0, "lone": 0, "words_at": 0.12}
+}

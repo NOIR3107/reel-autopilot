@@ -1,0 +1,20 @@
+{
+ "design": {"mort": "A skinny old farmer, about seventy, nasal, creaky, gleeful know-it-all voice that cracks when he gets excited, theatrical, cartoonish, American country accent"},
+ "say": {
+  "narrator0": "Start fast and alarmed, as if you can see it coming at the listener, tiny pause, then bark the last word as an urgent warning",
+  "narrator1": "Hopeful and a little proud on the first sentence, then burst into laughing disbelief on the second",
+  "narrator2": "Confident and impressed at first, then wince and drop the last words like bad news",
+  "narrator3": "A sudden bright idea, excited and quick, rising step by step all the way up to the last word",
+  "narrator4": "Triumphant on the first two words, then deflate completely, dreading the last word",
+  "narrator5": "Dry and tired, deadpan comedy, as if months have passed, lean on second",
+  "narrator6": "Grand and booming like a showman, then a quick embarrassed wince on the last two words",
+  "narrator7": "Clever and curious, slowly building, then a soft amazed gasp of delight on the last word",
+  "narrator8": "Snap back a cheeky no, then explain it with wonder, leaning on own weight, like sharing a great secret",
+  "narrator9": "Slow, satisfied and smug, every word a small victory, lean on same",
+  "narrator10": "Giggle at how tiny it is, then sincere amazement, lean on really",
+  "narrator11": "Mock pity, knowing exactly what is about to go wrong, lean on still",
+  "narrator12": "Warm and wise at first, hold the pause, then a mischievous grin on the last words",
+  "mort0": "Cackling and mocking, throw the first sentence down the hill, then shout the advice like the smartest man alive",
+  "mort1": "Outraged and pointing, voice cracking with panic on the last sentence"
+ }
+}
