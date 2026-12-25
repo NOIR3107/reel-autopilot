@@ -1,0 +1,25 @@
+name: Unneel blend
+# renders the frames listed in blend/job.json in parallel; pictures go to a temporary release that is deleted after use
+on: {push: {branches: [unneel-services], paths: [blend/job.json]}}
+permissions: {contents: write}
+env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release view tmp-frames >/dev/null 2>&1 || gh release create tmp-frames --prerelease --target unneel-services --title "temporary render files" --notes "deleted automatically"
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: unneel-services}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0; pip install -q bpy==5.3.1 numpy
+      - run: |
+          eval $(python3 -c "import json;j=json.load(open('blend/job.json'));print('M=%s Z=%s P=%s'%(j['mode'],j['size'],j['spp']));print('T=\"'+' '.join(str(f/30) for f in j['frames'][${{ matrix.i }}::14])+'\"')")
+          python3 -W ignore blend/scene.py $M $Z $P out $T | grep -E "Saved|Error|Trace" ; tar cf $M-${{ matrix.i }}.tar -C out . ; ls out | wc -l
+          for k in 1 2 3; do gh release upload tmp-frames $M-${{ matrix.i }}.tar --clobber && break; sleep 8; done
