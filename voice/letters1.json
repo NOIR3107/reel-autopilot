@@ -1,0 +1,82 @@
+[
+ {
+  "key": "letters1__0",
+  "room": 1.9,
+  "text": "Car M just got eaten!",
+  "say": "Shouting in shock and disbelief, half laughing. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__1",
+  "room": 3.0,
+  "text": "If your name starts with M... I am so sorry.",
+  "say": "Mock-serious, comforting, trying not to laugh. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__2",
+  "room": 3.4,
+  "text": "Every car is the first letter of a name. Find yours!",
+  "say": "Fast, bright, excited, inviting the viewer in. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__3",
+  "room": 2.6,
+  "text": "And that thing eats whoever comes last!",
+  "say": "Hushed and scared at first, rising to a shout on last. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__4",
+  "room": 3.0,
+  "text": "Right now, that's K. Go, K, go!",
+  "say": "Panicking, urgent, cheering desperately. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__5",
+  "room": 1.3,
+  "text": "K got away!",
+  "say": "Huge relief, ecstatic scream. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__6",
+  "room": 2.0,
+  "text": "Wait. So who's last now?",
+  "say": "Suddenly quiet and slow, realising something bad. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__7",
+  "room": 1.9,
+  "text": "Oh no. Not Q!",
+  "say": "Horrified, then a comic wail on Q. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__8",
+  "room": 3.0,
+  "text": "Next race, it hunts a letter nobody voted for.",
+  "say": "Low, ominous, like a movie trailer. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters1__9",
+  "room": 3.6,
+  "text": "So comment your letter. Save it! Or you'll end up like...",
+  "say": "Urgent, playful warning, fast, left hanging unfinished at the end. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]

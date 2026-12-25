@@ -13,6 +13,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '/').href) {
     for (const c of r.data) { if (c.username === 'neel.tripathi_') continue; total++; const n = dateOf(c.text); n ? counts[n]++ : noDate++; }
     after = r.paging?.next && r.paging.cursors?.after; } while (after);
   const m = await ig(`/${p.media_id}`, {params: {fields: 'comments_count,like_count'}}); let views = null; try { views = (await ig(`/${p.media_id}/insights`, {params: {metric: 'views'}})).data[0].values[0].value; } catch {}
+  if (!total) { console.log(`0 of ${m.comments_count} comments readable, ${views} views: hand count kept`); process.exit(0); }
   write('data/birthday-counts.json', {file: p.file, permalink: p.permalink, at: new Date().toISOString(), comments_count: m.comments_count, likes: m.like_count, views, read: total, noDate, counts}); gitCommit('birthday comments counted', ['data/birthday-counts.json']);
   console.log(total, 'comments read,', noDate, 'without a date', JSON.stringify(counts));
 }
