@@ -8,7 +8,7 @@ def one(i):
     q=cv2.resize(c,(W//4,H//4),interpolation=cv2.INTER_AREA); g=cv2.resize(cv2.GaussianBlur(cv2.subtract(q,(205,205,205,0)),(0,0),9),(W,H)).astype(np.float32); s=cv2.GaussianBlur(c,(0,0),1.4); o=cv2.addWeighted(c,1.35,s,-.35,0).astype(np.float32)/255; o=o*.86+.14*o*o*(3-2*o); o=(o*255+g*.35)*VG
     im=Image.fromarray(cv2.cvtColor(np.clip(o+GR[i%4],0,255).astype(np.uint8),cv2.COLOR_BGR2RGB)); T=i/30; ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
     for a,b,t in CAP:
-        if a-.03<=T<b: box(d,W/2,H*(.2 if any(x['id']=='nolegs' and x['start']<=i<x['start']+x['frames'] for x in TL) else .775),[t],F('Bold',62 if F('Bold',62).getlength(t)<900 else 54))
+        if a<=T<b: box(d,W/2,H*(.2 if any(x['id']=='nolegs' and x['start']<=i<x['start']+x['frames'] for x in TL) else .775),[t],F('Bold',62 if F('Bold',62).getlength(t)<900 else 54))
     im.paste(ov,(0,0),ov); return np.asarray(im).tobytes()
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-i',B+'full.wav','-map','0:v','-map','1:a','-t',str(N_/30),'-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-preset','medium','-crf','17','-maxrate','14M','-bufsize','28M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',out],stdin=subprocess.PIPE)
 with ThreadPoolExecutor(2) as ex:
