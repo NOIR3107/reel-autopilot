@@ -1,18 +1,18 @@
 {
  "style": "clip",
- "topic": "The three-point seat belt, told with an egg (true ending, invented tests)",
- "hook": "The car stops. Your passenger does not.",
- "caption": "Keeping an egg in its seat is harder than it looks. The egg, the rival and the crash tests are invented. The ending is real: Volvo brought out this belt in 1959 and opened the patent to every car maker. Would you have given it away?\n\n#animation #storytime #invention #cars #engineering",
+ "topic": "Story 2: Nell's bridge (made up)",
+ "hook": "This river eats bridges.",
+ "file": "clips/story-02-bridge.mp4",
+ "date": "2026-12-26",
+ "hold": true,
+ "slot": 23.5,
+ "caption": "Everyone laughed at the bridge with holes. Then the flood came. 🌉\n\nThe story is made up, but the trick is real: old stone bridges have holes in their sides to make them lighter and let floodwater through.\n\nTeam Nell or Team Bruno? 👇\n\n#animation #storytime #engineering #bridge #comedy",
  "hook_test": {
   "event": 2,
-  "event_at": 0.44,
+  "event_at": 0.2,
   "question": 2,
   "context": 0,
   "lone": 0,
-  "words_at": 0.05
- },
- "file": "clips/story-03-seat-belt.mp4",
- "date": "2026-12-26",
- "hold": true,
- "slot": 23.5
+  "words_at": 0.12
+ }
 }

@@ -1,0 +1,156 @@
+[
+ {
+  "key": "Aiden-n0",
+  "text": "The car stops. Your passenger does not!",
+  "say": "Start calm, then burst into shock and excitement on the last words, like watching a crash happen. Very expressive storyteller, never flat.",
+  "voice": "Aiden",
+  "takes": 3
+ },
+ {
+  "key": "Aiden-n1",
+  "text": "He is an egg. You need an idea.",
+  "say": "Dry, amused, whispering a secret, with a little smile. Very expressive storyteller, never flat.",
+  "voice": "Aiden",
+  "takes": 3
+ },
+ {
+  "key": "Aiden-n2",
+  "text": "Now he slides out underneath, like soap!",
+  "say": "Trying not to laugh, delighted, playful. Very expressive storyteller, never flat.",
+  "voice": "Aiden",
+  "takes": 3
+ },
+ {
+  "key": "Aiden-n3",
+  "text": "The buckle punches lunch out of him.",
+  "say": "Wincing in sympathy, half laughing, as if it hurts to watch. Very expressive storyteller, never flat.",
+  "voice": "Aiden",
+  "takes": 3
+ },
+ {
+  "key": "Aiden-n4",
+  "text": "The straps make a V... He stays!",
+  "say": "Slow building suspense, then a triumphant shout of relief. Very expressive storyteller, never flat.",
+  "voice": "Aiden",
+  "takes": 3
+ },
+ {
+  "key": "Aiden-n5",
+  "text": "They could keep it for themselves. Instead, every rival may use it. Free.",
+  "say": "Warm, moved, proud, slowing down on the last word. Very expressive storyteller, never flat.",
+  "voice": "Aiden",
+  "takes": 3
+ },
+ {
+  "key": "Ryan-n0",
+  "text": "The car stops. Your passenger does not!",
+  "say": "Start calm, then burst into shock and excitement on the last words, like watching a crash happen. Very expressive storyteller, never flat.",
+  "voice": "Ryan",
+  "takes": 3
+ },
+ {
+  "key": "Ryan-n1",
+  "text": "He is an egg. You need an idea.",
+  "say": "Dry, amused, whispering a secret, with a little smile. Very expressive storyteller, never flat.",
+  "voice": "Ryan",
+  "takes": 3
+ },
+ {
+  "key": "Ryan-n2",
+  "text": "Now he slides out underneath, like soap!",
+  "say": "Trying not to laugh, delighted, playful. Very expressive storyteller, never flat.",
+  "voice": "Ryan",
+  "takes": 3
+ },
+ {
+  "key": "Ryan-n3",
+  "text": "The buckle punches lunch out of him.",
+  "say": "Wincing in sympathy, half laughing, as if it hurts to watch. Very expressive storyteller, never flat.",
+  "voice": "Ryan",
+  "takes": 3
+ },
+ {
+  "key": "Ryan-n4",
+  "text": "The straps make a V... He stays!",
+  "say": "Slow building suspense, then a triumphant shout of relief. Very expressive storyteller, never flat.",
+  "voice": "Ryan",
+  "takes": 3
+ },
+ {
+  "key": "Ryan-n5",
+  "text": "They could keep it for themselves. Instead, every rival may use it. Free.",
+  "say": "Warm, moved, proud, slowing down on the last word. Very expressive storyteller, never flat.",
+  "voice": "Ryan",
+  "takes": 3
+ },
+ {
+  "key": "design-n0",
+  "text": "The car stops. Your passenger does not!",
+  "say": "Start calm, then burst into shock and excitement on the last words, like watching a crash happen.",
+  "design": "An American man in his thirties, warm lively movie-trailer-meets-comedy storyteller, crisp clear diction, natural American accent.",
+  "takes": 3
+ },
+ {
+  "key": "design-n1",
+  "text": "He is an egg. You need an idea.",
+  "say": "Dry, amused, whispering a secret, with a little smile.",
+  "design": "An American man in his thirties, warm lively movie-trailer-meets-comedy storyteller, crisp clear diction, natural American accent.",
+  "takes": 3
+ },
+ {
+  "key": "design-n2",
+  "text": "Now he slides out underneath, like soap!",
+  "say": "Trying not to laugh, delighted, playful.",
+  "design": "An American man in his thirties, warm lively movie-trailer-meets-comedy storyteller, crisp clear diction, natural American accent.",
+  "takes": 3
+ },
+ {
+  "key": "design-n3",
+  "text": "The buckle punches lunch out of him.",
+  "say": "Wincing in sympathy, half laughing, as if it hurts to watch.",
+  "design": "An American man in his thirties, warm lively movie-trailer-meets-comedy storyteller, crisp clear diction, natural American accent.",
+  "takes": 3
+ },
+ {
+  "key": "design-n4",
+  "text": "The straps make a V... He stays!",
+  "say": "Slow building suspense, then a triumphant shout of relief.",
+  "design": "An American man in his thirties, warm lively movie-trailer-meets-comedy storyteller, crisp clear diction, natural American accent.",
+  "takes": 3
+ },
+ {
+  "key": "design-n5",
+  "text": "They could keep it for themselves. Instead, every rival may use it. Free.",
+  "say": "Warm, moved, proud, slowing down on the last word.",
+  "design": "An American man in his thirties, warm lively movie-trailer-meets-comedy storyteller, crisp clear diction, natural American accent.",
+  "takes": 3
+ },
+ {
+  "key": "c-grubb0",
+  "text": "A belt? Belts are for pants!",
+  "say": "Outraged and mocking, bursting into a scoffing laugh.",
+  "design": "A pompous rich old American villain in a top hat, nasal, theatrical, cartoonish.",
+  "takes": 4
+ },
+ {
+  "key": "c-grubb1",
+  "text": "I will take one.",
+  "say": "Grumbling, ashamed, muttering under his breath.",
+  "design": "A pompous rich old American villain in a top hat, nasal, theatrical, cartoonish.",
+  "takes": 4
+ },
+ {
+  "key": "c-bruno",
+  "text": "Oh no, no, no! My beautiful bridge!",
+  "say": "Heartbroken, wailing, almost crying, voice cracking.",
+  "design": "A huge gruff bridge builder with a deep booming voice, cartoonish and dramatic.",
+  "takes": 4
+ },
+ {
+  "key": "c-otis",
+  "text": "Cut the rope!",
+  "say": "Shouting a bold command across a huge crowd, fearless.",
+  "design": "A brave showman inventor in eighteen fifty-four, strong stage voice, American.",
+  "takes": 4
+ }
+]

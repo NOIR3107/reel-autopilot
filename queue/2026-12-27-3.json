@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "The three-point seat belt, told with an egg (true ending, invented tests)",
+ "hook": "The car stops. Your passenger does not.",
+ "caption": "Keeping an egg in its seat is harder than it looks. The egg, the rival and the crash tests are invented. The ending is real: Volvo brought out this belt in 1959 and opened the patent to every car maker. Would you have given it away?\n\n#animation #storytime #invention #cars #engineering",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.44,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.05
+ },
+ "file": "clips/story-03-seat-belt.mp4",
+ "date": "2026-12-27",
+ "hold": true,
+ "slot": 23.5
+}

@@ -1,18 +1,18 @@
 {
  "style": "clip",
- "topic": "Story 2: Nell's bridge (made up)",
- "hook": "This river eats bridges.",
- "file": "clips/story-02-bridge.mp4",
+ "topic": "Story 1: the safe elevator",
+ "hook": "Cut the rope!",
+ "file": "clips/story-01-elevator.mp4",
  "date": "2026-12-25",
  "hold": true,
  "slot": 23.5,
- "caption": "Everyone laughed at the bridge with holes. Then the flood came. 🌉\n\nThe story is made up, but the trick is real: old stone bridges have holes in their sides to make them lighter and let floodwater through.\n\nTeam Nell or Team Bruno? 👇\n\n#animation #storytime #engineering #bridge #comedy",
+ "caption": "He told them to cut his own rope. In front of a crowd. 🪓\n\nNew York, 1854. Elisha Otis stood on his lift, the axe came down, and the lift stopped after a few inches.\n\nHere's how you would invent it yourself, one problem at a time.\n\nWould you have stood on it? 👇\n\n#animation #engineering #history #invention #storytime",
  "hook_test": {
   "event": 2,
-  "event_at": 0.2,
+  "event_at": 0.82,
   "question": 2,
   "context": 0,
   "lone": 0,
-  "words_at": 0.12
+  "words_at": 0
  }
 }

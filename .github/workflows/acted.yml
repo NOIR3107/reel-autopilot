@@ -1,0 +1,30 @@
+name: Voice (acted)
+# Lines with acting directions (tools/acted_lines.py), split over several machines, committed to voice/<name>/.
+on:
+  workflow_dispatch:
+    inputs:
+      lines: {description: 'JSON file in the repo', required: true}
+      name: {description: 'Output folder name under voice/', required: true}
+      machines: {description: 'JSON list of piece numbers', default: '[0,1,2,3]'}
+permissions: {contents: write}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {p: '${{ fromJSON(inputs.machines) }}'}}
+    env: {LINES: '${{ inputs.lines }}', NAME: '${{ inputs.name }}', P: '${{ matrix.p }}', ALL: '${{ inputs.machines }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "tools\nvoice"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y sox >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile
+      - run: |
+          python -c "import json,os;L=json.load(open(os.environ['LINES']));n=len(json.loads(os.environ['ALL']));json.dump(L[int(os.environ['P'])::n],open('/tmp/l.json','w'))"
+          python tools/acted_lines.py /tmp/l.json "voice/$NAME"
+      - run: |
+          git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
+          git add "voice/$NAME" && git commit -qm "voice: $NAME $P" && for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 9 + 3)); done; exit 1
