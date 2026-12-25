@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Letter race 1",
+ "hook": "Car M just got eaten!",
+ "file": "clips/letter-race-1.mp4",
+ "date": "2026-12-26",
+ "hold": true,
+ "slot": 10,
+ "caption": "The monster eats whoever is last. 😭\n\nComment the first letter of your name to save it. One vote per person. Next race it hunts a letter nobody voted for.\n\nFollow to see who gets eaten. 👀\n\n#simulation #race #animation #funny #f1",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.36,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
