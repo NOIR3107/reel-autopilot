@@ -1,0 +1,257 @@
+{
+ "n": 14,
+ "slug": "seat-belt",
+ "title": "The egg that would not stay in its seat",
+ "one_line": "An inventor keeps an egg in a braking car, then gives the fix to every rival.",
+ "true_story": true,
+ "hook_line": "The car stops. Your passenger does not.",
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "The car stops. Your passenger does not."
+  },
+  {
+   "who": "narrator",
+   "text": "He is an egg. You need an idea."
+  },
+  {
+   "who": "narrator",
+   "text": "A strap over his legs."
+  },
+  {
+   "who": "Grubb",
+   "text": "A belt? Belts are for pants!"
+  },
+  {
+   "who": "narrator",
+   "text": "His legs stay. The rest folds in half."
+  },
+  {
+   "who": "narrator",
+   "text": "So you strap his chest instead."
+  },
+  {
+   "who": "narrator",
+   "text": "Now he slides out underneath, like soap."
+  },
+  {
+   "who": "narrator",
+   "text": "Use both straps. Buckle them on his belly."
+  },
+  {
+   "who": "narrator",
+   "text": "The buckle punches lunch out of him."
+  },
+  {
+   "who": "narrator",
+   "text": "So move the buckle down, beside his hip."
+  },
+  {
+   "who": "narrator",
+   "text": "The straps make a V. He stays."
+  },
+  {
+   "who": "narrator",
+   "text": "This is Volvo's idea, from 1959."
+  },
+  {
+   "who": "narrator",
+   "text": "They could keep it. Instead, every rival may use it. Free."
+  },
+  {
+   "who": "Grubb",
+   "text": "I will take one."
+  },
+  {
+   "who": "narrator",
+   "text": "He wears his belt now. Not on his pants."
+  },
+  {
+   "who": "narrator",
+   "text": "Click it. Because the car stops."
+  }
+ ],
+ "words": 113,
+ "cast": [
+  {
+   "name": "Vera (invented inventor)",
+   "look": "big white head, round welding goggles on a leather cap, orange scarf, blue overalls, wrench"
+  },
+  {
+   "name": "Egg (passenger)",
+   "look": "white egg head and body, tiny checked flat cap, red bow tie, thin black limbs"
+  },
+  {
+   "name": "Grubb (invented rival car maker)",
+   "look": "tall black top hat, big moustache, purple tailcoat, striped trousers with a wide leather belt, cane"
+  }
+ ],
+ "shots": [
+  {
+   "s": 4,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "low front view through windshield, fast push in",
+   "moves": "open car speeds, slams to stop, egg launches at camera, dust, Vera's scarf whips",
+   "action": "Car brakes hard. Egg flies out of his seat at the glass. Vera dives over the hood with a pillow and catches him.",
+   "gag": "Egg holds on to his tiny hat while flying, hat arrives late",
+   "sound": "tyre screech at 0 s, whoosh, soft poof",
+   "lines": [
+    0
+   ]
+  },
+  {
+   "s": 4,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "medium orbit around the pillow",
+   "moves": "egg wobbles, feathers fall, Grubb strolls in twirling cane",
+   "action": "Vera sets the egg back in the seat and thinks. Grubb watches.",
+   "gag": "Hat lands on Grubb's nose",
+   "sound": "wobble squeak, footsteps",
+   "lines": [
+    1
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "side view of the seat, slow push",
+   "moves": "Vera yanks strap across egg's lap, buckle snaps, Grubb laughs and hooks thumbs in his own trouser belt",
+   "action": "Vera fits the lap strap. Grubb mocks it.",
+   "gag": "Grubb snaps his trouser belt proudly",
+   "sound": "strap zip, click, snorting laugh",
+   "lines": [
+    2,
+    3
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "side view, tracking with car, slow motion on impact",
+   "moves": "car runs and stops, egg top half swings forward, legs stay put",
+   "action": "Egg bends in half and bonks the dashboard. Nose print, no crack.",
+   "gag": "Egg's face leaves a flat print on a horn that honks",
+   "sound": "engine, screech, honk",
+   "lines": [
+    4
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "three quarter front",
+   "moves": "Vera swaps straps, car lurches, egg slides down and out under the chest strap",
+   "action": "Chest strap only. Egg shoots out underneath.",
+   "gag": "Egg skates across the sand like soap and knocks Grubb's legs out",
+   "sound": "zip, slippery squeal, bowling clack",
+   "lines": [
+    5,
+    6
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "close on egg's middle then whip to egg face",
+   "moves": "both straps cross, big buckle in middle, car stops, egg squashes around buckle",
+   "action": "Buckle digs into the belly.",
+   "gag": "A whole sandwich pops out of the egg's mouth and hits Grubb",
+   "sound": "screech, oof, wet slap of bread",
+   "lines": [
+    7,
+    8
+   ]
+  },
+  {
+   "s": 5,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "top down then drop to hip level",
+   "moves": "Vera slides buckle low to the side, straps draw into a V, buckle clicks, chalk V sweeps on the seat",
+   "action": "Vera moves the buckle beside the hip with a wrench and one click.",
+   "gag": "Egg raises one eyebrow and tries the click himself three times, delighted",
+   "sound": "ratchet, three clicks",
+   "lines": [
+    9
+   ]
+  },
+  {
+   "s": 4.5,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "front view matching shot 1",
+   "moves": "car speeds, slams to stop, egg jerks a little and stays, hat flies on",
+   "action": "Test passes. Egg sips tea without spilling. The V is clear.",
+   "gag": "Only the hat keeps going and smacks Grubb",
+   "sound": "screech, firm thunk, teacup clink",
+   "lines": [
+    10
+   ]
+  },
+  {
+   "s": 6,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "slow crane up over the tent",
+   "moves": "Vera pins the drawing to a board, a gust copies fly out, rival drivers in three small cars grab them",
+   "action": "Vera hands out the plan to everyone for free.",
+   "gag": "Grubb slaps a FOR SALE sign on a copy, the wind swaps it to FREE stuck on his hat",
+   "sound": "paper flutter, little horns",
+   "lines": [
+    11,
+    12
+   ]
+  },
+  {
+   "s": 4,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "medium on Grubb, he looks around first",
+   "moves": "Grubb sneaks into his own car, pulls the belt across, clicks",
+   "action": "Grubb quietly asks for one.",
+   "gag": "He hides behind a fake moustache that falls off",
+   "sound": "tiptoe plinks, click",
+   "lines": [
+    13
+   ]
+  },
+  {
+   "s": 5,
+   "place": "desert test track with a wooden crash wall, workshop tent beside it",
+   "camera": "wide side view then cut to front",
+   "moves": "Grubb's car slams to stop, belt holds him, his trousers fly forward off him; back to egg car speeding toward camera",
+   "action": "He is saved in striped shorts. Cut to egg car speeding again, matching first frame.",
+   "gag": "Trousers land over the windshield",
+   "sound": "screech, thunk, cloth flap, engine rising into shot 1",
+   "lines": [
+    14,
+    15
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Volvo engineer Nils Bohlin perfected the three-point belt, unveiled in 1959",
+   "source": "https://www.volvogroup.com/en/about-us/heritage/three-point-safety-belt.html"
+  },
+  {
+   "claim": "Volvo made the patent free for the rest of the car industry",
+   "source": "https://www.volvogroup.com/en/about-us/heritage/three-point-safety-belt.html"
+  }
+ ],
+ "unsure": [
+  "The V shape and low buckle beside the hip are from general knowledge; the fetched Volvo page does not describe them",
+  "Lap strap folding, chest strap sliding and belly buckle are a simplified demonstration, not Bohlin's documented order of tests",
+  "Belts existed before 1959; the caption and lines do not claim Volvo invented the first seat belt"
+ ],
+ "made_up": [
+  "Vera, Grubb and the egg",
+  "All crash tests and their order",
+  "Plans blowing to rival drivers; all of Grubb's lines"
+ ],
+ "caption": "Keeping an egg in its seat is harder than it looks. The egg, the rival and the tests are invented. The ending is real: in 1959 Volvo's three-point belt arrived, and other car makers could use it free.",
+ "hashtags": [
+  "#animation",
+  "#invention",
+  "#storytime",
+  "#cars",
+  "#engineering"
+ ],
+ "build_risk": "The straps staying wrapped on a squashing, sliding egg in slow motion (shots 4 to 6)"
+}

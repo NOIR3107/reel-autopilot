@@ -1,0 +1,17 @@
+dry_ground_01/2k
+coast_sand_01/1k
+rock_face_03/2k
+fabric_leather_01/1k
+brown_mud_leaves_01/1k
+wild_rooibos_bush/1k
+shrub_04/1k
+sand_rocks_small_01/1k
+quiver_tree_01/1k
+quiver_tree_02/1k
+namaqualand_boulder_02/1k
+old_tyre/1k
+Barrel_02/1k
+metal_jerrycan/1k
+tool_cart/1k
+wooden_crate_01/1k
+kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_2k.hdr
