@@ -1,0 +1,21 @@
+{
+ "design": {
+  "cabman": "male, about sixty, barrel-chested London cab driver, gravelly theatrical cartoonish voice, thick old Cockney accent, stubborn and proud"
+ },
+ "say": {
+  "narrator0": "Burst out in disbelief, as if it blew up right behind you, big punch on exploded",
+  "narrator1": "Quick and gossipy, build up the chaos, then throw your hands up on nobody stops",
+  "narrator2": "Hopeful and grand on the policeman, then drop to a dry, amused deadpan on do not care",
+  "narrator3": "Proud announcement like a showman on fix one, then impressed, looking up at something tall",
+  "narrator4": "Hushed and spooky at the start, then a guilty little giggle on nobody can see the stick",
+  "narrator5": "Excited again, stab the word stop, brighten on go, then a tiny nervous carefully",
+  "narrator6": "Triumphant cheer on it works, then freeze, and whisper the gas leaks with dread",
+  "narrator7": "Sulky sigh on London gives up, then sparkling and eager, the question dripping with irony",
+  "narrator8": "Speed up, worried, and land on crunch with a wince you can hear",
+  "narrator9": "Relieved and warm, admire the clever idea, then stretch get ready like a race starter",
+  "narrator10": "Slow and grand like the end of a legend, then hopeful on tries again",
+  "narrator11": "Fond and amused, sharing a secret, nearly laughing on the last words",
+  "cabman0": "Sneering and mighty offended, spit out the word stick with contempt",
+  "cabman1": "Very old now, tiny and suspicious, slow, firm and frightened at once"
+ }
+}

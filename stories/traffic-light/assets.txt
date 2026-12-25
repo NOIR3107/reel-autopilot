@@ -1,0 +1,15 @@
+cobblestone_floor_08/2k
+pavement_02/1k
+red_brick_03/1k
+brick_wall_006/1k
+roof_slates_02/1k
+rock_boulder_dry/1k
+dry_ground_01/1k
+wine_barrel_01/1k
+wooden_crate_01/1k
+wicker_basket_01/1k
+island_tree_02/1k
+brown_mud_leaves_01/1k
+kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_2k.hdr
+belfast_sunset_puresky/belfast_sunset_puresky_2k.hdr
+qwantani_night_puresky/qwantani_night_puresky_2k.hdr
