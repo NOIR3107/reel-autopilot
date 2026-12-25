@@ -12,7 +12,7 @@ def frame(i):
     q=cv2.resize(c,(W//4,H//4),interpolation=cv2.INTER_AREA); g=cv2.resize(cv2.GaussianBlur(cv2.subtract(q,(215,215,215,0)),(0,0),8),(W,H)).astype(np.float32); o=(c.astype(np.float32)+g*.45)*VG
     if CUT<=t<CUT+.07: o=o*.45+255*.55
     im=Image.fromarray(cv2.cvtColor(np.clip(o+GR[i%4],0,255).astype(np.uint8),cv2.COLOR_BGR2RGB)); ov=Image.new('RGBA',(W,H),(0,0,0,0)); D=ImageDraw.Draw(ov)
-    if t<1.42:
+    if t<.93:
         k=1+.16*max(0,1-abs(t-.55)/.12); D.text((W/2,H*.71),'CUT THE\nROPE!',font=F('Bold',150*k),fill='#ffd23f',anchor='mm',align='center',spacing=0,stroke_width=16,stroke_fill='#14181f')
     if 1.55<t<CATCH-.05: box(D,W/2,H*.075+20,['NEW YORK, 1854'],F('Bold',44))
     for a,b,cards,w in caps:

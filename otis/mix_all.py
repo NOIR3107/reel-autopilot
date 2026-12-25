@@ -5,16 +5,20 @@ H='/home/claude/otis/'; G='/home/claude/ng'; X2='/home/claude/sfx2/'; os.chdir(G
 SR=48000; OFF=262/30; TL=json.load(open(H+'tl2.json')); Z={s['id']:OFF+s['start']/30 for s in TL}; E={s['id']:OFF+(s['start']+s['frames'])/30 for s in TL}; Q={s['id']:s['cue'] for s in TL}; DUR=OFF+sum(s['frames'] for s in TL)/30; n=int(round(DUR*SR)); tt=np.arange(n)/SR; rg=np.random.default_rng(3); P=2*np.pi
 lp=lambda x,f,o=2: sosfiltfilt(butter(o,f,'lowpass',fs=SR,output='sos'),x,axis=-1); hp=lambda x,f,o=2: sosfiltfilt(butter(o,f,'highpass',fs=SR,output='sos'),x,axis=-1); T_=lambda s: np.arange(int(s*SR))/SR
 # ---------------------------------------------------------------- narrator
-_argv=sys.argv; sys.argv=['x','lift-us','[8,9,6,7]','/tmp/hook-unused.wav']; src=open(H+'hook_sound.py').read(); hs={}; exec(src[:src.index('mu,_=librosa')],hs); json.dump(hs['caps'],open(H+'us.wav.json','w')); sys.argv=_argv; os.chdir(G)
-vo=np.zeros(n); m0=min(len(hs['vo']),n); vo[:m0]=hs['vo'][:m0]
-LN=json.load(open(H+'lines2.json')); RS={o['i']:o for o in json.load(open(H+'rest.json'))}; CAP=[]; CARDS=eval(open(H+'preview.py').read().split('CARDS=')[1].split('\n')[0]); CARDS[0][1]='and the other side goes up.'
-for l in LN:
-    i=l['i']
-    if i=='otis': y,_=librosa.load(cut.D+'lift-allsafe/line_01.wav',sr=24000); y=cut.tighten(y,24000,.25); W=cut.hear(librosa.resample(y,orig_sr=24000,target_sr=16000))[1]
-    else: y,_=sf.read(H+f'v/{i:02d}.wav'); W=RS[i]['words']
-    y=cut.polish(y.astype(np.float32)); a=int((OFF+l['at'])*SR); y=y[:n-a]; vo[a:a+len(y)]+=y*(1.1 if i=='otis' else 1); e=l['at']+len(y)/SR; st=[]; k=0
-    for c in CARDS[i]: st.append(l['at']+(W[k][1] if k else 0)); k+=len(c.split())
-    assert k==len(W),(i,k,W); CAP+=[[s,(st+[e+.2])[q+1],c] for q,(s,c) in enumerate(zip(st,CARDS[i]))]
+sys.path.insert(0,'/home/claude/voices'); from slide import slide,words; AV='/home/claude/voices/elevator/'; AP=json.load(open(AV+'picks.json'))   # acted voices (Aiden), chosen by voices/choose.py
+def said(k): y,_=sf.read(AV+k+'.wav'); y=y.astype(np.float32); y=y*.11/np.sqrt((y[np.abs(y)>.02*np.abs(y).max()]**2).mean()); y=cut.polish(y*min(1,.97/np.abs(y).max())); return y/np.sqrt((y[np.abs(y)>.01]**2).mean())*.13
+exec(open(H+'preview.py').read().split('CARDS=')[0].split('CARDS')[0]) if 0 else None
+CARDS=eval(open(H+'preview.py').read().split('CARDS=')[1].split('\n')[0]); CARDS[0][1]='and the other side goes up.'; HC={'h0':['In 1854, this man','had his own rope cut.'],'h1':['And he lived.'],'h2':["You're about to",'invent how he did it.'],'h3':['This is a bucket','on a rope.']}
+LN=json.load(open(H+'lines2.json')); WISH=[('h0',1.08),('h1',4.3),('h2',5.3),('h3',7.1)]+[('o1' if l['i']=='otis' else str(l['i']),OFF+l['at']) for l in LN]; ST=slide([t for _,t in WISH],[AP[k]['sec'] for k,_ in WISH],DUR); AT=dict(zip([k for k,_ in WISH],ST)); RS={}; CAP=[]; HK=[]; vo=np.zeros(n)
+for k,t0 in [('o0',.02)]+list(zip([k for k,_ in WISH],ST)):
+    y=said(k); a=int(t0*SR); y=y[:n-a]; vo[a:a+len(y)]+=y*(1.1 if k[0]=='o' else 1); e=t0+AP[k]['sec']
+    if k=='o0': continue
+    if k[0]=='h': W=AP[k]['words']; HK.append([t0,e,HC[k],W if k!='h0' or len(W)==11 else words('In eighteen fifty four this man had his own rope cut.',W,AP[k]['sec'])]); continue
+    i='otis' if k=='o1' else int(k); W=words(' '.join(CARDS[i]),AP[k]['words'],AP[k]['sec']); RS[i]=dict(words=W); st=[]; j=0
+    for c in CARDS[i]: st.append(t0-OFF+(W[j][1] if j else 0)); j+=len(c.split())
+    CAP+=[[s,(st+[e-OFF+.2])[q+1],c] for q,(s,c) in enumerate(zip(st,CARDS[i]))]
+for l in LN: l['at']=AT['o1' if l['i']=='otis' else str(l['i'])]-OFF
+print('moved',[(k,round(b-t,2)) for (k,t),b in zip(WISH,ST) if abs(b-t)>.12]); json.dump(HK,open(H+'us.wav.json','w'))
 for a,b in zip(CAP,CAP[1:]): a[1]=min(a[1],b[0])
 json.dump(CAP,open(H+'caps2.json','w'))
 # ---------------------------------------------------------------- places: an echo for each
