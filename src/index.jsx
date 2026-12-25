@@ -13,6 +13,7 @@ import {Race, raceFrames} from './reels/Race.jsx';
 import {Swarm, swarmFrames} from './reels/Swarm.jsx';
 import {Birthday, birthdayFrames} from './reels/Birthday.jsx';
 import {Birthday2, birthday2Frames} from './reels/Birthday2.jsx';
+import {Letters, lettersFrames} from './reels/Letters.jsx';
 import {Merge, mergeFrames} from './reels/Merge.jsx';
 import {Brick, brickFrames} from './reels/Brick.jsx';
 import {HallmarkReel, hallmarkFrames} from './reels/HallmarkReel.jsx';
@@ -69,6 +70,8 @@ registerRoot(() => (
       calculateMetadata={({props}) => ({durationInFrames: swarmFrames(props)})} />
     <Composition id="birthday" component={Birthday} {...size} durationInFrames={1} defaultProps={{T: [], dur: 30, caps: []}}
       calculateMetadata={({props}) => ({durationInFrames: birthdayFrames(props)})} />
+    <Composition id="letters" component={Letters} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: [], prey: 'MKQ'}}
+      calculateMetadata={({props}) => ({durationInFrames: lettersFrames(props)})} />
     <Composition id="birthday2" component={Birthday2} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: [], votes: {}}}
       calculateMetadata={({props}) => ({durationInFrames: birthday2Frames(props)})} />
     <Composition id="race" component={Race} {...size} durationInFrames={1} defaultProps={{end: 60, music: false}}

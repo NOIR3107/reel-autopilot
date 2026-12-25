@@ -36,8 +36,10 @@ export function gitCommit(message, paths) {
   sh('git', ['add', ...paths]);
   if (!sh('git', ['status', '--porcelain', ...paths]).trim()) return sh('git', ['rev-parse', 'HEAD']).trim();
   sh('git', ['commit', '-m', message]);
-  sh('git', ['pull', '--rebase', '--autostash', '--quiet']); // generated sounds in public/ may be modified
-  sh('git', ['push', '--quiet']);
+  for (let i = 0; ; i++) { // another job may push between our pull and push
+    sh('git', ['pull', '--rebase', '--autostash', '--quiet']); // generated sounds in public/ may be modified
+    try { sh('git', ['push', '--quiet']); break; } catch (e) { if (i === 5) throw e; }
+  }
   return sh('git', ['rev-parse', 'HEAD']).trim();
 }
 

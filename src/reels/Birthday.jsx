@@ -13,7 +13,7 @@ export const put = (g, s, x, y, a = 0, k = 1) => { g.save(); g.translate(x, y); 
 const PAIRS = ['#ff4d5e #ffe9d6', '#2f9bff #ffe14d', '#ff9f1c #2a2f6b', '#26c485 #fff4c2', '#a45cff #ffd23f', '#ff6fb5 #3b2a6b', '#18c7d9 #ff5a3c', '#f4d35e #d7263d', '#f2f2f2 #e63946', '#3a5bdc #ff9fd6', '#8bd346 #1f4e5f', '#ff7043 #fff176'].map((s) => s.split(' '));
 export const col = (n) => { const [a, b] = PAIRS[(n * 5) % 12]; return n % 2 ? [a, b] : [b === '#fff4c2' ? '#ffe08a' : a, b]; };
 
-export function car(n, state) { // chunky toy racer from above, nose up. state: 0 fine, 1 burnt, 2 patched up
+export function car(n, state, txt = String(n)) { // chunky toy racer from above, nose up. state: 0 fine, 1 burnt, 2 patched up
   const [a, b] = state === 1 ? ['#4a4450', '#6b6472'] : col(n);
   return sprite(150, 210, (g) => {
     const wheel = (x, y, h) => { g.fillStyle = '#2b2433'; g.strokeStyle = INK; g.lineWidth = 5; rr(g, x - 13, y - h / 2, 26, h, 8); g.fill(); g.stroke(); g.strokeStyle = '#5b5266'; g.lineWidth = 3; for (let i = -1; i < 2; i++) { g.beginPath(); g.moveTo(x - 7, y + i * h / 4); g.lineTo(x + 7, y + i * h / 4); g.stroke(); } };
@@ -25,7 +25,7 @@ export function car(n, state) { // chunky toy racer from above, nose up. state: 
     g.lineWidth = 5; g.fillStyle = '#2b2433'; g.beginPath(); g.ellipse(0, -30, 18, 22, 0, 0, TAU); g.fill(); g.stroke(); // cockpit and helmet
     g.fillStyle = state === 1 ? '#8a8292' : b; g.beginPath(); g.arc(0, -27, 14, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#9be7ff'; rr(g, -10, -39, 20, 8, 4); g.fill();
     g.lineWidth = 5; g.fillStyle = state === 1 ? '#d8d0c4' : '#fff'; g.beginPath(); g.arc(0, 30, 32, 0, TAU); g.fill(); g.stroke();
-    g.fillStyle = INK; g.font = `900 ${n > 9 ? 38 : 44}px Montserrat`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 0, 32);
+    g.fillStyle = INK; g.font = `900 ${txt.length > 1 ? 38 : 44}px Montserrat`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, 32);
     if (state === 1) { g.strokeStyle = INK; g.lineWidth = 4; for (const [x, y] of [[-20, -8], [18, 4], [-4, 62]]) { g.beginPath(); g.moveTo(x - 9, y - 6); g.lineTo(x, y); g.lineTo(x - 4, y + 7); g.lineTo(x + 9, y + 12); g.stroke(); } }
     if (state === 2) for (const [x, y, q] of [[-22, -4, .6], [20, 62, -.5], [8, -66, .3]]) { g.save(); g.translate(x, y); g.rotate(q); g.fillStyle = '#f3c79a'; g.lineWidth = 3; rr(g, -15, -6, 30, 12, 6); g.fill(); g.stroke(); g.fillStyle = '#d9a06f'; g.fillRect(-5, -4, 10, 8); g.restore(); }
   });
