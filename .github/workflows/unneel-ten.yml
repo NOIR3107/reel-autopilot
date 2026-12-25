@@ -24,4 +24,5 @@ jobs:
       - run: mkdir -p renders; set -o pipefail; python3 ten/part.py ${{ matrix.j }} | tail -3; ls -la renders/$(echo ${{ matrix.j }} | awk '{print $1"_"$2}').mp4
       - run: |
           git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
-          git add renders && git commit -qm "opening ${{ matrix.j }}" && for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push -q && break; sleep $((RANDOM%15+3)); done
+          git add renders && git commit -qm "opening ${{ matrix.j }}"
+          for i in $(seq 12); do git pull --rebase --autostash -q && git push -q && exit 0; sleep $((RANDOM%15+3)); done; exit 1
