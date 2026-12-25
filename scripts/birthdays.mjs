@@ -5,9 +5,9 @@ export const dateOf = (text) => { // "14", "14th May", "May 14 2005", "5/14" -> 
   if (s && a[0] <= 12 && a[1] > 12) a = [a[1]]; // month first
   return a.find((n) => n >= 1 && n <= 31) ?? null;
 };
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '/').href) {
   const {loadPosts, write, gitCommit, ig} = await import('./lib.mjs');
-  const p = loadPosts().filter((p) => p.status === 'posted' && p.media_id && /birthday-race/.test(p.file ?? '') ).at(-1); if (!p) throw new Error('no posted birthday race');
+  const p = loadPosts().filter((p) => p.status === 'posted' && p.media_id && /^Birthday race/.test(p.topic ?? '') ).at(-1); if (!p) throw new Error('no posted birthday race');
   const counts = Object.fromEntries([...Array(31)].map((_, i) => [i + 1, 0])); let total = 0, noDate = 0, after;
   do { const r = await ig(`/${p.media_id}/comments`, {params: {fields: 'text,username', limit: 50, ...(after && {after})}});
     for (const c of r.data) { if (c.username === 'neel.tripathi_') continue; total++; const n = dateOf(c.text); n ? counts[n]++ : noDate++; }
