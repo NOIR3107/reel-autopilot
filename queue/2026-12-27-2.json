@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Name length race 1",
+ "hook": "Alexander just tripped over his own name!",
+ "file": "clips/name-race-1.mp4",
+ "date": "2026-12-27",
+ "hold": true,
+ "slot": 10,
+ "caption": "The longer your name, the longer your caterpillar. 🐛\n\nHow many letters in your first name? Comment the number. One vote per person. The length with the most votes gets roller skates next race.\n\nFollow to see who wins. 👀\n\n#simulation #race #animation #funny #names",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.36,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
