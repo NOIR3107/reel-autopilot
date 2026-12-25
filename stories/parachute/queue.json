@@ -1,0 +1,14 @@
+{
+ "style": "clip",
+ "topic": "",
+ "hook": "This man is falling. His umbrella just quit.",
+ "caption": "He is made up. So is the ham. But real round parachutes did swing wildly, and a hole in the top helped calm them. Cartoon only, do not try this. Would you jump with a holey sheet? #animation #storytime #animatedstory #comedy #invention",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.36,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.1
+ }
+}

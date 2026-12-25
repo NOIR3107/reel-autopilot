@@ -1,0 +1,41 @@
+"""poses.json: every drawing of the cast. Feet at 0,0, up is negative."""
+import json,math
+J=[]
+def pal(n,who,L,R,m,**p): J.append([n,'pal',dict(who=who,L=L,R=R,m=m,**p),1500,1500])
+def art(n,kind,w,h,**p): J.append([n,kind,p,w,h])
+c=lambda i,n:math.cos(i/n*6.283); s=lambda i,n:math.sin(i/n*6.283)
+kick=lambda i,n=4,a=46:[[-70+a*c(i,n),-14-50*max(0,s(i,n)),.3*s(i,n)],[70-a*c(i,n),-14-50*max(0,-s(i,n)),-.3*s(i,n)]]
+run=lambda i:dict(F=[[-10+150*c(i,6),-14-90*max(0,s(i,6))],[10-150*c(i,6),-14-90*max(0,-s(i,6))]],turn=1)
+# falling with the umbrella stick in the right hand
+for i in range(4): pal(f'fall{i}','inv',[-250-20*c(i,4),-620-120*s(i,4)],[170,-880],['shout','shock','shout','grit'][i],go=0,hold='none',sweat=1,F=kick(i),look=[8,-16],tilt=.05*s(i,4)); pal(f'fallb{i}','invb',[-250-20*c(i,4),-640-130*s(i,4)],[170,-880],['shock','shout','shock','shout'][i],hold='none',sweat=1,F=kick(i),look=[8,-20],tilt=.07*s(i,4))
+for i in range(3): pal(f'hayb{i}','invb',[-240,-600-90*(i==1)],[230,-560-120*(i==2)],['shock','sad','grit'][i],go=1,tilt=[-.12,.1,0][i],look=[10,-6],blink=i==1)
+for i in range(3): pal(f'pull{i}','inv',[[190,-470],[150,-500],[120,-540]][i],[[270,-430],[230,-460],[200,-520]][i],['grit','grit','cheer'][i],over=1,lean=[-.12,-.22,-.05][i],hold='none',F=[[-110,-14],[70,-14]])
+for i in range(6): pal(f'runs{i}','inv',[-190,-900+14*s(i,3)],[190,-900-14*s(i,3)],['cheer','cheer','shout','cheer','cheer','shout'][i],hold='none',lean=.1,**run(i))
+pal('leap0','inv',[-230,-900],[230,-900],'cheer',hold='none',F=[[-150,-90,.5],[150,-60,-.5]]); pal('leap1','inv',[-240,-870],[240,-880],'shout',hold='none',F=[[-120,-50,.3],[160,-100,-.6]])
+for i in range(4): pal(f'wrap{i}','inv',[-40,-360],[40,-360],['shock','shout','grit','shock'][i],over=1,F=kick(i,4,70),look=[[-14,0],[0,-12],[14,0],[0,12]][i],tilt=.06*c(i,4))
+for i in range(4): pal(f'tie{i}','inv',[[-40,-350],[-170,-400],[-230,-430],[-120,-360]][i],[[44,-350],[170,-400],[230,-430],[120,-360]][i],['think','grit','grit','cheer'][i],over=1,b=50,hold='none',look=[0,18],tilt=[.06,-.05,.05,0][i],lean=[0,.04,-.04,0][i])
+for i in range(4): pal(f'float{i}','inv',[-200,-850-8*c(i,4)],[200,-850+8*c(i,4)],['cheer','cheer','smug','cheer'][i],hold='none',F=kick(i,4,22),tilt=.05*s(i,4),look=[0,6]); pal(f'swing{i}','inv',[-200,-850],[200,-850],['shock','shout','grit','shock'][i],hold='none',sweat=1,F=kick(i,4,60),tilt=.09*s(i,4)); pal(f'green{i}','invg',[-200,-850],[200,-850],['sad','sad','think','grit'][i],hold='none',sweat=i%2,F=kick(i,4,14),tilt=.08*s(i,4),look=[[-14,0],[0,-10],[14,0],[0,-10]][i])
+for i in range(3): pal(f'flour{i}','invf',[-200,-850],[200,-850],['shock','sad','shock'][i],hold='none',F=kick(i,3,50),blink=i==1); pal(f'dive{i}','inv',[-200,-860],[200,-860],['shout','shock','shout'][i],hold='none',F=kick(i,3,60),sweat=1)
+for i in range(3): pal(f'ham{i}','inv',[-134,-370-10*i],[134,-370+10*i],['cheer','smug','grit'][i],over=1,b=60,hold='ham',tilt=[-.05,.05,0][i],lean=[-.06,.04,-.02][i])
+pal('hamjump','inv',[-134,-380],[134,-380],'cheer',over=1,b=60,hold='ham',F=[[-150,-80,.5],[150,-60,-.5]])
+for i in range(4): pal(f'snip{i}','inv',[-210,-560+30*(i%2)],[[210,-560],[230,-590],[250,-560],[220,-540]][i],['smug','grit','cheer','smug'][i],hold=['sci1','sci0'][i%2],over=1,look=[14,-6],tilt=.05*(i-1))
+for i in range(4): pal(f'tea{i}','inv',[142,-392-8*c(i,4)],[330,-600-8*c(i,4)],['calm','smug','calm','calm'][i],over=1,hold='tea',F=kick(i,4,10),look=[14,10],blink=i==3,tilt=.04*s(i,4))
+pal('land0','inv',[142,-392],[330,-600],'cheer',over=1,hold='tea'); pal('land1','inv',[142,-402],[330,-610],'smug',over=1,hold='tea',tilt=-.08)
+for i in range(3): pal(f'stuff{i}','inv',[-110,-250-70*(i==1)],[110,-250-70*(i!=1)],['grit','grit','shout'][i],over=1,lean=.06*(i-1),look=[0,20],tilt=.06*(i-1))
+for i in range(3): pal(f'sit{i}','inv',[-210,-330-60*i],[210,-330-60*i],['grit','smug','cheer'][i],over=1,F=[[-170,-30,.2],[170,-30,-.2]],tilt=.06*(i-1))
+for i in range(4): pal(f'say{i}','inv',[-200,-850],[200,-850],['smug','cheer','shout','calm'][i],hold='none',F=kick(i,4,16),look=[18,0],tilt=[.06,-.05,.03,0][i])
+# the baker
+for i in range(4): pal(f'btalk{i}','bak',[-330,-470-60*(i%2)],[[320,-560],[350,-640],[330,-500],[340,-600]][i],['cheer','shout','cheer','shout'][i],over=1,hold='pin',lean=[-.05,.04,-.02,.05][i],tilt=[-.08,.06,.03,-.03][i],look=[-16,8])
+for i in range(3): pal(f'blaugh{i}','bak',[-150,-330],[330,-640-70*(i%2)],'cheer',over=1,hold='pin',lean=-.08+.05*i,tilt=[-.14,.02,-.08][i])
+for i in range(4): pal(f'bup{i}','bak',[-330,-720-60*(i%2)],[330,-700-70*(i%2)],['shout','cheer','shout','shock'][i],go=0,over=0,hold='pin',look=[0,-24],tilt=[-.08,.08,0,-.04][i],lean=[-.03,.03,0,-.03][i])
+for i in range(3): pal(f'bblind{i}','bak',[[-190,-640],[-150,-700],[-260,-560]][i],[[190,-640],[250,-560],[160,-690]][i],'shout',over=1,b=60,lean=.07*(i-1),tilt=.1*(i-1))
+for i in range(2): pal(f'bwork{i}','bak',[-150,-400+40*i],[150,-360-40*i],['smug','calm'][i],over=1,b=60,tilt=.04*(2*i-1)); pal(f'bflour{i}','bakw',[-330,-640-60*i],[330,-640+60*i],['shock','shout'][i],go=1,tilt=.08*(2*i-1))
+for i in range(4): pal(f'bproud{i}','bak',[-290,-340-40*(i%2)],[250,-840],['smug','cheer','smug','shout'][i],over=1,hold='none',tilt=[-.06,.05,.02,-.03][i],lean=[0,-.03,.03,0][i])
+for i in range(3): pal(f'bdrift{i}','bak',[-310,-520-40*c(i,3)],[210,-860],['smug','cheer','smug'][i],hold='none',F=kick(i,3,24),look=[-16,0],tilt=.05*s(i,3)); pal(f'bfall{i}','bakb',[-320,-660-90*s(i,3)],[210,-880],['shock','shout','shock'][i],hold='none',F=kick(i,3,60),sweat=1,look=[0,-14])
+# animals and loose things
+for i in range(4): art(f'dogrun{i}','dog',900,700,i=i)
+art('dogsit','dog',900,700,m='sit'); art('dogcalm','dog',900,700,m='calm'); art('catnap','cat',800,700,m='nap'); art('catjump','cat',800,700,m='jump')
+for i in range(3): art(f'bird{i}','bird',560,560,i=i); art(f'birdg{i}','bird',560,560,i=i,g=1)
+art('hat','hat',460,460); art('hatflat','hat',460,300,m='flat'); art('chef','chef',520,720); art('hamobj','ham',460,560); art('wind0','wind',680,560,i=0); art('wind1','wind',680,560,i=1)
+for i in range(3): art(f'sack{i}','sack',620,560,m=['open','shut','shut'][i],sq=[0,0,1][i]); art(f'dustw{i}','dust',560,560,i=i+1,c='#fbf7ee')
+json.dump(J,open('poses.json','w')); print(len(J))
