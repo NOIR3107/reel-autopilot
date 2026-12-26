@@ -1,0 +1,17 @@
+{
+ "style": "clip",
+ "topic": "Accidental Boxer day 1",
+ "hook": "This man just got knocked out by a pickle jar!",
+ "file": "clips/accidental-boxer-day1.mp4",
+ "date": "2026-12-26",
+ "slot": 23.9,
+ "caption": "He wanted free pizza. He got a title fight. 🥊\n\nNorm has 10 days, and you're his coach. PUNCH or RUN? Comment one word. Only followers' votes count.\n\nFollow to see if he survives. 👀\n\n#animation #storytime #comedy #animatedstory #higgsfieldcreator",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.42,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
