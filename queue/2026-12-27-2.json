@@ -1,12 +1,12 @@
 {
  "style": "clip",
- "topic": "Name length race 1",
- "hook": "Alexander just tripped over his own name!",
- "file": "clips/name-race-1.mp4",
+ "topic": "Followers vs the giant 1",
+ "hook": "A giant just squashed all my followers!",
+ "file": "clips/giant-fight-1.mp4",
  "date": "2026-12-27",
  "hold": true,
  "slot": 10,
- "caption": "The longer your name, the longer your caterpillar. 🐛\n\nHow many letters in your first name? Comment the number. One vote per person. The length with the most votes gets roller skates next race.\n\nFollow to see who wins. 👀\n\n#simulation #race #animation #funny #names",
+ "caption": "1 follower = 1 soldier. 1 soldier = 1 damage.\n\nThe giant has 1,000 health. We had 138 of you on Dec 26. 😭\n\nFollow to join the next fight. At 1,000 followers we finally beat him.\n\n#simulation #animation #funny #giant #battle",
  "hook_test": {
   "event": 2,
   "event_at": 0.36,
