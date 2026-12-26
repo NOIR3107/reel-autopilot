@@ -1,0 +1,26 @@
+[
+ {
+  "key": "giant3g__0",
+  "room": 2.4,
+  "text": "Ugh! Did I step in something?",
+  "say": "Horrified and disgusted. A big loud revolted ugh, then the question rises high at the end, like a duchess who found mud on her shoe. Very clear diction.",
+  "design": "A gigantic storybook ogre who thinks he is a perfect gentleman: enormous, deep, resonant voice with very clear crisp diction, posh old-fashioned British accent, theatrical, cartoonish, wildly expressive",
+  "takes": 10
+ },
+ {
+  "key": "giant3g__1",
+  "room": 2.2,
+  "text": "Eww! What did I step in?",
+  "say": "A long, high, disgusted eww, then a worried, rising question. Comic, crisp, very clear.",
+  "design": "A gigantic storybook ogre who thinks he is a perfect gentleman: enormous, deep, resonant voice with very clear crisp diction, posh old-fashioned British accent, theatrical, cartoonish, wildly expressive",
+  "takes": 10
+ },
+ {
+  "key": "giant3g__2",
+  "room": 3.0,
+  "text": "Ah... ah... AAACHOOO!",
+  "say": "Two quick, rising, trembling gasps before a sneeze, then one enormous explosive shouted sneeze: achoo!",
+  "design": "A gigantic storybook ogre who thinks he is a perfect gentleman: enormous, deep, resonant voice with very clear crisp diction, posh old-fashioned British accent, theatrical, cartoonish, wildly expressive",
+  "takes": 10
+ }
+]
