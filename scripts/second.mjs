@@ -1,5 +1,6 @@
 // Second Instagram account (token IG_TOKEN_2, passed in as IG_TOKEN). Posts the next clip in data/clips-b.json, two a day (Neel, Dec 25 2026): from 10 AM and from 6 PM US Eastern.
 // Usage: node scripts/second.mjs check   (prints the account name, posts nothing)
+//        node scripts/second.mjs stats   (prints how the last 12 posts did, posts nothing)
 //        node scripts/second.mjs now     (does not wait for the time of day; still never more than two a day)
 import {ig, read, write, sh, gitCommit, eastern} from './lib.mjs';
 import {hookTest} from './hooktest.mjs';
@@ -7,6 +8,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 if (process.argv[2] === 'check') {
   const me = await ig('/me', {params: {fields: 'user_id,username,account_type'}});
   console.log(`second account: ${me.username} (${me.account_type})`);
+  process.exit(0);
+}
+if (process.argv[2] === 'stats') {
+  const {data} = await ig('/me/media', {params: {fields: 'id,permalink,timestamp,caption,like_count,comments_count', limit: '12'}});
+  for (const m of data) {
+    const row = {at: m.timestamp, url: m.permalink, first: (m.caption ?? '').slice(0, 45), likes: m.like_count, comments: m.comments_count};
+    for (const metric of ['views', 'reach', 'reels_skip_rate', 'ig_reels_avg_watch_time', 'shares', 'saved']) { // one by one: a metric Instagram won't give must not hide the rest
+      try { const v = (await ig(`/${m.id}/insights`, {params: {metric}})).data[0]; row[metric] = v.values?.[0]?.value ?? v.total_value?.value ?? null; } catch (e) { row[metric] = null; }
+    }
+    console.log('STAT ' + JSON.stringify(row));
+  }
   process.exit(0);
 }
 const st = read('data/clips-b.json', {next: 0, clips: []}), {date: today, hour} = eastern(), done = st.lastDate === today ? st.count ?? 1 : 0;
