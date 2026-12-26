@@ -1,82 +1,74 @@
 [
  {
-  "name": "r1",
-  "sec": 20,
-  "bpm": 118,
-  "key": "A minor",
-  "seed": 100,
-  "prompt": "tense modern hip hop trap instrumental, ticking hi hats, rising heat, catchy dark pluck hook, punchy 808 drop, 118 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r2",
-  "sec": 20,
-  "bpm": 124,
-  "key": "D minor",
-  "seed": 107,
-  "prompt": "driving tech house instrumental, rolling bassline, watery plucks, crisp claps, infectious groove, 124 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r3",
-  "sec": 20,
-  "bpm": 110,
-  "key": "E minor",
-  "seed": 114,
-  "prompt": "dark electro synthwave instrumental, pulsing analog bass, sharp snare, moody catchy lead, 110 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r4",
-  "sec": 20,
-  "bpm": 128,
-  "key": "G minor",
-  "seed": 121,
-  "prompt": "stormy cinematic drum and bass hybrid, big toms, urgent strings stabs, powerful modern trailer beat, 128 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r5",
-  "sec": 20,
-  "bpm": 112,
-  "key": "C major",
-  "seed": 128,
-  "prompt": "playful quirky pizzicato and marimba pop beat, finger snaps, bouncy bass, cheerful catchy hook, 112 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r6",
-  "sec": 20,
-  "bpm": 96,
-  "key": "F major",
-  "seed": 135,
-  "prompt": "elegant luxurious deep house, soft piano chords, warm bass, silky pads, stylish fashion advert, 96 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r7",
-  "sec": 20,
-  "bpm": 130,
-  "key": "E minor",
-  "seed": 142,
-  "prompt": "gritty garage rock and electronic breakbeat instrumental, distorted bass riff, workshop percussion, energetic, 130 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r8",
-  "sec": 20,
-  "bpm": 116,
-  "key": "D major",
-  "seed": 149,
-  "prompt": "sunny upbeat funk pop instrumental, clean guitar licks, hand claps, brass hits, feel good hook, 116 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
- },
- {
-  "name": "r9",
+  "name": "n_ice",
   "sec": 20,
   "bpm": 122,
-  "key": "A major",
-  "seed": 156,
-  "prompt": "fresh bubbly french house instrumental, filtered disco sample feel, sparkling synth, bouncy kick, 122 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+  "key": "E minor",
+  "seed": 300,
+  "prompt": "fiery vs icy electro trap instrumental, huge sub drop, glassy bell hook, gritty synth stabs, very catchy, 122 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
  },
  {
-  "name": "r10",
+  "name": "n_coins",
   "sec": 20,
-  "bpm": 105,
-  "key": "B minor",
-  "seed": 163,
-  "prompt": "suspenseful minimal afrobeats instrumental, deep log drum, sparse plucks, hypnotic catchy melody, 105 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+  "bpm": 114,
+  "key": "G major",
+  "seed": 311,
+  "prompt": "groovy funk pop instrumental, slap bass, coin-like bell plucks, hand claps, catchy whistle hook, 114 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "n_spark",
+  "sec": 20,
+  "bpm": 126,
+  "key": "A minor",
+  "seed": 322,
+  "prompt": "electric future bass instrumental, crackling arps, tight build, euphoric catchy synth lead, 126 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "n_roof2",
+  "sec": 20,
+  "bpm": 104,
+  "key": "D minor",
+  "seed": 333,
+  "prompt": "stomp clap rock hip hop beat, massive drums, distorted guitar riff, swagger, very catchy hook, 104 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "n_truck",
+  "sec": 20,
+  "bpm": 128,
+  "key": "E minor",
+  "seed": 344,
+  "prompt": "southern rock and breakbeat instrumental, driving slide guitar riff, big snares, road trip energy, catchy, 128 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "n_press",
+  "sec": 20,
+  "bpm": 116,
+  "key": "C minor",
+  "seed": 355,
+  "prompt": "quirky bouncy electro swing instrumental, brass stabs, playful clarinet hook, heavy kick, catchy, 116 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "n_tree",
+  "sec": 20,
+  "bpm": 118,
+  "key": "G major",
+  "seed": 366,
+  "prompt": "upbeat folk pop stomp instrumental, banjo and acoustic guitar riff, claps, joyful catchy hook, 118 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "n_race",
+  "sec": 20,
+  "bpm": 132,
+  "key": "F major",
+  "seed": 377,
+  "prompt": "high energy racing disco house instrumental, fast bassline, bright brass hook, catchy, 132 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "n_drip",
+  "sec": 20,
+  "bpm": 108,
+  "key": "A major",
+  "seed": 388,
+  "prompt": "colorful tropical pop instrumental, marimba and vocal-like synth chops, warm bass, catchy summer hook, 108 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
  }
 ]
