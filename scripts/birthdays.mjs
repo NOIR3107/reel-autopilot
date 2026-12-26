@@ -6,7 +6,9 @@ export const dateOf = (text) => { // "14", "14th May", "May 14 2005", "5/14" -> 
   return a.find((n) => n >= 1 && n <= 31) ?? null;
 };
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '/').href) {
-  const {loadPosts, write, gitCommit, ig} = await import('./lib.mjs');
+  const {loadPosts, read, write, gitCommit, ig} = await import('./lib.mjs');
+  const {followers_count} = await ig('/me', {params: {fields: 'followers_count'}}); console.log(followers_count, 'followers'); // the army in the giant fight is exactly this big
+  write('data/followers.json', [...read('data/followers.json', []), {at: new Date().toISOString(), count: followers_count}]); gitCommit('follower count', ['data/followers.json']);
   const p = loadPosts().filter((p) => p.status === 'posted' && p.media_id && /^Birthday race/.test(p.topic ?? '') ).at(-1); if (!p) throw new Error('no posted birthday race');
   const counts = Object.fromEntries([...Array(31)].map((_, i) => [i + 1, 0])); let total = 0, noDate = 0, after;
   do { const r = await ig(`/${p.media_id}/comments`, {params: {fields: 'text,username', limit: 50, ...(after && {after})}});
