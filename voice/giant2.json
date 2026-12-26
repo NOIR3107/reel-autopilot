@@ -1,0 +1,50 @@
+[
+ {
+  "key": "giant2g__0",
+  "room": 2.2,
+  "text": "Ugh. Did I step in something?",
+  "say": "Disgusted, slow, puzzled, like a gentleman who has stepped in mud at a garden party.",
+  "design": "A gigantic storybook ogre who thinks he is a perfect gentleman: enormous, very deep, resonant bass voice, posh old-fashioned British accent, theatrical, cartoonish, very expressive",
+  "takes": 8
+ },
+ {
+  "key": "giant2g__1",
+  "room": 2.8,
+  "text": "Hee hee hee! Oh, stop it! That tickles!",
+  "say": "Helpless deep giggling that he cannot hold back, squirming with laughter.",
+  "design": "A gigantic storybook ogre who thinks he is a perfect gentleman: enormous, very deep, resonant bass voice, posh old-fashioned British accent, theatrical, cartoonish, very expressive",
+  "takes": 8
+ },
+ {
+  "key": "giant2g__2",
+  "room": 3.0,
+  "text": "Ahh... ahhh... ACHOO!",
+  "say": "A slow building sneeze, each breath higher and longer, then an explosive, gigantic sneeze.",
+  "design": "A gigantic storybook ogre who thinks he is a perfect gentleman: enormous, very deep, resonant bass voice, posh old-fashioned British accent, theatrical, cartoonish, very expressive",
+  "takes": 8
+ },
+ {
+  "key": "giant2g__3",
+  "room": 1.4,
+  "text": "Oh. Pardon me.",
+  "say": "Mortified, tiny, terribly polite and embarrassed.",
+  "design": "A gigantic storybook ogre who thinks he is a perfect gentleman: enormous, very deep, resonant bass voice, posh old-fashioned British accent, theatrical, cartoonish, very expressive",
+  "takes": 8
+ },
+ {
+  "key": "giant2k__0",
+  "room": 2.8,
+  "text": "For glory! For the toe! CHAAARGE!",
+  "say": "Screaming a heroic battle speech at the top of his tiny lungs, the last word a long furious roar.",
+  "design": "A tiny, furious army general the size of a mouse: small, high, raspy, squeaky male voice, American, wildly heroic, theatrical, cartoonish, very expressive",
+  "takes": 8
+ },
+ {
+  "key": "giant2k__1",
+  "room": 1.6,
+  "text": "Worth iiiiit!",
+  "say": "Screaming with joy while flying through the air, voice sliding up and away.",
+  "design": "A tiny, furious army general the size of a mouse: small, high, raspy, squeaky male voice, American, wildly heroic, theatrical, cartoonish, very expressive",
+  "takes": 8
+ }
+]
