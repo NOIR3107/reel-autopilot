@@ -147,7 +147,8 @@ try {
   console.log(`hook test: ${entry.hook_test.score}/100`, entry.hook_test.fixes.join('; '));
 
   if (DRY) entry.status = 'dry-run';
-  else if (!entry.hook_test.pass) { entry.status = 'held'; fs.rmSync(entry.file, {force: true}); }
+  // hook_waived in a queue file: Neel said yes to that one reel despite its score
+  else if (!entry.hook_test.pass && script.hook_waived !== true) { entry.status = 'held'; fs.rmSync(entry.file, {force: true}); }
   else {
     // Claim the slot first: the ticker and a post-now push can both reach this point for the same reel (Dec 10 2026 it
     // went out twice). If another run already committed this reel's file or logged it as posted, stop here.

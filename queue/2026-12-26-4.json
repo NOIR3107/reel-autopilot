@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Eclipse toggle (day, night, weather)",
+ "hook": "wait for the rain",
+ "file": "clips/eclipse-toggle.mp4",
+ "date": "2026-12-26",
+ "slot": 0,
+ "caption": "Tap the sun. It starts to rain. 🌧️\n\nOne toggle: day, night and weather.\nSlide it and the sun turns into a moon. Tap it and a cloud rolls in.\n\nWould you use this in your app, or is it too much for a toggle?\n\nSave this for your next UI design idea.\n\nDay night toggle animation, dark mode switch, weather UI, micro-interaction, minimalist app design.",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.6,
+  "question": 2,
+  "context": 0,
+  "lone": 1,
+  "words_at": 0
+ },
+ "hook_waived": true
+}
