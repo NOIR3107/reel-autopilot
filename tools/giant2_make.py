@@ -6,7 +6,7 @@ N, HP = 138, 1000; assert json.load(open(f'{R}/data/followers.json'))[-1]['count
 P = json.load(open(f'{src}/picks.json')); step_in = '| *step | in *something?' if 'something' in P['1']['text'] else None
 r = Reel(src, ['A giant just *SQUASHED | all my *followers!', 'Ugh! | Did I *step | in *something?' if step_in else 'Eww! | *What did I | *step in?', '*One follower, | *one soldier. | That\'s *138~3 of you!', 'He has *1000~2 | *health. | You do *one | damage each.', 'For *glory! | For the *toe! | *CHAAARGE!', 'Hee *hee hee! | Oh, *stop it! | That *tickles!', 'Oh no. | He\'s gonna *sneeze.',
               'Ah... ah... | *AAACHOOO!', '*Worth *iiiiit!', 'Oh. | *Pardon me.', 'We need *1000~2 soldiers | to *beat him.', 'So *follow, | and join the | *next *fight! | Quick, because...'], [.10, .10, .08, .10, .55, .06, .12, .42, .42, .12, .10, 0], y=1500, size=100); T, at, wd, B = r.T, r.at, r.wd, .36
-one = wd(3, 'you'); sn = r.at_[7]; choo = round(sn[2] + .04, 3)
+one = wd(3, 'you'); sn = r.at_[7]; choo = round(sn[2] + .22, 3)
 W = dict(again=round(wd(0, 'all') + .02, 3), one=one, poke=round(one + .75, 3), toe=round(wd(4, 'for', 1) - .03, 3), charge=round(r.at_[4][-1] - .06, 3), stop=round(wd(5, 'oh') - .05, 3), choo=choo, fly=round(T[8] - .3, 3), splat=round(T[9] - .52, 3), ghosts=round(T[10] + .75, 3), follow=round(wd(11, 'follow') - .1, 3))
 json.dump(dict(T=T, W=W, dur=r.dur, caps=r.caps, audio='giant-sound.wav', n=N, hp=HP), open(props, 'w'), indent=1); rng = np.random.default_rng(5); print(json.dumps(W))
 def tramp(a, b, g0, g1): [at(a + k * .045, thud((g0 + (g1 - g0) * k * .045 / (b - a)) * (.6 + .4 * rng.random()))) for k in range(int((b - a) / .045))]
