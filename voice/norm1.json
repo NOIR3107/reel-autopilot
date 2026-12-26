@@ -1,0 +1,146 @@
+[
+{
+"key": "norm1__0",
+"room": 3.4,
+"text": "This man just got knocked out... by a pickle jar!",
+"say": "Shocked and urgent at first, a tiny stunned pause, then bursting with disbelief and laughter on pickle jar. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__1",
+"room": 3.2,
+"text": "And in ten days, he fights the world champion.",
+"say": "Dropping low and ominous, slow and dramatic on world champion, trying not to laugh. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__2",
+"room": 3.4,
+"text": "This is Norm. Thirty-four. He tests mattresses.",
+"say": "Fond and amused, introducing a lovable loser, lightly proud of him. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__3",
+"room": 1.8,
+"text": "He naps for work.",
+"say": "Deadpan whisper, as if sharing an embarrassing secret, drowsy on naps. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__4",
+"room": 3.4,
+"text": "And this is Titan! He punched a wave once.",
+"say": "Booming like a ring announcer on Titan, then awed and gossipy. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__5",
+"room": 2.0,
+"text": "The wave said sorry.",
+"say": "Completely deadpan, dry, slightly scared. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__6",
+"room": 3.6,
+"text": "Titan: sixty-two knockouts. Norm: one!",
+"say": "Fast sports commentator, impressed by the first half, then suddenly surprised and excited on one. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__7",
+"room": 3.0,
+"text": "It was the jar. And the jar won.",
+"say": "The excitement dies: flat, disappointed, then a dry sigh on won. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__8",
+"room": 3.6,
+"text": "How did this happen? Norm signed up for free pizza.",
+"say": "Exasperated and laughing, big excited swing on free pizza. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__9",
+"room": 2.2,
+"text": "He didn't read the small print.",
+"say": "Slow, teasing, wincing, like watching an accident about to happen. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__10",
+"room": 3.0,
+"text": "His survival chance? Zero percent!",
+"say": "Curious rising question, then a loud, gleeful, crushing announcement on zero. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__11",
+"room": 1.8,
+"text": "The meter sent flowers.",
+"say": "Soft, solemn, like at a funeral, holding back a laugh. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__12",
+"room": 4.0,
+"text": "But Norm has one thing Titan doesn't. You!",
+"say": "Hopeful, building up like a movie trailer, then a big bright shout pointing at the viewer on you. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__13",
+"room": 1.8,
+"text": "You're his coach!",
+"say": "Thrilled, punchy, like handing over a prize. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__14",
+"room": 3.8,
+"text": "So, what do we train first? Punch... or run?",
+"say": "Playful challenge; tough and strong on punch, then panicky and fast on run. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1__15",
+"room": 4.0,
+"text": "Comment one word. Only followers' votes count!",
+"say": "Quick, bright, friendly and urgent, inviting the viewer in. A warm, mischievous cartoon storyteller, big energy, big pitch swings, crisp separate words.",
+"voice": "Aiden",
+"takes": 5
+},
+{
+"key": "norm1n__0",
+"room": 2.4,
+"text": "So... where's the pizza?",
+"say": "Small, hopeful, confused, his voice cracking on pizza.",
+"design": "A skinny, timid, middle-aged cartoon man with a thin, nasal, wobbly high voice, sweet and hopelessly naive, very expressive",
+"takes": 5
+},
+{
+"key": "norm1n__1",
+"room": 1.4,
+"text": "Ow.",
+"say": "Tiny, dizzy, defeated little ow.",
+"design": "A skinny, timid, middle-aged cartoon man with a thin, nasal, wobbly high voice, sweet and hopelessly naive, very expressive",
+"takes": 5
+}
+]
