@@ -1869,5 +1869,34 @@
     "media_id": "18099377330178370",
     "permalink": "https://www.instagram.com/reel/DhZ4zeCJkPe/",
     "story_id": "18122090777023755"
+  },
+  {
+    "date": "2026-12-26",
+    "part": 2,
+    "slot": 10,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Followers vs the giant 1",
+    "hook": "A giant just squashed all my followers!",
+    "caption": "1 follower = 1 soldier. 1 soldier = 1 damage.\n\nThe giant has 1,000 health. We had 138 of you on Dec 26. 😭\n\nFollow to join the next fight. At 1,000 followers we finally beat him.\n\n#simulation #animation #funny #giant #battle",
+    "file": "media/2026-12-26-2.mp4",
+    "seconds": 34.166667,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 70.28,
+        "start_motion": 0.55,
+        "still": 0,
+        "sound_at": 0,
+        "late": 61.99
+      }
+    },
+    "media_id": "18350752852276562",
+    "permalink": "https://www.instagram.com/reel/Dhao-pHA3uv/",
+    "story_id": "18447141925179915"
   }
 ]
