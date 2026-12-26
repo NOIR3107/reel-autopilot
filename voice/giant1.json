@@ -1,0 +1,82 @@
+[
+ {
+  "key": "giant1__0",
+  "room": 2.3,
+  "text": "A giant just squashed all my followers!",
+  "say": "Screaming in shock, half laughing at how absurd it is. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__1",
+  "room": 3.8,
+  "text": "One follower, one soldier. That's one hundred thirty-eight of you!",
+  "say": "Proud and fast, like a general presenting the troops. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__2",
+  "room": 3.4,
+  "text": "He has one thousand health. You do one damage each.",
+  "say": "Low, ominous on one thousand, then small and awkward on one damage each. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__3",
+  "room": 1.0,
+  "text": "Charge!",
+  "say": "A long, roaring battle cry. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__4",
+  "room": 2.8,
+  "text": "They hit his toe! They hit the other toe!",
+  "say": "Breathless, wildly excited, as if it were the final blow. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__5",
+  "room": 2.4,
+  "text": "And the giant is... giggling.",
+  "say": "Building up, then flat, confused disbelief on giggling. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__6",
+  "room": 2.2,
+  "text": "Oh no. He's gonna sneeze.",
+  "say": "Quiet, dreading, getting more and more nervous. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__7",
+  "room": 1.0,
+  "text": "Bless you.",
+  "say": "Tiny, polite, stunned voice after an explosion. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__8",
+  "room": 2.6,
+  "text": "We need one thousand soldiers to beat him.",
+  "say": "Determined, heroic, like a movie speech. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "giant1__9",
+  "room": 3.2,
+  "text": "So follow, and join the next fight! Quick, because...",
+  "say": "Urgent, excited recruiter, left hanging unfinished at the end. A hyped cartoon battle commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
