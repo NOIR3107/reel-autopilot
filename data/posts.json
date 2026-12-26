@@ -1808,5 +1808,37 @@
     "media_id": "18037054607881948",
     "permalink": "https://www.instagram.com/reel/DhYK5P0iCjX/",
     "story_id": "18102947723477146"
+  },
+  {
+    "date": "2026-12-26",
+    "part": 4,
+    "slot": 0,
+    "hour": 0,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Eclipse toggle (day, night, weather)",
+    "hook": "wait for the rain",
+    "caption": "Tap the sun. It starts to rain. 🌧️\n\nOne toggle: day, night and weather.\nSlide it and the sun turns into a moon. Tap it and a cloud rolls in.\n\nWould you use this in your app, or is it too much for a toggle?\n\nSave this for your next UI design idea.\n\nDay night toggle animation, dark mode switch, weather UI, micro-interaction, minimalist app design.",
+    "file": "media/2026-12-26-4.mp4",
+    "seconds": 11,
+    "hook_test": {
+      "score": 57,
+      "forecast_skip": 40,
+      "pass": false,
+      "fixes": [
+        "do not open on one object on an empty stage: put it in danger or in a scene",
+        "first frame is flat or nearly blank"
+      ],
+      "measured": {
+        "contrast": 15.94,
+        "start_motion": 0.4,
+        "still": 0.3,
+        "sound_at": 0,
+        "late": 4.9
+      }
+    },
+    "media_id": "18661440856035313",
+    "permalink": "https://www.instagram.com/reel/DhZjm1qoZf-/",
+    "story_id": "18507467983107238"
   }
 ]
