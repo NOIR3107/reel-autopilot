@@ -1898,5 +1898,34 @@
     "media_id": "18350752852276562",
     "permalink": "https://www.instagram.com/reel/Dhao-pHA3uv/",
     "story_id": "18447141925179915"
+  },
+  {
+    "date": "2026-12-26",
+    "part": 5,
+    "slot": 23.9,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Accidental Boxer day 1",
+    "hook": "This man just got knocked out by a pickle jar!",
+    "caption": "He wanted free pizza. He got a title fight. 🥊\n\nNorm has 10 days, and you're his coach. PUNCH or RUN? Comment one word. Only followers' votes count.\n\nFollow to see if he survives. 👀\n\n#animation #storytime #comedy #animatedstory #higgsfieldcreator",
+    "file": "media/2026-12-26-5.mp4",
+    "seconds": 48.766667,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 64.44,
+        "start_motion": 0.41,
+        "still": 0,
+        "sound_at": 0,
+        "late": 60.34
+      }
+    },
+    "media_id": "18101722382140339",
+    "permalink": "https://www.instagram.com/reel/DhauPbOhncl/",
+    "story_id": "18188471158428922"
   }
 ]
