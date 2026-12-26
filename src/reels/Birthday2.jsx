@@ -7,7 +7,7 @@ import {INK, HI, TAU, rr, sprite, put, col, car, sprites, label, road, captions}
 
 export const birthday2Frames = (p) => Math.round(p.dur * FPS);
 let X2 = null;
-const extra = (p, scorched) => X2 ??= {scorched: car(scorched, 1), burnt: car(p.back, 1), patched: car(p.back, 2),
+export const extra = (p, scorched) => X2 ??= {scorched: car(scorched, 1), burnt: car(p.back, 1), patched: car(p.back, 2),
   rocket: sprite(70, 190, (g) => { g.strokeStyle = INK; g.lineWidth = 6; g.fillStyle = '#d7263d'; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 14, 34); g.lineTo(d * 31, 76); g.lineTo(d * 14, 68); g.closePath(); g.fill(); g.stroke(); }
     g.fillStyle = '#f4f1ea'; g.beginPath(); g.moveTo(-17, 72); g.lineTo(-17, -36); g.quadraticCurveTo(-14, -66, 0, -86); g.quadraticCurveTo(14, -66, 17, -36); g.lineTo(17, 72); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = '#d7263d'; g.beginPath(); g.moveTo(-16, -40); g.quadraticCurveTo(-13, -66, 0, -84); g.quadraticCurveTo(13, -66, 16, -40); g.closePath(); g.fill(); g.fillRect(-14, 30, 28, 14); g.fillStyle = '#ffffff90'; g.fillRect(-11, -30, 6, 56); g.fillStyle = '#3b3350'; rr(g, -12, 70, 24, 12, 4); g.fill(); g.stroke(); }),

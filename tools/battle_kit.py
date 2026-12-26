@@ -4,6 +4,8 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G = os.environ.
 HERE = os.getcwd(); os.chdir(G); import cut; from slide import words
 _ns = {}; _s = open('mix.py').read(); exec(_s[:_s.index('# cues:')], _ns); os.chdir(HERE)
 SR = _ns['SR']; X_, whoosh, pop, thud, spark, cheer, drive, boing, ding = (_ns[k] for k in ('X', 'whoosh', 'pop', 'thud', 'spark', 'cheer', 'drive', 'boing', 'ding'))
+_drive = drive
+def drive(*a, **k): os.chdir(G); y = _drive(*a, **k); os.chdir(HERE); return y
 def X(*a, **k): os.chdir(G); y = X_(*a, **k); os.chdir(HERE); return y
 def M(k, g, d=None, rate=1.): # recorded sounds (CC0) in voice/letters-sfx
     y, _ = librosa.load(f'{R}/voice/letters-sfx/{k}.mp3', sr=int(SR / rate)); y = y / np.abs(y).max() * g; y = y[:int(d * SR)] if d else y; n = min(len(y), int(.05 * SR)); y[-n:] *= np.linspace(1, 0, n); return y
@@ -14,7 +16,8 @@ class Reel:
             q = s.P[str(i)]; W = words(q['text'], q['words'], q['sec']); s.T.append(round(t, 3)); s.at_.append([t + a for _, a in W]); ws = iter(W); cards = []
             for card in text.split('|'): # '|' starts a new card, '*' marks a highlighted word
                 cur = []
-                for tok in card.split(): w, a = next(ws); show = tok.lstrip('*'); assert cut.norm(show) == cut.norm(w), (tok, w); cur.append(dict(w=show, t=round(t + a, 3), hi=tok[0] == '*'))
+                for tok in card.split(): # '148~3' shows 148 while three words are spoken
+                    show, _, many = tok.lstrip('*').partition('~'); w, a = next(ws); assert many or cut.norm(show) == cut.norm(w), (tok, w); [next(ws) for _ in range(int(many or 1) - 1)]; cur.append(dict(w=show, t=round(t + a, 3), hi=tok[0] == '*'))
                 cards.append(cur)
             for a, c in enumerate(cards): s.caps.append(dict(t=0 if not s.caps else round(c[0]['t'] - .04, 3), e=round(cards[a + 1][0]['t'] - .04, 3) if a + 1 < len(cards) else round(t + q['sec'] + min(.3, gap[i]), 3), w=c, y=y, size=size))
             v, _ = sf.read(f'{src}/{i}.wav'); v = cut.polish(v.astype(np.float32)); v = v / np.sqrt((v[np.abs(v) > .01] ** 2).mean()) * .13; s.vo.append((t, v)); t += q['sec'] + gap[i]
