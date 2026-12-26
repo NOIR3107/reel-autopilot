@@ -1840,5 +1840,34 @@
     "media_id": "18661440856035313",
     "permalink": "https://www.instagram.com/reel/DhZjm1qoZf-/",
     "story_id": "18507467983107238"
+  },
+  {
+    "date": "2026-12-26",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Birthday race 3",
+    "hook": "Car 24 just got flattened!",
+    "caption": "148 of you voted. 14 went from zero votes to the rocket. 🚀\n\nNew rule for the next race: only followers' votes count.\n\n1. Follow\n2. Comment your birthday (just the day, like 14)\n\nOne vote per person. The most votes gets the rocket. Zero votes gets flattened. 😭\n\n#simulation #race #animation #birthday #f1",
+    "file": "media/2026-12-26.mp4",
+    "seconds": 26.5,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 67.08,
+        "start_motion": 0.62,
+        "still": 0,
+        "sound_at": 0,
+        "late": 63.02
+      }
+    },
+    "media_id": "18099377330178370",
+    "permalink": "https://www.instagram.com/reel/DhZ4zeCJkPe/",
+    "story_id": "18122090777023755"
   }
 ]
