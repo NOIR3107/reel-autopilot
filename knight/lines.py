@@ -23,7 +23,8 @@ L=[('n0','I beat ninety-nine knights in one day.','Proud and punchy, almost out 
 ('t20',"Did you hear about Vael? Their princess... she's been murdered.",'Leaning in, gossip turning to dread, hush on murdered.'),('rf1','What... did you say?','Suddenly sober, very quiet, dangerous.'),
 ('n10','Somebody killed her. And I still had one promise to keep.','Cold, low, controlled fury, slow and final.'),
 ('t21',"The killer left a note. Three words. 'You missed one.'",'Barely breathing, looking over his shoulder; long pause before the note, then reads the three words slowly and chillingly.'),
-('n11','I beat ninety-nine knights that day. There were a hundred on the list.','Very quiet, realising it as he says it; matter-of-fact first sentence, long pause, then ice cold.')]
+('n11','I beat ninety-nine knights that day. There were a hundred on the list.','Very quiet, realising it as he says it; matter-of-fact first sentence, long pause, then ice cold.'),
+('n12','Follow... or you will never know who I missed.','Leaning in close to one listener, low and dangerous, a quiet dare; clear crisp first word, short pause, then slow.')]
 if __name__=='__main__':
     O=[]
     for k,t,s in L:
