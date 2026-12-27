@@ -1,6 +1,6 @@
 """Places. Each set: base camera (p, to, fov), lights(), build() for the still plate. The plate is rendered once; shots only render people."""
 FOV=50
-SET={'meadow':dict(p=(-2.9,-9.2,1.5),to=(-2.3,0,1.9),fov=50),'arena':dict(p=(0,-9,1.25),to=(0,0,1.95),fov=50),'box':dict(p=(0,-6.2,.9),to=(0,0,1.75),fov=46),'throne':dict(p=(0,-8.6,1.45),to=(0,0,1.95),fov=48),'gate':dict(p=(.35,-9.6,1.35),to=(0,0,2.35),fov=50),'tavern':dict(p=(0,-6.6,1.55),to=(0,0,1.45),fov=50),'under':dict(p=(.1,-2.7,.62),to=(0,0,.52),fov=44)}
+SET={'meadow':dict(p=(-2.9,-9.2,1.5),to=(-2.3,0,1.9),fov=50),'arena':dict(p=(0,-9,1.25),to=(0,0,1.95),fov=50),'box':dict(p=(0,-6.2,.9),to=(0,0,1.75),fov=46),'throne':dict(p=(0,-8.6,1.45),to=(0,0,1.95),fov=48),'gate':dict(p=(.35,-9.6,1.35),to=(0,0,2.35),fov=50),'tavern':dict(p=(0,-6.6,1.55),to=(0,0,1.45),fov=50),'sky':dict(p=(0,-9,29.6),to=(0,0,31.6),fov=50),'under':dict(p=(.1,-2.7,.62),to=(0,0,.52),fov=44)}
 def camset(name):
     global CAM,CP,FWD,RT,UP,FV,CURSET; CURSET=name; s=SET[name]; CP=Vector(s['p']); to=Vector(s['to']); FV=s['fov']; FWD=(to-CP).normalized(); RT=FWD.cross(Vector((0,0,1))).normalized(); UP=RT.cross(FWD); cd=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cd); col.objects.link(CAM); sc.camera=CAM; CAM.location=CP; CAM.rotation_euler=(to-CP).to_track_quat('-Z','Y').to_euler(); cd.sensor_fit='VERTICAL'; cd.sensor_height=24; cd.angle=D(FV); cd.clip_end=900
 def at(d,x):
@@ -28,6 +28,7 @@ def lights(name,mood='day'):
         elif mood=='snow': sky('#cfdcec',.95); sun((-.62,-.5,.42),2.0,'#fff0dc',.12)
         else: sky(KLO,.85,.6); sun((-.62,-.5,.42),4.5,'#ffd6a0',.012)
     if name=='arena': sky(KLO,.8,2.2); sun((-.55,-.62,.55),4.6,'#ffe0b0',.012)
+    if name=='sky': sky('#39407e',.85); lamp('AREA',(-3.5,-6,35),(0,0,31.3),420,'#aeb8ff',2.6); lamp('AREA',(3.5,3.,34.5),(0,0,31.5),620,'#b08cff',2.2); lamp('AREA',(0,-4,27.5),(0,0,31),70,'#8a6cff',2.)
     if name=='box': sky(KLO,.75,2.2); sun((-.6,-.7,.6),3.6,'#ffe0b0',.02); lamp('AREA',(1.5,-4.5,2.4),(0,0,1.7),35,'#ffe8d0',2)
     if name=='throne': sky('#8a7a68',.75); lamp('AREA',(0,6.6,5.2),(0,-1,.6),900,'#fff0cf',3.4); lamp('AREA',(-4.6,-1,4.2),(0,0,1),230,'#ffd9a0',2); lamp('AREA',(3.5,-6.5,3.4),(0,0,1.4),430,'#ffe0b8',2.6)
     if name=='gate': sky('#33486e',.55); lamp('AREA',(-3,-7,5),(0,0,1.2),460,'#b4c9f0',3.0); lamp('POINT',(-1.95,-.75,2.55),0,95,'#ff9a45',.12) if False else None; [lamp('AREA',(x,-.9,2.8),(x*.3,-4,1.0),95,'#ff9a45',.5) for x in(-2.36,2.36)]; lamp('AREA',(2.8,1.5,5),(0,-2,1),60,'#b8ccff',2)

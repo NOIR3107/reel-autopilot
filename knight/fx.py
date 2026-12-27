@@ -29,7 +29,7 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
     for a,p in R_.get('shake',[]):
         u=t-a
         if 0<=u<.5: e=p*k*math.exp(-u*9); shx+=e*math.sin(u*70); shy+=e*math.cos(u*83)
-    M[0,2]+=shx*.6; M[1,2]+=shy*.6; bg=cv2.warpAffine(pl,M,(W,H),flags=cv2.INTER_AREA if s<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); b=max(0,z-1.35)*5.5*k
+    M[0,2]+=shx*.6; M[1,2]+=shy*.6; pan=R_.get('pan',(0,0)); M[0,2]-=pan[0]*w0*s; M[1,2]-=pan[1]*h0*s; bg=cv2.warpAffine(pl,M,(W,H),flags=cv2.INTER_AREA if s<1 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101 if nm=='sky' else cv2.BORDER_REPLICATE); b=max(0,z-1.35)*5.5*k
     if mood!='night' and nm=='meadow' and b<1: # wind in the grass
         yy,xx=np.mgrid[0:H:8,0:W:8].astype(np.float32); am=np.clip((yy/H-.55)/.3,0,1)*2.2*k; dx=am*np.sin(xx*.012/k+yy*.02/k-t*3.4); bg=cv2.remap(bg,cv2.resize(xx+dx,(W,H)),cv2.resize(yy,(W,H)),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     if b>.6: r=int(b)|1; q=cv2.resize(bg,(W//2,H//2),interpolation=cv2.INTER_AREA); d=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(r//2*2+1,)*2).astype(np.float32); q=cv2.filter2D(q,-1,d/d.sum()) if r>1 else q; bg=cv2.resize(cv2.GaussianBlur(q,(0,0),max(.5,b*.12)),(W,H))
@@ -60,12 +60,12 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
             for a_,b_ in zip(P_,P_[1:]): n_=np.array([-(b_-a_)[1],(b_-a_)[0]]); n_/=max(1e-6,np.hypot(*n_)); Q+=[(a_+b_)/2+n_*r.normal(0,d*.55),b_]
             P_=Q; d*=.54
         return np.array(P_)
-    def light(paths,a): # paths: (points, width in 1080 px)
+    def light(paths,a,behind=False): # paths: (points, width in 1080 px); behind = the people cover it, its glow still wraps round them
         nonlocal ov,add
         if a<=.02: return
         c0=np.zeros((H,W),np.uint8); g0=np.zeros((H//4,W//4),np.uint8)
         for P_,w_ in paths: cv2.polylines(c0,[np.round(P_*8).astype(np.int32)],False,255,max(1,int(round(w_*k))),cv2.LINE_AA,3); cv2.polylines(g0,[np.round(P_*2).astype(np.int32)],False,255,max(1,int(round(w_*k*.9))),cv2.LINE_AA,3)
-        g1=cv2.GaussianBlur(g0.astype(np.float32),(0,0),3.2*k)+1.5*cv2.GaussianBlur(g0.astype(np.float32),(0,0),11*k); add+=np.clip(g1/255,0,1.0)[...,None]*np.array(VI,np.float32)*.62*a; blend(cv2.GaussianBlur(c0,(0,0),max(.4,1.1*k)),WH_,min(1,a))
+        g1=cv2.GaussianBlur(g0.astype(np.float32),(0,0),3.2*k)+1.5*cv2.GaussianBlur(g0.astype(np.float32),(0,0),11*k); add+=np.clip(g1/255,0,1.0)[...,None]*np.array(VI,np.float32)*.62*a; c0=cv2.GaussianBlur(c0,(0,0),max(.4,1.1*k)); blend((c0*(1-A[...,0])).astype(np.uint8) if behind else c0,WH_,min(1,a))
     def tree(p,q,w_,r,depth=2):
         P_=zig(p,q,r); O_=[(P_,w_)]
         if depth:
@@ -78,6 +78,37 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
             yy=np.linspace(0,1,H,dtype=np.float32)[:,None]; y_=((yy-.5)/z+cy); sk=np.clip((.50-y_)/.10,0,1)*(1-A[...,0]); 
             if 'cl' not in PL: PL['cl']=noise2(256,512,21); PL['cl']=(PL['cl']-PL['cl'].min())/np.ptp(PL['cl'])
             X_=(np.arange(W,dtype=np.float32)/W-.5)/z+cx+t*.05; X_=(1-np.abs(X_%2-1))*511; M1=np.repeat(X_[None],H,0); M2=np.repeat(np.clip(y_*430,0,255).astype(np.float32),W,1); c_=cv2.remap(PL['cl'],M1,M2,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); fl=max([0]+[math.exp(-(t-q)*7)*(.6+.4*math.sin(t*70)) for q in e[1] if t>=q]); cc=(np.array((62,40,34),np.float32)*(.35+1.5*c_[...,None]**2)+np.array(VI,np.float32)*fl*(.25+1.1*c_[...,None])); ov=ov*(1-sk[...,None]*.99)+cc*sk[...,None]*.99; ov=ov*(1-.18*(1-A)); add+=np.array(VI,np.float32)*fl*.10
+        if n=='skybolts': # e[1] = strikes a second, all over the sky, behind him
+            for i in range(int(t*e[1])-1,int(t*e[1])+1):
+                r=rng(5200+i); u=t-i/e[1]-r.uniform(0,.15)
+                if i>=0 and 0<=u<.24: x0=r.uniform(-.1,1.1)*W; I=(1-u/.24)*(.6+.4*(tk%2)); light(tree((x0,r.uniform(-.1,.15)*H),(x0+r.normal(0,.35)*W,r.uniform(.45,1.05)*H),r.uniform(3,8),rng(tk+i*77)),I,True); add+=np.array(VI,np.float32)*.05*I
+        if n=='converge' and e[1]<=t<e[4]: # bolts from every side into the raised sword
+            q=min(1,(t-e[1])*3)*min(1,(e[4]-t)*5); x,y,pm=px(tip(e[2])); r=rng(tk*13+3)
+            for i in range(e[3]): an=-math.pi/2+(i/(e[3]-1)-.5)*4.2+r.normal(0,.06); light(tree((x+math.cos(an)*1.25*H,y+math.sin(an)*1.0*H),(x,y),r.uniform(4,10),r),q*(.45+.55*((tk+i)%3>0)),i%2==0)
+            soft(x,y,pm*1.5,(255,190,215),1.0*q)
+        if n=='halo' and t>e[1]: # rings of lightning turning round him
+            q=min(1,(t-e[1])*2); cp=e[2].b['T'].matrix_world.translation+Vector((0,0,.35)); r=rng(tk*7+1)
+            for j in range(e[4]):
+                R_=e[3]*(1+.22*j); ti=(0,.20,-.20)[j%3]; dz=Vector((0,0,(0,.62,-.62)[j%3])); a0=t*(2.6-.9*j)*(-1)**j; pt=[]
+                for g_ in np.linspace(0,6.2832,60): v=Vector((math.cos(g_+a0)*R_,math.sin(g_+a0)*R_,0)); v=Matrix.Rotation(.24,3,'X')@Matrix.Rotation(ti,3,'Y')@v; pt.append((cp+dz+v)*(1+r.normal(0,.0009)))
+                Q=[px(p_) for p_ in pt]; dc=uv(cp)[2]
+                fr=[uv(p_)[2]<=dc for p_ in pt]
+                for front in(False,True): light([(np.array([Q[g_][:2],Q[g_+1][:2]]),4.5 if front else 3) for g_ in range(59) if fr[g_]==front and (g_//4+tk*3+j)%9>0],q*.9,not front)
+        if n=='trail': # the bolt he leaves behind him: e[2](t) = where he was
+            ps=[e[2](t-j*.025) for j in range(int(e[3]/.025)) if t-j*.025>=e[1]]
+            if len(ps)>2:
+                Q=np.array([px(p_)[:2] for p_ in ps]); r=rng(tk); pm=px(ps[0])[2]
+                for g_,w_ in((.03,9),(.10,4),(.16,3)): q=Q+r.normal(0,g_*pm,Q.shape)*np.linspace(.15,1,len(Q))[:,None]; light([(q[j:j+3],w_*(1-j/len(q))+.8) for j in range(0,len(q)-2,2)],1.,True)
+                [soft(q[0],q[1],pm*.55*(1-j/len(Q)),VI,.22) for j,q in enumerate(Q[::2])]
+        if n=='rush': # clouds tearing past: e[1],e[2] = speed in pictures a second, e[3] = strength
+            for j,(zz,al,bk) in enumerate(((1.0,.75,1),(1.9,.55,0),(3.4,.30,0))):
+                if 'near' not in PL: PL['near']=cv2.imread(HERE+'/plates/clouds.jpg')[:1700]
+                q=PL['near']; w1=W*1.25*zz; s_=w1/q.shape[1]; sp=.55+.6*j; m_=np.float32([[s_,0,-(t+j*.9)*e[1]*W*sp-j*317],[0,s_,-(t+j*.9)*e[2]*H*sp-j*211]]); c_=cv2.warpAffine(q,m_,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
+                bl=max(1,int(abs(e[2])*H*sp/FPS*.6)),max(1,int(abs(e[1])*W*sp/FPS*.6)); c_=cv2.blur(c_,(bl[1],bl[0])) if j or max(bl)>3 else c_; a_=np.clip(c_.max(2).astype(np.float32)/150-.08,0,1)*al*e[3]*((1-A[...,0]) if bk else 1); ov=ov*(1-a_[...,None])+(c_.astype(np.float32)*1.25+np.array((26,14,18),np.float32))*a_[...,None]
+        if n=='lines' and e[1]<=t<e[2]: # speed lines, e[3] = direction in degrees
+            q=min(1,(t-e[1])*6)*min(1,(e[2]-t)*6); d_=np.array((math.cos(D(e[3])),math.sin(D(e[3])))); n_=np.array((-d_[1],d_[0])); c0=np.zeros((H,W),np.uint8)
+            for i in range(46): r=rng(6100+i); v=(t*r.uniform(2.6,4.5)+r.random())%1; c_=np.array((W/2,H/2))+n_*r.uniform(-.75,.75)*H+d_*(v-.5)*2.4*H; l=r.uniform(.10,.30)*H; cv2.line(c0,tuple(int(z_*8) for z_ in c_),tuple(int(z_*8) for z_ in c_+d_*l),int(r.uniform(60,200)),max(1,int(r.uniform(1,3.4)*k)),cv2.LINE_AA,3)
+            blend((c0*(1-.8*A[...,0])).astype(np.uint8),(255,225,235),.55*q)
         if n=='aura' and t>e[1]: # light pouring off the body
             u=min(1,(t-e[1])*2.5)*e[3]; b_=e[2].b
             for q,R_a in(('T',1.0),('H',.8),('shR',.7),('shL',.7),('hiR',.6),('hiL',.6)): x,y,pm=px(b_[q].matrix_world.translation); soft(x,y,pm*R_a,VI,.30*u*(.85+.15*math.sin(t*17+R_a*9)))
