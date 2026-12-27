@@ -2,10 +2,10 @@
 import cv2, numpy as np
 W, H = 1080, 1920; R = np.random.default_rng; ss = lambda x, a, b: (lambda k: k * k * (3 - 2 * k))(min(1, max(0, (x - a) / (b - a)))); mix = lambda a, b, k: a + (b - a) * k
 TEAL, RED, WHITE = (230, 225, 40), (40, 30, 255), (255, 255, 255)
-def cam(im, z=1., x=.5, y=.5, a=0., dx=0, dy=0, border=cv2.BORDER_REFLECT):  # z=1 fills the frame, (x, y) = the point of the picture in the middle
-    h, w = im.shape[:2]; s = max(W / w, H / h) * z; M = cv2.getRotationMatrix2D((x * w, y * h), a, s); M[0, 2] += W / 2 - x * w + dx; M[1, 2] += H / 2 - y * h + dy
+def cam(im, z=1., x=.5, y=.5, a=0., dx=0, dy=0, border=cv2.BORDER_REFLECT):  # z=1 fills the frame, (x, y) = the point of the picture in the middle, kept inside the drawing
+    h, w = im.shape[:2]; s = max(W / w, H / h) * z; x, y = [min(max(v, q), 1 - q) if q < .5 else .5 for v, q in ((x, W / 2 / s / w), (y, H / 2 / s / h))]; M = cv2.getRotationMatrix2D((x * w, y * h), a, s); M[0, 2] += W / 2 - x * w + dx; M[1, 2] += H / 2 - y * h + dy
     return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR if s > .8 else cv2.INTER_AREA, borderMode=border)
-_n = R(4).random((3, 24, 14)).astype('f4'); _N = [cv2.resize(np.vstack([q, q[:2]]), (W // 4, H // 4 * 26 // 24 + 8), interpolation=cv2.INTER_CUBIC) for q in _n]
+_n = R(4).random((3, 20, 44)).astype('f4'); _N = [cv2.resize(np.vstack([q, q[:2]]), (W // 4, H // 4 * 26 // 24 + 8), interpolation=cv2.INTER_CUBIC) for q in _n]
 gx, gy = np.meshgrid(np.arange(W, dtype='f4'), np.arange(H, dtype='f4'))
 def noise(t, k=0, sp=60, w=W, h=H):  # smooth drifting field 0..1, quarter size
     q = _N[k]; p = h // 4; o = int(t * sp) % (q.shape[0] - p) if q.shape[0] > p else 0; return np.roll(q, -int(t * sp), 0)[:p, :w // 4]
@@ -46,7 +46,7 @@ def embers(im, t, n=90, col=(60, 130, 255), up=260, seed=2, big=1., k=1.):
 def aura(im, t, m, col=TEAL, size=150, k=1., up=520):  # hand-drawn style flames licking up around a cut-out (m = its mask on screen)
     q = cv2.resize(m, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype('f4') / 255; d = cv2.GaussianBlur(q, (0, 0), size / 9); up1 = np.zeros_like(d)
     for i, g in enumerate((0, 14, 30, 50, 72)): up1 = np.maximum(up1, np.roll(d, -int(g * size / 150), 0) * (1 - i * .15))
-    t = int(t * 15) / 15; n1 = noise(t, 0, up / 4) * .6 + np.roll(noise(t, 1, up / 2.4), 37, 1) * .4; f = up1 * 1.55 + (n1 - .5) * 1.1; o = np.zeros((H // 4, W // 4, 3), 'f4')
+    t = int(t * 15) / 15; n1 = noise(t, 0, up / 4) * .6 + np.roll(noise(t, 1, up / 2.4), 37, 1) * .4; n1 = np.roll(n1, 0); f = up1 * 1.5 + (n1 - .5) * 1.5 * (.35 + (1 - q)); o = np.zeros((H // 4, W // 4, 3), 'f4')
     for th, c in ((.62, .28), (.82, .62), (1.05, 1.)): o = np.where((f > th)[..., None], np.array(col, 'f4') * c + (255 * (c > .9) * .55), o)
     o = cv2.resize(np.clip(o, 0, 255).astype('u1'), (W, H), interpolation=cv2.INTER_CUBIC); return add(add(im, o, k), cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 8, H // 8)), (0, 0), 7), (W, H)), .7 * k)
 def rubble(im, t, c, seed=5, n=40, v=1500, g=1500, col=((38, 32, 34), (70, 60, 62), (120, 96, 100)), size=60, rim=None, spread=6.283, ang=0.):
