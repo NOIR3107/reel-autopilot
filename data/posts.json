@@ -1985,5 +1985,34 @@
     "trial": "MANUAL",
     "media_id": "18116120582350931",
     "permalink": "https://www.instagram.com/reel/DhchJ7gS55o/"
+  },
+  {
+    "date": "2026-12-27",
+    "part": 6,
+    "slot": 7.5,
+    "hour": 7,
+    "status": "posted",
+    "style": "clip",
+    "topic": "who wins 17: Medicine Virus Human",
+    "hook": "Who wins?",
+    "caption": "💊 🦠 🧍 Who wins? Pick one before it ends 👀\n\nMedicine kills the virus. The virus infects the human. The human makes the medicine.\n\nWho did you pick? Comment it 👇 and tell me which three should fight next. Follow to see it.\n\n#whowins #simulation #animation #rockpaperscissors #reels",
+    "file": "media/2026-12-27-6.mp4",
+    "seconds": 32.8,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 68.66,
+        "start_motion": 0.32,
+        "still": 0,
+        "sound_at": 0,
+        "late": 8.04
+      }
+    },
+    "trial": "MANUAL",
+    "media_id": "17947253598397053",
+    "permalink": "https://www.instagram.com/reel/Dhc8pVQRTMi/"
   }
 ]
