@@ -1,0 +1,30 @@
+name: Anime art
+# Draws anime key art (tools/anime_art.py); each machine pushes its pictures to the branch art-<name>-<machine>.
+on:
+  workflow_dispatch:
+    inputs:
+      prompts: {description: 'JSON file of pictures in the repo', required: true}
+      name: {description: 'Short name for the branches', required: true}
+      machines: {description: 'JSON list of machine numbers', default: '[0,1,2,3]'}
+permissions: {contents: write}
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {m: '${{ fromJSON(inputs.machines) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "tools\ntitan"}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo fallocate -l 14G /mnt/more && sudo chmod 600 /mnt/more && sudo mkswap -q /mnt/more && sudo swapon /mnt/more; free -g
+          pip install -q torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "diffusers==0.32.2" "transformers==4.49.0" accelerate "peft==0.14.0" safetensors spandrel "rembg[cpu]" "huggingface_hub<1"
+          curl -fsSL --retry 3 -o /tmp/anime6b.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth
+      - run: python tools/anime_art.py "$P" /tmp/art "$M" "$OF"
+        env: {P: '${{ inputs.prompts }}', M: '${{ strategy.job-index }}', OF: '${{ strategy.job-total }}'}
+      - if: always()
+        env: {B: 'art-${{ inputs.name }}-${{ matrix.m }}'}
+        run: |
+          ls -la /tmp/art && cd /tmp/art && git init -q -b "$B" && git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com && git add . && git commit -qm "art" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"

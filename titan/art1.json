@@ -1,0 +1,119 @@
+{
+ "look": "action anime screencap, bold lineart, cel shading, high contrast, cinematic lighting, masterpiece, high score, absurdres",
+ "size": [
+  768,
+  1344
+ ],
+ "art": [
+  {
+   "name": "fist",
+   "prompt": "giant clawed armored fist punching toward viewer, foreshortening, colossal evil demon titan, black obsidian armor, glowing red cracks, crown of broken swords, six glowing red eyes, sharp teeth, evil grin, from below, destroyed skyscraper, flying debris, motion lines",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": false
+  },
+  {
+   "name": "titan",
+   "prompt": "colossal evil demon titan, black obsidian armor, glowing red cracks, crown of broken swords, six glowing red eyes, sharp teeth, towering above burning ruined city, from below, evil grin, red full moon, black smoke, tiny buildings, giant, no humans",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": true
+  },
+  {
+   "name": "titanface",
+   "prompt": "colossal evil demon titan, black obsidian armor, glowing red cracks, crown of broken swords, six glowing red eyes, sharp teeth, close-up face, looking down at viewer, wide sadistic grin, drooling smoke, red moon behind, dark, menacing, no humans",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": true
+  },
+  {
+   "name": "titanlaugh",
+   "prompt": "colossal evil demon titan, black obsidian armor, glowing red cracks, crown of broken swords, six glowing red eyes, sharp teeth, laughing maniacally, open mouth, fire in throat, head thrown back, upper body, red sky, embers, no humans",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": true
+  },
+  {
+   "name": "herocatch",
+   "prompt": "1boy, solo, adult, white messy short hair, aqua streaked hair, glowing aqua eyes, cut on cheek, torn dark blue long coat, high collar, tattered orange scarf, arm raised above head, open palm, blocking, round aqua energy barrier, shockwave, gritted teeth, cracked ground, debris, from below, dynamic",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": false
+  },
+  {
+   "name": "heroeyes",
+   "prompt": "1boy, solo, adult, white messy short hair, aqua streaked hair, glowing aqua eyes, cut on cheek, torn dark blue long coat, high collar, tattered orange scarf, extreme close-up on eyes, determined glare, wind, sparks, dramatic light",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": false
+  },
+  {
+   "name": "hero",
+   "prompt": "1boy, solo, adult, white messy short hair, aqua streaked hair, glowing aqua eyes, cut on cheek, torn dark blue long coat, high collar, tattered orange scarf, standing, reaching hand toward viewer, glowing aqua ring mark on palm, aqua flames aura, lightning, wind, night, full body, simple dark background",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": true
+  },
+  {
+   "name": "heroback",
+   "prompt": "1boy, solo, adult, white messy short hair, aqua streaked hair, glowing aqua eyes, cut on cheek, torn dark blue long coat, high collar, tattered orange scarf, from behind, standing in ruined burning street, facing a gigantic black demon silhouette with red eyes in the sky, red moon, huge scale difference, wide shot",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": false
+  },
+  {
+   "name": "army",
+   "prompt": "army of ghostly armored knights made of aqua light, glowing white eyes, holding glowing swords, many rows, marching toward viewer, aqua flames, night, no humans, epic",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": false
+  },
+  {
+   "name": "knight",
+   "prompt": "one ghostly armored knight made of aqua light, glowing white eyes, holding glowing sword, aqua flames, full body, standing, simple black background, no humans",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": true
+  },
+  {
+   "name": "city",
+   "prompt": "ruined burning city street at night, broken skyscrapers, cracked road, huge red full moon, black smoke, embers, scenery, no humans",
+   "seeds": [
+    11,
+    22,
+    33
+   ],
+   "cut": false
+  }
+ ]
+}
