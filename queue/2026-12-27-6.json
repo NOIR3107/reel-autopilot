@@ -1,0 +1,19 @@
+{
+ "style": "clip",
+ "topic": "who wins 17: Medicine Virus Human",
+ "hook": "Who wins?",
+ "file": "clips/who-wins-17.mp4",
+ "date": "2026-12-27",
+ "slot": 7.5,
+ "trial": "MANUAL",
+ "hold": true,
+ "caption": "💊 🦠 🧍 Who wins? Pick one before it ends 👀\n\nMedicine kills the virus. The virus infects the human. The human makes the medicine.\n\nWho did you pick? Comment it 👇 and tell me which three should fight next. Follow to see it.\n\n#whowins #simulation #animation #rockpaperscissors #reels",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.73,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
