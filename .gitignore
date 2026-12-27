@@ -8,3 +8,8 @@ public/kinetic-sound.wav
 __pycache__/
 public/gunlove-bed.wav
 reels-src/*/seg/
+
+# rendered frames and drafts of the story reels
+stories/*/f/
+stories/*/[a-z][0-9]/
+stories/*/[a-z][0-9]*.jpg
