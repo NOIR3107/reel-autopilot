@@ -1,0 +1,18 @@
+[
+ {
+  "name": "battle",
+  "prompt": "instrumental epic hybrid orchestral battle theme, anime final boss fight, thunderous taiko drums, aggressive low brass braams, fast staccato strings, distorted electric guitar, dark male choir hits, intense, cinematic, loud, no vocals melody",
+  "bpm": 150,
+  "key": "D minor",
+  "sec": 40,
+  "seed": 7
+ },
+ {
+  "name": "battle2",
+  "prompt": "instrumental dark trap orchestral phonk anime fight music, heavy 808, taiko, evil choir, distorted synth lead, relentless, aggressive",
+  "bpm": 140,
+  "key": "C minor",
+  "sec": 40,
+  "seed": 12
+ }
+]

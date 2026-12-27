@@ -10,8 +10,8 @@ def X(*a, **k): os.chdir(G); y = X_(*a, **k); os.chdir(HERE); return y
 def M(k, g, d=None, rate=1.): # recorded sounds (CC0) in voice/letters-sfx
     y, _ = librosa.load(f'{R}/voice/letters-sfx/{k}.mp3', sr=int(SR / rate)); y = y / np.abs(y).max() * g; y = y[:int(d * SR)] if d else y; n = min(len(y), int(.05 * SR)); y[-n:] *= np.linspace(1, 0, n); return y
 class Reel:
-    def __init__(s, src, caps, gap, y=330, size=92, tail=.12):
-        s.P = json.load(open(f'{src}/picks.json')); s.T, s.caps, s.vo, s.at_ = [], [], [], []; t = .04
+    def __init__(s, src, caps, gap, y=330, size=92, tail=.12, start=.04):
+        s.P = json.load(open(f'{src}/picks.json')); s.T, s.caps, s.vo, s.at_ = [], [], [], []; t = start
         for i, text in enumerate(caps):
             q = s.P[str(i)]; W = words(q['text'], q['words'], q['sec']); s.T.append(round(t, 3)); s.at_.append([t + a for _, a in W]); ws = iter(W); cards = []
             for card in text.split('|'): # '|' starts a new card, '*' marks a highlighted word
@@ -26,10 +26,10 @@ class Reel:
         s.dur = round((t + tail) * 30) / 30; s.n = int(s.dur * SR); s.tt = np.arange(s.n) / SR; s.fx = np.zeros(s.n)
     def wd(s, i, w, nth=0): k = [''.join(cut.norm(x)) for x in s.P[str(i)]['text'].split()]; return round(s.at_[i][[j for j, x in enumerate(k) if x == w][nth]], 3)
     def at(s, t, y, g=1.): a = int(t * SR); y = y[-a:] if a < 0 else y; a = max(0, a); s.fx[a:a + len(y)] += y[:max(0, s.n - a)] * g
-    def mix(s, wav, music, loud): # music: [[second, level]...]; loud: moments whose effects stay loud under the voice
+    def mix(s, wav, music, loud, track='birthday-music/arcade.mp3'): # music: [[second, level]...]; loud: moments whose effects stay loud under the voice
         n = s.n; v = np.zeros(n)
         for a, y in s.vo: k = int(a * SR); v[k:k + len(y)] += y[:n - k]
-        mu, _ = librosa.load(f'{R}/voice/birthday-music/arcade.mp3', sr=SR, mono=False, duration=s.dur + 1); mu = mu[:, :n] / np.sqrt((mu ** 2).mean()) * .1 * np.interp(s.tt, *zip(*music))
+        mu, _ = librosa.load(f'{R}/voice/{track}', sr=SR, mono=False, duration=s.dur + 1); mu = mu[:, :n] / np.sqrt((mu ** 2).mean()) * .1 * np.interp(s.tt, *zip(*music))
         en = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); k = int(.16 * SR); talk = np.convolve((en > .012).astype(float), np.ones(k) / k, 'same'); free = np.min([np.abs(s.tt - q - .15) for q in loud], 0) < .3
         mu = mu * (.95 - .55 * talk); fx = np.tanh(s.fx / .5) * .5 * (1 - .52 * talk * ~free); V = v * 1.75; m = mu + fx * .62 + V
         db = lambda a: 20 * np.log10(np.sqrt((V[en > .012] ** 2).mean()) / np.sqrt((a[..., en > .012] ** 2).mean())); print(f'{s.dur:.1f}s, voice over music {db(mu):.1f} dB, over music+effects {db(mu + fx * .62):.1f} dB'); print('T', s.T)
