@@ -1,0 +1,17 @@
+{
+ "style": "clip",
+ "topic": "Letter race 2",
+ "hook": "Four letters just got eaten!",
+ "file": "clips/letter-race-2.mp4",
+ "date": "2026-12-27",
+ "slot": 10.95,
+ "caption": "430 of you voted. U, X, Q and W got the fewest, so the monster ate them. 😭 A got 49, so A went giant.\n\nNew rule for the next race: only followers' votes count.\n\n1. Follow\n2. Comment the first letter of your name\n\nOne vote per person. Will your letter survive? 👀\n\n#simulation #race #animation #funny #f1",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.22,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
