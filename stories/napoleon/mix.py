@@ -17,7 +17,7 @@ def boom(t,g=1.,p=0.): at(t,sub(.9*g),wet=.2); at(t,R('distant-bass-boom',.35*g)
 def metal(t,g=.3,r=1.,p=0.): at(t,R('bfh1_metal_hit_03',g,None,r),pan=p); at(t,R('impactBell_heavy_001',g*.35,None,1.3*r),pan=p)
 def gulls(t,g=.2,p=.5): at(t,R('np_seagull-1',g,None,1.),pan=p)
 # a wall of guns
-z=Z['wall']; wind(z,E['alone'] if 0 else E['five'],.15); clack(z+.05,.62,7); at(z+.02,air(.18,900,2600,.5)); boom(z+.13,.75); clack(z+.8,.42,5); at(z+.83,R('bfh1_metal_hit_01',.2)); w=z+Q['wall'][0]; at(w-.5,air(.8,300,1100,.5)); boom(w,.5); steps(w-.1,E['wall'],.33,.34); clack(z+1.62,.25,3)
+z=Z['wall']; wind(z,E['alone'] if 0 else E['five'],.15); boom(z+.13,1.25); metal(z+.13,.7,.8); metal(z+.145,.5,1.15,.4); at(z+.13,R('bfh1_wood_hit_01' if any('bfh1_wood_hit_01' in f for f in FILES) else 'bfh1_metal_hit_01',.7)); clack(z+.13,.75,7); clack(z+.8,.42,5); at(z+.83,R('bfh1_metal_hit_01',.2)); w=z+Q['wall'][0]; at(w-.5,air(.8,300,1100,.5)); boom(w,.5); steps(w-.1,E['wall'],.33,.34); clack(z+1.62,.25,3)
 # number five
 z=Z['five']; a,b=[z+q for q in Q['five']]; at(a-.3,air(.32,2400,500,.6)); boom(a,1.); metal(a+.01,.42,.7,.4); [squelch(a+.05+.09*k,.4,.3*(-1)**k) for k in range(3)]; at(a+.02,R('gasp1',.22),pan=-.3); steps(a+.55,b-.1,.33,.2); at(b-.2,air(.25,600,1700,.3)); boom(b+.1,.6); metal(b+.1,.3,.85,.4)
 # the crown
