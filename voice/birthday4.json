@@ -1,0 +1,74 @@
+[
+ {
+  "key": "birthday4__0",
+  "room": 2.1,
+  "text": "Seven cars just got flattened!",
+  "say": "Shocked, delighted, shouting over the noise of a crash, fast, the last word explodes.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__1",
+  "room": 2.2,
+  "text": "Nobody voted for them. Nobody!",
+  "say": "Mock outrage, laughing at how brutal it is; second nobody is louder and higher.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__2",
+  "room": 2.6,
+  "text": "This time, only followers' votes counted!",
+  "say": "Punchy announcer reading the new rule, hits the word followers hard.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__3",
+  "room": 2.1,
+  "text": "Five cars tied with three votes!",
+  "say": "Fast, excited, building tension like a sports commentator.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__4",
+  "room": 2.9,
+  "text": "But car one got four! One gets the rocket!",
+  "say": "Explodes with excitement, big lift on four, then screams the rocket.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__5",
+  "room": 1.7,
+  "text": "Uh oh. It's coming back!",
+  "say": "Sudden dread, low uh oh, then panicked rising.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__6",
+  "room": 2.3,
+  "text": "Nope! One goes straight through it!",
+  "say": "Triumphant shout on nope, huge action-movie energy, laughing.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__7",
+  "room": 1.3,
+  "text": "One wins it!",
+  "say": "Screaming winner call, pure joy.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4__8",
+  "room": 1.6,
+  "text": "By one single vote!",
+  "say": "Disbelief, amazed, stresses one.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
