@@ -2101,5 +2101,33 @@
     "media_id": "18133585415302175",
     "permalink": "https://www.instagram.com/reel/DhdUa26hFjE/",
     "story_id": "18142769560644830"
+  },
+  {
+    "date": "2026-12-27",
+    "part": 8,
+    "slot": 16.5,
+    "hour": 16,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Knight series, episode 1: The Promise (Neel, Dec 28 2026 02:22: 'As soon as it's ready')",
+    "hook": "I beat ninety-nine knights in one day.",
+    "caption": "I beat ninety-nine knights in one day. There were a hundred on the list. ⚔️\n\nEpisode 1 of 7: The Promise.\n\nEpisode 2 picks up right here. Follow now, or you'll never know who he missed. 👀\n\nGot a guess? Comment it 👇\n\n#animation #robloxanimation #storytime #knight #animatedstory",
+    "file": "media/2026-12-27-8.mp4",
+    "seconds": 126.7,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 61.05,
+        "start_motion": 0.56,
+        "still": 0,
+        "sound_at": 0,
+        "late": 58.83
+      }
+    },
+    "media_id": "18103950146103172",
+    "permalink": "https://www.instagram.com/reel/Dhd6KRwyOtl/"
   }
 ]
