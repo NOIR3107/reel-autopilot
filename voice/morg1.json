@@ -1,0 +1,138 @@
+[
+ {
+  "key": "morg1__0",
+  "room": 3.2,
+  "text": "Every bell on his horns is a town he ate.",
+  "say": "Low, dark and slow, like the scariest line of a campfire story. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__1",
+  "room": 2.0,
+  "text": "Tonight, he wants yours.",
+  "say": "A chilling half whisper, leaning in close, hit the last word. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__2",
+  "room": 1.5,
+  "text": "Everyone runs.",
+  "say": "Fast, breathless and panicked. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__3",
+  "room": 3.0,
+  "text": "Except one boy. With a broken sword.",
+  "say": "Suddenly quiet and full of wonder, then a little worried about the sword. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__4",
+  "room": 1.4,
+  "text": "Morg laughs.",
+  "say": "Dread, bitter, short. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__5",
+  "room": 2.6,
+  "text": "You? Alone?",
+  "say": "Slow mocking laugh in the voice, looking down at an insect, stretch the second word with delight.",
+  "takes": 6,
+  "design": "An ancient giant demon, enormously deep, slow, gravelly male voice, cruel and amused, theatrical cartoon villain, British."
+ },
+ {
+  "key": "morg1__6",
+  "room": 1.5,
+  "text": "He's not alone.",
+  "say": "Quiet, proud, hope starting to rise. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__7",
+  "room": 2.6,
+  "text": "Every follower is one warrior.",
+  "say": "Rising with pride and excitement, each word stronger. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__8",
+  "room": 4.2,
+  "text": "Two hundred and forty-six of you came. And they charge!",
+  "say": "Proud and swelling, then roar the last three words like a battle cry. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__9",
+  "room": 3.8,
+  "text": "They climb him. They hit him. They cut off a horn!",
+  "say": "Fast, thrilled and out of breath, each sentence louder, triumphant at the end. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__10",
+  "room": 2.4,
+  "text": "And then, he just smiles.",
+  "say": "All the joy drops out, slow and horrified. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__11",
+  "room": 2.6,
+  "text": "One swing, and they're all gone.",
+  "say": "Shocked, hit the word swing hard, then hollow and quiet. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__12",
+  "room": 2.0,
+  "text": "Ash can barely stand.",
+  "say": "Soft, hurt and worried. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__13",
+  "room": 2.2,
+  "text": "I need more of you.",
+  "say": "Exhausted, panting, hurt but refusing to give up, pleading straight to the listener.",
+  "takes": 6,
+  "design": "A sixteen-year-old boy hero, clear young male voice, brave but worn out, American, theatrical and cartoonish."
+ },
+ {
+  "key": "morg1__14",
+  "room": 3.0,
+  "text": "At five hundred, his sword catches fire.",
+  "say": "Building hope, an exciting promise, bright on the word fire. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__15",
+  "room": 2.8,
+  "text": "At one thousand, Morg falls.",
+  "say": "Certain, heavy and triumphant, a vow. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "morg1__16",
+  "room": 3.0,
+  "text": "Follow. Before he reaches your town.",
+  "say": "Urgent command on the first word, then a low dark warning. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ }
+]
