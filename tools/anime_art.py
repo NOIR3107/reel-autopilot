@@ -5,13 +5,11 @@ P = json.load(open(sys.argv[1])); out, me, of = sys.argv[2], int(sys.argv[3]), i
 jobs = [(a, s) for k in range(max(len(a['seeds']) for a in P['art'])) for a in P['art'] for s in a['seeds'][k:k + 1]][me::of]  # one seed of everything first
 if not jobs: sys.exit()
 from diffusers import StableDiffusionXLPipeline, EulerDiscreteScheduler
-from huggingface_hub import hf_hub_download
 M = 'cagliostrolab/animagine-xl-4.0'; W, H = P['size']; t0 = time.time(); say = lambda *a: print(f'{time.time() - t0:.0f}s', *a, flush=True)
-pipe = StableDiffusionXLPipeline.from_pretrained(M, unet=None, torch_dtype=torch.float32)
+pipe = StableDiffusionXLPipeline.from_pretrained(M, torch_dtype=torch.float32)
 with torch.no_grad(): emb = [[x.clone() for x in (lambda r: (r[0], r[2]))(pipe.encode_prompt(a['prompt'] + ', ' + P['look'], do_classifier_free_guidance=False, device='cpu'))] for a, _ in jobs]
-del pipe; gc.collect(); say('words read')
-pipe = StableDiffusionXLPipeline.from_pretrained(M, text_encoder=None, text_encoder_2=None, tokenizer=None, tokenizer_2=None, torch_dtype=torch.float32)
-pipe.load_lora_weights(hf_hub_download('ByteDance/SDXL-Lightning', 'sdxl_lightning_8step_lora.safetensors')); pipe.fuse_lora(); pipe.unload_lora_weights(); gc.collect()
+pipe.text_encoder = pipe.text_encoder_2 = None; gc.collect(); say('words read')
+pipe.load_lora_weights('ByteDance/SDXL-Lightning', weight_name='sdxl_lightning_8step_lora.safetensors'); pipe.fuse_lora(); pipe.unload_lora_weights(); gc.collect()
 pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, timestep_spacing='trailing', prediction_type='epsilon'); pipe.vae.enable_tiling(); say('model ready')
 from spandrel import ModelLoader; up = ModelLoader().load_from_file('/tmp/anime6b.pth').eval()
 def sharp(im):  # 4x in tiles, then down to 1.9x
