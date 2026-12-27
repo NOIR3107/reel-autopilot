@@ -2043,5 +2043,34 @@
     "trial": "MANUAL",
     "media_id": "17955218319362235",
     "permalink": "https://www.instagram.com/reel/DhdE64zgWhu/"
+  },
+  {
+    "date": "2026-12-27",
+    "part": 2,
+    "slot": 10,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Birth month battle 1",
+    "hook": "July just kicked December out!",
+    "caption": "October won by hiding in a pumpkin. 🎃\n\nComment your birth month. One vote per person. The month with the most votes becomes a giant in the next battle.\n\nFollow to see if it's yours. 👀\n\n#simulation #birthday #animation #funny #battle",
+    "file": "media/2026-12-27-2.mp4",
+    "seconds": 30.4,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 55.15,
+        "start_motion": 0.44,
+        "still": 0,
+        "sound_at": 0,
+        "late": 45.17
+      }
+    },
+    "media_id": "18140832433707866",
+    "permalink": "https://www.instagram.com/reel/DhdNIClok1N/",
+    "story_id": "18495014596113943"
   }
 ]
