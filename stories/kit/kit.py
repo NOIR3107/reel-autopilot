@@ -144,7 +144,7 @@ class Flash: # an explosion's light and fire ball
     def at(s,t): u=t-s.t0; s.l.data.energy=s.e*math.exp(-u*7)*(u>=0); q=s.k*(1-(1-min(1,u/.12))**3)*max(0,1-u/.3) if u>0 else 0; s.b.scale=(max(q,1e-3),)*3
 # ================= render
 def run():
-  tick=globals()['s_'+ONE](); r=sc.render; r.engine='CYCLES'; c=sc.cycles; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=6; c.transparent_max_bounces=16; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=3; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; r.use_persistent_data=False
+  tick=globals()['s_'+ONE](); r=sc.render; r.engine='CYCLES'; c=sc.cycles; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=6; c.transparent_max_bounces=40; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=3; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; r.use_persistent_data=False
   r.resolution_x=W; r.resolution_y=W*16//9; r.resolution_percentage=100; r.image_settings.file_format='JPEG'; r.image_settings.quality=94; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=EXP
   for f in range(A0,A1,int(os.environ.get('STEP','1'))):
       a=time.time(); t=(f-SH['start'])/30

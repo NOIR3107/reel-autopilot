@@ -13,3 +13,10 @@ rock_moss_set_02/1k
 rock_07/1k
 fir_sapling_medium/1k
 island_tree_02/1k
+herringbone_parquet/1k
+marble_01/1k
+velour_velvet/1k
+clay_plaster/1k
+aerial_beach_01/1k
+marble_bust_01/1k
+kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_2k.hdr

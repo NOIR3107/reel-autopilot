@@ -1,0 +1,14 @@
+{
+ "style": "clip",
+ "topic": "",
+ "hook": "A wall of guns is pointed at you. And you walk straight at it.",
+ "caption": "A wall of guns. One man walks straight at it. 🪖\n\nMarch 1815: the king's soldiers block Napoleon's road. He opens his coat and dares them to shoot. They join him instead.\n\n(True story, told with cartoon gags. His exact words differ between accounts.)\n\nWho is number one? 👇\n\n#history #napoleon #mindset #storytime #animation",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.13,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.15
+ }
+}
