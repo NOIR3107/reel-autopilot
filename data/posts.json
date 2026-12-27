@@ -1927,5 +1927,34 @@
     "media_id": "18101722382140339",
     "permalink": "https://www.instagram.com/reel/DhauPbOhncl/",
     "story_id": "18188471158428922"
+  },
+  {
+    "date": "2026-12-27",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Birthday race 4",
+    "hook": "Seven cars just got flattened!",
+    "caption": "41 followers' votes counted this time. Car 1 got the most, so it got the rocket. Then 19 stole the win with 2 votes. 😭\n\nWant to save your car in the next race?\n\n1. Follow\n2. Comment your birthday (just the day, like 14)\n\nOne vote per person. Zero votes gets flattened.\n\n#simulation #race #animation #birthday #f1",
+    "file": "media/2026-12-27.mp4",
+    "seconds": 26.2,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 60.37,
+        "start_motion": 0.66,
+        "still": 0,
+        "sound_at": 0,
+        "late": 35.32
+      }
+    },
+    "media_id": "18091148585569882",
+    "permalink": "https://www.instagram.com/reel/DhcdY_VOVGI/",
+    "story_id": "18140891014678426"
   }
 ]
