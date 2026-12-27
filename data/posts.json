@@ -2014,5 +2014,34 @@
     "trial": "MANUAL",
     "media_id": "17947253598397053",
     "permalink": "https://www.instagram.com/reel/Dhc8pVQRTMi/"
+  },
+  {
+    "date": "2026-12-27",
+    "part": 7,
+    "slot": 8.75,
+    "hour": 8,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Star sign race 1",
+    "hook": "Taurus just smashed Gemini in half!",
+    "caption": "Taurus smashed Gemini in half, Scorpio stung Leo, and Sagittarius pulled the finish line to himself. 😭\n\nWhat's your star sign? Comment it 👇\n\nThe sign with the most votes gets wings in race 2. One vote per person. Follow so you don't miss it.\n\n#zodiac #starsigns #animation #race #funny",
+    "file": "media/2026-12-27-7.mp4",
+    "seconds": 29.4,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 63.64,
+        "start_motion": 0.55,
+        "still": 0,
+        "sound_at": 0,
+        "late": 54.45
+      }
+    },
+    "trial": "MANUAL",
+    "media_id": "17955218319362235",
+    "permalink": "https://www.instagram.com/reel/DhdE64zgWhu/"
   }
 ]
