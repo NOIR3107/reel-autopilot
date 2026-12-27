@@ -1,0 +1,79 @@
+[
+ {
+  "key": "w0",
+  "text": "The best plumber in town kept losing jobs to the worst one.",
+  "say": "Intriguing, a secret worth hearing. Stress best, then drop low and amused on worst. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w1",
+  "text": "This is Walt. Walt can stop a leak with one hand, and hold a sandwich with the other.",
+  "say": "Warm and proud of him, a grin on the word sandwich. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w2",
+  "text": "And this is Dale. Dale fixed one dripping tap. Now that kitchen has a deep end.",
+  "say": "Dry, deadpan build, tiny pause before deep end, then amused. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w3",
+  "text": "So when a pipe bursts, everyone calls Walt first. And Walt's phone rings. In his toolbox. Because Walt is under a sink.",
+  "say": "Starts urgent, then slower and more helpless with each short sentence. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w4",
+  "text": "So they call Dale. And Dale picks up.",
+  "say": "Resigned first, then bright and cheeky on picks up. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w5",
+  "text": "He picks up at dinner. He picks up in the shower. He picks up knee-deep in the last kitchen he fixed.",
+  "say": "A building comic list, faster and more delighted every time, landing hard on knee-deep. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w6",
+  "text": "By Friday, Dale is booked solid. Walt has eleven missed calls, and a very quiet van.",
+  "say": "Upbeat for Dale, then soft, sad and slow for Walt. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w7",
+  "text": "See, people don't hire the best plumber. They hire the one who answers.",
+  "say": "Sincere and close, the key lesson. Pause in the middle, weight on answers. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w8",
+  "text": "So Walt didn't get better at plumbing. He just made sure every call gets answered. Now the phone rings, the visit gets booked, and Walt never puts down the wrench.",
+  "say": "Hopeful turn, energy rising to a proud smile. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w9",
+  "text": "That night, it rings one more time. It's Dale. His own kitchen is flooding.",
+  "say": "Quiet and suspenseful, then gleeful comic payoff on flooding. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ },
+ {
+  "key": "w10",
+  "text": "We make sure you answer first. Un-neel Works. Comment first, and we'll show you how.",
+  "say": "Friendly, confident, warm close. Expressive comedy storyteller, big contrast in pitch and energy, never flat, crisp words, quick pace.",
+  "voice": "Aiden",
+  "takes": 2
+ }
+]
