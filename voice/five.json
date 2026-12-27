@@ -1,0 +1,26 @@
+[
+ {
+  "key": "five__0",
+  "room": 2.4,
+  "text": "These five people should have given up.",
+  "say": "Low, heavy and serious, a slow build, hit the words given up. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "five__1",
+  "room": 1.6,
+  "text": "None of them did.",
+  "say": "A beat of silence first, then proud, warm and triumphant, a slow smile in the voice. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "five__2",
+  "room": 1.3,
+  "text": "Number five.",
+  "say": "Big countdown announcement, punchy and exciting. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ }
+]
