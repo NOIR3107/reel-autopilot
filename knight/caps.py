@@ -2,7 +2,7 @@
 import json,os,difflib
 HERE=os.path.dirname(os.path.abspath(__file__)); TL=json.load(open(HERE+'/tl.json')); COL={'n':'#ffd866','kr':'#a6e07a','ra':'#a6e07a','rf':'#a6e07a','kw':'#ffb3d1','wa':'#ffb3d1','ki':'#ffb25a','t1':'#ffb25a','t2':'#ffb25a'}; WH='#ffffff'
 c=lambda a:''.join(x for x in a.lower() if x.isalnum())
-KEY='ninety-nine knights girl question straw fighting everyone winning almost done knight marry dummy win trained morning winter watch up make sir rook finest sword die vael war kind go crown rain medal name big murdered somebody promise princess prince killed stood'.split()
+KEY='ninety-nine knights girl question straw fighting everyone winning almost done knight marry dummy win trained morning winter watch up make sir rook finest sword die vael war kind go crown rain medal name big murdered somebody promise princess prince killed stood killer note missed hundred list'.split()
 def caps():
     O=[]
     for k,l in TL['lines'].items():
@@ -29,8 +29,8 @@ def caps():
         else: M.append(g)
     O=M
     for a,b in zip(O,O[1:]+[None]): e=TL['lines'][a[3]]; e=e['t']+e['sec']+.28; a[1]=min(e,b[0]) if b else e
-    s={x['id']:(x['f0']/24,x['f1']/24) for x in TL['shots']}
-    T=[(s['meet0'][0]+.05,s['meet0'][0]+1.75,'ELEVEN YEARS EARLIER'),(s['tavern1'][0]+.05,s['tavern1'][0]+1.7,'FIVE YEARS LATER'),(TL['lines']['n10']['t']+TL['lines']['n10']['sec']+1.15,TL['frames']/24+1,'TO BE CONTINUED')]
+    s={x['id']:(x['f0']/TL['fps'],x['f1']/TL['fps']) for x in TL['shots']}
+    T=[(s['meet0'][0]+.05,s['meet0'][0]+1.75,'ELEVEN YEARS EARLIER'),(s['tavern1'][0]+.05,s['tavern1'][0]+1.7,'FIVE YEARS LATER'),(TL['lines']['n11']['t']+TL['lines']['n11']['sec']+1.1,TL['frames']/TL['fps']+1,'TO BE CONTINUED')]
     return O,T
 if __name__=='__main__':
     for a,b,p,k in caps()[0]: print('%.2f-%.2f %s | %s'%(a,b,k,' '.join(w for w,_ in p)))

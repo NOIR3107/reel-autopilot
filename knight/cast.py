@@ -211,12 +211,18 @@ class P:
         s.legs(cloth('#43372d'),leather('#4b2f1f'),strap=False); w,d,h=s.dim[3]; s.torso(c,flaps=.4,buckle=False); s.arms(c2,sk); box('yo',(w*.6,d*1.03,.09),c2,s.b['T'],(0,0,h),bev=.03); box('vn',(w*.22,.05,h*.5),c2,s.b['T'],(0,-d*.5,h*.72),bev=.02)
     # ---- posing: angles in degrees, forward swing of a limb is negative x
     def put(s,x,y,rz=0,z=0): s.pos=(x,y,z); s.rz=rz
+    REC=None; avg=None # see smooth() in scene.py
     def pose(s,t,face=None,plant=True,hop=0,wind=.15,sway=0,seed=0,**k):
-        b=s.b; br=math.sin(t*3+seed); q=dict(T=(br*.8,0,0),N=(-br*.5,0,0),shR=(4+br,5,0),shL=(4+br,-5,0),elR=-10,elL=-10,hiR=(0,2,0),hiL=(0,-2,0),knR=2,knL=2,handR=(0,0,0),handL=(0,0,0)); q.update(k)
+        b=s.b; a=seed+sum(map(ord,s.who))*.7; W=lambda w,o=0: math.sin(t*w+a+o); br=W(2.6); q=dict(T=(0,0,0),N=(0,0,0),shR=(4,5,0),shL=(4,-5,0),elR=-10,elL=-10,hiR=(0,2,0),hiL=(0,-2,0),knR=2,knL=2,handR=(0,0,0),handL=(0,0,0)); q.update(k); st={}
+        idle=dict(T=(.9*br,.9*W(.9),1.4*W(.63,2)),N=(-.6*br+.9*W(1.3,1),1.3*W(.8,3),1.8*W(.55,4)),shR=(1.3*W(2.6,-.6),.8*W(1.1),0),shL=(1.3*W(2.6,-.8),.8*W(1.1,2),0)) # nobody ever stands frozen
         for n,v in q.items():
-            if n in b: b[n].rotation_euler=(D(v),0,0) if not isinstance(v,(tuple,list)) else tuple(D(x) for x in v)
+            if n in b: v=v if isinstance(v,(tuple,list)) else (v,0,0); st[n]=tuple(D(x+y) for x,y in zip(v,idle.get(n,(0,0,0))))
         lu,ll=s.dim[:2]; dep=max(lu*math.cos(D(q['hi'+c][0]))*math.cos(D(q['hi'+c][1]))+ll*math.cos(D(q['hi'+c][0]+(q['kn'+c] if not isinstance(q['kn'+c],tuple) else q['kn'+c][0]))) for c in 'RL'); hz=q.get('hipz',dep if plant else lu+ll)+hop
-        b['hip'].location=(q.get('hx',0),q.get('hy',0),hz); b['hip'].rotation_euler=tuple(D(x) for x in q.get('hip',(0,0,0))); b['root'].location=s.pos; b['root'].rotation_euler=tuple(D(x) for x in q.get('root',(0,0,s.rz)))
+        st['@hip']=(q.get('hx',0),q.get('hy',0),hz); st['hip']=tuple(D(x) for x in q.get('hip',(0,0,0))); st['@root']=tuple(s.pos); st['root']=tuple(D(x) for x in q.get('root',(0,0,s.rz)))
+        if P.REC is not None: P.REC[s]=st; return
+        for n,v in(s.avg or st).items():
+            if n[0]=='@': b[n[1:]].location=v
+            else: b[n].rotation_euler=v
         for i,f in enumerate(s.flags): f(t+seed,wind,sway)
         if s.skirt: s.skirt(sway,t)
         if face: s.face=face
@@ -224,7 +230,7 @@ class P:
         if f not in IM: IM[f]=bpy.data.images.load(os.path.join(HERE,'f',f+'.png'))
         s.tex.image=IM[f]
     def bones(s): return list(s.b.values())
-def walk(ph,a=26,arm=22): s=math.sin(ph); c_=math.cos(ph); return dict(hiR=(-a*s,2,0),hiL=(a*s,-2,0),knR=max(0,a*1.1*c_)+4,knL=max(0,-a*1.1*c_)+4,shR=(arm*s,6,0),shL=(-arm*s,-6,0),elR=-18,elL=-18)
+def walk(ph,a=26,arm=22): s=math.sin(ph); c_=math.cos(ph); return dict(hiR=(-a*s,2,0),hiL=(a*s,-2,0),knR=max(0,a*1.1*c_)+4,knL=max(0,-a*1.1*c_)+4,shR=(arm*s,6,0),shL=(-arm*s,-6,0),elR=-22-12*s,elL=-22+12*s,T=(4,0,-5*s),N=(0,0,4*s))
 SKIN=SKINS
 def rook(age):
     red=hairm('#7c3114')

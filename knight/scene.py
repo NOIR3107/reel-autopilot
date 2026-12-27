@@ -4,10 +4,16 @@ import os,sys; HERE=os.path.dirname(os.path.abspath(__file__)); TEX=os.environ.g
 for f in('lib.py','cast.py','sets.py','fx.py'): exec(open(os.path.join(HERE,f)).read())
 TL=json.load(open(HERE+'/tl.json')); FPS=TL['fps']; LN=TL['lines']; OFF=0.; DUR=1.; MOV=[]; WHO=[]
 def tr(t,ks):
+    """keys -> value on a monotone curve: speed carries through the in-between keys, no stop at each one, no overshoot"""
     if t<=ks[0][0]: return ks[0][1]
-    for (a,x),(c,y) in zip(ks,ks[1:]):
-        if t<=c: k=(t-a)/max(1e-6,c-a); k=k*k*(3-2*k); return tuple(p+(q-p)*k for p,q in zip(x,y)) if isinstance(x,tuple) else x+(y-x)*k
-    return ks[-1][1]
+    i=next((i for i in range(1,len(ks)) if t<=ks[i][0]),None)
+    if i is None: return ks[-1][1]
+    P_=[ks[q] if 0<=q<len(ks) else None for q in(i-2,i-1,i,i+1)]; h=max(1e-6,P_[2][0]-P_[1][0]); u=(t-P_[1][0])/h; hs=[max(1e-6,b[0]-a[0]) if a and b else 0 for a,b in zip(P_,P_[1:])]
+    def one(v):
+        d=[(v[q+1]-v[q])/hs[q] if hs[q] else 0 for q in range(3)]; m=[0 if d[q]*d[q+1]<=0 else 2*d[q]*d[q+1]/(d[q]+d[q+1]) for q in(0,1)]
+        return v[1]*(1+2*u)*(1-u)**2+v[2]*u*u*(3-2*u)+h*(m[0]*u*(1-u)**2-m[1]*u*u*(1-u))
+    V=[p[1] if p else None for p in P_]
+    return tuple(one([v[c] if v else 0 for v in V]) for c in range(len(V[1]))) if isinstance(V[1],tuple) else one([v if v is not None else 0 for v in V])
 ss=lambda t,a,b: tr(t,[(a,0.),(b,1.)])
 spring=lambda u,f=2.2,d=3.: 0. if u<0 else math.sin(u*f*2*math.pi)*math.exp(-u*d)
 def L(k): return LN[k]['t']-OFF
@@ -40,6 +46,11 @@ def slash(u,rest=REST,el0=-22,k=1.):
     return dict(shR=tr(u,[(-.62,rest),(-.20,(-172,-18,0)),(-.11,(-168,-18,0)),(.0,(-66,0,14)),(.13,(-42,-8,38)),(.36,(-44,-8,34)),(.62,rest)]),elR=tr(u,[(-.62,el0),(-.18,-72),(.0,-6),(.3,-12),(.62,el0)]),
      shL=tr(u,[(-.62,(8,-14,0)),(-.18,(-58,-26,0)),(.02,(38,-34,0)),(.62,(8,-14,0))]),elL=tr(u,[(-.62,-26),(-.18,-60),(.02,-24),(.62,-26)]),T=tr(u,[(-.62,(2,0,0)),(-.18,(-9*k,0,24)),(.02,(18*k,0,-26)),(.3,(12*k,0,-20)),(.62,(2,0,0))]),
      hiR=tr(u,[(-.62,(4,3,0)),(-.1,(12,3,0)),(.03,(26,3,0)),(.4,(18,3,0)),(.62,(4,3,0))]),knR=tr(u,[(-.62,4),(.03,16),(.62,4)]),hiL=tr(u,[(-.62,(-6,-3,0)),(-.14,(-26,-3,0)),(.03,(-32,-3,0)),(.4,(-24,-3,0)),(.62,(-6,-3,0))]),knL=tr(u,[(-.62,8),(-.14,34),(.03,26),(.62,8)]))
+def slashes(t,H,**k):
+    """several cuts in a row: the end of one swing flows into the wind-up of the next"""
+    i=max([0]+[j for j in range(1,len(H)) if t>H[j]-.52]); a=slash(t-H[i],**k)
+    if i==0: return a
+    w=ss(t,H[i]-.52,H[i]-.20); b=slash(t-H[i-1],**k); return {n:tuple(x+(y-x)*w for x,y in zip(b[n],a[n])) if isinstance(a[n],tuple) else b[n]+(a[n]-b[n])*w for n in a}
 def near(t,H): return t-min(H,key=lambda h:abs(t-h-.05))
 SIT=dict(hiR=(-84,12,0),hiL=(-80,-14,0),knR=16,knL=30)
 def meadow(mood='day',t_=((5.05,-1.3,1.3),)): camset('meadow'); lights('meadow',mood); [tufts(d,a,b_,1.0) for d,a,b_ in t_]
@@ -82,7 +93,7 @@ def kid_pair(rx,rrz,wx=None,wrz=0,sword=True):
 def s_meet0():
     meadow('morning',((4.92,-1.4,1.3),)); r,_=kid_pair(-.62,48); d=dmy(5.45,.22,0); H=[.62,1.55,Lw('n2','losing')+.12]; B=Lw('n2','bag')-.05
     def tick(t):
-        u=near(t,H); q=slash(u); sp=-14*spring(t-H[0],2,3)-26*spring(t-H[1],1.7,2.4); 
+        q=slashes(t,H); sp=-14*spring(t-H[0],2,3)-26*spring(t-H[1],1.7,2.4); 
         if t>H[2]: sp=-tr(t,[(H[2],0.),(B,176.),(B+.10,196.),(B+1.4,420.)])
         d['spin'].rotation_euler=(0,0,D(sp)); d['head'].rotation_euler=(D(9*spring(t-H[0],3,3)),D(8*spring(t-H[1],3,3)+14*spring(t-B,3,2)),0); st=ss(t,B,B+.16)
         if t>B: q=dict(shR=tr(t,[(B,(-44,-8,34)),(B+.3,(-20,40,0)),(DUR,(6,12,0))]),elR=-20,shL=tr(t,[(B,(38,-34,0)),(B+.25,(-60,-60,0)),(DUR,(-10,-16,0))]),elL=-40,T=(tr(t,[(B,(12)),(B+.14,34),(B+.6,12),(DUR,8)]),10*math.sin((t-B)*6)*st,0),N=(tr(t,[(B,0),(B+.1,30),(B+.5,4)]),14*math.sin((t-B)*7+1)*st,0),hiR=(-18,6,0),hiL=(14,-6,0),knR=16,knL=10)
@@ -104,7 +115,7 @@ def s_battle():
         rz=tr(t,[(0,40),(k1,40),(H-.7,40),(H-.35,64)]) if t<B else tr(t,[(B,64),(B+.4,36)]); r.put(*at(KD-.18*fa,-.78-.10*fa),rz); r.pose(t,wind=.4,hop=hop,**q); face(r,t,'see' if t<.02 else 'talk' if t<k1 else 'proud' if t<H-.5 else 'grit' if t<B else 'hurt' if t<A-.1 else 'shy','kr0','kr1',seed=2)
         gig=ss(t,B+.25,B+.5); w.pose(t,wind=.2,hop=.03*gig*math.sin(t*22),T=(4+8*gig,0,0),N=(0,tr(t,[(k1-.2,0),(k1+.2,10),(H,4)]),0),shR=tr(t,[(k1,(8,8,0)),(k1+.2,(-40,16,0)),(H-.2,(-40,16,0)),(B+.1,(-70,20,0)),(B+.6,(-66,-20,10))]),elR=tr(t,[(k1,-12),(k1+.2,-80),(B+.6,-112)]),shL=(8,-10,0),elL=-30); face(w,t,'smile' if t<k1 else 'talkL' if t<H-.3 else 'shock' if t<B+.45 else 'laugh','kw1',seed=4)
         c=at(KD,.08); full=win((*at(KD,.02),1.0),1.10,.5,.52); hero=win(headpos(r,-.2),2.1,.45,.44); wr_=win(headpos(w,-.3),2.3,.52,.44); end=win((*at(KD,-.55),.62),2.05,.46,.50)
-        W_=hero if t<k1-.10 else wr_ if t<Le('kw1')+.06 else full if t<A-.12 else end; return dict(win=mixw(W_,(W_[0],W_[1],W_[2]*1.07),(t%2.4)/2.4),shake=[(H,12),(B,24),(B+.42,16)],fx=[('straw',H,(*at(5.4,-.12),1.0),22),('stars',B,r,2.6),('dust',B+.42,(*at(5.0,-.85),.05),.7,6),('petals',16,'#ffffff')])
+        W_=hero if t<k1-.10 else wr_ if t<Le('kw1')+.06 else full if t<A-.12 else end; t0=max([0]+[x for x in(k1-.10,Le('kw1')+.06,A-.12) if x<=t]); return dict(win=(W_[0],W_[1],W_[2]*(1+.03*(t-t0))),shake=[(H,12),(B,24),(B+.42,16)],fx=[('straw',H,(*at(5.4,-.12),1.0),22),('stars',B,r,2.6),('dust',B+.42,(*at(5.0,-.85),.05),.7,6),('petals',16,'#ffffff')])
     return tick
 def s_laugh():
     meadow('morning',()); r,w=kid_pair(-.9,40,.98,-46)
@@ -136,7 +147,7 @@ def train(age,mood,H,wear,ws=None,extra=None,amb=(),kind='wood',rx=-.72,zoom=(1.
     meadow(mood,((4.92,-1.5,1.5),)+(((4.40,.5,1.5),) if ws else ())); r=cast(rook(age)); wield(r,kind,1.3 if age=='kid' else 1.7,rib=True); d=dmy(dd,.22,wear); w=None
     if ws: w=cast(wren(age)); b=bale((*at(4.98,1.02),0),-24,.80)
     def tick(t):
-        u=near(t,H); sp=sum(-(18+10*wear)*spring(t-h,2,3) for h in H); d['spin'].rotation_euler=(0,0,D(sp)); d['head'].rotation_euler=(0,D(sum(9*spring(t-h,3,3) for h in H)),0); r.put(*at(KD,rx),48); r.pose(t,wind=.5,**slash(u,k=1.1)); face(r,t,'grit' if -.3<u<.2 else 'focus',seed=2)
+        u=near(t,H); sp=sum(-(18+10*wear)*spring(t-h,2,3) for h in H); d['spin'].rotation_euler=(0,0,D(sp)); d['head'].rotation_euler=(0,D(sum(9*spring(t-h,3,3) for h in H)),0); r.put(*at(KD,rx),48); r.pose(t,wind=.5,**slashes(t,H,k=1.1)); face(r,t,'grit' if -.3<u<.2 else 'focus',seed=2)
         if w: w.put(*at(4.86,1.00),-50); w.pose(t,plant=False,hipz=.48/w.dim[8]+.12,wind=.2,hiR=(-78,6,0),hiL=(-78,-6,0),knR=70,knL=74,T=(8,0,0),N=(4,8*math.sin(t*1.5),0),shR=(-42,-8,16),elR=-86,shL=(-42,8,-16),elL=-86); face(w,t,'soft',seed=4)
         c=at(KD,-.14 if not w else .06); return dict(win=win((c[0],c[1],.98 if age=='kid' else 1.12),zoom[0]+(zoom[1]-zoom[0])*t/DUR,.5,.49),shake=[(h,7) for h in H],fx=[('straw',h,(*at(5.2,-.05),1.05),14) for h in H]+list(amb))
     return tick
@@ -239,6 +250,12 @@ def s_gossip():
     camset('tavern'); lights('tavern'); table((0,.55),0,1.5,.75); a=cast(P('t2','man',SKIN['c'],'folk','#54613c','#b9a98a',hair=lambda H,hd:hair_short(H,hd,hairm('#5b4a3a'),33,n0=34,lay=3,fr=44))); b=cast(folk(0)); sa=seat(a,.62,1.05,-48); sb=seat(b,-.66,1.0,46); [scan('wooden_stool_01',(p.pos[0],p.pos[1],0),1.) for p in(a,b)]; candle((0,.5,.80),.17,1.2); mug((-.3,.42,.80)); mug((.34,.40,.80)); m=Lw('t20','murdered')
     def tick(t): k=ss(t,.1,.6); a.pose(t,**{**sa,'T':(8+12*k,0,0),'N':(-10,0,tr(t,[(m-1.4,0),(m-1.1,34),(m-.7,34),(m-.4,0)])),'shR':tr(t,[(0,(-60,0,16)),(.6,(-78,0,-4)),(m-.3,(-78,0,-4)),(m,(-60,0,20))]),'elR':-52+8*math.sin(t*4),'shL':(-50,0,-6),'elL':-58}); face(a,t,'whisper','t20',seed=3); b.pose(t,seed=4,**{**sb,'T':(6+10*k-18*ss(t,m,m+.3),0,0),'N':(-6,0,0),'shR':(-56,0,16),'elR':-50,'shL':(-56,0,-16),'elL':-50}); face(b,t,'smileR' if t<m else 'see',seed=5); return dict(win=mixw(win((0,1.,1.42),1.72,.5,.46),win(headpos(a,-1.0),2.7,.55,.44),ss(t,.8,m)),fx=[('embers',14),('motes',26),('flick',),('dim',m-.6,.3)],bloom=.28)
     return tick
+def s_note():
+    camset('tavern'); lights('tavern'); table((0,.55),0,1.5,.75); a=cast(P('t2','man',SKIN['c'],'folk','#54613c','#b9a98a',hair=lambda H,hd:hair_short(H,hd,hairm('#5b4a3a'),33,n0=34,lay=3,fr=44))); sa=seat(a,.10,1.05,-24); scan('wooden_stool_01',(a.pos[0],a.pos[1],0),1.); candle((.34,.42,.80),.17,1.2); mug((-.42,.42,.80)); n0=Lw('t21','note'); y0=Lw('t21','you')
+    def tick(t):
+        k=ss(t,y0-1.0,y0-.2); a.pose(t,**{**sa,'T':(12+8*k,0,0),'N':(-10-6*k,tr(t,[(y0-.6,0),(y0+.6,9)]),tr(t,[(0,30),(.5,-34),(n0,-34),(n0+.5,20),(y0-1.,20),(y0-.3,24)])),'shR':tr(t,[(0,(-60,0,16)),(.6,(-74,0,0)),(n0+.3,(-74,0,0)),(n0+.8,(-60,0,18))]),'elR':-54+6*math.sin(t*2.6),'shL':(-52,0,-8),'elL':-56}); face(a,t,'whisper','t21',seed=3)
+        return dict(win=mixw(win((.05,1.,1.42),2.0,.5,.46),win(headpos(a,-.45),3.1,.5,.44),ss(t,.2,y0+.8)),fx=[('embers',14),('motes',26),('flick',),('dim',y0-.9,.42)],bloom=.28)
+    return tick
 def s_drop():
     r=bar(); mg=prop(mug((0,0,0),1.15)); a=L('rf1'); F=.55; G=F+.62
     def tick(t):
@@ -250,11 +267,39 @@ def s_under1():
     def tick(t): return dict(win=mixw(win((.05,.1,.42),1.25,.5,.47),win(tuple(rb.matrix_world.translation),2.6,.5,.46),ss(t,.1,DUR)),fx=[('motes',16),('glow',.55,rb,'#9a62ff',.75),('ribglow',.55,rb),('dim',0,.35)],bloom=.7)
     bpy.context.view_layer.update(); return tick
 def s_end():
-    camset('tavern'); lights('tavern'); r=wield(cast(rook('fat')),'wood',1.7,rib=True); r.put(0,.35,0); lp=lamp('POINT',(-.55,-.55,1.35),0,0,'#8a55ff',.2); o=Le('n10')
+    camset('tavern'); lights('tavern'); r=wield(cast(rook('fat')),'wood',1.7,rib=True); r.put(0,.35,0); lp=lamp('POINT',(-.55,-.55,1.35),0,0,'#8a55ff',.2)
     def tick(t):
         k=ss(t,.2,1.0); lp.energy=26*k*(1+.12*math.sin(t*23)); r.pose(t,wind=.12+.55*k,sway=.2*k*math.sin(t*5),T=(tr(t,[(0,12),(1.0,0)]),0,0),N=(tr(t,[(0,18),(1.1,4)]),0,0),shR=tr(t,[(0,(-40,0,10)),(1.0,(-66,0,26))]),elR=tr(t,[(0,-30),(1.0,-46)]),shL=(4,-12,0),elL=-20); sw(r,112-10*k,0,0); face(r,t,'dark' if t<.7 else 'glow',seed=9); r.want=f"rf_{'dark' if t<.7 else 'glow'}_0"
-        return dict(win=mixw(win(headpos(r,-1.1),1.7,.5,.46),win(headpos(r,-.15),3.3,.5,.46),ss(t,.3,o+.6)),fx=[('embers',60),('ribglow',0,r.rib),('glow',.1,r.rib,'#9a62ff',.80),('eyes',.75,r),('dim',0,.42),('black',o+1.05)],bloom=.8)
+        return dict(win=mixw(win(headpos(r,-1.1),1.7,.5,.46),win(headpos(r,-.15),3.3,.5,.46),ss(t,.3,DUR)),fx=[('embers',60),('ribglow',0,r.rib),('glow',.1,r.rib,'#9a62ff',.80),('eyes',.75,r),('dim',0,.42)],bloom=.8)
     return tick
+def rollcall():
+    import cairocffi as C; W_,H_=1500,2700; f='/tmp/roll%d.png'%os.getpid(); n=noise2(H_,W_,5); n=(n-n.min())/(n.max()-n.min()); base=np.array([.86,.76,.56])*(.80+.26*n[...,None]); yy,xx=np.mgrid[0:H_,0:W_]; edge=np.clip(np.minimum.reduce([xx,W_-xx,yy,H_-yy])/150,0,1)[...,None]; base*=.62+.38*edge; q=np.dstack([np.clip(base[...,::-1],0,1)*255,np.full((H_,W_),255)]).astype(np.uint8).copy(); S=C.ImageSurface.create_for_data(bytearray(q.tobytes()),C.FORMAT_ARGB32,W_,H_); c=C.Context(S); R=np.random.default_rng(8); c.select_font_face('serif',C.FONT_SLANT_NORMAL,C.FONT_WEIGHT_BOLD)
+    c.set_source_rgb(.16,.09,.06); c.set_font_size(84); t_="THE KING'S TOURNAMENT"; c.move_to(W_/2-c.text_extents(t_)[2]/2,300); c.show_text(t_); c.set_line_width(8); c.move_to(300,360); c.line_to(1200,360); c.stroke(); c.set_line_cap(C.LINE_CAP_ROUND)
+    for i,nm in enumerate(['Sir Aldous','Sir Brannoc','Sir Corwin','Sir Dunstan','Sir Edric','Sir Fenwick','Sir Garrick','Sir Hadrian']):
+        y=560+i*225; c.set_source_rgb(.18,.10,.07); c.set_font_size(132); c.move_to(150,y); c.show_text(str(92+i)); c.move_to(430,y); c.show_text(nm); c.set_source_rgba(.62,.05,.04,.92); c.set_line_width(20); c.move_to(120,y-30+R.uniform(-24,24)); c.curve_to(500,y-80+R.uniform(-20,50),900,y+R.uniform(-60,20),1380,y-50+R.uniform(-34,34)); c.stroke()
+    y=560+8*225; c.set_source_rgb(.12,.06,.05); c.set_font_size(150); c.move_to(100,y); c.show_text('100'); c.move_to(430,y); c.show_text('Sir'); c.set_font_size(132); c.move_to(720,y); c.show_text('Rmarmh'); c.set_line_width(11)
+    for j in range(9): # the name is scratched out, over and over
+        y_=y-92+j*12; c.move_to(690,y_); [c.curve_to(690+k*33+R.uniform(-30,30),y_+R.uniform(-60,60),700+k*33+R.uniform(-30,30),y_+R.uniform(-60,60),710+k*33+R.uniform(-22,22),y_+R.uniform(-42,42)) for k in range(18)]; c.stroke()
+    S.write_to_png(f); return f
+def s_list():
+    """the hook: ninety-nine names crossed out, the hundredth scratched away"""
+    camset('arena'); lights('arena'); Y=-6.; w,h=1.30,2.34; z0=1.90; box('bd',(1.9,.08,5.2),tex('old_planks_02',1.1,(.62,.50,.40)),None,(0,Y+.07,z0),bev=.02); m=bpy.data.materials.new('roll'); m.use_nodes=True; T_=m.node_tree; i_=T_.nodes.new('ShaderNodeTexImage'); i_.image=bpy.data.images.load(rollcall()); T_.links.new(i_.outputs[0],T_.nodes['Principled BSDF'].inputs['Base Color']); T_.nodes['Principled BSDF'].inputs['Roughness'].default_value=.9
+    NX,NZ=16,30; vs=[(w*(a/NX-.5),Y-.012-.05*(abs(2*a/NX-1)**6+abs(2*b/NZ-1)**8)-.008*math.sin(a*.9+b*.5),z0+h*(b/NZ-.5)) for b in range(NZ+1) for a in range(NX+1)]; o=obj('roll',vs,[(b*(NX+1)+a,b*(NX+1)+a+1,(b+1)*(NX+1)+a+1,(b+1)*(NX+1)+a) for b in range(NZ) for a in range(NX)],m); uv_=o.data.uv_layers.new()
+    for l_ in o.data.loops: k_=l_.vertex_index; uv_.data[l_.index].uv=(k_%(NX+1)/NX,k_//(NX+1)/NZ)
+    for x in(-.56,.56): cyl(.028,.05,(x,Y-.06,z0+1.08),metal('#3a3c42',.4)).rotation_euler=(D(90),0,0)
+    g=wield(cast(P('ra','man',SKIN['a'],'foe')),'steel',2.5); [setattr(c_,'visible_camera',False) for c_ in g.b['root'].children_recursive]; a=Lw('n11','there'); row=z0+h/2-h*(560+8*225-55)/2700
+    def tick(t):
+        g.put(tr(t,[(0,-3.2),(a-.2,-2.7),(a+1.2,-.95)]),Y-1.0,30,.95); g.pose(t,wind=.3,**{**walk(t*4,14,6),'shR':(10,14,0)}); face(g,t,'focus')
+        return dict(win=mixw(win((0,Y,z0+.12),1.04,.5,.47),win((-.02,Y,row+.06),1.34,.5,.53),ss(t,.5,a+.5)),fx=[('dim',a+.2,.30),('black',Le('n11')+1.0)],bloom=.3,crowd=8)
+    return tick
+def smooth(tick,t,cache):
+    """every joint = soft average over about a tenth of a second; elbows, hands and head trail a little behind the body"""
+    n=round(t*FPS*2)
+    for q in range(n-6,n+5):
+        if q not in cache: P.REC={}; tick(q/FPS/2); cache[q]=P.REC; P.REC=None
+    for p in cache[n]:
+        p.avg={b:tuple(sum(G_*cache[n+d-LAG.get(b,0)][p][b][c] for d,G_ in GW)for c in range(3)) for b in cache[n][p]}
+LAG=dict(elR=1,elL=1,handR=2,handL=2,N=1,H=2); GW=[(d,math.exp(-d*d/6.5)) for d in range(-4,5)]; GW=[(d,g/sum(x for _,x in GW)) for d,g in GW]
 def run(W,spp,O,frames):
     global OFF,DUR; import cv2; os.makedirs(O,exist_ok=True); H=W*16//9; done=None
     for f in frames:
@@ -262,10 +307,10 @@ def run(W,spp,O,frames):
         if os.path.exists(out): continue
         s=next(x for x in TL['shots'] if x['f0']<=f<x['f1']); t0=time.time()
         if done!=s['id']:
-            fresh(); LIBM.clear(); MOV.clear(); WHO.clear(); OFF=s['f0']/FPS; DUR=(s['f1']-s['f0'])/FPS; tick=globals()['s_'+s['id']](); done=s['id']; g=quad(-60,60,-40,60,0,plain('#8a7a5a',.95)); g.is_shadow_catcher=True; render_setup(W,spp); r=sc.render; r.film_transparent=True; r.image_settings.color_mode='RGBA'; r.use_persistent_data=True; r.use_motion_blur=True; r.motion_blur_shutter=.45; q=sc.cycles; q.max_bounces=4; q.diffuse_bounces=2; q.glossy_bounces=2; q.denoising_quality='FAST'; q.denoising_prefilter='FAST'; q.adaptive_threshold=.08; LENS=CAM.data.lens
+            fresh(); LIBM.clear(); MOV.clear(); WHO.clear(); OFF=s['f0']/FPS; DUR=(s['f1']-s['f0'])/FPS; tick=globals()['s_'+s['id']](); done=s['id']; cache={}; g=quad(-60,60,-40,60,0,plain('#8a7a5a',.95)); g.is_shadow_catcher=True; render_setup(W,spp); r=sc.render; r.film_transparent=True; r.image_settings.color_mode='RGBA'; r.use_persistent_data=True; r.use_motion_blur=True; r.motion_blur_shutter=.5; q=sc.cycles; q.max_bounces=4; q.diffuse_bounces=2; q.glossy_bounces=2; q.denoising_quality='FAST'; q.denoising_prefilter='FAST'; q.adaptive_threshold=.08; LENS=CAM.data.lens
         t=(f-s['f0'])/FPS; cam_=[]
         for g_ in(f-1,f+1,f):
-            R_=tick((g_-s['f0'])/FPS); cx,cy,z=R_['win']; z=max(1.,z); m=.5/z; cx=min(1-m,max(m,cx)); cy=min(1-m,max(m,cy)); c_=CAM.data; c_.sensor_height=24/z; c_.shift_x=(cx-.5)*9/16*z; c_.shift_y=-(cy-.5)*z
+            smooth(tick,(g_-s['f0'])/FPS,cache); R_=tick((g_-s['f0'])/FPS); cx,cy,z=R_['win']; z=max(1.,z); m=.5/z; cx=min(1-m,max(m,cx)); cy=min(1-m,max(m,cy)); c_=CAM.data; c_.sensor_height=24/z; c_.shift_x=(cx-.5)*9/16*z; c_.shift_y=-(cy-.5)*z
             for o in MOV: o.keyframe_insert('location',frame=g_); o.keyframe_insert('rotation_euler',frame=g_); o.keyframe_insert('scale',frame=g_)
         for p in WHO: p.look(getattr(p,'want',p.who+'_focus_0'))
         sc.frame_set(f); p='/tmp/a%d.png'%os.getpid(); sc.render.filepath=p; bpy.ops.render.render(write_still=True); im=cv2.imread(p,-1); cv2.imwrite(out,finish(im,s,t,(cx,cy,z),R_,W,H,f),[1,96]); print('FRAME',f,s['id'],round(time.time()-t0,1),flush=True)
