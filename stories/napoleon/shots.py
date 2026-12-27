@@ -205,4 +205,19 @@ def s_one(): # someone is standing under a red cloth
         A_,Zz=np.meshgrid(np.linspace(0,2*PI,170),np.linspace(0,1,110)); w=.12*math.sin(t*9)*math.exp(-max(0,t-b)*1.) if t>b-.1 else .03*math.sin(t*4); h=1.9; prof=np.interp(Zz,[0,.03,.1,.2,.3,.37,.45,.75,1],[.0,.13,.25,.27,.2,.38,.44,.47,.62]); fold=1+(.02+.14*Zz**1.5)*np.sin(A_*11+1.4*np.sin(A_*3)); r=prof*fold*(1+.06*np.sin(t*8+Zz*7)*(t>b-.1)); arm=.2*math.exp(-((t-b-.12)/.2)**2)*np.exp(-((Zz-.44)/.07)**2)*np.exp(-((A_-3.9)/.35)**2)
         cloth_grid(.52+w*(1-Zz)+(r+arm)*np.cos(A_),.95+(r+arm)*np.sin(A_),1.05+h*(1-Zz)-.12*Zz,VEL); L1.energy=mix(60,1500,sg(t,a-.02,a+.05)); gl.data.energy=mix(3,34,sg(t,a-.02,a+.05)); n.at(t,'n_shh' if t<b else 'n_shh2',(.05*math.sin(t*2),0,0),lean=.07+.04*math.sin(t*3),hop=.03,sq=.02); G1.location=(.56,.16,1.03+.1*abs(math.sin((t-b)*8))*math.exp(-(t-b)*4)*(t>b)); G1.rotation_euler=(0,0,-.12+.05*math.sin(t*2)); look(V((.05+.05*t,-6.6+.28*t,1.35))+shake(t,[(a,.03),(b+.1,.03)]),(.04,0,1.42),36,(-.3,-1.4,1.4) if t<a else (.3,-.2,1.6),3.4)
     return tick
+def s_intro(): # five golden statues slam down on a winners' stand; four come alive, number one stays under his cloth. CUE: the five landings, then the moment they wake up
+    hall(True); ST=[('p5',-.62,-1.3,.6,'5'),('p4',.62,-1.3,.6,'4'),('p3',-.6,-.2,1.9,'3'),('p2',.62,-.2,1.9,'2'),(None,0.,.9,3.12,'1')]; W=CUE[5]; k=AS*.8; C_=[]; GM=metal('gold1','#ffc23a',.16,1.,.0,.03); D_=[]; LP=[]
+    for j,(n,x,y,z,num) in enumerate(ST):
+        box((1.16 if n else 1.3,.98,z),MAR,(x,y,z/2)); box((1.2 if n else 1.34,1.02,.07),GLD,(x,y,z-.03)); q=number(num,.34,GM,.04); q.children[0].data.bevel_depth=.006; q.location=(x+(.0 if n else 0),y-.55,z-.47)
+        if n: C_.append(Act([n+'_g',n+'_a',n+'_b'],(x,y-.1,z),k))
+        D_.append(Puffs((x,y-.45,z+.02),CUE[j],6,'g',.55,1.5,.5,.6)); l=bpy.data.lights.new('sp','SPOT'); l.spot_size=.5; l.spot_blend=.5; l.color=hexc('#ffe2b0')[:3]; l.shadow_soft_size=.1; o=bpy.data.objects.new('sp',l); o.location=(x*1.6,y-4.4,z+4.6); o.rotation_euler=(V((x,y,z+.7))-V(o.location)).to_track_quat('-Z','Y').to_euler(); COL.objects.link(o); LP.append(l)
+    lamp((-2.8,-6.2,4.2),(0,-1.,1.4),2.,110,'#ffd2a0'); lamp((2.8,1.5,5.4),(0,-.4,2.),1.4,120,'#8fa8ff'); fl_=lamp((0,-5.8,3.),(0,-.5,1.7),3.,0,'#fff0cf'); R.seed(4); CF=[(box((.035,.004,.05),GM,(0,0,-60)),R.uniform(-1.4,1.4),R.uniform(-2.2,.6),R.uniform(0,1.6),R.random()*6) for _ in range(90)]
+    def tick(t):
+        for j,(a,(n,x,y,z,num)) in enumerate(zip(C_,ST)): u=t-CUE[j]; h=(6 if j else 1.5)*(1-min(1,max(0,(t-CUE[j]+.2)/.2))**2) if u<0 else .05*abs(math.sin(u*16))*math.exp(-u*7); w=t-W-.05*j; a.at(t,n+('_g' if w<0 else '_b'),(0,0,h+(.16*math.sin(min(1,w/.3)*PI) if 0<w<.3 else 0)),sq=.0 if w<0 else .02,rate=9.); a.o.rotation_euler=(0,.07*math.sin(u*24)*math.exp(-max(0,u)*7) if u>0 and w<0 else a.o.rotation_euler[1],0)
+        u=t-CUE[4]; h_=6*(1-min(1,max(0,(t-CUE[4]+.2)/.2))**2) if u<0 else 0; A_,Zz=np.meshgrid(np.linspace(0,2*PI,170),np.linspace(0,1,110)); w=.10*math.sin(t*12)*math.exp(-max(0,u)*2.5)+.02*math.sin(t*5); H0=1.42; prof=np.interp(Zz,[0,.03,.1,.2,.3,.37,.45,.75,1],[.0,.12,.24,.26,.19,.34,.39,.42,.52]); r=prof*(1+(.02+.14*Zz**1.5)*np.sin(A_*11+1.4*np.sin(A_*3)))*(1+.08*np.sin(t*9+Zz*7)*math.exp(-max(0,u)*2)); cloth_grid(ST[4][1]+w*(1-Zz)+r*np.cos(A_),ST[4][2]-.05+r*np.sin(A_),3.14+h_+H0*(1-Zz),VEL)
+        for j,l in enumerate(LP): l.energy=900*sg(t,CUE[j]-.03,CUE[j]+.03)*(1+1.6*math.exp(-max(0,t-CUE[j])*7))
+        fl_.data.energy=520*sg(t,W-.02,W+.04)*(.35+.65*math.exp(-max(0,t-W)*4)); [p.at(t) for p in D_]; e=t-W
+        for o,x,y,z,q in CF: o.location=OFF if e<0 else (x+.1*math.sin(t*3+q),y,1.6+z+2.2*E3(e/.7)-1.1*e-.6*e*e*.4); o.rotation_euler=(t*7+q,t*5+q,q)
+        s_=sm(sg(t,0,DUR)); look(V((.04,mix(-8.6,-7.7,s_),mix(2.1,2.2,s_)))+shake(t,[(c,.055) for c in CUE[:5]]+[(W,.05)]),(0,0,mix(2.3,2.38,s_)),39.5,(0,-1.,1.8),5.)
+    return tick
 run()
