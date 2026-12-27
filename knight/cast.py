@@ -109,7 +109,7 @@ class P:
         s.who,s.age=who,age; lu,ll,lw,tor,au,al,aw,hd,sc_=AGE[age]; s.dim=(lu,ll,lw,tor,au,al,aw,hd,sc_); b=s.b=rig(age); s.flags=[]; s.skirt=None; T,H=b['T'],b['H']; sk=plain(skin,.55)
         s.tex=head(hd,skin,H); box('neck',(.42,.42,.3),sk,b['N'],(0,0,.02),bev=.1)
         for d in(-1,1): box('ear',(.1,.2,.25),sk,H,(d*hd[0],.03,-.05),bev=.045)
-        getattr(s,'o_'+outfit)(cloth(col),cloth(col2,90),sk); hair and hair(H,hd)
+        s.ep_=col; getattr(s,'o_'+outfit)(col if outfit=='hero' else cloth(col),cloth(col2,90),sk); hair and hair(H,hd)
     def legs(s,m,boot,cuff=None,strap=True,shin=None):
         lu,ll,lw=s.dim[:3]
         for k in 'RL':
@@ -239,6 +239,41 @@ def rook(age):
     if age=='teen': return P('rt','teen',SKIN['rook'],'ranger','#2b4a5c',hair=lambda H,hd:hair_short(H,hd,red,6,messy=1.2))
     if age=='fat': return P('rf','fat',SKIN['rook'],'fat',hair=lambda H,hd:(hair_short(H,hd,hairm('#5e2813'),8,messy=1.6,fr=62,side=118,back=142,wd=(.06,.12)),beard(H,hd,hairm('#6b2c14'),4,lon=.34,n=90)))
     return P('ra','hero',SKIN['rook'],age,hair=lambda H,hd:hair_short(H,hd,red,7))
+# Rook from episode 2 to 7 (Neel, Dec 28 2026: his physique gets better in every episode, always the tallest, broad shoulders)
+# legs, torso, arms, scale; waist = how narrow the bottom of the torso is
+BUILD={2:dict(d=(.92,1.05,.90,(2.06,1.22,1.90),.92,.90,.86,(.68,.63,.65),.452),waist=.96),3:dict(d=(.96,1.10,.88,(2.04,1.08,1.94),.94,.92,.88,(.65,.61,.645),.456),waist=.88),4:dict(d=(.99,1.13,.88,(2.12,1.06,1.98),.96,.94,.92,(.63,.59,.635),.462),waist=.80),5:dict(d=(1.00,1.15,.90,(2.22,1.08,2.02),.98,.96,.97,(.63,.59,.635),.470),waist=.75),6:dict(d=(1.02,1.17,.92,(2.34,1.10,2.06),1.0,.98,1.03,(.63,.59,.635),.478),waist=.71),7:dict(d=(1.04,1.20,.94,(2.46,1.12,2.10),1.02,1.0,1.09,(.63,.59,.635),.488),waist=.67)}
+def rook_ep(n):
+    AGE['b%d'%n]=BUILD[n]['d']; red=hairm('#7c3114' if n>2 else '#6b2c14'); messy=[1.6,1.4,1.2,1.25,1.4,1.6][n-2]
+    p=P('ra','b%d'%n,SKIN['rook'],'hero',col=n,hair=lambda H,hd:(hair_short(H,hd,red,7,messy=messy,fr=57+4*max(0,n-4),side=92+7*max(0,n-3),back=118+10*max(0,n-3)),n==2 and beard(H,hd,red,4,lon=.20,n=70))); p.ep=n; return p
+def o_hero(s,n,c2,sk):
+    w,d,h=s.dim[3]; lu,ll,lw,_,au,al,aw=s.dim[:7]; T=s.b['T']; wa=BUILD[n]['waist']; dark=['#8f8064','#54503f','#2c4663','#26405f','#20344f','#181f33'][n-2]; top=cloth(dark,80); st=metal('#8f97a6' if n<6 else '#4a5166',.3); ed=gold() if n<7 else glowm('#7a3cff',1.5); skin=sk
+    s.legs(cloth('#43372d' if n<5 else '#232733'),leather('#4b2f1f' if n<6 else '#1f1a1c'),strap=n<6); at=lambda z: wa+(1-wa)*z # half-width of the V at height z (0..1)
+    box('bo',(w,d*.94,h),top,T,(0,0,h/2),bev=.10,taper=wa,seg=6)
+    for sg,k in((-1,'R'),(1,'L')):
+        a,e,hn=s.b['sh'+k],s.b['el'+k],s.b['hand'+k]
+        if n>2: box('pec',(w*.43,.20+.03*n,h*.30),top,T,(sg*w*.215,-d*.44,h*.74),(-7,0,0),bev=.10,seg=6); box('lat',(w*.16,d*.8,h*.5),top,T,(sg*w*(.415+.004*n),.04,h*.64),(0,sg*(9+2.2*n),0),bev=.10,seg=6); box('trap',(w*.30,d*.62,.20+.03*n),top,T,(sg*w*.24,.05,h+.02),(0,sg*14,0),bev=.09,seg=6)
+        dl=1.22+.03*n if n>2 else 1.06; box('del',(aw*dl,aw*dl,aw*(.86+.03*n)),skin if n in(3,4) else top,a,(sg*aw*.05,0,-aw*.10),bev=.17,seg=8); box('ua',(aw*.96,aw*1.0,au+aw*.4),skin if n>2 else c2,a,(0,0,-au/2),bev=.09,seg=6)
+        if n>2: box('bic',(aw*.80,aw*.46,au*.56),skin,a,(0,-aw*.36,-au*.56),bev=.14,seg=8); box('tri',(aw*.84,aw*.40,au*.60),skin,a,(0,aw*.40,-au*.50),bev=.13,seg=8)
+        box('fa',(aw*1.0,aw*1.03,al*.62),skin,e,(0,0,-al*.12),bev=.10,seg=6); box('wr',(aw*1.04,aw*1.06,al*.46),leather('#4b2f1f') if n<5 else st,e,(0,0,-al*.54),bev=.05); [box('ws',(aw*1.08,aw*1.10,.05),ed if n>4 else leather('#35211a'),e,(0,0,-al*z),bev=.02) for z in(.36,.72)]
+        box('hn',(aw*.88,aw*.9,aw*.5),skin,hn,(0,.02,0),bev=.1)
+        if n==2: box('sl',(aw*1.14,aw*1.16,.22),c2,e,(0,0,.04),bev=.07)
+        if n>4 or(n==4 and k=='L'): # shoulder armour, one plate more each episode
+            X_,Z_=s.b['sh'+k].location.x,s.b['sh'+k].location.z
+            for i in range(min(3,n-3)): R_=sg*(16+7*i); q=dict(bev=.09,seg=5); box('pa',(aw*(1.40+.03*i),aw*1.44,.26),st,T,(X_+sg*(.02+.07*i),0,Z_+.42-.21*i),(0,R_,0),**q); box('pe',(aw*(1.42+.03*i),aw*1.46,.045),ed,T,(X_+sg*(.02+.07*i)-sg*.0,0,Z_+.31-.21*i),(0,R_,0),bev=.012)
+    if n==2: box('bel',(w*.86,.42,h*.50),top,T,(0,-d*.40,h*.30),bev=.19,seg=8); [box('stn',(.2,.03,.14),cloth('#6f6040',30),T,(x,-d*.62,h*z),(0,20,0),bev=.012) for x,z in((.35,.3),(-.4,.42))]
+    if n>=4:
+        for i in range(3):
+            for sg in(-1,1): box('ab',(w*at(.12+.17*i)*.20,.09,h*.135),top,T,(sg*w*at(.12+.17*i)*.115,-d*.46*at(.12+.17*i),h*(.17+.165*i)),(-4,0,0),bev=.045,seg=5)
+    if n>=6: box('cp',(w*.80,.12,h*.34),st,T,(0,-d*.60-.02*n,h*.75),(-6,0,0),bev=.07,seg=5); box('cpe',(w*.82,.13,.05),ed,T,(0,-d*.61-.02*n,h*.585),(-6,0,0),bev=.015); stag(T,ed,(0,-d*.68-.02*n,h*.66),.95)
+    elif n>=3: box('str',(.20,d*1.24+.05*n,2.2),leather(),T,(0,-.02,h*.56),(0,40,0),bev=.035)
+    box('be',(w*wa*1.06,d*wa*1.10,.20),leather() if n<7 else leather('#1f1a1c'),T,(0,0,.14),bev=.05); box('bk',(.32,.08,.28),brass() if n<7 else ed,T,(0,-d*wa*.56,.14),bev=.03)
+    if n>=3:
+        for sg,k in((-1,'R'),(1,'L')): box('fF',(w*wa*.46,.07,.52+.05*n),top,s.b['hi'+k],(sg*.02,-lw*.60,-.20-.02*n),(-5,0,0),bev=.03); box('fe',(w*wa*.465,.08,.05),ed if n>4 else leather(),s.b['hi'+k],(sg*.02,-lw*.62,-.42-.045*n),(-5,0,0),bev=.02)
+    if n==7: # magic runs through the seams
+        for sg in(-1,1): box('ru',(.05,.05,h*.42),ed,T,(sg*w*.30,-d*.50,h*.28),(0,sg*13,0),bev=.015); [box('rl',(.05,.05,ll*.5),ed,s.b['kn'+k],(0,-lw*.60,-ll*.40),bev=.015) for k in 'RL']
+    if n>=5: s.flags.append(flag(T,cloth('#7c2a20' if n<7 else '#8a2420',60),w*(.86 if n<7 else 1.0),[1.9,2.5,3.1][n-5],(0,d*.60,h-.02),rows=24,cols=9,trim=ed))
+    scarf(T,(w*.86,d*.98,h),cloth('#9e3325',60),1.0); n<5 and s.flags.append(flag(T,cloth('#9e3325',60),.42,1.3,(-.34,d*.62,h+.06)))
+P.o_hero=lambda s,c,c2,sk: o_hero(s,s.ep_,c2,sk)
 def bow(H,hd,m,loc,s=1.):
     e=empty('bow',H,loc); e.scale=(s,)*3
     for d in(-1,1): box('lp',(.30,.09,.20),m,e,(d*.17,0,.02),(0,d*-18,d*12),bev=.05,taper=.6); box('tl',(.09,.04,.36),m,e,(d*.08,.0,-.2),(0,d*-16,0),bev=.018)

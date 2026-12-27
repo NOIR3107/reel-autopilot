@@ -51,8 +51,71 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
         if x1<=x0 or y1<=y0 or a<=.01: return
         if 'pf' not in PL: PL['pf']=[np.clip(noise2(96,96,i)*1.5-.35,0,1)*np.clip(1-np.hypot(*(np.mgrid[-1:1:96j,-1:1:96j])),0,1)**.8 for i in range(5)]
         m=cv2.resize(PL['pf'][sd%5].astype(np.float32),(2*r,2*r))[y0-Y0:y1-Y0,x0-X0:x1-X0,None]*a; ov[y0:y1,x0:x1]=ov[y0:y1,x0:x1]*(1-m)+np.array(c,np.float32)*m
+    # ---- magic: lightning, cracks, shock rings, rising rocks (colours are B,G,R)
+    VI,WH_=(255,92,150),(255,240,248); tk=int(t*18) # lightning changes shape 18 times a second
+    def zig(p,q,r,rough=.20):
+        P_=[np.array(p,float),np.array(q,float)]; d=np.hypot(*(P_[1]-P_[0]))*rough
+        while d>5*k and len(P_)<260:
+            Q=[P_[0]]
+            for a_,b_ in zip(P_,P_[1:]): n_=np.array([-(b_-a_)[1],(b_-a_)[0]]); n_/=max(1e-6,np.hypot(*n_)); Q+=[(a_+b_)/2+n_*r.normal(0,d*.55),b_]
+            P_=Q; d*=.54
+        return np.array(P_)
+    def light(paths,a): # paths: (points, width in 1080 px)
+        nonlocal ov,add
+        if a<=.02: return
+        c0=np.zeros((H,W),np.uint8); g0=np.zeros((H//4,W//4),np.uint8)
+        for P_,w_ in paths: cv2.polylines(c0,[np.round(P_*8).astype(np.int32)],False,255,max(1,int(round(w_*k))),cv2.LINE_AA,3); cv2.polylines(g0,[np.round(P_*2).astype(np.int32)],False,255,max(1,int(round(w_*k*.9))),cv2.LINE_AA,3)
+        g1=cv2.GaussianBlur(g0.astype(np.float32),(0,0),3.2*k)+1.5*cv2.GaussianBlur(g0.astype(np.float32),(0,0),11*k); add+=np.clip(g1/255,0,1.0)[...,None]*np.array(VI,np.float32)*.62*a; blend(cv2.GaussianBlur(c0,(0,0),max(.4,1.1*k)),WH_,min(1,a))
+    def tree(p,q,w_,r,depth=2):
+        P_=zig(p,q,r); O_=[(P_,w_)]
+        if depth:
+            for i in range(4 if depth==2 else 2): j=int(r.uniform(.12,.85)*(len(P_)-1)); v=(np.array(q,float)-np.array(p,float))*r.uniform(.14,.36); an=r.uniform(.35,.95)*r.choice([-1,1]); v=np.array([v[0]*math.cos(an)-v[1]*math.sin(an),v[0]*math.sin(an)+v[1]*math.cos(an)]); O_+=tree(P_[j],P_[j]+v,w_*.45,r,depth-1)
+        return O_
+    def tip(S_): return S_.matrix_world@Vector((0,0,2.0))
     for e in fx:
         n=e[0]
+        if n=='storm': # low dark clouds in front of the moon, lit from inside now and then
+            yy=np.linspace(0,1,H,dtype=np.float32)[:,None]; y_=((yy-.5)/z+cy); sk=np.clip((.50-y_)/.10,0,1)*(1-A[...,0]); 
+            if 'cl' not in PL: PL['cl']=noise2(256,512,21); PL['cl']=(PL['cl']-PL['cl'].min())/np.ptp(PL['cl'])
+            X_=(np.arange(W,dtype=np.float32)/W-.5)/z+cx+t*.05; X_=(1-np.abs(X_%2-1))*511; M1=np.repeat(X_[None],H,0); M2=np.repeat(np.clip(y_*430,0,255).astype(np.float32),W,1); c_=cv2.remap(PL['cl'],M1,M2,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); fl=max([0]+[math.exp(-(t-q)*7)*(.6+.4*math.sin(t*70)) for q in e[1] if t>=q]); cc=(np.array((62,40,34),np.float32)*(.35+1.5*c_[...,None]**2)+np.array(VI,np.float32)*fl*(.25+1.1*c_[...,None])); ov=ov*(1-sk[...,None]*.99)+cc*sk[...,None]*.99; ov=ov*(1-.18*(1-A)); add+=np.array(VI,np.float32)*fl*.10
+        if n=='aura' and t>e[1]: # light pouring off the body
+            u=min(1,(t-e[1])*2.5)*e[3]; b_=e[2].b
+            for q,R_a in(('T',1.0),('H',.8),('shR',.7),('shL',.7),('hiR',.6),('hiL',.6)): x,y,pm=px(b_[q].matrix_world.translation); soft(x,y,pm*R_a,VI,.30*u*(.85+.15*math.sin(t*17+R_a*9)))
+            for i in range(16): r=rng(2600+i); v=(t*r.uniform(.7,1.3)+r.random())%1; q=('shR','shL','handR','handL','H','kneeR')[i%5]; x,y,pm=px(b_[q].matrix_world.translation); soft(x+r.normal(0,.22)*pm+math.sin(t*5+i)*.06*pm,y-v*1.5*pm,pm*.22*(1-v)+2,VI,.55*u*(1-v))
+        if n=='bolt':
+            u=t-e[1]
+            if 0<=u<e[3]:
+                tg=e[2] if not hasattr(e[2],'matrix_world') else tip(e[2]); x,y,pm=px(tg); r=rng(tk*31+int(e[1]*100)); I=(1 if u<.12 else .55+.45*(tk%2))*(1-(u/e[3])**3); x0=x+(e[4] if len(e)>4 else .1)*W+r.normal(0,.02)*W; light(tree((x0,-.04*H),(x,y),10*(1-.6*u/e[3]),r)+(tree((x0+.12*W,-.04*H),(x,y),5,r,1) if u<.3 else []),I); soft(x,y,pm*1.3,(255,190,215),.9*I)
+        if n=='arcs' and t>e[1]:
+            b_=e[2].b; am=e[4]*min(1,(t-e[1])*5); N0=[px(b_[q].matrix_world.translation) for q in('handR','elR','shR','H','shL','elL','handL','hiR','knR','hiL','knL')]; pm=N0[2][2]; r=rng(tk*17+5); G_=[]
+            for _ in range(int(5*am+1)): i,j=r.integers(0,len(N0),2); a_=np.array(N0[i][:2])+r.normal(0,.16,2)*pm; b2=np.array(N0[j][:2])+r.normal(0,.22,2)*pm; b2=a_+(b2-a_)*min(1,.95*pm/max(1,np.hypot(*(b2-a_)))); G_+=tree(a_,b2,4.2,r,1)
+            if e[3]: s0,s1=px(e[3].matrix_world.translation),px(tip(e[3])); [G_.extend(tree(s0[:2],np.array(s1[:2])+r.normal(0,.10,2)*pm,4.5,r,1)) for _ in range(2)]; soft(s1[0],s1[1],pm*.45,VI,.55*am); soft((s0[0]+s1[0])/2,(s0[1]+s1[1])/2,pm*.55,VI,.45*am)
+            light(G_,min(1,.75*am+.25*(tk%2)))
+        if n=='cracks':
+            u=t-e[1]
+            if u>=0:
+                G_=[]; R_=e[3]*(1-math.exp(-u*7)); 
+                for i in range(9):
+                    r=rng(3000+i); an=i*.698+r.uniform(-.28,.28); l=R_*r.uniform(.45,1.); X0,Y0=e[2][0],e[2][1]; Q=[px((X0,Y0,.02))[:2]]; F_=[]
+                    for j in range(18):
+                        an_=an+r.normal(0,.62); X0+=math.cos(an_)*l/18; Y0+=math.sin(an_)*l/18; Q.append(px((X0,Y0,.02))[:2])
+                        if j in(5,10): a2=an+r.choice([-1,1])*r.uniform(.6,1.1); x_,y2=X0,Y0; q2=[Q[-1]]; [(q2.append(px((x_:=x_+math.cos(a2+(g3:=r.normal(0,.5)))*l/22,y2:=y2+math.sin(a2+g3)*l/22,.02))[:2])) for _ in range(6)]; F_.append((np.array(q2),2.6))
+                    G_+=[(np.array(Q),5.5*(1-.5*(i%3)/2))]+F_
+                light(G_,max(.0,min(1,1.25-u*.42)))
+        if n=='shock':
+            u=t-e[1]
+            if 0<=u<.8:
+                rr=e[3]*(1-math.exp(-u*5)); Q=[px((e[2][0]+math.cos(q)*rr,e[2][1]+math.sin(q)*rr,.05))[:2] for q in np.linspace(0,6.2832,72)]; r=rng(tk); light([(np.array(Q)+r.normal(0,3*k,(72,2)),9*(1-u/.8)+1)],(1-u/.8)**1.2)
+                for i in range(26): q=i/26*6.2832; x,y,pm=px((e[2][0]+math.cos(q)*rr*.94,e[2][1]+math.sin(q)*rr*.94,.05)); puff(x,y-.18*pm,pm*(.28+.5*u),.55*(1-u/.8),(175,140,150),i)
+        if n=='rocks':
+            u=t-e[1]
+            if u>=0:
+                for i in range(e[4]):
+                    r=rng(3300+i); an=r.uniform(0,6.28); d_=r.uniform(.35,1.)*e[3]; st_=r.uniform(0,.7); w_=u-st_
+                    if w_<0: continue
+                    fall=max(0,t-e[5]) if len(e)>5 else 0; z_=r.uniform(.5,1.1)*(1-math.exp(-w_*1.3))*1.7+.05*math.sin(t*3+i); z_=z_+fall*r.uniform(1.5,4.5)-4.9*fall*fall; dd=d_*(1+fall*r.uniform(.8,2.2))
+                    if z_<-.05: continue
+                    x,y,pm=px((e[2][0]+math.cos(an)*dd,e[2][1]+math.sin(an)*dd,z_)); s_=pm*r.uniform(.02,.085); th=t*r.uniform(-3,3)+i; po=[(x+s_*r.uniform(.45,1.25)*math.cos(th+j*.9),y+s_*r.uniform(.45,1.1)*math.sin(th+j*.9)) for j in range(7)]; lay,_,_=poly(po,0,0); blend(lay,(40,32,34),1.); lay,_,_=poly([(a_*.55+x*.45-s_*.18,b2*.55+y*.45-s_*.2) for a_,b2 in po],0,0); blend(lay,(86,62,70),.9); soft(x,y,s_*2.6,VI,.12)
         if n=='dust':
             u=t-e[1]
             if 0<=u<1.5:
@@ -130,6 +193,15 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
                 if u<.9: a=math.sin(u/.9*math.pi); l=pm*.13*e[3]*a; [cv2.line(ov,(int(x-dx*l),int(y-dy*l-.02*pm)),(int(x+dx*l),int(y+dy*l-.02*pm)),(235,250,255),max(1,int(3*k)),cv2.LINE_AA) for dx,dy in((1,0),(0,1))]; soft(x,y,l*1.5+4,(170,220,255),.32*a)
             elif n=='glow': a=min(1,u*3)*(1 if e[4]>1.5 else max(0,1-u/1.6)); soft(x,y,pm*.62*e[4]**.5,hexb(e[3]),a*e[4]*(.85+.15*math.sin(t*9))); [soft(x+math.cos(i*2.4+t*1.3)*pm*.3*((u*.6+i*.13)%1)*1.6,y-pm*.7*((u*.5+i*.17)%1),pm*.04,hexb('#c9a0ff'),1.4*a*(1-((u*.5+i*.17)%1))) for i in range(10)]
             else: soft(x,y,pm*.20,(255,215,245),min(1,u*2)*1.3)
+    for e in fx: # camera hits: white flash, zoom blur, split colours
+        u=t-e[1] if e[0] in('flash','zoomb','split') else -1
+        if u<0: continue
+        if e[0]=='flash' and u<.16: q=e[2]*(1-u/.16)**1.4; ov=ov*(1-q)+np.array((255,225,240),np.float32)*q
+        if e[0]=='zoomb' and u<.34:
+            q=e[3]*(1-u/.34)**2; x,y,_=px(e[2]); S_=ov.copy()
+            for i in range(1,7): g_=1+q*i/6; S_+=cv2.warpAffine(ov,np.float32([[g_,0,x*(1-g_)],[0,g_,y*(1-g_)]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
+            ov=S_/7
+        if e[0]=='split' and u<.4: d=e[2]*k*(1-u/.4); ov=np.dstack([cv2.warpAffine(ov[...,0],np.float32([[1,0,d],[0,1,0]]),(W,H),borderMode=cv2.BORDER_REPLICATE),ov[...,1],cv2.warpAffine(ov[...,2],np.float32([[1,0,-d],[0,1,0]]),(W,H),borderMode=cv2.BORDER_REPLICATE)])
     lv=1.
     for e in fx:
         if e[0]=='dim': lv*=1-e[2]*(.75 if e[2]>=1 else 1)*min(1,max(0,(t-e[1])/.8)) if e[2]<1 else 1-min(1,max(0,(t-e[1])/1.4))
