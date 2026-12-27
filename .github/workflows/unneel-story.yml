@@ -1,0 +1,35 @@
+name: Unneel story render
+# renders story/film.py on 14 machines and commits the joined picture to story/out/
+on: {push: {branches: [unneel-services], paths: ['story/film.json']}}
+permissions: {contents: write}
+jobs:
+  piece:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 14, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: unneel-services, sparse-checkout: story}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0; pip install -q bpy==5.3.1 numpy
+      - run: |
+          eval $(python3 -c "import json;j=json.load(open('story/film.json'));f=j.get('frames') or list(range(j['n']));print('Z=%s P=%s F=\"%s\"'%(j['size'],j['spp'],' '.join(map(str,f[${{ matrix.i }}::14]))))")
+          [ -z "$F" ] && mkdir -p fr && exit 0
+          python3 -W ignore story/film.py $Z $P fr $F > log.txt 2>&1 || (grep -v CUEW log.txt | tail -20; exit 1); grep -E "Time|Saved" log.txt | tail -3
+          test "$(ls fr | wc -l)" = "$(echo $F | wc -w)"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'story-${{ matrix.i }}', path: fr, retention-days: 3, if-no-files-found: ignore}
+  join:
+    needs: piece
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: unneel-services, sparse-checkout: story}
+      - uses: actions/download-artifact@v4
+        with: {path: fr, pattern: 'story-*', merge-multiple: true}
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; mkdir -p story/out; ls fr | wc -l; rm -f story/out/*
+          if python3 -c "import json,sys;sys.exit(bool(json.load(open('story/film.json')).get('frames')))"; then for h in 0 600 1200; do ffmpeg -y -v error -framerate 30 -start_number $h -i fr/%04d.jpg -frames:v 600 -c:v libx264 -preset slow -crf 11 -pix_fmt yuv420p story/out/film-$h.mp4; done; else tar cf story/out/patch.tar -C fr .; fi; ls -la story/out
+          git config user.name reel-bot; git config user.email reel-bot@users.noreply.github.com
+          git add story/out && git commit -qm "Story picture" && for i in $(seq 12); do git pull --rebase -q && git push -q && exit 0; sleep 6; done; exit 1
