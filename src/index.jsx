@@ -14,6 +14,7 @@ import {Swarm, swarmFrames} from './reels/Swarm.jsx';
 import {Birthday, birthdayFrames} from './reels/Birthday.jsx';
 import {Birthday2, birthday2Frames} from './reels/Birthday2.jsx';
 import {Letters, lettersFrames} from './reels/Letters.jsx';
+import {Signs, signsFrames} from './reels/Signs.jsx';
 import {Letters2, letters2Frames} from './reels/Letters2.jsx';
 import {Giant, giantFrames} from './reels/Giant.jsx';
 import {Giant2, giant2Frames} from './reels/Giant2.jsx';
@@ -89,6 +90,8 @@ registerRoot(() => (
       calculateMetadata={({props}) => ({durationInFrames: giant2Frames(props)})} />
     <Composition id="giant" component={Giant} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: [], n: 138, hp: 1000}}
       calculateMetadata={({props}) => ({durationInFrames: giantFrames(props)})} />
+    <Composition id="signs" component={Signs} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: []}}
+      calculateMetadata={({props}) => ({durationInFrames: signsFrames(props)})} />
     <Composition id="letters2" component={Letters2} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: []}}
       calculateMetadata={({props}) => ({durationInFrames: letters2Frames(props)})} />
     <Composition id="letters" component={Letters} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: [], prey: 'MKQ'}}

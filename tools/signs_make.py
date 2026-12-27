@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Star sign race (src/reels/Signs.jsx). python3 tools/signs_make.py <voice picks folder> <props.json> <sound.wav>"""
+import json, os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); src, props, wav = map(os.path.abspath, sys.argv[1:4])
+from battle_kit import *
+from scipy.signal import butter, sosfilt
+r = Reel(src, ['Taurus just | *smashed Gemini | in *HALF!', 'Now there\'s | *two of *them!', 'Twelve *star *signs, | one race! | Find *yours!', 'Scorpio *stings Leo, | and Leo goes | *flying!', 'Aquarius *floods | the whole *track!', 'But *Pisces | can *swim!', 'And Libra | can\'t *pick a *side.', 'Wait, Sagittarius | is *pulling the | *finish *line!', 'He *WINS! | Is that even | *legal?', 'Next race, the sign | with the *most *votes | gets *WINGS!', 'So *comment | your *star *sign! | Because...'],
+         [.14, .3, .16, .5, .5, .7, .45, .32, .4, .14, 0], y=300, size=100); T, at, wd = r.T, r.at, r.wd; [c.update(size=112) for c in r.caps[:3]]; B = .3; end = r.dur; [c.update(y=1640) for c in r.caps if T[8] - .1 < c['t'] < T[9] - .1]
+W = dict(sting=round(wd(3, 'stings') + .22, 3), fly=round(wd(3, 'flying') + .02, 3), flood=round(wd(4, 'floods') + .12, 3), swim=round(wd(5, 'pisces') + .15, 3), shot=round(wd(7, 'pulling') - .35, 3), win=round(wd(8, 'wins') + .02, 3), wings=round(wd(9, 'wings') + .05, 3), bump=round(wd(10, 'comment') + .1, 3))
+json.dump(dict(T=T, W=W, dur=end, caps=r.caps, audio='signs-sound.wav'), open(props, 'w'), indent=1)
+def water(d, lo, hi, g): n = np.random.default_rng(5).standard_normal(int(d * SR)); y = sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), n); return y / np.abs(y).max() * g * np.interp(np.arange(len(y)) / SR, [0, min(.25, d / 3), d * .7, d], [0, 1, .8, 0])
+splash = lambda s, g=.5: [at(s, water(.5, 500, 5200, g)), at(s, M('squish-1', .25 * g))]
+steps = np.zeros(int(.09 * SR)); steps[:] = np.sin(np.arange(len(steps)) / SR * 2 * np.pi * 150) * np.exp(-np.arange(len(steps)) / SR * 60) * .1
+for q in np.arange(.05, end, .11): r.at(q, steps * (0 if T[6] - .1 < q < T[7] - .3 or T[7] + .3 < q < T[9] - .2 or W['flood'] + .5 < q < T[6] else 1))
+for s, y in [(0, M('roar-5', .5, .35, .8)), (B, X('crash', 1.)), (B, thud(2.2)), (B, X('sub', 1.2)), (B, M('ground_slam-2', 1.2)), (B + .02, M('wood_chop-1', .9, .4)), (B + .04, X('crumple', .6)), (B + .1, whoosh(.6, .9)), (B + .15, X('yelp', .45)), (B + .62, thud(.8)), (B + .62, boing(.35)), (T[1] - .02, pop(.8)), (T[1], X('fail', .25)), (T[2] - .3, whoosh(.5, .7)), (T[2] + .1, cheer(1.8, .2)),
+             (T[3] - .2, whoosh(.45, .6)), (T[3] + .1, X('creak', .35, .5)), (W['sting'] - .12, whoosh(.14, .7)), (W['sting'], X('slap', 1.)), (W['sting'], thud(1.)), (W['sting'] + .05, X('yelp', .6)), (W['fly'], whoosh(1., 1.4)), (W['fly'], X('sub', .8)), (W['fly'], X('fall', .6, 1.)), (W['fly'] + .02, M('roar-2', .5, .8, 1.3)), (W['flood'] - .55, X('cork', .5)), (W['flood'] - .3, water(1.0, 300, 3000, .5)), (W['flood'], water(T[6] - W['flood'], 120, 1800, .5)), (W['flood'], water(1.1, 500, 7000, .8)), (W['flood'], X('sub', .7)),
+             (T[6] - .15, whoosh(.3, .7)), (T[6] + .02, X('scratch', .4, .5)), (T[6] + .05, pop(.6)), (T[6] + .5, X('creak', .4, .7)), (T[6] + 1.2, X('creak', .35, .7)), (T[7] - .3, whoosh(.35, .8)), (T[7] + .2, X('creak', .45, .6)), (W['shot'], X('spring', .8)), (W['shot'], whoosh(.45, 1.)), (W['shot'] + .35, thud(1.1)), (W['shot'] + .35, M('wood_chop-1', .7, .3)), (W['shot'] + .55, X('skid5', .35, max(.4, W['win'] - W['shot'] - .55))), (W['shot'] + .55, X('roll', .4, 1.)), (W['win'], X('popper', .8)), (W['win'], thud(1.5)), (W['win'], X('sub', .8)), (W['win'], X('cymbal', .5, 1.4)), (W['win'], cheer(2.4, .45)),
+             (T[9] - .55, X('fall', .3, .5)), (T[9] - .05, thud(1.7)), (T[9] - .05, M('ground_slam-1', .8)), (T[9] - .3, whoosh(.5, .7)), (W['wings'] + .42, X('harp', .5, 1.4)), (W['wings'] + .42, boing(.35)), (W['wings'] + .4, cheer(1.2, .22)), (T[10] + .2, pop(.6)), (T[10] + .55, boing(.3)), (end - .8, M('roar-5', .5, .6, .8)), (end - .5, whoosh(.45, .5))]: at(s, y)
+for i in range(12): s = T[2] + .95 + (i + .5) * (T[3] - T[2] - 1.25) / 12; at(s, pop(.4)); at(s, ding(523 * 2 ** (i / 12), .1))
+q = W['swim'] - .1
+while q < T[6] - .15: splash(q, .8); at(q + .02, boing(.22)); q += 1 / 1.45
+for i in range(9): s = T[9] + .1 + i * (W['wings'] - T[9] - .1) / 9; at(s, ding(659 * 2 ** (i / 9), .13)); at(s, whoosh(.12, .25))
+for i in range(5): at(W['bump'] + i * .2, pop(.5))
+for i in range(3): at(W['win'] + .95 + i * .16, pop(.5))
+r.mix(wav, [(0, .5), (B - .02, .5), (B, 1.), (T[3] - .1, 1.), (T[3], .5), (W['fly'], 1.1), (T[4] - .1, 1.), (T[4], .6), (W['flood'], 1.), (T[6] - .15, 1.), (T[6], .1), (T[7] - .35, .1), (T[7] - .2, .8), (W['shot'], .7), (W['win'], 1.3), (end - .4, 1), (end, .5)], [B, W['sting'], W['fly'] + .3, W['win']]); print(W, end)
