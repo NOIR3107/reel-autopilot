@@ -103,7 +103,7 @@ def s_battle():
         if t>B: u=min(1,(t-B)/.42); hop=.55*math.sin(u*math.pi)+.10*max(0,math.sin(min(1,max(0,(t-B-.42)/.2))*math.pi)); q=dict(plant=False,hipz=1.34-.98*fa,T=(tr(t,[(B,-6),(B+.25,-34),(B+.6,-16),(DUR,-18)]),0,0),N=(tr(t,[(B,20),(B+.5,-8),(A,4)]),12*math.sin((t-B)*5)*(1-ss(t,B+.6,B+2)),tr(t,[(A-.2,0),(A+.1,26)])),shR=tr(t,[(B,(-120,-40,0)),(B+.5,(36,26,0))]),elR=-10,shL=tr(t,[(B,(-120,50,0)),(B+.5,(34,-26,0)),(A+.9,(34,-26,0)),(A+1.2,(-150,-20,0))]),elL=tr(t,[(A+.9,-8),(A+1.2,-110)]),hiR=(-84*fa,12,0),hiL=(-80*fa,-14,0),knR=16+30*(1-fa),knL=30)
         rz=tr(t,[(0,40),(k1,40),(H-.7,40),(H-.35,64)]) if t<B else tr(t,[(B,64),(B+.4,36)]); r.put(*at(KD-.18*fa,-.78-.10*fa),rz); r.pose(t,wind=.4,hop=hop,**q); face(r,t,'see' if t<.02 else 'talk' if t<k1 else 'proud' if t<H-.5 else 'grit' if t<B else 'hurt' if t<A-.1 else 'shy','kr0','kr1',seed=2)
         gig=ss(t,B+.25,B+.5); w.pose(t,wind=.2,hop=.03*gig*math.sin(t*22),T=(4+8*gig,0,0),N=(0,tr(t,[(k1-.2,0),(k1+.2,10),(H,4)]),0),shR=tr(t,[(k1,(8,8,0)),(k1+.2,(-40,16,0)),(H-.2,(-40,16,0)),(B+.1,(-70,20,0)),(B+.6,(-66,-20,10))]),elR=tr(t,[(k1,-12),(k1+.2,-80),(B+.6,-112)]),shL=(8,-10,0),elL=-30); face(w,t,'smile' if t<k1 else 'talkL' if t<H-.3 else 'shock' if t<B+.45 else 'laugh','kw1',seed=4)
-        c=at(KD,.08); full=win((c[0],c[1],.92),1.42,.5,.50); hero=win(headpos(r,-.2),2.1,.45,.44); wr_=win(headpos(w,-.3),2.3,.52,.44); end=win((*at(KD,-.55),.62),2.05,.46,.50)
+        c=at(KD,.08); full=win((*at(KD,.02),1.0),1.10,.5,.52); hero=win(headpos(r,-.2),2.1,.45,.44); wr_=win(headpos(w,-.3),2.3,.52,.44); end=win((*at(KD,-.55),.62),2.05,.46,.50)
         W_=hero if t<k1-.10 else wr_ if t<Le('kw1')+.06 else full if t<A-.12 else end; return dict(win=mixw(W_,(W_[0],W_[1],W_[2]*1.07),(t%2.4)/2.4),shake=[(H,12),(B,24),(B+.42,16)],fx=[('straw',H,(*at(5.4,-.12),1.0),22),('stars',B,r,2.6),('dust',B+.42,(*at(5.0,-.85),.05),.7,6),('petals',16,'#ffffff')])
     return tick
 def s_laugh():
@@ -117,7 +117,7 @@ def s_stare():
 def s_vow():
     meadow('morning',((4.92,-1.5,1.5),)); r,w=kid_pair(-.52,56,.55,-50); d=dmy(6.3,1.28,1); d['spin'].rotation_euler=(0,0,D(20)); a=L('kr2'); m=Lw('kr2','marry'); b=L('kw2'); c=L('kr3')
     def tick(t):
-        j=ss(t,.02,.34); r.put(*at(KD,-.52),tr(t,[(c-.1,56),(c+.35,44)])); q=dict(shR=tr(t,[(0,(20,20,0)),(.4,(-60,0,-14)),(a+.35,(-60,0,-14)),(a+.6,(-164,-16,0)),(m-.25,(-164,-16,0)),(m,(-86,0,16)),(b,(-80,0,10)),(c+.15,(-60,0,-20)),(c+.5,(-96,0,24))]),elR=tr(t,[(a+.35,-30),(a+.6,-10),(m,-8),(c+.5,-6)]),shL=tr(t,[(a,(6,-10,0)),(a+.4,(-30,-36,0)),(m-.2,(-30,-36,0)),(m,(-64,-10,-16)),(b,(8,-12,0))]),elL=tr(t,[(a,-10),(a+.4,-96),(m,-100),(b,-20)]),T=(tr(t,[(a,0),(a+.6,-8),(m,8),(b,0),(c,4)]),0,0),N=(-4,tr(t,[(b,0),(b+.4,-6)]),tr(t,[(c-.1,0),(c+.4,-6)])))
+        j=ss(t,.02,.34); r.put(*at(KD,-.52),tr(t,[(c-.1,56),(c+.35,44)])); q=dict(shR=tr(t,[(0,(20,20,0)),(.4,(-44,0,-46)),(a+.35,(-44,0,-46)),(a+.6,(-164,-16,0)),(m-.25,(-164,-16,0)),(m,(-86,0,16)),(b,(-50,0,-40)),(c+.15,(-46,0,-46)),(c+.5,(-72,0,-34))]),elR=tr(t,[(a+.35,-30),(a+.6,-10),(m,-8),(c+.5,-6)]),shL=tr(t,[(a,(6,-10,0)),(a+.4,(-30,-36,0)),(m-.2,(-30,-36,0)),(m,(-64,-10,-16)),(b,(8,-12,0))]),elL=tr(t,[(a,-10),(a+.4,-96),(m,-100),(b,-20)]),T=(tr(t,[(a,0),(a+.6,-8),(m,8),(b,0),(c,4)]),0,0),N=(-4,tr(t,[(b,0),(b+.4,-6)]),tr(t,[(c-.1,0),(c+.4,-6)])))
         lo=dict(SIT,plant=False,hipz=.36+.98*j) if j<.98 else dict(hiR=(6,4,0),hiL=(-10,-4,0),knL=12)
         if j<.98: lo.update({k_:(tuple(v*(1-j) for v in lo[k_]) if isinstance(lo[k_],tuple) else lo[k_]*(1-j)) for k_ in('hiR','hiL','knR','knL')})
         r.pose(t,wind=.4,hop=.22*max(0,math.sin(min(1,t/.36)*math.pi))+.10*abs(math.sin((t-a)*8))*ss(t,m-.1,m)*(1-ss(t,m+.8,m+1)),**{**lo,**q}); face(r,t,'talk' if t<b else 'shy' if t<c else 'focus','kr2','kr3',seed=2)
@@ -180,7 +180,7 @@ def s_ring():
 def s_night1():
     meadow('night',((4.75,-1.6,1.6),)); r=cast(rook('ranger')); w=cast(wren('adult')); bq=prop(E(r.b['handL'])); posy(bq); A=L('n7')
     def tick(t):
-        x=tr(t,[(0,-1.30),(DUR-.7,-.66),(DUR,-.62)]); mv=1-ss(t,DUR-.8,DUR-.4); g=walk(t*7.6,24*mv,10); r.put(*at(5.2,x),66); r.pose(t,wind=.22,hop=.03*abs(math.sin(t*7.6))*mv,**{**g,'shL':(44,8,30),'elL':-62,'N':(2,0,0)}); face(r,t,'love',seed=2); w.put(*at(5.35,.78),tr(t,[(0,22),(1.6,22),(2.4,-44)])); w.pose(t,wind=.25,sway=.1*math.sin(t*1.4),shR=(-34,-6,18),elR=-80,shL=(-34,6,-18),elL=-80,N=(tr(t,[(0,-14),(1.6,-14),(2.4,8)]),0,0)); face(w,t,'soft' if t<1.7 else 'sadL',seed=4); c=at(5.2,.05); return dict(win=mixw(win((c[0],c[1],1.5),1.05,.5,.56),win((c[0],c[1],1.25),1.16,.5,.52),ss(t,.2,DUR)),fx=[('flies',34)],bloom=.5)
+        x=tr(t,[(0,-1.30),(DUR-.7,-.66),(DUR,-.62)]); mv=1-ss(t,DUR-.8,DUR-.4); g=walk(t*7.6,24*mv,10); r.put(*at(5.2,x),66); r.pose(t,wind=.22,hop=.03*abs(math.sin(t*7.6))*mv,**{**g,'shL':(44,8,30),'elL':-62,'N':(2,0,0)}); face(r,t,'love',seed=2); w.put(*at(5.35,.78),tr(t,[(0,22),(1.6,22),(2.4,-44)])); w.pose(t,wind=.25,sway=.1*math.sin(t*1.4),shR=(-34,-6,18),elR=-80,shL=(-34,6,-18),elL=-80,N=(tr(t,[(0,-14),(1.6,-14),(2.4,8)]),0,0)); face(w,t,'soft' if t<1.7 else 'sadL',seed=4); c=at(5.2,.05); return dict(win=mixw(win((c[0],c[1],1.5),1.05,.5,.56),win((c[0],c[1],1.25),1.09,.5,.52),ss(t,.2,DUR)),fx=[('flies',34)],bloom=.5)
     return tick
 def posy(e):
     R=np.random.default_rng(3)
