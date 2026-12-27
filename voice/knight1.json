@@ -1,0 +1,242 @@
+[
+ {
+  "key": "knight1__n0",
+  "room": 4.93,
+  "text": "I beat ninety-nine knights in one day.",
+  "say": "Proud and punchy, almost out of breath, hit NINETY-NINE hard. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__n1",
+  "room": 5.89,
+  "text": "All so I could ask one girl... one question.",
+  "say": "Drops to soft and tender, a small smile, long pause before one question. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__n2",
+  "room": 8.27,
+  "text": "But the day I met her... I was losing to a bag of straw.",
+  "say": "Dry, amused at himself, land the last three words as the joke. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__kw0",
+  "room": 3.5,
+  "text": "Who are you fighting?",
+  "say": "Curious and teasing.",
+  "takes": 5,
+  "design": "A nine-year-old girl, clear cheeky musical voice, clever, American, cartoonish."
+ },
+ {
+  "key": "knight1__kr0",
+  "room": 2.08,
+  "text": "Everyone!",
+  "say": "Heroic shout, very proud of himself.",
+  "takes": 5,
+  "design": "A nine-year-old boy, bright scrappy voice, brave and a bit breathless, American, cartoonish."
+ },
+ {
+  "key": "knight1__kw1",
+  "room": 3.03,
+  "text": "Are you winning?",
+  "say": "Deadpan, one eyebrow up, trying not to laugh.",
+  "takes": 5,
+  "design": "A nine-year-old girl, clear cheeky musical voice, clever, American, cartoonish."
+ },
+ {
+  "key": "knight1__kr1",
+  "room": 2.55,
+  "text": "Uh... almost.",
+  "say": "Dizzy, winded, embarrassed little groan, lying on the ground.",
+  "takes": 5,
+  "design": "A nine-year-old boy, bright scrappy voice, brave and a bit breathless, American, cartoonish."
+ },
+ {
+  "key": "knight1__n3",
+  "room": 5.41,
+  "text": "And that was it. I was done for.",
+  "say": "Quiet, helplessly in love, a little laugh in it. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__kr2",
+  "room": 7.79,
+  "text": "I'm going to be a knight! And then I'm going to marry you!",
+  "say": "Blurts it out, louder and braver with every word.",
+  "takes": 5,
+  "design": "A nine-year-old boy, bright scrappy voice, brave and a bit breathless, American, cartoonish."
+ },
+ {
+  "key": "knight1__kw2",
+  "room": 4.46,
+  "text": "You can't even beat the dummy.",
+  "say": "Giggling, teasing.",
+  "takes": 5,
+  "design": "A nine-year-old girl, clear cheeky musical voice, clever, American, cartoonish."
+ },
+ {
+  "key": "knight1__kr3",
+  "room": 4.46,
+  "text": "Then I'll start with the dummy.",
+  "say": "Dead serious, determined.",
+  "takes": 5,
+  "design": "A nine-year-old boy, bright scrappy voice, brave and a bit breathless, American, cartoonish."
+ },
+ {
+  "key": "knight1__kw3",
+  "room": 4.46,
+  "text": "Here. Now you have to win.",
+  "say": "Gentle, sincere, almost a whisper.",
+  "takes": 5,
+  "design": "A nine-year-old girl, clear cheeky musical voice, clever, American, cartoonish."
+ },
+ {
+  "key": "knight1__n4",
+  "room": 4.93,
+  "text": "So I trained. Every morning. Every winter.",
+  "say": "Building energy, driving rhythm, each short sentence stronger. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__n5",
+  "room": 4.93,
+  "text": "And every evening, she came to watch.",
+  "say": "Softens, warm, fond. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__n6",
+  "room": 6.84,
+  "text": "She grew up. I grew up. The dummy... didn't make it.",
+  "say": "Nostalgic, then a dry comic beat on the last words. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__king0",
+  "room": 5.89,
+  "text": "Rise, Sir Rook! The finest knight in my kingdom!",
+  "say": "Grand ceremony, echoing across a great hall.",
+  "takes": 5,
+  "design": "A king in his sixties, deep grand booming theatrical voice, slow and proud."
+ },
+ {
+  "key": "knight1__ra0",
+  "room": 4.93,
+  "text": "My sword is yours, until I die.",
+  "say": "Solemn oath, kneeling, sincere and strong.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__n7",
+  "room": 5.89,
+  "text": "That night, I finally went to ask my question.",
+  "say": "Nervous, hopeful, heart beating fast. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__wa0",
+  "room": 5.41,
+  "text": "They promised me to the prince of Vael.",
+  "say": "Voice breaking, forcing the words out.",
+  "takes": 5,
+  "design": "A young woman in her early twenties, a princess, soft warm clear voice, American, holding back tears."
+ },
+ {
+  "key": "knight1__wa1",
+  "room": 4.46,
+  "text": "If I say no... it's war.",
+  "say": "Barely above a whisper, trembling.",
+  "takes": 5,
+  "design": "A young woman in her early twenties, a princess, soft warm clear voice, American, holding back tears."
+ },
+ {
+  "key": "knight1__ra1",
+  "room": 4.46,
+  "text": "Will he be kind to you?",
+  "say": "Very gentle, hiding a broken heart.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__wa2",
+  "room": 4.46,
+  "text": "Rook... tell me not to go.",
+  "say": "Pleading, a sob held back.",
+  "takes": 5,
+  "design": "A young woman in her early twenties, a princess, soft warm clear voice, American, holding back tears."
+ },
+ {
+  "key": "knight1__ra2",
+  "room": 5.89,
+  "text": "A crown picks a crown. I'm just the sword.",
+  "say": "Quiet, resigned, voice nearly cracking on the last words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__n8",
+  "room": 6.84,
+  "text": "The day she got married, I stood outside in the rain.",
+  "say": "Hollow, quiet, exhausted by grief. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__n9",
+  "room": 7.79,
+  "text": "Then I took off my medal... and walked until nobody knew my name.",
+  "say": "Slow and broken, fading away. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight1__rf0",
+  "room": 3.98,
+  "text": "I beat ninety-nine knights! NINETY-NINE!",
+  "say": "Drunken roar, slurring, slamming the table.",
+  "takes": 5,
+  "design": "A big drunk man in his late twenties, hoarse slurred loud voice, bitter under the bragging, theatrical, American."
+ },
+ {
+  "key": "knight1__t10",
+  "room": 4.46,
+  "text": "Ha! Sure you did, big man!",
+  "say": "Big mocking laugh.",
+  "takes": 5,
+  "design": "A burly tavern regular, rough hearty voice, amused, theatrical."
+ },
+ {
+  "key": "knight1__t20",
+  "room": 6.36,
+  "text": "Did you hear about Vael? Their princess... she's been murdered.",
+  "say": "Leaning in, gossip turning to dread, hush on murdered.",
+  "takes": 5,
+  "design": "A nervous travelling trader, thin gossipy hushed voice, theatrical."
+ },
+ {
+  "key": "knight1__rf1",
+  "room": 3.5,
+  "text": "What... did you say?",
+  "say": "Suddenly sober, very quiet, dangerous.",
+  "takes": 5,
+  "design": "A big drunk man in his late twenties, hoarse slurred loud voice, bitter under the bragging, theatrical, American."
+ },
+ {
+  "key": "knight1__n10",
+  "room": 6.84,
+  "text": "Somebody killed her. And I still had one promise to keep.",
+  "say": "Cold, low, controlled fury, slow and final. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 5,
+  "voice": "Aiden"
+ }
+]

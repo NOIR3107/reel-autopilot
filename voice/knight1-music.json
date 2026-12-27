@@ -1,0 +1,50 @@
+[
+ {
+  "name": "hook-arena",
+  "prompt": "epic medieval battle score, pounding war drums, brass fanfare, driving strings, heroic, cinematic, instrumental",
+  "bpm": 120,
+  "key": "D minor",
+  "sec": 24,
+  "seed": 11
+ },
+ {
+  "name": "kids-meadow",
+  "prompt": "playful tender fairy tale score, pizzicato strings, wooden flute, harp, light bells, childhood wonder, gentle humour, cinematic, instrumental",
+  "bpm": 104,
+  "key": "G major",
+  "sec": 45,
+  "seed": 12
+ },
+ {
+  "name": "growing-up",
+  "prompt": "uplifting orchestral montage, building strings, harp, choir, medieval fiddle, hopeful, romantic, swelling to a big heroic climax, cinematic, instrumental",
+  "bpm": 110,
+  "key": "G major",
+  "sec": 36,
+  "seed": 13
+ },
+ {
+  "name": "heartbreak",
+  "prompt": "heartbreaking slow solo piano and cello, soft strings, longing, tragic love, cinematic, sparse, instrumental",
+  "bpm": 64,
+  "key": "E minor",
+  "sec": 50,
+  "seed": 14
+ },
+ {
+  "name": "tavern",
+  "prompt": "rowdy medieval tavern folk dance, fiddle, lute, hand drum, tin whistle, stomping, merry, instrumental",
+  "bpm": 132,
+  "key": "D major",
+  "sec": 20,
+  "seed": 15
+ },
+ {
+  "name": "vow",
+  "prompt": "dark cinematic rising tension, low cello drone, deep heartbeat drum, distant choir, vengeful, ends on a huge hit, instrumental",
+  "bpm": 70,
+  "key": "D minor",
+  "sec": 26,
+  "seed": 16
+ }
+]
