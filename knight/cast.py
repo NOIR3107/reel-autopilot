@@ -26,7 +26,8 @@ def glowm(c,s):
 E=lambda p=None,loc=(0,0,0): empty('j',p,loc)
 AGE={ # leg upper, lower, leg w, torso (w,d,h), arm upper, lower, arm w, head half sizes, world scale
  'kid':(.62,.72,.62,(1.30,.76,1.30),.62,.62,.58,(.69,.64,.67),.37),'teen':(.80,.92,.70,(1.46,.82,1.60),.80,.80,.65,(.655,.61,.65),.40),'man':(.97,1.07,.79,(1.68,.90,1.86),.92,.92,.73,(.63,.59,.635),.42),
- 'fat':(.88,1.02,.92,(2.15,1.42,1.90),.90,.90,.86,(.70,.65,.66),.42),'girl':(.60,.70,.5,(1.12,.68,1.18),.58,.58,.50,(.66,.61,.65),.365),'maid':(.78,.90,.55,(1.24,.73,1.44),.74,.74,.53,(.635,.59,.63),.395),'lady':(.98,1.12,.6,(1.34,.78,1.62),.86,.86,.56,(.61,.565,.61),.42),'king':(.97,1.07,.84,(1.86,1.05,1.86),.92,.92,.80,(.64,.6,.64),.44)}
+ 'fat':(.88,1.02,.92,(2.15,1.42,1.90),.90,.90,.86,(.70,.65,.66),.45),'girl':(.60,.70,.5,(1.12,.68,1.18),.58,.58,.50,(.66,.61,.65),.365),'maid':(.78,.90,.55,(1.24,.73,1.44),.74,.74,.53,(.635,.59,.63),.395),'lady':(.98,1.12,.6,(1.34,.78,1.62),.86,.86,.56,(.61,.565,.61),.42),'king':(.97,1.07,.84,(1.86,1.05,1.86),.92,.92,.80,(.64,.6,.64),.44),
+ 'hero':(.98,1.12,.84,(1.96,1.00,1.92),.95,.94,.82,(.63,.59,.635),.452)} # Neel, Dec 28 2026: Rook is always taller and broader in the shoulders than everyone else
 def rig(a):
     lu,ll,lw,tor,au,al,aw,hd,sc_=AGE[a]; r=E(); hip=E(r,(0,0,lu+ll)); T=E(hip); N=E(T,(0,0,tor[2]+.03)); H=E(N,(0,-.01,.09+hd[2]*.96)); b=dict(root=r,hip=hip,T=T,N=N,H=H); xs=tor[0]/2+aw*.52+.02
     for s,k in((-1,'R'),(1,'L')):
@@ -237,7 +238,7 @@ def rook(age):
     if age=='kid': return P('rk','kid',SKIN['rook'],'kidrook',hair=lambda H,hd:hair_short(H,hd,red,5,n0=40,wd=(.06,.12),messy=1.5,fr=60,side=96,back=112,lift0=.04))
     if age=='teen': return P('rt','teen',SKIN['rook'],'ranger','#2b4a5c',hair=lambda H,hd:hair_short(H,hd,red,6,messy=1.2))
     if age=='fat': return P('rf','fat',SKIN['rook'],'fat',hair=lambda H,hd:(hair_short(H,hd,hairm('#5e2813'),8,messy=1.6,fr=62,side=118,back=142,wd=(.06,.12)),beard(H,hd,hairm('#6b2c14'),4,lon=.34,n=90)))
-    return P('ra','man',SKIN['rook'],age,hair=lambda H,hd:hair_short(H,hd,red,7))
+    return P('ra','hero',SKIN['rook'],age,hair=lambda H,hd:hair_short(H,hd,red,7))
 def bow(H,hd,m,loc,s=1.):
     e=empty('bow',H,loc); e.scale=(s,)*3
     for d in(-1,1): box('lp',(.30,.09,.20),m,e,(d*.17,0,.02),(0,d*-18,d*12),bev=.05,taper=.6); box('tl',(.09,.04,.36),m,e,(d*.08,.0,-.2),(0,d*-16,0),bev=.018)
