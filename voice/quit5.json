@@ -1,0 +1,138 @@
+[
+ {
+  "key": "quit5__0",
+  "room": 2.6,
+  "text": "A wall of guns is pointed at you.",
+  "say": "Low, tense and urgent, straight in with no pause, as if whispering in the middle of danger. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__1",
+  "room": 2.0,
+  "text": "And you walk straight at it.",
+  "say": "Slower, daring, a hard punch on the word straight. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__2",
+  "room": 3.2,
+  "text": "Top five people who should have given up. Number five.",
+  "say": "Bold and punchy, announcing a countdown, a beat before number five. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__3",
+  "room": 2.4,
+  "text": "They took your crown.",
+  "say": "Quiet, bitter, hurt. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__4",
+  "room": 2.4,
+  "text": "They left you on a tiny island.",
+  "say": "Quiet and lonely, almost pitying. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__5",
+  "room": 2.0,
+  "text": "Everyone says you're finished.",
+  "say": "Mocking, cold, a hard stop on finished. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__6",
+  "room": 3.0,
+  "text": "So you get on a boat, and you go back.",
+  "say": "Calm, dangerous confidence, a small smile building. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__7",
+  "room": 2.8,
+  "text": "Now the king's soldiers block the road.",
+  "say": "Tense, faster, danger rising. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__8",
+  "room": 2.6,
+  "text": "You walk out. Alone.",
+  "say": "Hushed, very slow, a long beat before alone. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__9",
+  "room": 1.8,
+  "text": "You rip open your coat.",
+  "say": "Sudden, breathless, building. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__10",
+  "room": 3.4,
+  "text": "Want to kill your Emperor? Here I am!",
+  "say": "Roaring at an army across a field, fearless, furious and proud, huge voice. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__11",
+  "room": 3.6,
+  "text": "Nobody shoots. Then, one shout.",
+  "say": "Barely a whisper, holding the breath, then rising with hope. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__12",
+  "room": 2.2,
+  "text": "Long live the Emperor!",
+  "say": "A soldier shouting with all his heart, voice cracking with emotion. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__13",
+  "room": 1.6,
+  "text": "And they join you.",
+  "say": "Amazed, warm, thrilled. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__14",
+  "room": 4.4,
+  "text": "Thirteen days later, the king has run away, and Paris is yours.",
+  "say": "Triumphant, building all the way to yours. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__15",
+  "room": 2.0,
+  "text": "You are Napoleon.",
+  "say": "Proud, deep, slow, the big reveal. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "quit5__16",
+  "room": 2.6,
+  "text": "And wait till you hear who's number one.",
+  "say": "Teasing, playful, leaning in close with a secret. A gripping film-trailer storyteller talking straight to one person, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
