@@ -1,0 +1,90 @@
+[
+ {
+  "key": "signs1__0",
+  "room": 2.4,
+  "text": "Taurus just smashed Gemini in half!",
+  "say": "Shouting in shock and disbelief, half laughing, straight in with no pause. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__1",
+  "room": 1.9,
+  "text": "Now there's two of them!",
+  "say": "Horrified and laughing, fast. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__2",
+  "room": 2.9,
+  "text": "Twelve star signs, one race! Find yours!",
+  "say": "Bright, fast, thrilled, building up. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__3",
+  "room": 3.0,
+  "text": "Scorpio stings Leo, and Leo goes flying!",
+  "say": "Wincing on stings, then whooping with joy on flying. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__4",
+  "room": 2.4,
+  "text": "Aquarius floods the whole track!",
+  "say": "Alarmed, rising to a shout. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__5",
+  "room": 2.2,
+  "text": "But Pisces can swim!",
+  "say": "Sudden delight, a clever surprise. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__6",
+  "room": 2.6,
+  "text": "And Libra can't pick a side.",
+  "say": "Dry, flat, unimpressed, comic pause before the end. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__7",
+  "room": 3.2,
+  "text": "Wait, Sagittarius is pulling the finish line!",
+  "say": "Confused at first, then exploding in disbelief. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__8",
+  "room": 2.4,
+  "text": "He wins! Is that even legal?",
+  "say": "Ecstatic scream on he wins, then a baffled aside. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__9",
+  "room": 3.2,
+  "text": "Next race, the sign with the most votes gets wings!",
+  "say": "Excited promise, clear, shining on the word wings. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "signs1__10",
+  "room": 3.0,
+  "text": "So comment your star sign! Because...",
+  "say": "Urgent, playful, fast, left hanging unfinished at the end. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
