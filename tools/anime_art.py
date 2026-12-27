@@ -7,6 +7,7 @@ if not jobs: sys.exit()
 from diffusers import StableDiffusionXLPipeline, EulerDiscreteScheduler
 M = 'cagliostrolab/animagine-xl-4.0'; W, H = P['size']; t0 = time.time(); say = lambda *a: print(f'{time.time() - t0:.0f}s', *a, flush=True)
 pipe = StableDiffusionXLPipeline.from_pretrained(M, torch_dtype=torch.float32)
+[m.float() for m in (pipe.text_encoder, pipe.text_encoder_2, pipe.unet, pipe.vae)]  # one layer stays half precision otherwise
 with torch.no_grad(): emb = [[x.clone() for x in (lambda r: (r[0], r[2]))(pipe.encode_prompt(a['prompt'] + ', ' + P['look'], do_classifier_free_guidance=False, device='cpu'))] for a, _ in jobs]
 pipe.text_encoder = pipe.text_encoder_2 = None; gc.collect(); say('words read')
 pipe.load_lora_weights('ByteDance/SDXL-Lightning', weight_name='sdxl_lightning_8step_lora.safetensors'); pipe.fuse_lora(); pipe.unload_lora_weights(); gc.collect()
