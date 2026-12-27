@@ -1,0 +1,15 @@
+brown_mud_rocks_01/1k
+brown_mud_03/1k
+brown_mud_leaves_01/1k
+leafy_grass/2k
+rocky_terrain_02/1k
+rock_face_03/1k
+snow_02/1k
+alps_field/alps_field_2k.hdr
+overcast_soil_puresky/overcast_soil_puresky_2k.hdr
+grass_medium_01/1k
+shrub_02/1k
+rock_moss_set_02/1k
+rock_07/1k
+fir_sapling_medium/1k
+island_tree_02/1k
