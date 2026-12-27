@@ -30,6 +30,6 @@ jobs:
       - env: {D: '${{ inputs.dir }}', X: '${{ inputs.script }}', START: '${{ inputs.start }}', F: '${{ inputs.frames }}', S: '${{ inputs.samples }}', W: '${{ inputs.width }}', P: '${{ matrix.p }}'}
         run: |
           A=$((START + F * P / 20)); B=$((START + F * (P + 1) / 20)); [ $A = $B ] && exit 0
-          python "$D/$X" "$W" "$S" /tmp/o "$A-$B" 2>&1 | grep "FRAME\|Error\|line "; n=$(ls /tmp/o/*.jpg | wc -l); echo "$n frames"; [ "$n" = $((B - A)) ]
+          python "$D/$X" "$W" "$S" /tmp/o "$A-$B" 2>&1 | tee /tmp/log | grep "FRAME\|Error\|line " || true; n=$(ls /tmp/o/*.jpg 2>/dev/null | wc -l); echo "$n frames"; [ "$n" = $((B - A)) ] || { tail -40 /tmp/log; exit 1; }
           cd /tmp/o && git init -q -b out && git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com && git add . && git commit -qm "frames $A-$B"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:blender-${D//\//-}-${X%.py}-$START-$P"
