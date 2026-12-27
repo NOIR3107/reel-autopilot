@@ -1,0 +1,26 @@
+[
+ {
+  "key": "birthday4b__0",
+  "room": 2.6,
+  "text": "One smashes it! But he can't stop!",
+  "say": "Explosive triumph on the first sentence, then instant panic, voice cracking higher on can't stop. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4b__1",
+  "room": 2.6,
+  "text": "Nineteen sneaks past... and wins it!",
+  "say": "Sly, quick and amazed at first, then screaming the last three words like the biggest upset ever. A hyped cartoon race commentator, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "birthday4b__2",
+  "room": 1.6,
+  "text": "Nobody saw that coming!",
+  "say": "Laughing in total disbelief, stresses nobody. A hyped cartoon race commentator, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
