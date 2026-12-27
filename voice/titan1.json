@@ -1,0 +1,34 @@
+[
+ {
+  "key": "titan1g__0",
+  "room": 1.3,
+  "text": "Kneel!",
+  "say": "One word, a thunderous, crushing command, long and contemptuous.",
+  "design": "A colossal ancient demon titan: extremely deep, gravelly, booming villain voice, slow, cruel, sadistic, enjoying every word, anime dub villain, theatrical",
+  "takes": 8
+ },
+ {
+  "key": "titan1g__1",
+  "room": 2.6,
+  "text": "One hundred people? Pathetic!",
+  "say": "A cruel amused chuckle in the first words, then spits out the last word with total contempt.",
+  "design": "A colossal ancient demon titan: extremely deep, gravelly, booming villain voice, slow, cruel, sadistic, enjoying every word, anime dub villain, theatrical",
+  "takes": 8
+ },
+ {
+  "key": "titan1h__0",
+  "room": 0.8,
+  "text": "No.",
+  "say": "Quiet, cold, through gritted teeth. Absolute refusal.",
+  "design": "A 20-year-old male anime hero: young, clear, intense voice, out of breath but fearless, burning determination, American anime dub actor",
+  "takes": 8
+ },
+ {
+  "key": "titan1h__1",
+  "room": 3.0,
+  "text": "Everyone who follows me... joins my army!",
+  "say": "Starts low and dangerous, builds fast, and shouts the last three words like a war cry.",
+  "design": "A 20-year-old male anime hero: young, clear, intense voice, out of breath but fearless, burning determination, American anime dub actor",
+  "takes": 8
+ }
+]

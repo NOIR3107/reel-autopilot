@@ -7,7 +7,7 @@ if not jobs: sys.exit()
 from diffusers import StableDiffusionXLPipeline, EulerDiscreteScheduler
 from huggingface_hub import hf_hub_download
 M = 'cagliostrolab/animagine-xl-4.0'; W, H = P['size']; t0 = time.time(); say = lambda *a: print(f'{time.time() - t0:.0f}s', *a, flush=True)
-pipe = StableDiffusionXLPipeline.from_pretrained(M, unet=None, vae=None, torch_dtype=torch.float32)
+pipe = StableDiffusionXLPipeline.from_pretrained(M, unet=None, torch_dtype=torch.float32)
 with torch.no_grad(): emb = [[x.clone() for x in (lambda r: (r[0], r[2]))(pipe.encode_prompt(a['prompt'] + ', ' + P['look'], do_classifier_free_guidance=False, device='cpu'))] for a, _ in jobs]
 del pipe; gc.collect(); say('words read')
 pipe = StableDiffusionXLPipeline.from_pretrained(M, text_encoder=None, text_encoder_2=None, tokenizer=None, tokenizer_2=None, torch_dtype=torch.float32)
