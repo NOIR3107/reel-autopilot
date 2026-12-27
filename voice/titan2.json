@@ -1,0 +1,26 @@
+[
+ {
+  "key": "titan2g__0",
+  "room": 1.4,
+  "text": "KNEEL!",
+  "say": "One word, a thunderous roar of command, long vowel, very clear L at the end.",
+  "design": "A colossal ancient demon titan: extremely deep, gravelly, booming villain voice, cruel, sadistic, enjoying every word, very clear diction, anime dub villain, theatrical",
+  "takes": 8
+ },
+ {
+  "key": "titan2g__1",
+  "room": 3.4,
+  "text": "One hundred ninety-eight people? PATHETIC!",
+  "say": "Amused and mocking, rising with fake surprise on the number, then explodes with contempt on the last word.",
+  "design": "A colossal ancient demon titan: extremely deep, gravelly, booming villain voice, cruel, sadistic, enjoying every word, very clear diction, anime dub villain, theatrical",
+  "takes": 8
+ },
+ {
+  "key": "titan2g__2",
+  "room": 2.0,
+  "text": "Ha ha ha ha ha!",
+  "say": "A huge, slow, evil villain laugh that grows louder.",
+  "design": "A colossal ancient demon titan: extremely deep, gravelly, booming villain voice, cruel, sadistic, enjoying every word, very clear diction, anime dub villain, theatrical",
+  "takes": 8
+ }
+]
