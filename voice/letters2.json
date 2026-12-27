@@ -1,0 +1,90 @@
+[
+ {
+  "key": "letters2__0",
+  "room": 2.1,
+  "text": "Four letters just got eaten!",
+  "say": "Shouting in shock and disbelief, half laughing, straight in with no pause. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__1",
+  "room": 1.9,
+  "text": "They had the fewest votes!",
+  "say": "Fast, wincing, breaking bad news. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__2",
+  "room": 2.6,
+  "text": "Four hundred and thirty of you voted!",
+  "say": "Amazed, proud, bright and fast. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__3",
+  "room": 3.6,
+  "text": "Now it wants M, P and Y. Six votes each!",
+  "say": "Hushed and scared at first, rising to a panicked shout. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__4",
+  "room": 3.6,
+  "text": "But A got forty nine! So A goes giant!",
+  "say": "Building excitement, exploding with joy on the word giant. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__5",
+  "room": 1.9,
+  "text": "And A turns around...",
+  "say": "Low, slow, dangerous, like an action movie trailer. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__6",
+  "room": 2.4,
+  "text": "Right in the teeth!",
+  "say": "Ecstatic scream, as if watching a knockout punch. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__7",
+  "room": 2.2,
+  "text": "It spat them all out!",
+  "say": "Laughing, delighted, relieved. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__8",
+  "room": 2.2,
+  "text": "Uh oh. Now it's angry.",
+  "say": "Suddenly quiet, nervous, realising something bad. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__9",
+  "room": 2.8,
+  "text": "Next race, only followers' votes count!",
+  "say": "Urgent, clear, announcing an important rule. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters2__10",
+  "room": 4.2,
+  "text": "So follow first, then comment your letter! Or you'll end up like...",
+  "say": "Urgent, playful warning, fast, left hanging unfinished at the end. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
