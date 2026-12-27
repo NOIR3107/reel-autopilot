@@ -1,6 +1,34 @@
 [
- {"name":"wd_fun","sec":38,"bpm":112,"key":"C major","seed":71,"prompt":"playful comedy caper instrumental, bouncy pizzicato strings, upright bass, finger snaps, cheeky clarinet and muted trumpet hook, very catchy, 112 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"},
- {"name":"wd_fun2","sec":38,"bpm":112,"key":"C major","seed":72,"prompt":"quirky funky cartoon groove instrumental, plucky strings, tuba bass, claps, whistled hook, tight drums, very catchy, 112 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"},
- {"name":"wd_sad","sec":14,"bpm":70,"key":"A minor","seed":73,"prompt":"lonely slow solo muted trumpet over soft felt piano, melancholic comedy, sparse, night time, instrumental, no vocals, clean mix"},
- {"name":"wd_win","sec":32,"bpm":112,"key":"C major","seed":74,"prompt":"uplifting feel-good funk pop instrumental, bright brass hits, hand claps, groovy bass, plucky strings, triumphant catchy hook, 112 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"}
+ {
+  "name": "wx_fun",
+  "sec": 22,
+  "bpm": 112,
+  "key": "C major",
+  "seed": 71,
+  "prompt": "playful comedy caper instrumental, bouncy pizzicato strings, upright bass, finger snaps, cheeky clarinet and muted trumpet hook, very catchy, 112 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "wx_fun2",
+  "sec": 22,
+  "bpm": 112,
+  "key": "C major",
+  "seed": 72,
+  "prompt": "quirky funky cartoon groove instrumental, plucky strings, tuba bass, claps, whistled hook, tight drums, very catchy, 112 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ },
+ {
+  "name": "wx_sad",
+  "sec": 14,
+  "bpm": 70,
+  "key": "A minor",
+  "seed": 73,
+  "prompt": "lonely slow solo muted trumpet over soft felt piano, melancholic comedy, sparse, night time, instrumental, no vocals, clean mix"
+ },
+ {
+  "name": "wx_win",
+  "sec": 22,
+  "bpm": 112,
+  "key": "C major",
+  "seed": 74,
+  "prompt": "uplifting feel-good funk pop instrumental, bright brass hits, hand claps, groovy bass, plucky strings, triumphant catchy hook, 112 bpm, full energy from the first second, no intro, instrumental, no vocals, clean modern mix"
+ }
 ]
