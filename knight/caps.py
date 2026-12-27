@@ -23,6 +23,11 @@ def caps():
             g.append((w,t))
         out(); 
     O.sort(key=lambda x:x[0])
+    M=[]
+    for g in O: # no lonely last words
+        if M and M[-1][3]==g[3] and len(g[2])==1 and M[-1][2][-1][0][-1] not in '.?!,' and len(' '.join(w for w,_ in M[-1][2]+g[2]))<=20: M[-1][2]+=g[2]
+        else: M.append(g)
+    O=M
     for a,b in zip(O,O[1:]+[None]): e=TL['lines'][a[3]]; e=e['t']+e['sec']+.28; a[1]=min(e,b[0]) if b else e
     s={x['id']:(x['f0']/24,x['f1']/24) for x in TL['shots']}
     T=[(s['meet0'][0]+.05,s['meet0'][0]+1.75,'ELEVEN YEARS EARLIER'),(s['tavern1'][0]+.05,s['tavern1'][0]+1.7,'FIVE YEARS LATER'),(TL['lines']['n10']['t']+TL['lines']['n10']['sec']+1.15,TL['frames']/24+1,'TO BE CONTINUED')]

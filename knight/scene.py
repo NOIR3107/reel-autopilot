@@ -133,11 +133,11 @@ def s_ribbon():
     return tick
 # ------------------------------------------------------------------ growing up
 def train(age,mood,H,wear,ws=None,extra=None,amb=(),kind='wood',rx=-.72,zoom=(1.16,1.28),dd=5.45):
-    meadow(mood,((4.92,-1.5,1.5),)); r=cast(rook(age)); wield(r,kind,1.3 if age=='kid' else 1.7,rib=True); d=dmy(dd,.22,wear); w=None
-    if ws: w=cast(wren(age)); b=bale((*at(5.75,1.12),0),-24,.85)
+    meadow(mood,((4.92,-1.5,1.5),)+(((4.40,.5,1.5),) if ws else ())); r=cast(rook(age)); wield(r,kind,1.3 if age=='kid' else 1.7,rib=True); d=dmy(dd,.22,wear); w=None
+    if ws: w=cast(wren(age)); b=bale((*at(4.98,1.02),0),-24,.80)
     def tick(t):
         u=near(t,H); sp=sum(-(18+10*wear)*spring(t-h,2,3) for h in H); d['spin'].rotation_euler=(0,0,D(sp)); d['head'].rotation_euler=(0,D(sum(9*spring(t-h,3,3) for h in H)),0); r.put(*at(KD,rx),48); r.pose(t,wind=.5,**slash(u,k=1.1)); face(r,t,'grit' if -.3<u<.2 else 'focus',seed=2)
-        if w: w.put(*at(5.62,1.10),-46); w.pose(t,plant=False,hipz=.51/w.dim[8]+.12,wind=.2,hiR=(-78,6,0),hiL=(-78,-6,0),knR=70,knL=74,T=(8,0,0),N=(4,8*math.sin(t*1.5),0),shR=(-42,-8,16),elR=-86,shL=(-42,8,-16),elL=-86); face(w,t,'soft',seed=4)
+        if w: w.put(*at(4.86,1.00),-50); w.pose(t,plant=False,hipz=.48/w.dim[8]+.12,wind=.2,hiR=(-78,6,0),hiL=(-78,-6,0),knR=70,knL=74,T=(8,0,0),N=(4,8*math.sin(t*1.5),0),shR=(-42,-8,16),elR=-86,shL=(-42,8,-16),elL=-86); face(w,t,'soft',seed=4)
         c=at(KD,-.14 if not w else .06); return dict(win=win((c[0],c[1],.98 if age=='kid' else 1.12),zoom[0]+(zoom[1]-zoom[0])*t/DUR,.5,.49),shake=[(h,7) for h in H],fx=[('straw',h,(*at(5.2,-.05),1.05),14) for h in H]+list(amb))
     return tick
 def s_grow1(): return train('kid','morning',[.42,1.12,1.82,2.5],1,amb=[('petals',14,'#ffffff')])
