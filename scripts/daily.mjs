@@ -21,7 +21,7 @@ const doneWith = (n) => { const t = posts.filter((p) => p.date === now.date && (
   return t.some((p) => ['posted', 'skipped', 'held'].includes(p.status)) || t.filter((p) => p.status === 'failed').length >= 2; };
 const day = process.env.DATE || now.date;
 const fileFor = (n) => `queue/${day}${n > 1 ? '-' + n : ''}.json`;
-const extra = [3, 4, 5].filter((n) => fs.existsSync(fileFor(n)));
+const extra = [3, 4, 5, 6, 7, 8, 9].filter((n) => fs.existsSync(fileFor(n)));
 // Part 1 (morning) is a queued script if there is one, otherwise a reel written by code (the ring race);
 // part 2 (evening) is the Neelville episode.
 // Mornings alternate by date: the "Who wins?" swarm battle one day, a mindset reel the next (battle when those run out).
@@ -39,10 +39,11 @@ const s0 = slotFor(now.date, state);
 // India first: 3 ET = 1:30 PM IST and 10 ET = 8:30 PM IST (Nov 25 2026: the strongest hours for Indian reach)
 // an extra reel with its own slot (the 10 AM IST story reel, slot 23.5) leaves the usual two times alone
 const slots = extra.some((n) => read(fileFor(n), {}).slot == null) ? [9, 12, 15, 18, 21] : [3, 10];
-const part = DRY ? 1 : process.env.PART ? Number(process.env.PART) : parts.find((n) => !doneWith(n) && !read(fileFor(n), {}).hold) ?? 0; // PART: post that one now (manual); a reel on hold is passed over, so it never blocks the later ones
+const slotOf = (n) => read(fileFor(n), {}).slot ?? slots[Math.min(n, slots.length) - 1]; // earliest first, so a later reel never blocks a trial reel queued before it
+const part = DRY ? 1 : process.env.PART ? Number(process.env.PART) : parts.filter((n) => !doneWith(n) && !read(fileFor(n), {}).hold).sort((a, b) => slotOf(a) - slotOf(b))[0] ?? 0; // PART: post that one now (manual); a reel on hold is passed over, so it never blocks the later ones
 const queueFile = fileFor(part || 1);
 // slot follows the part number, so the island keeps its evening time; a queued script can set its own "slot" (US Eastern hour, 23.5 = 11:30 PM = 10 AM IST in winter)
-const slot = read(queueFile, {}).slot ?? slots[Math.min(part || 1, slots.length) - 1];
+const slot = slotOf(part || 1);
 
 let stop = null;
 if (!part) stop = 'all of today\'s reels are done';
@@ -159,12 +160,13 @@ try {
       }
     }
     gitCommit(`reel ${now.date} #${part}`, [entry.file]);
-    entry.media_id = await publish(entry.file, {media_type: 'REELS', caption: withTags(script), share_to_feed: 'true', thumb_offset: '500'});
+    if (script.trial) entry.trial = script.trial; // trial reel: strangers only. MANUAL = Neel shares it with everyone himself, in the app
+    entry.media_id = await publish(entry.file, {media_type: 'REELS', caption: withTags(script), thumb_offset: '500', ...(script.trial ? {trial_params: JSON.stringify({graduation_strategy: script.trial})} : {share_to_feed: 'true'})});
     entry.permalink = (await ig(`/${entry.media_id}`, {params: {fields: 'permalink'}})).permalink;
     entry.status = 'posted';
     if (script.next) write(script.style === 'island' ? 'data/island.json' : MORNING[script.style], script.next);
     // The same video as a story keeps the profile active daily. A failed story never fails the day.
-    if (!script.noStory) try { entry.story_id = await publish(script.storyFile ?? entry.file, {media_type: 'STORIES'}); } // noStory: a repost whose story is already up
+    if (!script.noStory && !script.trial) try { entry.story_id = await publish(script.storyFile ?? entry.file, {media_type: 'STORIES'}); } // noStory: a repost whose story is already up
     catch (e) { entry.story_error = e.message.slice(0, 300); console.log(`story not posted: ${entry.story_error}`); }
   }
   console.log(`${entry.status}: ${script.style} "${script.hook}" ${entry.permalink ?? entry.file}`);
