@@ -1,0 +1,98 @@
+{
+ "look": "anime screencap, dynamic composition, dramatic lighting, sharp lineart, cel shading, masterpiece, high score, great score, absurdres",
+ "not": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, blood, nsfw",
+ "steps": 24,
+ "cfg": 5.5,
+ "size": [
+  768,
+  1344
+ ],
+ "art": [
+  {
+   "name": "fist",
+   "prompt": "giant demon, monster, demon skull face, grey skin, jagged fangs, glowing red eyes, crown of broken blades, black spiked armor, glowing red cracks, punching towards viewer, giant fist, clawed gauntlet, foreshortening, incoming attack, evil grin, from below, debris, motion lines, red sky",
+   "seeds": [
+    101,
+    102
+   ],
+   "cut": false
+  },
+  {
+   "name": "titan",
+   "prompt": "giant demon, monster, demon skull face, grey skin, jagged fangs, glowing red eyes, crown of broken blades, black spiked armor, glowing red cracks, solo, standing in burning city, giant, from below, looming, outstretched claws, evil grin, red full moon, black smoke, ruins, buildings, no humans",
+   "seeds": [
+    103,
+    104
+   ],
+   "cut": true
+  },
+  {
+   "name": "titanface",
+   "prompt": "giant demon, monster, demon skull face, grey skin, jagged fangs, glowing red eyes, crown of broken blades, black spiked armor, glowing red cracks, solo, close-up, face focus, looking at viewer, looking down, evil grin, wide smile, smoke from mouth, red moon, no humans",
+   "seeds": [
+    105,
+    106
+   ],
+   "cut": true
+  },
+  {
+   "name": "herocatch",
+   "prompt": "1boy, solo, white hair, messy hair, aqua streaked hair, aqua eyes, glowing eyes, cut on cheek, torn dark blue coat, high collar, orange scarf, arm up, open hand, palm up, blocking, energy barrier, magic circle, aqua light, gritted teeth, looking up, from above, wind, debris",
+   "seeds": [
+    107,
+    108
+   ],
+   "cut": true
+  },
+  {
+   "name": "hero",
+   "prompt": "1boy, solo, white hair, messy hair, aqua streaked hair, aqua eyes, glowing eyes, cut on cheek, torn dark blue coat, high collar, orange scarf, upper body, reaching towards viewer, open palm, glowing aqua magic circle on palm, aqua aura, electricity, serious, wind, night, ruins",
+   "seeds": [
+    109,
+    110
+   ],
+   "cut": true
+  },
+  {
+   "name": "heroarmy",
+   "prompt": "1boy, solo, white hair, messy hair, aqua streaked hair, aqua eyes, glowing eyes, cut on cheek, torn dark blue coat, high collar, orange scarf, standing, front view, full body, aqua aura, many ghostly armored knights with glowing aqua eyes standing behind him, army, swords, night, fire, epic",
+   "seeds": [
+    111,
+    112
+   ],
+   "cut": true
+  },
+  {
+   "name": "titanlaugh",
+   "prompt": "giant demon, monster, demon skull face, grey skin, jagged fangs, glowing red eyes, crown of broken blades, black spiked armor, glowing red cracks, solo, upper body, laughing, open mouth, fire in mouth, head back, evil, red sky, embers, no humans",
+   "seeds": [
+    113
+   ],
+   "cut": true
+  },
+  {
+   "name": "heroeyes",
+   "prompt": "1boy, solo, white hair, messy hair, aqua streaked hair, aqua eyes, glowing eyes, cut on cheek, torn dark blue coat, high collar, orange scarf, extreme close-up, eye focus, glaring, sparks, dramatic lighting, wind",
+   "seeds": [
+    114
+   ],
+   "cut": true
+  },
+  {
+   "name": "knight",
+   "prompt": "ghost knight, full armor, helmet, glowing aqua eyes, aqua flames, holding sword, translucent, full body, standing, black background, no humans, solo",
+   "seeds": [
+    115
+   ],
+   "cut": true
+  },
+  {
+   "name": "city",
+   "prompt": "scenery, ruined city street, burning buildings, cracked road, night, huge red full moon, black smoke, embers, no humans, vanishing point",
+   "seeds": [
+    116
+   ],
+   "cut": false
+  }
+ ]
+}
