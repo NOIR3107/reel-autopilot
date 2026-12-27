@@ -1,0 +1,6 @@
+cobblestone_03/2k
+rock_face_03/1k
+stone_wall/1k
+roof_slates_02/1k
+rogland_moonlit_night/rogland_moonlit_night_2k.hdr
+rock_07/1k
