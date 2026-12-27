@@ -1,0 +1,18 @@
+[
+ {
+  "key": "knight1__t21",
+  "room": 7.76,
+  "text": "The killer left a note. Three words. 'You missed one.'",
+  "say": "Barely breathing, looking over his shoulder; long pause before the note, then reads the three words slowly and chillingly.",
+  "takes": 7,
+  "design": "A nervous travelling trader, thin gossipy hushed voice, theatrical."
+ },
+ {
+  "key": "knight1__n11",
+  "room": 9.19,
+  "text": "I beat ninety-nine knights that day. There were a hundred on the list.",
+  "say": "Very quiet, realising it as he says it; matter-of-fact first sentence, long pause, then ice cold. First-person storyteller, a grown man looking back on his own life; intimate, warm, big emotional range, never flat, crisp words.",
+  "takes": 7,
+  "voice": "Aiden"
+ }
+]
