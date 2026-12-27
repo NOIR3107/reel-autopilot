@@ -2072,5 +2072,34 @@
     "media_id": "18140832433707866",
     "permalink": "https://www.instagram.com/reel/DhdNIClok1N/",
     "story_id": "18495014596113943"
+  },
+  {
+    "date": "2026-12-27",
+    "part": 4,
+    "slot": 10.95,
+    "hour": 11,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Letter race 2",
+    "hook": "Four letters just got eaten!",
+    "caption": "430 of you voted. U, X, Q and W got the fewest, so the monster ate them. 😭 A got 49, so A went giant.\n\nNew rule for the next race: only followers' votes count.\n\n1. Follow\n2. Comment the first letter of your name\n\nOne vote per person. Will your letter survive? 👀\n\n#simulation #race #animation #funny #f1",
+    "file": "media/2026-12-27-4.mp4",
+    "seconds": 29.8,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 67.81,
+        "start_motion": 0.6,
+        "still": 0,
+        "sound_at": 0,
+        "late": 61.03
+      }
+    },
+    "media_id": "18133585415302175",
+    "permalink": "https://www.instagram.com/reel/DhdUa26hFjE/",
+    "story_id": "18142769560644830"
   }
 ]
