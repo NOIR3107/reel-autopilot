@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Knight series, episode 1: The Promise (Neel, Dec 28 2026 02:22: 'As soon as it's ready')",
+ "hook": "I beat ninety-nine knights in one day.",
+ "caption": "I beat ninety-nine knights in one day. There were a hundred on the list. ⚔️\n\nEpisode 1 of 7: The Promise.\n\nEpisode 2 picks up right here. Follow now, or you'll never know who he missed. 👀\n\nGot a guess? Comment it 👇\n\n#animation #robloxanimation #storytime #knight #animatedstory",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.92,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.15
+ },
+ "file": "clips/knight-ep1.mp4",
+ "date": "2026-12-27",
+ "slot": 16.5,
+ "noStory": true
+}

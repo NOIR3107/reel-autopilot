@@ -6,6 +6,7 @@ KEY='ninety-nine knights girl question straw fighting everyone winning almost do
 def caps():
     O=[]
     for k,l in TL['lines'].items():
+        if k=='n12': continue # said over the follow screen, which carries its own words
         ws=l['text'].replace('—',' ').split(); A=[c(w) for w in ws]; Bw=[]
         for w,t in l['words']:
             Bw.append((c(w),t))
@@ -30,7 +31,7 @@ def caps():
     O=M
     for a,b in zip(O,O[1:]+[None]): e=TL['lines'][a[3]]; e=e['t']+e['sec']+.28; a[1]=min(e,b[0]) if b else e
     s={x['id']:(x['f0']/TL['fps'],x['f1']/TL['fps']) for x in TL['shots']}
-    T=[(s['meet0'][0]+.05,s['meet0'][0]+1.75,'ELEVEN YEARS EARLIER'),(s['tavern1'][0]+.05,s['tavern1'][0]+1.7,'FIVE YEARS LATER'),(TL['lines']['n11']['t']+TL['lines']['n11']['sec']+1.1,TL['frames']/TL['fps']+1,'TO BE CONTINUED')]
+    T=[(s['meet0'][0]+.05,s['meet0'][0]+1.75,'ELEVEN YEARS EARLIER'),(s['tavern1'][0]+.05,s['tavern1'][0]+1.7,'FIVE YEARS LATER')]
     return O,T
 if __name__=='__main__':
     for a,b,p,k in caps()[0]: print('%.2f-%.2f %s | %s'%(a,b,k,' '.join(w for w,_ in p)))

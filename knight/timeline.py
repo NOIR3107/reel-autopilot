@@ -23,4 +23,7 @@ for sc,L,tail,cuts in SCENES:
     for k in at:
         y,sr=librosa.load(V+k+'.wav',sr=24000); r=librosa.feature.rms(y=y,frame_length=1200,hop_length=1000)[0]; r=r/np.percentile(r,96); lines[k]=dict(t=round(T+at[k],4),sec=P[k]['sec'],text=P[k]['text'],words=[[a,round(T+at[k]+t,3)] for a,t in P[k]['words']],env=[int(0 if v<.22 else 1 if v<.62 else 2) for v in medfilt(r,3)])
     T+=dur
-json.dump(dict(fps=FPS,frames=round(T*FPS),shots=shots,lines=lines),open('tl.json','w')); print('%.1f s'%T,round(T*FPS),'frames'); print(' '.join(f"{s['id']}:{(s['f1']-s['f0'])/FPS:.1f}" for s in shots))
+# the follow screen (join.py card()) takes over 1 s after the last story line; Rook says n12 over it
+card=round((lines['n11']['t']+lines['n11']['sec']+1.0)*FPS); assert card<round(T*FPS)
+if 'n12' in P: lines['n12']=dict(t=round(card/FPS+.45,4),sec=P['n12']['sec'],text=P['n12']['text'],words=[[a,round(card/FPS+.45+t,3)] for a,t in P['n12']['words']],env=[]); T=card/FPS+.45+P['n12']['sec']+1.1
+json.dump(dict(fps=FPS,frames=round(T*FPS),card=card,shots=shots,lines=lines),open('tl.json','w')); print('%.1f s'%T,round(T*FPS),'frames'); print(' '.join(f"{s['id']}:{(s['f1']-s['f0'])/FPS:.1f}" for s in shots))
