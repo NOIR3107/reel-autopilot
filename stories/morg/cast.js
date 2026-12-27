@@ -15,6 +15,7 @@ CAST.ash = { k: 1., w: 140, hip: 50, sh: 116, boot: '#3a2a26', gl: '#e9dcc4', be
     paint(P((p) => { p.moveTo(-128, -560); p.quadraticCurveTo(0, -604, 128, -560); p.quadraticCurveTo(160, -500, 84, -474); p.quadraticCurveTo(0, -452, -84, -474); p.quadraticCurveTo(-160, -500, -128, -560); p.closePath(); }), RED, { d: 22, hi: .3 }); line([[-104, -524], [0, -490, 110, -528]], 7, 'rgba(70,0,10,.5)'); line([[-80, -494], [10, -474, 92, -500]], 6, 'rgba(70,0,10,.4)'); },
   hair() {}, top() { hairF(); }, front() { line([[92, 34], [128, 78]], 12); line([[104, 74], [122, 40]], 7); paint(P((p) => p.roundRect(-138, 38, 66, 30, 8)), '#e8c89a', { d: 6, lw: 9 }); } };
 CAST.ashr = { ...CAST.ash, front(m) { CAST.ash.front(m); at(0, -30, 0, () => mouth('shout', 84), 1.25, 1.25); } };
+for (const [i, m, k] of [[0, null, 1], [1, 'shock', 1.15], [2, 'shout', .95]]) CAST['asht' + i] = { ...CAST.ash, front(w) { CAST.ash.front(w); if (m) at(0, -8, 0, () => mouth(m, 78), k, k); } }; // talking while hurt
 // from behind: q = {F, L, R, tilt}
 DRAW.ashback = (c, p) => { g = c; setg(c); const f = p.F ?? [[-62, -14], [66, -14]];
   for (const s of [-1, 1]) { const q = f[s < 0 ? 0 : 1]; limb([46 * s, -260], [q[0], q[1] - 92], -4 * s, 32); at(q[0], q[1], 0, () => { poly([[-40, -150], [40, -150], [46, 2], [0, 14], [-46, 2]], '#3a2a26', { d: 16 }); line([[-42, -60], [42, -60]], 9, '#7a4a28'); }); }
