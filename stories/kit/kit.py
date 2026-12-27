@@ -107,10 +107,10 @@ class Prop: # a scanned model on one handle
         s.e.scale=(scale,)*3
     def at(s,p,r=(0,0,0)): s.e.location=p; s.e.rotation_euler=r
 class Act: # a flat character: pose, hop, squash, sway
-    def __init__(s,names,p,k=.86,rz=0.): s.c=Cut(names,1500,1500,k); s.o=s.c.o; s.p=V(p); s.rz=rz; s.o.rotation_euler=(0,0,rz); s.o.location=s.p; s.sd=R.random()*6
+    def __init__(s,names,p,k=.86,rz=0.): s.c=Cut(names,1500,1500,k); s.o=s.c.o; s.p=V(p); s.rz=rz; Act.n=getattr(Act,'n',0)+1; s.dy=V((0,.0031*Act.n,0)); s.o.rotation_euler=(0,0,rz); s.o.location=s.p; s.sd=R.random()*6 # dy: two cards at the same depth make each other see-through
     def at(s,t,name=None,d=(0,0,0),lean=0.,hop=0.,sq=.022,rate=7.): 
         if name: s.c.show(name)
-        b=math.sin(t*rate+s.sd); s.o.location=s.p+V(d)+V((0,0,abs(math.sin(t*rate/2+s.sd))*hop)); s.o.scale=(1-sq*b,1,1+sq*b); s.o.rotation_euler=(0,lean+.02*math.sin(t*3.1+s.sd),s.rz)
+        b=math.sin(t*rate+s.sd); s.o.location=s.p+s.dy+V(d)+V((0,0,abs(math.sin(t*rate/2+s.sd))*hop)); s.o.scale=(1-sq*b,1,1+sq*b); s.o.rotation_euler=(0,lean+.02*math.sin(t*3.1+s.sd),s.rz)
 fl=lambda t,L,r=8.: L[int(t*r)%len(L)]
 g3=lambda x,y,d=-.04:(x,y,H(x,y)+d)
 def calmset(wl=-1.1,near=1500,trees=130,ex=.3): global EXP; EXP=ex; sky('kloofendal_48d_partly_cloudy_puresky',.8,.6,((-.7,-.45,.5),4.4,'#ffd9a0',.012)); valley(wl); village(); hz=mistmat('#dfe6ea',.3,.5); [card((x,y,z),w,h,hz) for x,y,z,w,h in[(-14,52,10,90,20),(18,72,14,130,30),(0,110,20,200,50)]]; dress(wl,near,trees)
