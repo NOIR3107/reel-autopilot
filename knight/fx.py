@@ -244,7 +244,7 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
                 x,y,pm=px(e[2]); soft(x,y,pm*1.7*e[3],(160,215,255),2.2*(1-u/.32)); m=np.zeros((H,W),np.uint8)
                 for i in range(18): r=rng(i); an=i*.35+r.uniform(-.1,.1); l0=pm*(.15+u*3.2)*r.uniform(.6,1.1); l1=l0+pm*r.uniform(.2,.7)*(1-u/.32); cv2.line(m,(int(x+math.cos(an)*l0),int(y+math.sin(an)*l0)),(int(x+math.cos(an)*l1),int(y+math.sin(an)*l1)),255,max(1,int(5*k*(1-u/.32))),cv2.LINE_AA)
                 blend(m,(190,235,255),1.); 
-                if u<.05: ov=ov*.45+255*.55
+                if u<.05 and e[3]>.5: ov=ov*.45+255*.55
         if n=='slash':
             u=t-e[1]+.05
             if 0<=u<.26:

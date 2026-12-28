@@ -34,16 +34,19 @@ def s_punch():
         a=win((-.02,.1,1.28),1.16,.5,.47); b=win((-.30,.4,1.05),1.06,.5,.50); return dict(win=mixw(a,b,ss(t,H,H+.7)),shake=[(H,44),(H+.12,20),(H+.80,26)],bloom=.34,fx=[('flash',H,.38),('zoomb',H,(-.35,.05,1.25),.16),('split',H,20),('burst',H,(-.30,-.15,1.15),.7),('stars',H,(-.38,-.1,1.85),1.0) if False else ('motes',10),('splash',H+.78,(-1.1,.8,.9),26),('dust',H+.78,(-1.1,.6,.2),1.6,12),('embers',18),('flick',)])
     return tick
 def s_floor():
-    room(); r=cast(rook('fat')); r.put(-.05,1.35,6); db=[box('pl',(1.0,.16,.05),tex('old_planks_02',1.,(.62,.44,.30)),None,l,rt,bev=.012) for l,rt in(((-.85,1.0,.30),(10,58,20)),((.80,1.1,.34),(-8,-52,-14)),((-.40,.55,.05),(0,4,40)),((.55,.50,.05),(0,-3,-24)),((.10,.35,.06),(0,2,78)))]; m=prop(mug((0,0,-9),1.05)); F=Le('n1')-.02
+    """he sits in the wreck; a mug, a second mug and then a very big mug find his head"""
+    room(); r=cast(rook('fat')); r.put(-.05,1.35,6); [box('pl',(1.0,.16,.05),tex('old_planks_02',1.,(.62,.44,.30)),None,l,rt,bev=.012) for l,rt in(((-.85,1.0,.30),(10,58,20)),((.80,1.1,.34),(-8,-52,-14)),((-.40,.55,.05),(0,4,40)),((.55,.50,.05),(0,-3,-24)),((.10,.35,.06),(0,2,78)))]
+    F=[.78,Lw('n1','i')-.16,Le('n1')+.02]; SZ=(.95,1.0,2.7); V=((.75,-.5,1.5),(-.8,-.45,1.5),(.5,-.9,1.1)); m=[prop(mug((0,0,-9),z)) for z in SZ]
     def tick(t):
-        k=spring(t-F-.02,3,6); r.pose(t,**{**SIT,'plant':False,'hipz':.72,'T':(-13,0,3),'N':(tr(t,[(0,-12),(.5,6)])+10*k,0,8),'shR':(-6,34,0),'elR':-14,'shL':(-4,-36,0),'elL':-12,'wind':.04}); face(r,t,'hurt' if t<.35 or 0<t-F<.35 else 'sober',seed=9); hp=headpos(r); u=t-F; top=(-.05,1.22,1.86)
-        m.location=(top[0],top[1],top[2]+4.9*u*u) if u<0 else (top[0]+.75*u,top[1]-.5*u,max(.08,top[2]+1.5*u-4.9*u*u)); m.rotation_euler=(D(120*u),D(260*max(0,u)),0)
-        return dict(win=mixw(win((0,1.2,1.0),1.55,.5,.52),win((0,1.2,1.12),1.85,.5,.50),ss(t,0,DUR)),shake=[(0,18),(F,16)],bloom=.28,fx=[('dust',0,(0,1.0,.1),1.4,10),('stars',F,r),('motes',24),('flick',)])
+        k=sum(spring(t-f-.02,3,6)*(.8+.7*(i==2)) for i,f in enumerate(F)); hit=any(0<t-f<.42 for f in F); r.pose(t,**{**SIT,'plant':False,'hipz':.72,'T':(-13+3*k,0,3),'N':(tr(t,[(0,-12),(.5,4)])+11*k,4*math.sin(t*2.1),8+5*math.sin(t*1.7)),'shR':(-6-10*abs(k),34,0),'elR':-14,'shL':(-4-10*abs(k),-36,0),'elL':-12,'wind':.05}); face(r,t,'hurt' if t<.3 or hit else 'sober',seed=9); top=(-.05,1.22,1.88)
+        for o,f,z,v in zip(m,F,SZ,V):
+            u=t-f; o.location=((top[0],top[1],top[2]+3.2*-u+4.9*u*u) if u<0 else (top[0]+v[0]*u,top[1]+v[1]*u,max(.08*z,top[2]+v[2]*u-4.9*u*u))) if u>-.5 else (0,0,-9); o.rotation_euler=(D(120*u),D(240*max(0,u)*(1 if v[0]>0 else -1)),0)
+        return dict(win=mixw(win((0,1.2,1.0),1.50,.5,.52),win((0,1.2,1.14),1.85,.5,.50),ss(t,0,DUR)),shake=[(0,18),(F[0],10),(F[1],12),(F[2],34)],bloom=.28,fx=[('dust',0,(0,1.0,.1),1.4,10),*[('burst',f,(top[0],top[1]-.4,top[2]),.22) for f in F],*[('stars',f,r) for f in F[1:]],('splash',F[0],(top[0],top[1]-.3,top[2]),10),('splash',F[2],(top[0],top[1]-.3,top[2]),30),('motes',24),('flick',)])
     return tick
 def s_grubup():
     room(); g=cast(grub()); g.put(.05,-.55,-8)
     def tick(t):
-        a=L('gr0'); g.pose(t,wind=.1,hop=.02*abs(math.sin(t*9)),shR=tr(t,[(0,(-10,20,0)),(a+.2,(-104,16,10)),(a+1.0,(-88,2,0)),(Le('gr0'),(-92,6,0))]),elR=tr(t,[(0,-40),(a+.2,-70),(a+.8,-8)]),shL=(-14,-34,0),elL=-74,T=(tr(t,[(0,-6),(a+.3,10),(DUR,14)]),0,4*math.sin(t*6)),N=(8,0,3*math.sin(t*8))); face(g,t,'grit' if t<Le('gr0')-.4 else 'stern','gr0',seed=3); g.want=f"gr_{'grit' if mouth_at(t,'gr0')==0 else 'laugh' if False else 'grit'}_{mouth_at(t,'gr0')}"
+        a=L('gr0'); g.pose(t,wind=.1,hop=.02*abs(math.sin(t*9)),shR=tr(t,[(0,(-10,20,0)),(a+.2,(-104,16,10)),(a+1.0,(-80,2,6)),(Le('gr0'),(-84,6,6))]),elR=tr(t,[(0,-40),(a+.2,-70),(a+.8,-34)])+26*math.sin(t*9)*(t>a+.6),shL=(-14,-34,0),elL=-74,T=(tr(t,[(0,-6),(a+.3,10),(DUR,14)]),0,4*math.sin(t*6)),N=(8,0,3*math.sin(t*8))); face(g,t,'grit' if t<Le('gr0')-.4 else 'stern','gr0',seed=3); g.want=f"gr_{'grit' if mouth_at(t,'gr0')==0 else 'laugh' if False else 'grit'}_{mouth_at(t,'gr0')}"
         return dict(win=mixw(win(headpos(g,-.9),1.50,.5,.44),win(headpos(g,-.55),1.95,.5,.44),ss(t,0,DUR)),shake=[(L('gr0')+.05,16),(Lw('gr0','drinks'),12)],bloom=.28,fx=[('embers',22),('motes',18),('flick',)])
     return tick
 def s_charge():
@@ -75,7 +78,7 @@ def s_squint():
 def s_forget():
     room(); m=cast(tam()); m.put(0,-.2,-8)
     def tick(t):
-        a=Lw('tm1','everybody'); k=ss(t,a-.1,Le('tm1')); m.pose(t,wind=.12,T=(20-6*k,0,0),N=(-14+4*k,0,tr(t,[(0,10),(a,-4)])),shR=(-58,-6,10),elR=-14,shL=(10,-14,0),elL=-30); face(m,t,'smile' if t<Le('tm1')-.05 else 'line','tm1',seed=8) # the smile stops a moment too early
+        a=Lw('tm1','everybody'); k=ss(t,a-.1,Le('tm1')); m.pose(t,wind=.12,T=(20-6*k,0,0),N=(-14+4*k,0,tr(t,[(0,10),(a,-4)])),shR=(-58,-6,10),elR=-14,shL=(10,-14,0),elL=-30); face(m,t,'smile','tm1',seed=8); t>Le('tm1')-.05 and setattr(m,'want','tm_dark_0') # the smile stops a moment too early
         return dict(win=mixw(win(headpos(m,-.35),2.15,.5,.45),win(headpos(m,-.20),2.95,.5,.44),ss(t,0,DUR)),bloom=.28,fx=[('motes',12),('flick',),('dim',a,.40)])
     return tick
 def s_round2():
@@ -84,16 +87,18 @@ def s_round2():
         i=min(range(len(P_)),key=lambda i:abs(t-P_[i]-.06)); u=t-P_[i]; q=FIST(max(-.23,min(.23,u))*1.0); 
         if i%2: q={**q,'shR':q['shL'],'elR':q['elL'],'shL':(q['shR'][0],-q['shR'][1],-q['shR'][2]),'elL':q['elR'],'T':(q['T'][0],0,-q['T'][2])}
         g.put(.60,.12,-58); g.pose(t,**q); face(g,t,'grit' if t<DUR*.62 else 'shock',seed=3); jl=sum(math.exp(-(t-h)*9)*math.sin((t-h)*34) for h in P_ if t>h); k=ss(t,DUR*.45,DUR*.75); r.put(-.50,.02,54); r.pose(t,wind=.12,T=(-5*jl-3,0,3*jl),N=(-4*jl+4,0,0),hop=.025*abs(jl),shR=(10+8*k,40-24*k,0),elR=-20-60*k,shL=(8,-44+26*k,0),elL=-20-60*k,hiR=(6,9,0),hiL=(-6,-9,0)); face(r,t,'hurt' if u<.16 and k<.5 else 'grit' if k<.5 else 'proud',seed=9); watch(w,t,'cheer',.04)
-        fx=[('motes',14),('flick',)]+[('burst',h,(-.12+.03*(j%2),-.28,1.02+.10*(j%2)),.34) for j,h in enumerate(P_)]; return dict(win=mixw(win((.02,.1,1.32),1.12,.5,.47),win((-.05,.1,1.38),1.42,.5,.47),ss(t,0,DUR)),shake=[(h,15) for h in P_],bloom=.32,fx=fx)
+        fx=[('motes',14),('flick',)]+[('burst',h,(-.12+.03*(j%2),-.28,1.02+.10*(j%2)),.26) for j,h in enumerate(P_)]; return dict(win=mixw(win((.02,.1,1.32),1.12,.5,.47),win((-.05,.1,1.38),1.42,.5,.47),ss(t,0,DUR)),shake=[(h,15) for h in P_],bloom=.32,fx=fx)
     return tick
 def s_bump():
     room(); r=cast(rook('fat')); g=cast(grub()); w=crowd2(0); H=snap('round',Le('n4')+.10); db=debris(20,tex('old_planks_02',1.,(.62,.44,.30)),(.7,.15,.05),5)
+    J=snap('round',L('n4')+.25)
     def tick(t):
-        u=t-H; us=u if u<0 else(u*.28 if u<.35 else .098+(u-.35)*1.15); wu=ss(u,-.55,-.14)*(1-ss(u,-.10,0)); go=ss(u,-.12,.02)*(1-ss(u,.6,1.0)); r.put(-.62-.16*wu+.42*ss(u,-.12,.02),.02,56); r.pose(t,wind=.3,T=(20*wu-24*go,0,0),N=(-6*wu+10*go,0,0),shR=(-30*wu+46*go,20+20*go,0),elR=-60*wu-20,shL=(-30*wu+46*go,-20-20*go,0),elL=-60*wu-20,hiR=(-16*wu+14*go,8,0),hiL=(12*wu-22*go,-8,0),knR=20*wu+4,knL=16*go+8,hop=.10*go*math.exp(-max(0,u)*4)); face(r,t,'proud' if u<-.4 else 'grit' if u<.25 else 'laugh','x' if False else 'n4',seed=9); r.want=r.want[:-1]+('2' if u>.5 else '0')
-        if u<0: g.put(.62,.12,-58); g.pose(t,shR=(-60,10,20),elR=-70,shL=(-50,-10,-20),elL=-70,T=(-6*ss(u,-.4,0),0,0)); face(g,t,'shock' if u>-.5 else 'grit',seed=3)
+        jg=(spring(t-J,2.2,6)+.5*math.sin(t*15)*ss(t,J+.75,J+.95))*(t<H-.5)
+        u=t-H; us=u if u<0 else(u*.28 if u<.35 else .098+(u-.35)*1.15); wu=ss(u,-.55,-.14)*(1-ss(u,-.10,0)); go=ss(u,-.12,.02)*(1-ss(u,.6,1.0)); r.put(-.62-.16*wu+.42*ss(u,-.12,.02),.02,56); r.pose(t,wind=.3,T=(20*wu-24*go-6*jg,0,5*jg),N=(-6*wu+10*go-3*jg,0,0),shR=(-30*wu+46*go,20+20*go,0),elR=-60*wu-20,shL=(-30*wu+46*go,-20-20*go,0),elL=-60*wu-20,hiR=(-16*wu+14*go,8,0),hiL=(12*wu-22*go,-8,0),knR=20*wu+4,knL=16*go+8,hop=.10*go*math.exp(-max(0,u)*4)+.03*abs(jg)); face(r,t,'proud' if u<-.4 else 'grit' if u<.25 else 'laugh','x' if False else 'n4',seed=9); r.want=r.want[:-1]+('2' if u>.5 else '0')
+        if u<0: g.put(.62+.05*max(0,spring(t-J,3,4)),.12,-58); g.pose(t,**(FIST(t-J) if t<J+.12 else dict(shR=tr(t,[(J+.12,(-88,8,34)),(J+.40,(-150,30,0)),(J+.9,(-60,10,20))]),elR=tr(t,[(J+.12,-10),(J+.40,-60),(J+.9,-70)]),shL=(-50,-10,-20),elL=-70,T=(tr(t,[(J+.12,14),(J+.36,-16),(J+1.,0)])-6*ss(u,-.4,0),0,0)))); face(g,t,'grit' if t<J else 'shock',seed=3)
         else: fly2(g,t,us,(.62,.12),(.80,1.9,3.1),-58,spin=240,T=(26*math.exp(-us*4),0,0)); face(g,t,'hurt',seed=3)
         c=max(0,us-.34); db(c,(1.15,1.6,1.2),(.0,-.6)); watch(w,t,'see' if u<0 else 'cheer',.0 if u<0 else .06)
-        return dict(win=mixw(win((-.05,.1,1.34),1.36,.5,.47),win((.10,.2,1.30),1.02,.5,.47),ss(u,-.05,.35)),shake=[(H,48),(H+.12,28),(H+.62,24)],bloom=.36,fx=[('flash',H,.45),('zoomb',H,(.1,0,1.15),.20),('split',H,22),('burst',H,(.12,-.25,1.1),1.0),('shock',H,(.1,0,0),2.6) if False else ('motes',12),('dust',H+.62,(1.1,1.4,.2),2.0,16),('flick',)])
+        return dict(win=mixw(mixw(win((-.05,.1,1.34),1.36,.5,.47),win((-.12,.1,1.22),1.60,.5,.47),ss(t,J,H-.15)),win((.10,.2,1.30),1.02,.5,.47),ss(u,-.05,.35)),shake=[(J,16),(H,48),(H+.12,28),(H+.62,24)],bloom=.36,fx=[('flash',H,.45),('zoomb',H,(.1,0,1.15),.20),('split',H,22),('burst',J,(-.10,-.28,1.05),.30),('burst',H,(.12,-.25,1.1),1.0),('shock',H,(.1,0,0),2.6) if False else ('motes',12),('dust',H+.62,(1.1,1.4,.2),2.0,16),('flick',)])
     return tick
 def s_disgust():
     room(); m=cast(tam()); m.put(.34,-.1,-22); r=cast(rook('fat')); r.put(-.62,.55,26)
@@ -109,10 +114,10 @@ def s_walk():
 def s_day1():
     meadow('day',((4.92,-1.5,1.5),)); r=wield(cast(rook('fat')),'wood',1.7,rib=True); d=dmy(5.6,.42,1); m=cast(tam()); m.put(*at(7.6,1.15),-30); H=Lw('n6','lost')-.15; B2=H+.42
     def tick(t):
-        r.put(*at(5.6,-.72),50); u=t-H; f=t-B2; d['spin'].rotation_euler=(0,0,D(-560*(1-math.exp(-max(0,u)*2.2)))); d['top'].rotation_euler=(D(6*spring(u,3,3)),0,0)
-        if f<0: r.pose(t,wind=.2,**(slash(u,k=1.2) if u>-.62 else dict(shR=REST,elR=-22,shL=(8,-14,0),hop=.015*abs(math.sin(t*8)))))
+        wk=1-ss(t,1.15,1.45); r.put(*at(5.6,-2.05+1.33*min(1,t/1.35)),50+34*wk); u=t-H; f=t-B2; d['spin'].rotation_euler=(0,0,D(-560*(1-math.exp(-max(0,u)*2.2)))); d['top'].rotation_euler=(D(6*spring(u,3,3)),0,0)
+        if f<0: r.pose(t,wind=.2,**(slash(u,k=1.2) if u>-.62 else ({**walk(t*7.6,26*wk,20*wk),'shR':REST,'elR':-22} if t<1.45 else dict(shR=(REST[0]-8*math.sin(t*6),REST[1],REST[2]),elR=-22,shL=(8,-14,0),hop=.02*abs(math.sin(t*8)),T=(4+3*math.sin(t*6),0,0)))))
         else: k=min(1,f/.45); r.pose(t,**{**SIT,'plant':False,'hipz':(r.dim[0]+r.dim[1])*(1-k)+.72*k,'hiR':(-84*k,12,0),'hiL':(-80*k,-14,0),'knR':16,'knL':30,'T':(-16*(1-k)+6*k,0,0),'N':(-20*math.exp(-f*4),0,0),'shR':(-20,30,0),'shL':(-20,-34,0),'hop':.10*math.sin(min(1,f/.3)*math.pi)}); sw(r,100)
-        face(r,t,'grit' if f<0 else 'hurt' if f<.7 else 'sad',seed=9); m.pose(t,shR=(-30,8,30),elR=-90,shL=(-30,-8,-30),elL=-90,T=(-4,0,0)); face(m,t,'smile' if f<.1 else 'laugh',seed=6); c=at(5.6,-.12); return dict(win=win((c[0],c[1],1.18),1.30+.03*t,.5,.48),shake=[(H,12),(B2,26),(B2+.45,20)],fx=[('slash',H,(*at(5.2,.2),1.2),.9),('straw',H,(*at(5.3,.4),1.2),16),('stars',B2,r),('burst',B2,(*at(5.2,-.45),1.7),.4),('dust',B2+.45,(*at(5.3,-.72),.05),1.6,12),('petals',10,'#ffffff')])
+        face(r,t,'grit' if f<0 else 'hurt' if f<.7 else 'sad',seed=9); m.pose(t,shR=(-30,8,30),elR=-90,shL=(-30,-8,-30),elL=-90,T=(-4,0,0)); face(m,t,'smile' if f<.1 else 'laugh',seed=6); c=at(5.6,-.12); return dict(win=mixw(win((c[0],c[1],1.25),1.05,.5,.48),win((c[0],c[1],1.18),1.42,.5,.48),ss(t,0,DUR)),shake=[(H,12),(B2,26),(B2+.45,20)],fx=[('slash',H,(*at(5.2,.2),1.2),.9),('straw',H,(*at(5.3,.4),1.2),16),('stars',B2,r),('burst',B2,(*at(5.2,-.45),1.7),.4),('dust',B2+.45,(*at(5.3,-.72),.05),1.6,12),('petals',10,'#ffffff')])
     return tick
 def s_day30():
     """same dummy, same bonk, slower"""
@@ -120,9 +125,9 @@ def s_day30():
     def tick(t):
         f=t-B2; v=f if f<0 else f*.42; d['spin'].rotation_euler=(0,0,D(-70*t-(200*(1-math.exp(-max(0,t-.2)*1.6))))); r.put(*at(5.6,-.66-.10*ss(v,0,.8)),50); k=ss(v,.0,.95)
         if f<0: r.pose(t,wind=.2,shR=REST,elR=-22,shL=(-50,-20,20),elL=-90,T=(6,0,0),hiR=(10,6,0),hiL=(-16,-6,0),knL=14)
-        else: r.pose(t,wind=.5,sway=.2*math.sin(t*2),plant=False,hipz=(r.dim[0]+r.dim[1])*(1-.16*k),root=(-34*k,0,50),T=(-20*k,0,-10*k),N=(-34*ss(v,0,.18),0,22*ss(v,0,.2)),shR=(-90-70*k,-30*k,0),elR=-16,shL=(-70-70*k,40*k,0),elL=-20,hiR=(-16*k,8,0),hiL=(-46*k,-8,0),knR=26*k,knL=40*k)
+        else: r.pose(t,wind=.5,sway=.2*math.sin(t*2),plant=False,hipz=(r.dim[0]+r.dim[1])*(1-.16*k),root=(-20*k,0,50),T=(-16*k,0,-10*k),N=(-34*ss(v,0,.18),0,22*ss(v,0,.2)),shR=(-90-70*k,-30*k,0),elR=-16,shL=(-70-70*k,40*k,0),elL=-20,hiR=(-16*k,8,0),hiL=(-46*k,-8,0),knR=26*k,knL=40*k)
         sw(r,100); face(r,t,'grit' if f<0 else 'shock' if f<.35 else 'hurt',seed=9); m.pose(t,shR=(-30,8,30),elR=-90,shL=(-30,-8,-30),elL=-90,T=(-4,0,0)); face(m,t,'grin' if f>.2 else 'smile',seed=6); c=at(5.6,-.14)
-        e=at(5.6,-.86); return dict(win=mixw(win((c[0],c[1],1.22),1.34,.5,.48),win((e[0],e[1],1.12),1.12,.5,.48),ss(t,B2,B2+1.3)),shake=[(B2,18)],fx=[('stars',B2,r),('burst',B2,(*at(5.2,-.40),1.85),.22),('petals',14,'#ffe0b0'),('motes',18)])
+        e=at(5.6,-.86); return dict(win=mixw(win((c[0],c[1],1.22),1.34,.5,.48),win((e[0],e[1],1.12),1.12,.5,.48),ss(t,B2,B2+1.3)),shake=[(B2,18)],fx=[('stars',B2,r),('burst',B2,(*at(5.2,-.40),1.85),.18),('petals',14,'#ffe0b0'),('motes',18)])
     return tick
 def s_day90():
     meadow('morning',((4.92,-1.5,1.5),)); r=wield(cast(rook_ep(2)),'wood',1.75,rib=True); d=dmy(5.6,.46,2); T0=beat('turn'); HS=[T0,T0+2*BT,T0+4*BT]; H=HS[-1]; top0=d['top'].location.copy(); db=debris(14,tex('old_planks_02',1.,(.75,.62,.45)),(.42,.12,.06),9)
@@ -205,8 +210,8 @@ def s_down():
 def s_wake():
     a,b,c=road(); r=wield(cast(rook_ep(2)),'wood',1.75,rib=True); p=at(5.9,0.); r.put(*p,10); f=lamp('POINT',(p[0]+.5,p[1]-1.3,1.0),0,0,'#ff7a2a',.4); g=lamp('POINT',(p[0]-.6,p[1]-1.0,1.7),0,0,'#a06aff',.3)
     def tick(t):
-        k=ss(t,.10,.95); f.energy=80*flick(t)*(1-k); a.energy=200*flick(t)*(1-.7*k); g.energy=(30+140*k)*flick(t,2); up=ss(t,.25,.95); r.pose(t,wind=.35+.55*k,sway=.2*math.sin(t*6),**{**KN(up),'T':(20*(1-up)-6*up,0,0),'N':(14*(1-up)-4*up,0,0),'shR':tr(t,[(0,(-62,6,10)),(.35,(-70,0,10)),(.95,(-158,-14,0))]),'elR':-12,'shL':(-20,-20-16*up,0),'elL':-30}); sw(r,tr(t,[(0,146),(.4,130),(.95,172)])); face(r,t,'down' if t<.4 else 'dark',seed=9); src=[q[1] for q in ring_fire(p,t)]
-        return dict(win=mixw(win((*p,1.2),1.35,.5,.48),win((*p,1.62),1.18,.5,.50),ss(t,.1,1.1)),shake=[(.95,22)],bloom=.5,fx=[*ring_fire(p,t,1-.85*k,1.1),('suck',.12,r.S,src,1.15),('blade',r.S,.75,99,1,1.35),('aura',.9,r,.7),('ribglow',0,r.rib),('shock',.95,(*p,0),3.6),('split',.95,10),('embers',40)])
+        k=ss(t,.10,1.40); f.energy=80*flick(t)*(1-k); a.energy=200*flick(t)*(1-.7*k); g.energy=(30+140*k)*flick(t,2); up=ss(t,.45,1.38); r.pose(t,wind=.35+.55*k,sway=.2*math.sin(t*6),**{**KN(up),'T':(20*(1-up)-6*up,0,0),'N':(14*(1-up)-4*up,0,0),'shR':tr(t,[(0,(-62,6,10)),(.60,(-70,0,10)),(1.38,(-158,-14,0))]),'elR':-12,'shL':(-20,-20-16*up,0),'elL':-30}); sw(r,tr(t,[(0,146),(.65,130),(1.38,172)])); face(r,t,'down' if t<.8 else 'dark',seed=9); src=[q[1] for q in ring_fire(p,t)]
+        return dict(win=mixw(win((*p,1.2),1.35,.5,.48),win((*p,1.62),1.18,.5,.50),ss(t,.1,1.5)),shake=[(1.40,30)],bloom=.5,fx=[*ring_fire(p,t,1-.85*k,1.55),('suck',.12,r.S,src,1.55),('blade',r.S,1.20,99,1,1.35),('aura',1.38,r,.7),('ribglow',0,r.rib),('shock',1.40,(*p,0),3.6),('split',1.40,14),('flash',1.40,.4),('embers',40)])
     return tick
 def s_myturn():
     a,b,c=road(); r=wield(cast(rook_ep(2)),'wood',1.75,rib=True); p=at(5.6,0.); r.put(*p,6); g=lamp('POINT',(p[0]-.7,p[1]-1.0,2.0),0,0,'#a06aff',.3)

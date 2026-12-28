@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - run: |
-          pip install -q bpy==5.3.1 opencv-python-headless cairocffi && sudo apt-get -qq update && sudo apt-get -qq install -y libcairo2 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
+          pip install -q bpy==5.3.1 opencv-python-headless cairocffi scipy && sudo apt-get -qq update && sudo apt-get -qq install -y libcairo2 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 >/dev/null
           git clone -q --depth 1 -b assets-knight "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/tex"; echo "TEX=$RUNNER_TEMP/tex" >> "$GITHUB_ENV"; cd knight && python faces.py
       - if: github.job == 'plates'
         run: cd knight && python plates.py 1440 64 out ${{ matrix.p }}-$((${{ matrix.p }} + 1)) 2>&1 | grep "FRAME\|Error\|line "; [ -s out/*.jpg ]
