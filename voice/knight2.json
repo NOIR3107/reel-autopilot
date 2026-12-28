@@ -1,0 +1,274 @@
+[
+ {
+  "key": "knight2__n0",
+  "room": 6.09,
+  "text": "I used to beat ninety-nine knights in a day.",
+  "say": "Proud for a second, then rueful; quick and punchy. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__n1",
+  "room": 4.66,
+  "text": "Tonight... I lost to one man.",
+  "say": "Deadpan, embarrassed, dry comic timing. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__gr0",
+  "room": 6.56,
+  "text": "Five years of drinks! And you haven't paid for one!",
+  "say": "Roaring, furious, pointing at him.",
+  "takes": 5,
+  "design": "A huge tavern debt collector, very deep gravelly booming voice, loud, mean and amused, theatrical."
+ },
+ {
+  "key": "knight2__rf0",
+  "room": 5.13,
+  "text": "Move! I have a princess to avenge!",
+  "say": "Slurred, desperate, trying to sound heroic and failing.",
+  "takes": 5,
+  "design": "A big drunk man in his late twenties, hoarse slurred loud voice, bitter under the bragging, theatrical, American."
+ },
+ {
+  "key": "knight2__gr1",
+  "room": 4.66,
+  "text": "You can't even avenge your belly!",
+  "say": "Mocking, bursting into a laugh.",
+  "takes": 5,
+  "design": "A huge tavern debt collector, very deep gravelly booming voice, loud, mean and amused, theatrical."
+ },
+ {
+  "key": "knight2__n2",
+  "room": 6.09,
+  "text": "I swung with everything I had. And hit... nothing.",
+  "say": "Builds up heroically, then falls flat; dry comic timing. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__tm0",
+  "room": 7.04,
+  "text": "Get up, big man. You used to be good at this.",
+  "say": "Warm and teasing, leaning down with an open hand.",
+  "takes": 6,
+  "design": "A charming young man in his late twenties, light quick playful tenor voice with a smile in it, friendly, always a little too calm, American, theatrical."
+ },
+ {
+  "key": "knight2__rf1",
+  "room": 3.7,
+  "text": "Do I know you?",
+  "say": "Groggy, squinting up, confused.",
+  "takes": 5,
+  "design": "A big drunk man in his late twenties, hoarse slurred loud voice, bitter under the bragging, theatrical, American."
+ },
+ {
+  "key": "knight2__tm1",
+  "room": 4.18,
+  "text": "Don't worry. Everybody forgets me.",
+  "say": "Light and joking on top, something cold underneath; a tiny pause after the first two words.",
+  "takes": 6,
+  "design": "A charming young man in his late twenties, light quick playful tenor voice with a smile in it, friendly, always a little too calm, American, theatrical."
+ },
+ {
+  "key": "knight2__n3",
+  "room": 5.13,
+  "text": "Round two. He hit like a horse.",
+  "say": "Bracing, wincing, quick. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__n4",
+  "room": 7.04,
+  "text": "But I had one thing he didn't. Five years... of belly.",
+  "say": "Slow build like a secret weapon, then a proud comic reveal. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__tm2",
+  "room": 5.13,
+  "text": "That was disgusting. I'm coming with you.",
+  "say": "Delighted, laughing.",
+  "takes": 6,
+  "design": "A charming young man in his late twenties, light quick playful tenor voice with a smile in it, friendly, always a little too calm, American, theatrical."
+ },
+ {
+  "key": "knight2__n5",
+  "room": 7.04,
+  "text": "His name was Tam. I never asked him why he came.",
+  "say": "Fond, then a quiet shadow of regret on the second sentence. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__n6",
+  "room": 7.99,
+  "text": "We went back to the meadow. Day one. I lost to the dummy.",
+  "say": "Determined, then deadpan. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__n7",
+  "room": 4.18,
+  "text": "Day thirty. I lost slower.",
+  "say": "Dry, a little prouder. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__n8",
+  "room": 5.13,
+  "text": "Day ninety... it was the dummy's turn.",
+  "say": "Low, gathering power, dangerous. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__tm3",
+  "room": 4.18,
+  "text": "You still tie it wrong.",
+  "say": "Casual, fond, almost to himself.",
+  "takes": 6,
+  "design": "A charming young man in his late twenties, light quick playful tenor voice with a smile in it, friendly, always a little too calm, American, theatrical."
+ },
+ {
+  "key": "knight2__ra0",
+  "room": 5.61,
+  "text": "How do you know how I tie it?",
+  "say": "Curious, half smiling, slightly puzzled. A hero in his late twenties, low steady voice.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__tm4",
+  "room": 2.75,
+  "text": "Lucky guess.",
+  "say": "A beat too late, bright and smooth.",
+  "takes": 6,
+  "design": "A charming young man in his late twenties, light quick playful tenor voice with a smile in it, friendly, always a little too calm, American, theatrical."
+ },
+ {
+  "key": "knight2__n9",
+  "room": 11.8,
+  "text": "Then, on the road to Vael, we found a woman burning letters. Every one of them... had my name on it.",
+  "say": "Ominous, hushed, a chill on the last words. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__sa0",
+  "room": 6.56,
+  "text": "She wrote to you every month, knight. You never answered.",
+  "say": "Slow, cruel, savouring it.",
+  "takes": 5,
+  "design": "A dangerous bandit queen in her thirties, low smoky female voice, slow, mocking, theatrical."
+ },
+ {
+  "key": "knight2__ra1",
+  "room": 3.7,
+  "text": "I never got them.",
+  "say": "Barely controlled, heartbroken and shaking with anger. A hero in his late twenties, low steady voice.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__sa1",
+  "room": 2.75,
+  "text": "I know.",
+  "say": "A soft cruel smile, two quiet words.",
+  "takes": 5,
+  "design": "A dangerous bandit queen in her thirties, low smoky female voice, slow, mocking, theatrical."
+ },
+ {
+  "key": "knight2__n10",
+  "room": 8.47,
+  "text": "I had a wooden sword. She had fire. You can guess how that went.",
+  "say": "Fast, wry, in the middle of the danger. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__ra2",
+  "room": 2.28,
+  "text": "Wren...",
+  "say": "A whisper from the ground, broken and tender. A hero in his late twenties, low steady voice.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__n11",
+  "room": 4.18,
+  "text": "And the ribbon woke up.",
+  "say": "Hushed awe, building. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__ra3",
+  "room": 2.75,
+  "text": "My turn.",
+  "say": "Low, calm, terrifying. A hero in his late twenties, low steady voice.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__ra4",
+  "room": 4.66,
+  "text": "Who paid you to burn them?",
+  "say": "Quiet, controlled, standing over her. A hero in his late twenties, low steady voice.",
+  "takes": 5,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__sa2",
+  "room": 11.32,
+  "text": "A man in the dark. I can't remember his face. He only asked me one thing. Is he awake yet?",
+  "say": "Frightened now, whispering, truly confused that she cannot remember; the last question very slow.",
+  "takes": 5,
+  "design": "A dangerous bandit queen in her thirties, low smoky female voice, slow, mocking, theatrical."
+ },
+ {
+  "key": "knight2__n12",
+  "room": 4.18,
+  "text": "Two down. Five to go.",
+  "say": "Low, resolved, certain. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__n13",
+  "room": 6.09,
+  "text": "Follow... because nobody has ever beaten the next one.",
+  "say": "Leaning in close, low and dangerous, a quiet dare; clear crisp first word. First-person storyteller, a grown man looking back on his own life; intimate, warm, dry humour, big emotional range, never flat, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "knight2__px0",
+  "room": 3.7,
+  "text": "Vai! Vai! Vai! Vai!",
+  "say": "Four short barking shouts in rhythm.",
+  "takes": 5,
+  "design": "An aggressive hype man in a Brazilian street party, deep shouting male voice, Brazilian Portuguese, huge energy."
+ },
+ {
+  "key": "knight2__px1",
+  "room": 2.28,
+  "text": "Segura!",
+  "say": "One long stretched party shout.",
+  "takes": 5,
+  "design": "An aggressive hype man in a Brazilian street party, deep shouting male voice, Brazilian Portuguese, huge energy."
+ },
+ {
+  "key": "knight2__px2",
+  "room": 3.23,
+  "text": "O rei voltou!",
+  "say": "Shouting to a huge crowd, triumphant.",
+  "takes": 5,
+  "design": "An aggressive hype man in a Brazilian street party, deep shouting male voice, Brazilian Portuguese, huge energy."
+ }
+]

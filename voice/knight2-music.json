@@ -1,0 +1,50 @@
+[
+ {
+  "name": "phonk-a",
+  "prompt": "brazilian phonk, funk automotivo, montagem, aggressive distorted cowbell melody, heavily distorted 808 bass, tamborzao drum pattern, hard clipping kick, dark, menacing, viral edit audio, big drop at the start of the chorus, high energy, instrumental",
+  "bpm": 130,
+  "key": "F minor",
+  "sec": 40,
+  "seed": 21
+ },
+ {
+  "name": "phonk-b",
+  "prompt": "brazilian phonk, funk automotivo, montagem, aggressive distorted cowbell melody, heavily distorted 808 bass, tamborzao drum pattern, hard clipping kick, dark, menacing, viral edit audio, slowed heavy drop, gritty lo-fi saturation, huge sub bass, instrumental",
+  "bpm": 124,
+  "key": "F# minor",
+  "sec": 40,
+  "seed": 22
+ },
+ {
+  "name": "phonk-c",
+  "prompt": "brazilian phonk, funk automotivo, montagem, aggressive distorted cowbell melody, heavily distorted 808 bass, tamborzao drum pattern, hard clipping kick, dark, menacing, viral edit audio, fast, sharp cowbell lead, chopped shouts, hype, instrumental",
+  "bpm": 140,
+  "key": "E minor",
+  "sec": 40,
+  "seed": 23
+ },
+ {
+  "name": "phonk-build",
+  "prompt": "brazilian phonk intro, muffled cowbell riff, rising tension, filtered drums, snare roll build up into a huge drop, instrumental",
+  "bpm": 130,
+  "key": "F minor",
+  "sec": 30,
+  "seed": 24
+ },
+ {
+  "name": "tavern2",
+  "prompt": "rowdy medieval tavern folk dance, fiddle, lute, hand drum, tin whistle, stomping, comic, instrumental",
+  "bpm": 132,
+  "key": "D major",
+  "sec": 24,
+  "seed": 25
+ },
+ {
+  "name": "letters",
+  "prompt": "dark mysterious cinematic underscore, low cello drone, slow distant bells, uneasy, night forest, instrumental",
+  "bpm": 66,
+  "key": "F minor",
+  "sec": 30,
+  "seed": 26
+ }
+]
