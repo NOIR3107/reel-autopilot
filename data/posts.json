@@ -2187,5 +2187,34 @@
     "media_id": "18178184119474716",
     "permalink": "https://www.instagram.com/reel/Dhfnv_-B7W5/",
     "story_id": "17909144628655719"
+  },
+  {
+    "date": "2026-12-28",
+    "part": 4,
+    "slot": 12,
+    "hour": 12,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Colour Championship, race 1: the Eraser rubs out one colour for good",
+    "hook": "Pick a color. Right now!",
+    "caption": "Pick a color. One gets destroyed today. Forever. 🏁\n\nBrown is out of the championship. Next race, the Eraser hunts the color with the fewest votes.\n\n1️⃣ Follow\n2️⃣ Comment your color\n\nOnly followers' votes count. One vote each. Which color are you saving? 👇\n\n#animation #race #colors #3danimation #f1",
+    "file": "media/2026-12-28-4.mp4",
+    "seconds": 44.633333,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 52.13,
+        "start_motion": 0.36,
+        "still": 0,
+        "sound_at": 0,
+        "late": 62.7
+      }
+    },
+    "media_id": "17904209541396416",
+    "permalink": "https://www.instagram.com/reel/DhgAC_ExK8g/",
+    "story_id": "18061421867814480"
   }
 ]
