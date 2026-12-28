@@ -238,6 +238,8 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
         if n=='ray': 
             for i in range(4): m=np.zeros((H//4,W//4),np.float32); x0=W//4*(.18+.21*i); cv2.fillPoly(m,[np.array([[x0,0],[x0+W*.02,0],[x0+W*.10+20,H//4],[x0-W*.03+20,H//4]],np.int32)],1.); m=cv2.GaussianBlur(m,(0,0),W/4*.025); add+=m[...,None]*np.array((130,190,235),np.float32)*(.13+.03*math.sin(t*1.1+i))*np.linspace(1,.25,H//4,dtype=np.float32)[:,None,None]
         if n=='flick': add+=np.array((30,75,130),np.float32)*(.09+.05*math.sin(t*11)+.04*math.sin(t*23+1))
+        if n=='scrib': # a face nobody can remember: pencil scribbles over it, redrawn 9 times a second. ('scrib',point,size)
+            x,y,pm=px(e[1]); m=np.zeros((H,W),np.uint8); r=rng(int(t*9)+700); q=np.linspace(0,34,260); R=pm*e[2]*(.45+.55*np.abs(np.sin(q*.37+r.uniform(0,6)))); m=cv2.polylines(m,[np.stack([(x+R*np.cos(q*1.9+r.uniform(0,6))*.92)*8,(y+R*np.sin(q*2.3+r.uniform(0,6))*1.15)*8],1).astype(np.int32)],False,255,max(1,int(5*k)),cv2.LINE_AA,3); blend(m,(225,225,235),.85)
         if n=='burst':
             u=t-e[1]
             if 0<=u<.32:

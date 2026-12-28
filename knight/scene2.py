@@ -137,10 +137,10 @@ def s_day90():
         return dict(win=mixw(a,b,ss(t,0,H)) if u<0 else mixw(b,win((c[0]+.2,c[1],1.4),1.08,.5,.48),ss(u,0,.35)),shake=[(HS[0],22),(HS[1],26),(H,46),(H+.12,24)],bloom=.34,fx=[*[('slash',h,(*at(5.25,.28),1.2),1.2) for h in HS],*[('straw',h,(*at(5.3,.44),1.15),26+30*(h==H)) for h in HS],('burst',H,(*at(5.3,.40),1.2),.8),('flash',H,.4),('zoomb',H,(*at(5.4,.4),1.2),.20),('split',H,16),('dust',H,(*at(5.3,.46),.05),1.8,14),('petals',12,'#ffffff')])
     return tick
 def s_scarf():
-    meadow('sunset',((4.4,-1.4,1.4),)); r=wield(cast(rook_ep(2)),'wood',1.75,rib=True); m=cast(tam()); r.put(*at(5.5,-.50),42); m.put(*at(5.6,.52),-46)
+    meadow('sunset',((4.4,-1.4,1.4),)); r=wield(cast(rook_ep(2)),'wood',1.75,rib=True); m=cast(tam()); r.put(*at(5.5,-.50),42); m.put(*at(5.6,.70),-50)
     def tick(t):
-        a,b,c=L('tm3'),L('ra0'),L('tm4'); up=ss(t,0,.35)*(1-ss(t,b+.25,b+.6)); m.pose(t,wind=.16,T=(10*up,0,0),N=(tr(t,[(0,6),(b,4),(c-.4,-4)]),0,tr(t,[(b,0),(c-.35,30),(c+.1,4)])),shR=(-88*up-4+4*math.sin(t*9)*up,2,6*up),elR=-26-20*up,shL=(-84*up-4+4*math.sin(t*9+2)*up,-2,-10*up),elL=-26-24*up); face(m,t,'soft' if t<b+.2 else 'focus' if t<c-.08 else 'smile','tm3','tm4',seed=4)
-        r.pose(t,wind=.16,T=(2,0,0),N=(tr(t,[(0,-6),(b,10)]),0,tr(t,[(0,0),(b-.05,-18)])),shR=(6,14,0),shL=(4,-14,0)); sw(r,140); face(r,t,'smileR' if t<b-.05 else 'talk','ra0',seed=9); w0=win((*at(5.5,0.),1.78),1.72,.5,.46); w1=win(headpos(m,-.25),2.5,.5,.45); w2=win(headpos(r,-.25),2.3,.5,.45)
+        a,b,c=L('tm3'),L('ra0'),L('tm4'); up=ss(t,0,.35)*(1-ss(t,b+.25,b+.6)); m.pose(t,wind=.16,T=(10*up,0,0),N=(tr(t,[(0,6),(b,4),(c-.4,-4)]),0,tr(t,[(b,0),(c-.35,30),(c+.1,4)])),shR=(-80*up-4+4*math.sin(t*9)*up,2,-8*up),elR=-20-2*up,shL=(-76*up-4+4*math.sin(t*9+2)*up,-2,-14*up),elL=-20-4*up); face(m,t,'soft' if t<b+.2 else 'focus' if t<c-.08 else 'smile','tm3','tm4',seed=4)
+        r.pose(t,wind=.16,T=(2,0,0),N=(tr(t,[(0,-6),(b,10)]),0,tr(t,[(0,0),(b-.05,-18)])),shR=(6,14,0),shL=(4,-14,0)); sw(r,140); face(r,t,'smileR' if t<b-.05 else 'talk','ra0',seed=9); w0=win((*at(5.5,.08),1.78),1.52,.5,.46); w1=win(headpos(m,-.25),2.5,.5,.45); w2=win(headpos(r,-.25),2.3,.5,.45)
         return dict(win=w0 if t<b-.12 else mixw(w2,w2,0) if t<Le('ra0')+.06 else mixw(w1,(w1[0],w1[1],w1[2]*1.12),ss(t,Le('ra0'),DUR)),fx=[('motes',26),('petals',8,'#ffffff')])
     return tick
 # ------------------------------------------------------------------ the road, at night
@@ -234,10 +234,18 @@ def s_ask():
     a,b,c=road(); r=wield(cast(rook_ep(2)),'wood',1.75,rib=True); s=cast(sable()); r.put(*at(5.9,-.52),40); s.put(*at(6.3,.80),-40); g=lamp('POINT',(*at(5.6,.1),1.3),0,0,'#a06aff',.3)
     def tick(t): a.energy=120*flick(t); g.energy=70*flick(t,2); r.pose(t,wind=.4,T=(4,0,-6),N=(12,0,0),shR=(-58,-2,28),elR=-4,shL=(8,-16,0),elL=-24); sw(r,138); face(r,t,'dark','ra4',seed=9); r.want=f'ra_dark_{mouth_at(t,"ra4")}'; s.pose(t,**{**SIT,'plant':False,'hipz':.5,'T':(-22,0,0),'N':(-6,0,10),'shR':(44,26,0),'elR':-10,'shL':(40,-30,0),'elL':-14}); face(s,t,'shock' if t<.9 else 'whisper',seed=3); return dict(win=mixw(win((*at(6.0,.05),1.25),1.30,.5,.48),win((*at(6.0,.0),1.35),1.48,.5,.47),ss(t,0,DUR)),bloom=.42,fx=[*blaze(t,c,.35),('blade',r.S,-1,99,1,.8),('embers',40),('motes',10)])
     return tick
-def s_fear():
+def s_fear(z0=2.15,z1=2.35):
     a,b,c=road(); s=cast(sable()); p=at(5.9,0.); s.put(*p,-6); g=lamp('POINT',(p[0]-.8,p[1]-1.0,1.1),0,0,'#a06aff',.3)
     def tick(t):
-        k=Lw('sa2','he'); q=Lw('sa2','awake')-.4; g.energy=30*flick(t); a.energy=110*flick(t); s.pose(t,**{**SIT,'plant':False,'hipz':.5,'T':(-10+8*ss(t,k,q),0,0),'N':(4,tr(t,[(0,0),(1.4,8),(2.6,-6)]),tr(t,[(0,-14),(1.2,16),(k,-10),(q,0)])),'shR':(30,22,0),'shL':(26,-24,0)}); face(s,t,'whisper' if t<k else 'sad' if t<q else 'shock','sa2',seed=3); return dict(win=mixw(win(headpos(s,-1.55),2.15,.5,.45),win(headpos(s,-1.42),3.1,.5,.44),ss(t,.2,DUR)),bloom=.36,fx=[*blaze(t,c,.3),('embers',30),('dim',k,.38)])
+        k=Lw('sa2','he'); q=Lw('sa2','awake')-.4; g.energy=30*flick(t); a.energy=110*flick(t); s.pose(t,**{**SIT,'plant':False,'hipz':.5,'T':(-10+8*ss(t,k,q),0,0),'N':(4,tr(t,[(0,0),(1.4,8),(2.6,-6)]),tr(t,[(0,-14),(1.2,16),(k,-10),(q,0)])),'shR':(30,22,0),'shL':(26,-24,0)}); face(s,t,'whisper' if t<k else 'sad' if t<q else 'shock','sa2',seed=3); return dict(win=mixw(win(headpos(s,-1.55),z0,.5,.45),win(headpos(s,-1.42),z1,.5,.44),ss(t,.2,DUR)),bloom=.36,fx=[*blaze(t,c,.3),('embers',30),('dim',k,.38)])
+    return tick
+def s_fear2(): return s_fear(2.35,3.2)
+def s_darkman():
+    """who paid her: a hood, and nothing she can remember inside it"""
+    camset('meadow'); lights('meadow','night'); K=plain('#07070b',.95); p=at(6.3,0.); e=prop(E(None,(*p,0))); c=cyl(.62,1.75,(0,0,0),K,.40,parent=e); box('sh',(1.02,.62,.46),K,e,(0,0,1.72),bev=.20); box('hd',(.70,.70,.80),K,e,(0,-.02,2.22),(8,0,0),bev=.30); [box('ar',(.26,.30,.95),K,e,(sx*.52,-.02,1.35),(0,-7*sx,0),bev=.12) for sx in(-1,1)]
+    [lamp('AREA',(p[0]+sx*1.5,p[1]+1.5,2.9),(p[0],p[1],1.8),150,c_,.8) for sx,c_ in((-1,'#7f9dff'),(1,'#a070ff'))]
+    def tick(t):
+        e.location=(p[0],p[1]-.45*ss(t,0,DUR),0); e.rotation_euler=(0,0,D(4*math.sin(t*1.2))); q=(p[0],p[1]-.45*ss(t,0,DUR)-.36,2.22); return dict(win=mixw(win((q[0],q[1],1.55),1.35,.5,.50),win((q[0],q[1],2.05),2.2,.5,.46),ss(t,0,DUR)),bloom=.3,fx=[('dim',-1,.55),('scrib',q,.30),('motes',16),('lines',DUR-.35,DUR,-20)] if t>.55 else [('dim',-1,.55),('motes',16)])
     return tick
 def s_thief():
     """Tam pockets the last letter. Nobody sees it but the viewer."""

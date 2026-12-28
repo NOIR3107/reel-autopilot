@@ -42,7 +42,7 @@ for i,h in enumerate((T0,T0+2*BT)): swing(h,.6); wood(h,1.); body(h,.6); sub(h,.
 h=T0+4*BT; swing(h,.8); at(h,'wood_chop-3',1.); at(h,'impact-bass-1',.8); smash(h,1.,.2); sub(h,1.); at(h+.95,'pot',.6,1.,.6); at(h+1.15,'pot',.25,1.3,.6)
 z=Z['scarf']; cloth(z+.3,.30); cloth(z+.8,.25); cloth(z+1.3,.2); at(L('tm4')-.30,'chime',.10,.6)
 # the road
-fire(Z['road'],Z['cuts']+BT*6,.30); fire(Z['cuts']+BT*6,X['fear'],.14); z=Z['road']; whoomp(z+.1,.3); [at(z+.2+.5*i,'paper',.2,1.+.1*i,(-1)**i*.4,cut=.4) for i in range(5)]; z=Z['letter']; at(z+.02,'page',.3); whoomp(z+.75,.4,0,.8); whoomp(Z['sacl']+.1,.22); sub(L('ra1')-.05,.35,60,38,.9); sub(L('sa1')-.20,.4,55,32,1.2)
+fire(Z['road'],Z['cuts']+BT*6,.30); fire(Z['cuts']+BT*6,X['fear2'],.14); z=Z['road']; whoomp(z+.1,.3); [at(z+.2+.5*i,'paper',.2,1.+.1*i,(-1)**i*.4,cut=.4) for i in range(5)]; z=Z['letter']; at(z+.02,'page',.3); whoomp(z+.75,.4,0,.8); whoomp(Z['sacl']+.1,.22); sub(L('ra1')-.05,.35,60,38,.9); sub(L('sa1')-.20,.4,55,32,1.2)
 # the fight
 for i in range(1,9):
     h=bt('fight',i); p=(-1)**i*.3
@@ -54,8 +54,8 @@ g=Le('ra3')-.05; at(Z['myturn']+.02,'wind-1',.12,1.4,cut=1.,f=.2,out=.3)
 z=Z['cuts']
 for h,k in((z+BT,.8),(z+3*BT,.95)): swing(h,.8,0,.8); whoomp(h-.05,.8); at(h,'clang',.45,.7); at(h+.02,'poof',.8,.6,.3); sub(h,.7); at(h,'whip',.3,.8)
 h=z+6*BT; at(h-.75,'oga_whoosh-2',.7,.7); swing(h,1.,0,.7); at(h,'impact-bass-2',1.2); at(h,'thunder-1',.9,1.,cut=3.5,out=2.); at(h,'crash',.5,.7); whoomp(h,1.,0,.5); sub(h,1.3,100,26,1.8); smash(h+.62,.8,.5); body(h+.75,.8,.5); at(h+.1,'zap' if False else 'sting',.0) if False else 0
-z=Z['ask']; fire(z,X['fear'],.10); at(z+.1,'cloth2',.25); step(z+.3,.3); a=W('sa2','awake'); [(sub(Z['fear']+3.2+.95*i,.38,60,38,.35),sub(Z['fear']+3.44+.95*i,.25,55,36,.3)) for i in range(4)]; at(Le('sa2')+.05,'braam',.40,.7,cut=2.6,out=1.6)
-z=Z['thief']; at(z+.05,'paper',.25,.9,cut=.5); cloth(z+.75,.35); at(z+1.32,'wind-3',.35,.7,cut=1.4,f=.3,out=.5); sub(z+1.32,.6,60,32,1.2)
+z=Z['ask']; fire(z,X['fear2'],.10); at(z+.1,'cloth2',.25); step(z+.3,.3); a=W('sa2','awake'); [(sub(Z['fear']+3.2+.95*i,.38,60,38,.35),sub(Z['fear']+3.44+.95*i,.25,55,36,.3)) for i in range(4)]; at(Le('sa2')+.05,'braam',.40,.7,cut=2.6,out=1.6)
+z=Z['darkman']; at(z,'whoosh-cinematic',.3,.7,cut=1.2,out=.6); at(z+.1,'wind-3',.35,.7,cut=2.8,f=.3,out=.5); [at(z+.6+.22*i,'scratch',.10,1.3+.1*(i%3),cut=.2) for i in range(9)]; z=Z['thief']; at(z+.05,'paper',.25,.9,cut=.5); cloth(z+.75,.35); at(z+1.32,'wind-3',.35,.7,cut=1.4,f=.3,out=.5); sub(z+1.32,.6,60,32,1.2)
 bk=M['end']; at(bk,'impact-bass-2',.8); sub(bk,.9,90,28,1.4); at(bk,'crash',.25,.6)
 def room(d,s=.18,dark=3000,seed=0):
     r=np.random.default_rng(seed); n=int(d*SR); x=np.arange(n)/SR; o=[]

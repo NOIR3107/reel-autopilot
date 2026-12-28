@@ -39,7 +39,7 @@ jobs:
         env: {P: '${{ matrix.p }}', S: '${{ inputs.samples }}', TAG: '${{ inputs.tag }}', SCENE: '${{ inputs.scene }}', TL: '${{ inputs.tl }}', W: '${{ inputs.width }}', STEP: '${{ inputs.step }}'}
         run: |
           cd knight; mkdir -p plates; if [ -d /tmp/pl ]; then i=0; for n in meadow arena0 arena1 arena2 arena3 box throne gate tavern under; do cp /tmp/pl/000$i.jpg plates/$n.jpg; i=$((i+1)); done; fi
-          F=$(python -c "import json;print(json.load(open('$TL'))['frames'])"); A=$((F * P / 40)); B=$((F * (P + 1) / 40))
+          F=$(python -c "import json;print(max(s['f1'] for s in json.load(open('$TL'))['shots']))"); A=$((F * P / 40)); B=$((F * (P + 1) / 40))
           L=$(python -c "print(','.join(str(f) for f in range($A,$B) if f%$STEP==0))"); python "$SCENE" "$W" $S /tmp/o "$L" 2>&1 | grep "FRAME\|Error\|line "; n=$(ls /tmp/o/*.jpg | wc -l); echo "$n frames"; [ "$n" = $(echo "$L" | tr ',' '\n' | wc -l) ]
           [ "$P" = 0 ] && [ -d /tmp/pl ] && cp -r plates /tmp/o/
           cd /tmp/o && git init -q -b out && git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com && git add . && git commit -qm "frames $A-$B"
