@@ -1,7 +1,7 @@
 import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../kit/kit.py')).read())
 """Colour Championship: toy F1 cars on a track drawn on paper, on a real desk. The Eraser hunts whoever is last. Cars drive towards -y, 1 car = 2 units, 28 units = 1 metre."""
 PI=math.pi; K=28.
-COLS=dict(red='#c80008',blue='#0030e0',green='#008f22',yellow='#ffc400',purple='#5c00c4',orange='#ff7300',pink='#ff1f8c',brown='#4a2008')
+COLS=dict(red='#c80008',blue='#0030e0',green='#008f22',yellow='#e8d400',purple='#5c00c4',orange='#ff7300',pink='#ff1f8c',brown='#4a2008')
 def emp(p=None,loc=(0,0,0),rot=(0,0,0),s=1.): e=bpy.data.objects.new('e',None); COL.objects.link(e); e.parent=p; e.location=loc; e.rotation_euler=rot; e.scale=(s,)*3; return e
 def img(name,f,rough=.6,alpha=False,rep=None,coat=0.): # a drawn picture on a surface, by its uv
     m=N(name); x=m.n('TexImage'); x.image=bpy.data.images.load(f'{B}/art/{f}',check_existing=True); m.l(x.outputs[0],m.b.inputs['Base Color']); m.b.inputs['Roughness'].default_value=rough; m.b.inputs['Coat Weight'].default_value=coat
@@ -121,7 +121,7 @@ def s_red(): # red takes the lead, right past the lens
         W_.at(t,lambda i,t:(lambda u:(V((x+(-.3 if i%2 else .3)+.4*(rn(i,2)-.5)*u*3,y+g+1.1+u*5.,.08+1.4*u*rn(i,3)-3*u*u)),.035*(1-u)))(((t*2.6+rn(i,1))%1.)*.5)); view((-1.+.4*sg(t,0,1.4),-7.7,.62),(-.42,1.5,.95),46,(x,y,.4),5.6,g,shake(t,[(.5,.08)]))
     return tick
 def s_blue(): # two hoses of water, everyone behind aquaplanes
-    desk(); props(); C=field([n for n in COLS if n not in('brown','red')]); m=N('wet'); m.b.inputs['Base Color'].default_value=hexc('#6cc4ff'); m.b.inputs['Roughness'].default_value=.03; m.b.inputs['Transmission Weight'].default_value=.7; m.b.inputs['IOR'].default_value=1.33; D=Balls(300,m.m,9); PD=N('pud'); PD.b.inputs['Base Color'].default_value=hexc('#2f8fe0'); PD.b.inputs['Roughness'].default_value=.02; PD.b.inputs['Alpha'].default_value=.55; pud=[lathe([(0,.008),(1,.008),(1,.0)],PD.m,(0,0,-9),(0,0,0),40) for _ in range(9)]; L=dict(yellow=(-1.4,2.6),green=(1.5,3.),purple=(.1,4.6),orange=(-1.9,5.8),pink=(1.7,6.4)); c=CUE[0]
+    desk(); props(); C=field([n for n in COLS if n not in('brown','red')]); m=N('wet'); m.b.inputs['Base Color'].default_value=hexc('#38a8ff'); m.b.inputs['Roughness'].default_value=.03; m.b.inputs['Coat Weight'].default_value=1.; m.b.inputs['Transmission Weight'].default_value=.2; m.b.inputs['IOR'].default_value=1.33; D=Balls(300,m.m,9); PD=N('pud'); PD.b.inputs['Base Color'].default_value=hexc('#2f8fe0'); PD.b.inputs['Roughness'].default_value=.02; PD.b.inputs['Alpha'].default_value=.55; pud=[lathe([(0,.008),(1,.008),(1,.0)],PD.m,(0,0,-9),(0,0,0),40) for _ in range(9)]; L=dict(yellow=(-1.4,2.6),green=(1.5,3.),purple=(.1,4.6),orange=(-1.9,5.8),pink=(1.7,6.4)); c=CUE[0]
     def tick(t):
         g=-V_*t; C['blue'].at((.0+.25*math.sin(t*6),-2.4+g,0),.1*math.cos(t*6),t,V_,0,'mad',head=.5*math.sin(t*5)); 
         for i,(n,(x,y)) in enumerate(L.items()): h=sg(t,c+.25+.07*y,c+.5+.07*y); C[n].at((x+.8*h*math.sin(t*5+i*2),y+g+.8*h,.03*h),h*(.75*math.sin(t*6+i*2.2)+(t-c)*(3.5 if i%2 else -3.)*(i in(0,1))),t+i,V_,.1*h*math.sin(t*8+i),'fear' if h>.2 else 'mad')

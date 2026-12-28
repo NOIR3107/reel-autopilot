@@ -5,3 +5,4 @@ book_encyclopedia_set_01/1k
 pot_enamel_01/1k
 black_walnut_veneer_01/1k
 reading_room/reading_room_2k.hdr
+brown_mud_leaves_01/1k
