@@ -1,7 +1,7 @@
 """The game display over the pictures, then encode: hud.py <frames dir> <out.mp4> (same grade as ../kit/join.py). hud.py <frames dir> x.jpg <frame> ... draws test stills side by side."""
 import sys; from plan import P as PL,LV,dist
 A=sys.argv[:]; TEST=A[2].endswith('.jpg'); sys.argv=A[:3]; K=open('../kit/join.py').read(); exec(K[:K.index('def one(i):')])
-FN='/home/claude/stories/dodge/font.ttf'; ft=lambda s:ImageFont.truetype(FN,int(s)); INK=(22,14,26); hx=lambda c:tuple(int(c[i:i+2],16) for i in(1,3,5)); YG=dist(26.95)
+FN='/home/claude/stories/dodge/font.ttf'; ft=lambda s:ImageFont.truetype(FN,max(4,int(s))); INK=(22,14,26); hx=lambda c:tuple(int(c[i:i+2],16) for i in(1,3,5)); YG=dist(26.95)
 back=lambda k:1+2.7*(k-1)**3+1.7*(k-1)**2 # pops in with a little overshoot
 def word(d,xy,t,s,c,o=None,a='mm'): f=ft(s); w=int(o or max(5,s*.11)); d.text((xy[0],xy[1]+w*.7),t,font=f,fill=INK,stroke_width=w,stroke_fill=INK,anchor=a); d.text(xy,t,font=f,fill=c,stroke_width=w,stroke_fill=INK,anchor=a)
 def arrow(d,x,y,m,s,c): # R right, L left, D down
@@ -9,7 +9,7 @@ def arrow(d,x,y,m,s,c): # R right, L left, D down
 def hud(d,t):
     lv=[l for l in LV if l[0]<=t][-1]; u=min(1,(t-lv[0])/.22) if lv[0]>0 else 1; k=max(.05,back(u))
     if lv[2]:
-        c=hx(lv[3]); y0=292 if lv[2]!='YOU MADE IT!' else 330; s=112 if len(lv[2])<11 else 100
+        c=hx(lv[3]); y0=292 if lv[2]!='YOU MADE IT!' else 1440; s=112 if len(lv[2])<11 else 100
         if lv[1]: word(d,(540,y0-96),lv[1],60*k,(255,255,255))
         word(d,(540,y0),lv[2],s*k*(1+.02*math.sin(t*4*math.pi)),c)
         if t<1.1: word(d,(540,y0+92),'OR HE EATS YOU',52,(255,255,255))
