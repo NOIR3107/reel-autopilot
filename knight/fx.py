@@ -71,6 +71,25 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
         if depth:
             for i in range(4 if depth==2 else 2): j=int(r.uniform(.12,.85)*(len(P_)-1)); v=(np.array(q,float)-np.array(p,float))*r.uniform(.14,.36); an=r.uniform(.35,.95)*r.choice([-1,1]); v=np.array([v[0]*math.cos(an)-v[1]*math.sin(an),v[0]*math.sin(an)+v[1]*math.cos(an)]); O_+=tree(P_[j],P_[j]+v,w_*.45,r,depth-1)
         return O_
+    FC={0:((40,120,255),(30,95,255),(120,225,255)),1:((255,70,150),(255,80,150),(255,215,240))} # edge, glow, core
+    RAMP={0:np.array([[10,14,70],[14,40,190],[18,95,250],[60,175,255],[170,240,255]],np.float32),1:np.array([[70,8,40],[190,26,90],[255,80,150],[255,150,205],[255,232,248]],np.float32)}
+    def flame_px(x,y,h,w,col,seed,al,behind=False):
+        nonlocal ov
+        if h<4 or w<3 or al<.03 or x<-2*w or x>W+2*w: return
+        if 'fn' not in PL: from scipy.ndimage import gaussian_filter as gf; q,q2=[gf(np.random.default_rng(a_).normal(size=(256,256)),b2,mode='wrap').astype(np.float32) for a_,b2 in((3,7),(4,3))]; PL['fn']=[(z_-z_.mean())/z_.std() for z_ in(q,q2)]
+        N1,N2=PL['fn']; gh,gw=int(min(200,max(24,h/2.5))),int(min(140,max(16,w*2/2.5))); v,u=np.mgrid[0:gh,0:gw].astype(np.float32); v=1-(v+.5)/gh; u=((u+.5)/gw*2-1)*1.7
+        S_=lambda N,su,sv,sp,o: cv2.remap(N,((u*su+seed*o)%256).astype(np.float32),((v*sv-t*sp+seed*o*1.7)%256).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
+        uu=u+S_(N1,16,34,64,37)*.40*v**.8+.10*np.sin(t*9+seed+v*5)*v; wd=.92*np.minimum(1,(v*5+.25))*(1-v)**.85+.02; d=1-np.abs(uu)/wd; I=d*1.15-.10+S_(N2,22,30,105,53)*.26*(.4+v)-v*.32; I=np.clip(I,0,1)*np.clip((1.62-np.abs(u))*6,0,1)*np.clip((1-v)*9,0,1)*np.clip(v*14,0,1)
+        x0,y0=int(x-w*1.7),int(y-h); x1,y1=int(x+w*1.7)+1,int(y)+1; I=cv2.resize(I,(x1-x0,y1-y0),interpolation=cv2.INTER_LINEAR); a0,a1,b0,b1=max(0,x0),min(W,x1),max(0,y0),min(H,y1)
+        if a1<=a0 or b1<=b0: return
+        I=I[b0-y0:b1-y0,a0-x0:a1-x0]; m=np.clip(I*3.2,0,1)*al
+        if behind: m=m*(1-A[b0:b1,a0:a1,0])
+        q=np.clip(I*1.25,0,1)*3.999; n0=q.astype(int); f_=(q-n0)[...,None]; c_=RAMP[col][n0]*(1-f_)+RAMP[col][n0+1]*f_; reg=ov[b0:b1,a0:a1]; m=m[...,None]; ov[b0:b1,a0:a1]=np.maximum(reg*(1-.75*m),c_*m+reg*(1-m)*1.0)
+        soft(x,y-h*.35,max(w*1.6,h*.62),FC[col][1],.20*al)
+    def flame(P_,h,w,col,seed,al,behind=False): # a wide fire is several tongues
+        x,y,pm=px(P_); n_=max(1,int(round(w/.34))); r=rng(8000+seed)
+        for i in range(n_): q=(i+.5)/n_*2-1 if n_>1 else 0; flame_px(x+q*w*.42*pm+r.normal(0,.03)*pm,y+r.uniform(0,.05)*pm,h*pm*(1-.45*abs(q)**1.5)*r.uniform(.72,1.05)*(1+.10*math.sin(t*7+i*2+seed)),pm*(w*.5 if n_==1 else .30*(.8+.5*r.random())*(1+.25*(h>1.2))),col,seed*3+i,al,behind)
+    def sparkle_(P_,u,i,col,sz): r=rng(7300+i); an=r.uniform(0,6.28); sp=r.uniform(.8,3.2)*sz; x,y,pm=px((P_[0]+math.cos(an)*sp*u,P_[1],P_[2]+math.sin(an)*sp*u*.8+.6*u-2.2*u*u)); soft(x,y,pm*.055*(1-u/.7)+1.5,FC[col][2],1.5*(1-u/.7))
     def tip(S_): return S_.matrix_world@Vector((0,0,2.0))
     for e in fx:
         n=e[0]
@@ -78,6 +97,37 @@ def finish(rgba,shot,t,wn,R_,W,H,f):
             yy=np.linspace(0,1,H,dtype=np.float32)[:,None]; y_=((yy-.5)/z+cy); sk=np.clip((.50-y_)/.10,0,1)*(1-A[...,0]); 
             if 'cl' not in PL: PL['cl']=noise2(256,512,21); PL['cl']=(PL['cl']-PL['cl'].min())/np.ptp(PL['cl'])
             X_=(np.arange(W,dtype=np.float32)/W-.5)/z+cx+t*.05; X_=(1-np.abs(X_%2-1))*511; M1=np.repeat(X_[None],H,0); M2=np.repeat(np.clip(y_*430,0,255).astype(np.float32),W,1); c_=cv2.remap(PL['cl'],M1,M2,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); fl=max([0]+[math.exp(-(t-q)*7)*(.6+.4*math.sin(t*70)) for q in e[1] if t>=q]); cc=(np.array((62,40,34),np.float32)*(.35+1.5*c_[...,None]**2)+np.array(VI,np.float32)*fl*(.25+1.1*c_[...,None])); ov=ov*(1-sk[...,None]*.99)+cc*sk[...,None]*.99; ov=ov*(1-.18*(1-A)); add+=np.array(VI,np.float32)*fl*.10
+        if n=='fire' and e[7]<=t<e[8]: # ('fire', foot, height m, width m, 0 orange | 1 purple, seed, strength, from, to, behind the people?)
+            flame(e[1],e[2],e[3],e[4],e[5],e[6]*min(1,(t-e[7])*6)*min(1,(e[8]-t)*5),len(e)>9 and e[9])
+        if n=='blade' and e[2]<=t<e[3]: # a burning sword: ('blade', S, from, to, colour, size)
+            q=min(1,(t-e[2])*4)*min(1,(e[3]-t)*4); p0,p1=e[1].matrix_world@Vector((0,0,.45)),tip(e[1])
+            for i in range(7): c_=p0.lerp(p1,i/6); flame(tuple(c_-Vector((0,0,.10))),.44*e[5]*(1.15-.5*abs(i/6-.45)),.24*e[5],e[4],40+i,.9*q,False)
+            m_=p0.lerp(p1,.6); x,y,pm=px(m_); soft(x,y,pm*.9*e[5],FC[e[4]][1],.38*q)
+        if n=='ball': # ('ball', from, to, leaves, lands, colour, size): a fireball with a tail
+            u=(t-e[3])/(e[4]-e[3])
+            if 0<=u<1.12:
+                for i in range(9):
+                    v=min(1,u)-i*.045
+                    if v<0: continue
+                    c_=Vector(e[1]).lerp(Vector(e[2]),v)+Vector((0,0,.35*math.sin(v*math.pi))); x,y,pm=px(c_); w_=e[6]*(1-i*.085)*(1 if u<1 else max(0,1-(u-1)*8)); flame(tuple(c_-Vector((0,0,.22*w_))),.75*w_,.46*w_,e[5],60+i,.95*(1-i*.08),False); i==0 and soft(x,y,pm*.9*w_,FC[e[5]][1],1.1)
+            if u>=1 and t-e[4]<.7: k_=t-e[4]; x,y,pm=px(e[2]); soft(x,y,pm*(1.2+1.5*k_)*e[6],FC[e[5]][1],1.2*(1-k_/.7)**2); [sparkle_(e[2],k_,i,e[5],e[6]) for i in range(16)]
+        if n=='suck' and e[1]<=t<e[4]: # every flame is pulled into the ribbon: ('suck', from, S, sources, to)
+            u=(t-e[1])/(e[4]-e[1]); g_=e[2].matrix_world@Vector((0,0,.55))
+            for i in range(54):
+                r=rng(7100+i); w_=(u*1.35-r.random()*.45)/.8
+                if not 0<w_<1: continue
+                o_=Vector(e[3][i%len(e[3])])+Vector((r.normal(0,.35),r.normal(0,.2),r.uniform(.1,1.2))); v=w_**2.2; c_=o_.lerp(g_,v); an=w_*7+i; c_+=Vector((math.cos(an),0,math.sin(an)))*.55*(1-v)*v*2; x,y,pm=px(c_); mixc=tuple(a_*(1-v)+b2*v for a_,b2 in zip(FC[0][1],FC[1][1])); soft(x,y,pm*(.20*(1-v)+.05),mixc,1.0); flame(tuple(c_),.34*(1-.6*v),.20*(1-.5*v),1 if v>.45 else 0,80+i,.8,False)
+            x,y,pm=px(g_); soft(x,y,pm*(.5+1.2*u),FC[1][1],1.1*u)
+        if n=='cut' and 0<=t-e[1]<.42: # crescent of fire thrown off the blade: ('cut', t0, from, to, size, colour, tilt)
+            u=(t-e[1])/.42; c_=Vector(e[2]).lerp(Vector(e[3]),1-(1-u)**2); x,y,pm=px(c_); R_a=pm*e[4]*(.7+.6*u); al=(1-u)**.8; r=rng(tk+int(e[1]*50)); P_=[]
+            for g_ in np.linspace(-1.25,1.25,26): P_.append((x+math.cos(g_+e[6])*R_a,y+math.sin(g_+e[6])*R_a*.95))
+            P_=np.array(P_); ln=np.linspace(0,1,26); th=np.sin(ln*math.pi)
+            for q_,w_ in((0,26),(.05,12),(-.06,7)): light([(np.round((P_-(x,y))*(1+q_)+(x,y)+r.normal(0,1.5*k,P_.shape),2)[j:j+3],w_*th[j+1]+.6) for j in range(0,24,2)],al)
+            [flame_px(P_[j][0],P_[j][1]+pm*.10,pm*.55*e[4]*th[j],pm*.34*e[4]*th[j],e[5],90+j,al,False) for j in range(3,24,3)]
+        if n=='letters': # burning letters drifting up: ('letters', centre, count, spread)
+            for i in range(e[2]):
+                r=rng(7600+i); v=(t*r.uniform(.10,.2)+r.random())%1; c_=(e[1][0]+r.normal(0,1)*e[3]+.25*math.sin(t*1.7+i),e[1][1]+r.normal(0,.5),e[1][2]+v*2.6); x,y,pm=px(c_); s_=pm*.16; th=t*r.uniform(-1.6,1.6)+i; sq=.35+.65*abs(math.cos(t*r.uniform(1,2.2)+i)); dv=(1-v)
+                po=[(x+s_*(a_*math.cos(th)-b2*sq*math.sin(th)),y+s_*(a_*math.sin(th)+b2*sq*math.cos(th))) for a_,b2 in((-1,-.7),(1,-.7),(1,.7),(-1,.7))]; lay,_,_=poly(po,0,0); blend(lay,(120+60*dv,170+50*dv,205+40*dv),.95*min(1,dv*3)*min(1,v*8)); soft(po[1][0],po[1][1],s_*1.5,FC[0][1],.8*min(1,dv*3)); flame_px(po[1][0],po[1][1],s_*1.8,s_*.9,0,120+i,.8*min(1,dv*3)*min(1,v*8),False)
         if n=='skybolts': # e[1] = strikes a second, all over the sky, behind him
             for i in range(int(t*e[1])-1,int(t*e[1])+1):
                 r=rng(5200+i); u=t-i/e[1]-r.uniform(0,.15)

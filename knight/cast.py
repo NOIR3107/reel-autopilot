@@ -349,3 +349,44 @@ def scan(name,loc,s=1.,rz=0,rot=None,parent=None):
     e=E(parent,loc); e.rotation_euler=rot or (0,0,D(rz)); e.scale=(s,)*3
     for me,mw in LIBM[name][1]: o=bpy.data.objects.new(name,me); col.objects.link(o); o.parent=e; o.matrix_local=mw
     return e
+
+# ------------------------------------------------------------------ episode 2
+AGE['fat2']=(.90,1.04,.91,(2.10,1.20,1.92),.91,.90,.87,(.69,.64,.655),.452) # Rook half way through the training
+AGE['brute']=(.80,.92,1.06,(2.72,1.36,1.92),1.02,1.00,1.12,(.66,.62,.60),.432) # Grub: a wall on short legs, still a little lower than Rook
+def o_grub(s,c,c2,sk):
+    w,d,h=s.dim[3]; T=s.b['T']; lw,aw=s.dim[2],s.dim[6]; s.legs(cloth('#33302e'),leather('#2c1d15')); box('bo',(w,d*.96,h),c,T,(0,0,h/2),bev=.16,seg=6,taper=.86); s.arms(c,sk,roll=True); lt=leather('#4a2d1c'); ir=metal('#6f7078',.4)
+    box('ap',(w*.62,.08,h*1.02),lt,T,(0,-d*.50,h*.44),bev=.04); box('ap2',(w*.62,.08,.78),lt,T,(0,-d*.53,-.34),(-6,0,0),bev=.04); box('be',(w*.94,d*1.04,.24),leather('#1f1410'),T,(0,0,.16),bev=.05); box('bk',(.46,.10,.36),ir,T,(0,-d*.57,.16),bev=.05)
+    for sg in(-1,1): box('as',(.15,d*1.02,.10),lt,T,(sg*w*.24,0,h+.01),bev=.03); box('fu',(w*.36,d*1.04,.34),M_('gfur',lambda: mat('gfur','#4c4038',.95,bump=.9,bscale=22,noise=.2,sheen=.8)),T,(sg*w*.34,0,h-.03),(0,sg*12,0),bev=.14,seg=6)
+    for i in range(6): box('bl',(.22,.05,.30),cloth('#d8caa4',30),T,((i%3-1)*.44+.05*(i//3),-d*.565-.02*(i%2),.72+.40*(i//3)),(0,(-9,6,-4,8,-6,10)[i],0),bev=.01) # unpaid bills pinned on his apron
+    for i in range(9): cyl(.055,.05,(sg_:=(i%2*2-1)*0+(-.62+.155*i),-d*.60,.42-.16*math.sin(math.pi*i/8)+.0),ir,parent=T).rotation_euler=(D(90),0,D(20*(-1)**i))
+    for k in 'RL': e=s.b['el'+k]; box('br',(aw*1.06,aw*1.08,.34),leather('#241712'),e,(0,0,-s.dim[5]*.52),bev=.05); [box('sp',(.07,.10,.07),ir,e,(aw*.30*j,-aw*.57,-s.dim[5]*.52),bev=.02) for j in(-1,0,1)]; box('kn',(aw*.9,.10,.13),ir,s.b['hand'+k],(0,-aw*.47,.04),bev=.03)
+P.o_grub=o_grub
+def grub():
+    bl=hairm('#1f1715')
+    def hr(H,hd): beard(H,hd,bl,12,lon=.72,n=110); [lock_tail(H,hd,bl,sd) for sd in(-1,1)]; box('sc1',(.03,.03,.34),plain('#e2a58a',.5),H,(-hd[0]*.42,-hd[1]*1.01,hd[2]*.62),(0,24,0),bev=.01); [cyl(.075,.03,(sd*hd[0]*1.10,-.02,-.20),gold(),parent=H).__setattr__('rotation_euler',(0,D(90),0)) for sd in(-1,1)]
+    return P('gr','brute','#c08462','grub','#5b2f28','#5b2f28',hair=hr)
+def lock_tail(H,hd,m,sd): # two braids in the beard
+    for i in range(6): box('bd',(.17-.015*i,.16-.012*i,.15),m,H,(sd*.24,-hd[1]*1.12-.02,-hd[2]*1.18-.135*i),(0,0,45 if i%2 else 0),bev=.05)
+    box('bt',(.17,.17,.07),gold(),H,(sd*.24,-hd[1]*1.12-.02,-hd[2]*1.18-.62),bev=.02)
+def o_tam(s,c,c2,sk):
+    """every colour on him is a little washed out: he is fading from the world"""
+    w,d,h=s.dim[3]; T=s.b['T']; f=h/1.86; s.legs(cloth('#4b4f55'),leather('#5a5048')); s.torso(c,flaps=.46,trim=metal('#a9adb3',.4)); s.arms(c2,sk,wrist=leather('#5a5048')); ck=cloth('#7f8a90',46); si=metal('#b9bdc4',.3)
+    box('vn',(w*.24,.05,h*.46),c2,T,(0,-d*.5,h*.76),bev=.02); [box('lc',(.24,.035,.035),leather('#5a5048'),T,(0,-d*.53,h-.16-.15*i),(0,24*(-1)**i,0),bev=.012) for i in range(3)]; box('sx',(.13,d*1.08,2.0*f),leather('#5a5048'),T,(0,0,h*.55),(0,-40,0),bev=.03); box('bag',(.46,.26,.42),leather('#6b5f54'),T,(w*.47,-d*.30,-.02),bev=.08); box('bagf',(.48,.28,.20),leather('#5a5048'),T,(w*.47,-d*.30,.13),bev=.05)
+    box('hood',(w*.98,d*.62,.40),ck,T,(0,d*.40,h+.02),(14,0,0),bev=.17,seg=6)
+    for sg in(-1,1): box('cw',(w*.34,d*1.10,.15),ck,T,(sg*w*.35,.03,h+.01),(0,sg*11,0),bev=.07,seg=5); box('cf',(w*.17,.10,h*.34),ck,T,(sg*w*.38,-d*.53,h*.84),(0,sg*-12,0),bev=.04)
+    cyl(.13,.06,(-w*.20,-d*.60,h*.93),si,parent=T).rotation_euler=(D(90),0,0); s.flags.append(flag(T,ck,w*1.02,2.7,(0,d*.60,h-.02),rows=24,cols=9))
+P.o_tam=o_tam
+def tam(): return P('tm','man','#e6bd9f','tam','#66747c','#c9c6bd',hair=lambda H,hd:hair_short(H,hd,hairm('#8d8272'),51,n0=42,lay=5,messy=1.35,fr=60,side=100,back=124,lift0=.03))
+def o_sable(s,c,c2,sk):
+    w,d,h=s.dim[3]; T=s.b['T']; f=h/1.62; blk=leather('#1c1718'); rd=c; g_=metal('#c0703a',.3); s.legs(cloth('#231d20'),blk); box('bo',(w,d,h),blk,T,(0,0,h/2),bev=.08,taper=.80); s.arms(rd,leather('#241c1c'),wrist=blk); aw=s.dim[6]
+    for sg in(-1,1): box('co',(w*.36,.09,h*.96),rd,T,(sg*w*.30,-d*.50,h*.50),(0,sg*4,0),bev=.04); box('cs',(.09,d*1.02,h*.98),rd,T,(sg*w*.49,0,h*.50),(0,sg*5,0),bev=.04); box('ct',(.05,.10,h*.96),g_,T,(sg*w*.13,-d*.52,h*.50),(0,sg*4,0),bev=.015); box('sk1',(w*.42,.08,1.15),rd,s.b['hi'+('R' if sg<0 else 'L')],(sg*w*.06,-d*.40,-.50),(-6,0,0),bev=.03); box('lap',(w*.22,.10,h*.30),rd,T,(sg*w*.24,-d*.56,h*.88),(0,sg*28,0),bev=.03)
+    box('cb',(w*1.0,.10,h),rd,T,(0,d*.50,h*.50),bev=.04); s.flags.append(flag(T,rd,w*1.05,1.9,(0,d*.54,.30),trim=g_)); [box('blt',(w*.93,d*1.08,.10),blk,T,(0,0,.12+.20*i),(0,(-1)**i*5,0),bev=.03) for i in range(2)]; box('bk',(.24,.08,.22),g_,T,(0,-d*.56,.14),bev=.03)
+    for i in range(3): cyl(.055,.20,(-.34+.13*i,-d*.60,.34),plain('#5a1d14',.2),parent=T)
+    for sg,k in((-1,'R'),(1,'L')):
+        for i in range(2): box('pa',(aw*(1.42-.1*i),aw*(1.42-.1*i),.17),blk,s.b['sh'+k],(sg*.03,0,.20-.15*i),(0,sg*-10,0),bev=.07,seg=5)
+    box('chok',(.50,.50,.12),blk,s.b['N'],(0,-.01,.02),bev=.04)
+P.o_sable=o_sable
+def sable():
+    def hr(H,hd): hair_long(H,hd,hairm('#17100f'),61,lon=1.25,n0=60,lay=3,flare=.10); hair_long(H,[a*1.02 for a in hd],hairm('#7d1f12'),62,lon=1.45,n0=20,lay=1,flare=.13); ring_band(H,hd,.36,metal('#c0703a',.3),.020,tilt=.0)
+    return P('sa','lady','#d9a27e','sable','#6b1c18','#241c1c',hair=hr)
+def rook_mid(): return P('rf','fat2',SKIN['rook'],'fat',hair=lambda H,hd:(hair_short(H,hd,hairm('#6b2c14'),8,messy=1.4,fr=60,side=106,back=132,wd=(.06,.11)),beard(H,hd,hairm('#6b2c14'),4,lon=.24,n=80)))
