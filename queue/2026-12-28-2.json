@@ -1,6 +1,6 @@
 {
  "style": "clip",
- "topic": "Napoleon (countdown number five) with the five-people opening, waiting for Neel to OK this version",
+ "topic": "Napoleon (countdown number five) with the five-people opening",
  "hook": "These five people should have given up. None of them did.",
  "caption": "A wall of guns. One man walks straight at it. 🪖\n\nMarch 1815: the king's soldiers block Napoleon's road. He opens his coat and dares them to shoot. They join him instead.\n\n(True story, told with cartoon gags. His exact words differ between accounts.)\n\nWho is number one? 👇\n\n#history #napoleon #mindset #storytime #animation",
  "hook_test": {
@@ -14,5 +14,5 @@
  "file": "clips/napoleon-2.mp4",
  "date": "2026-12-28",
  "slot": 10,
- "hold": true
+ "hold": false
 }
