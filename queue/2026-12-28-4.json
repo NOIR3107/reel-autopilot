@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Colour Championship, race 1: the Eraser rubs out one colour for good",
+ "hook": "Pick a color. Right now!",
+ "caption": "Pick a color. One gets destroyed today. Forever. 🏁\n\nBrown is out of the championship. Next race, the Eraser hunts the color with the fewest votes.\n\n1️⃣ Follow\n2️⃣ Comment your color\n\nOnly followers' votes count. One vote each. Which color are you saving? 👇\n\n#animation #race #colors #3danimation #f1",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.18,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.0
+ },
+ "file": "clips/color-championship-1.mp4",
+ "date": "2026-12-28",
+ "slot": 12,
+ "hold": false
+}
