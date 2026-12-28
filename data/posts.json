@@ -2129,5 +2129,34 @@
     },
     "media_id": "18103950146103172",
     "permalink": "https://www.instagram.com/reel/Dhd6KRwyOtl/"
+  },
+  {
+    "date": "2026-12-28",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Run from Morg (dodge with your real head), waiting for Neel to OK the finished video",
+    "hook": "He's behind you! Run!",
+    "caption": "Move your REAL head or he eats you 😈\n\nLeft, right, duck. 22 dodges, and it gets faster.\nComment your score out of 22 👇\n\n#gaming #challenge #reflexes #3danimation #animation",
+    "file": "media/2026-12-28.mp4",
+    "seconds": 30.9,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 60.29,
+        "start_motion": 0.73,
+        "still": 0,
+        "sound_at": 0,
+        "late": 29.36
+      }
+    },
+    "media_id": "18101027372149634",
+    "permalink": "https://www.instagram.com/reel/DhfFv9xA0Gm/",
+    "story_id": "17899149924437540"
   }
 ]
