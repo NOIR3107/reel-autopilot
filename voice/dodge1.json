@@ -1,0 +1,82 @@
+[
+ {
+  "key": "dodge1__0",
+  "room": 1.0,
+  "text": "He's behind you! Run!",
+  "say": "Terrified, urgent, full shout. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__1",
+  "room": 0.62,
+  "text": "Right!",
+  "say": "Quick bark of a warning. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__2",
+  "room": 0.62,
+  "text": "Left!",
+  "say": "Quick bark of a warning. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__3",
+  "room": 0.62,
+  "text": "Duck!",
+  "say": "Quick bark of a warning, panicked. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__4",
+  "room": 1.0,
+  "text": "Faster!",
+  "say": "Urgent, pushing, rising. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__5",
+  "room": 1.1,
+  "text": "He's angry!",
+  "say": "Alarmed, wide eyed. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__6",
+  "room": 1.2,
+  "text": "Last level!",
+  "say": "Breathless, all or nothing. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__7",
+  "room": 1.6,
+  "text": "You made it!",
+  "say": "Pure relief, laughing, out of breath. Shouted live at one person in real danger, right in their ear, huge energy, crisp and short.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dodge1__8",
+  "room": 1.5,
+  "text": "No, you didn't.",
+  "say": "Quiet, close, delighted, savouring every word, then a low chuckle.",
+  "takes": 6,
+  "design": "An ancient giant demon, enormously deep, slow, gravelly male voice, cruel and amused, theatrical cartoon villain, British."
+ },
+ {
+  "key": "dodge1__9",
+  "room": 2.2,
+  "text": "How many did you dodge?",
+  "say": "Mocking, slow, straight at the listener, a cruel smile in the voice.",
+  "takes": 6,
+  "design": "An ancient giant demon, enormously deep, slow, gravelly male voice, cruel and amused, theatrical cartoon villain, British."
+ }
+]
