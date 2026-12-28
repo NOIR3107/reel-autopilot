@@ -1,0 +1,2 @@
+# bash draft.sh <width> <samples> <out> <step> <shots...>
+W=$1 S=$2 O=$3 N=$4; shift 4; mkdir -p $O; n=$(python3 -c "import json;print(sum(s['frames'] for s in json.load(open('tl.json'))))"); for s in "$@"; do SHOT=$s STEP=$N /home/claude/bl/bin/python shots.py $W $S $O 0-$n 2>&1 | grep -E "Error|line [0-9]+, in|FRAME" | grep -v CUEW | awk -v s=$s '/FRAME/{n++;t=$4} !/FRAME/{print} END{print s,n" frames, last",t,"s"}'; done

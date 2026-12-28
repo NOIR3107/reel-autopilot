@@ -18,12 +18,17 @@ im.save('art/track.jpg',quality=93)
 W,H=1400,1000; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
 def blob(p,w,c): d.line(p,fill=c,width=w,joint='curve'); [d.ellipse([x-w/2,y-w/2,x+w/2,y+w/2],fill=c) for x,y in p]
 for s in(-1,1):
-    X=lambda x:W/2+s*x; q=[(X(95),365),(X(520),190),(X(560),330),(X(430),455),(X(190),450)]; d.polygon(q,fill=(255,250,232)); blob(q+q[:1],30,INK); d.ellipse([X(300)-62,305,X(300)+62,429],fill=(214,24,30)); d.ellipse([X(292)-24,330,X(292)+24,410],fill=INK); blob([(X(45),330),(X(590),95)],64,INK); blob([(X(60),180),(X(110),260)],18,INK)
+    X=lambda x:W/2+s*x; q=[(X(95),365),(X(520),190),(X(560),330),(X(430),455),(X(190),450)]; d.polygon(q,fill=(255,250,232)); blob(q+q[:1],30,INK); blob([(X(45),330),(X(590),95)],64,INK); blob([(X(60),180),(X(110),260)],18,INK)
+im.save('art/eyes.png'); im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
 m=[(150,640),(330,585),(700,560),(1070,585),(1250,640),(1140,850),(920,925),(700,940),(480,925),(260,850)]; d.polygon(m,fill=(60,10,22)); up=[(190+i*102,628-62*math.sin((i+.5)/10*math.pi)+10) for i in range(11)]; 
 for i in range(10): (a0,b0),(a1,b1)=up[i],up[i+1]; t=[(a0,b0),(a1,b1),((a0+a1)/2,(b0+b1)/2+118-26*(i%2))]; d.polygon(t,fill=(255,250,232)); blob(t+t[:1],12,INK)
 for i in range(8): a0=290+i*103; b=895+34*math.sin((i+.5)/8*math.pi); t=[(a0,b-4),(a0+103,b-4),(a0+51,b-96+20*(i%2))]; d.polygon(t,fill=(255,250,232)); blob(t+t[:1],12,INK)
-blob(m+m[:1],32,INK); im.save('art/face.png')
+blob(m+m[:1],32,INK); im.save('art/mouth.png'); im=Image.new('RGBA',(200,200),(0,0,0,0)); d=ImageDraw.Draw(im); d.ellipse([4,4,196,196],fill=(214,24,30)); d.ellipse([64,36,136,164],fill=INK); im.save('art/pupil.png')
 # cardboard sleeve
 W,H=1600,900; im=Image.new('RGB',(W,H),(22,34,92)); d=ImageDraw.Draw(im); d.rectangle([0,0,W,120],fill=(250,248,240)); d.rectangle([0,120,W,190],fill=(20,20,26)); d.rectangle([0,H-150,W,H],fill=(250,248,240)); d.rectangle([0,H-215,W,H-150],fill=(20,20,26)); f=F(300); d.text((W/2,H/2+4),'ERASER',font=f,fill=(250,248,240),anchor='mm'); n=rg.normal(0,5,(H,W,1)); Image.fromarray(np.clip(np.asarray(im)+n,0,255).astype(np.uint8)).save('art/sleeve.jpg',quality=93)
 # what the eraser leaves behind: bare paper with a ghost of the track and rubbed streaks
 W,H=1024,4096; rg=np.random.default_rng(8); al=np.full((H,W),238.,np.float32); st=cv2.GaussianBlur(rg.normal(0,1,(H//8,W)).astype(np.float32),(0,0),1.2); st=cv2.resize(st,(W,H)); st=cv2.GaussianBlur(st,(0,0),sigmaX=1.6,sigmaY=30); al-=np.clip(st/st.std()*26,0,95); xs=np.arange(W); e=np.minimum(xs,W-1-xs)[None]+cv2.GaussianBlur(rg.normal(0,1,(H,1)).astype(np.float32),(0,0),14)*160; al*=np.clip((e-14)/26,0,1); im=np.dstack([np.full((H,W),240),np.full((H,W),236),np.full((H,W),238),al]).astype(np.uint8); Image.fromarray(im,'RGBA').save('art/blank.png')
+# the sticky note with the rule
+im=Image.new('RGB',(1000,560),(255,226,84)); d=ImageDraw.Draw(im); n=rg.normal(0,3,(560,1000,1)); d.rectangle([0,0,1000,44],fill=(247,214,66))
+for t,y,s,c in(('1. FOLLOW',150,150,INK),('2. COMMENT',302,132,INK),('YOUR COLOR',446,124,(206,18,30))): d.text((500,y),t,font=F(s),fill=c,anchor='mm')
+im=Image.fromarray(np.clip(np.asarray(im)+n,0,255).astype(np.uint8)); im.save('art/note.jpg',quality=94)
