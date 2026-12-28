@@ -1,0 +1,138 @@
+[
+ {
+  "key": "colour1__0",
+  "room": 2.0,
+  "text": "Pick a colour. Right now!",
+  "say": "Urgent and playful, a dare. Punch 'right now'. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__1",
+  "room": 3.0,
+  "text": "One of them gets destroyed today. Forever.",
+  "say": "Fast and dangerous, then drop low and dark on the last word. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__2",
+  "room": 3.4,
+  "text": "This is the Eraser. He hunts whoever is last.",
+  "say": "Low, slow and scary, like naming a monster. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__3",
+  "room": 1.4,
+  "text": "Red takes the lead!",
+  "say": "Explosive race commentary, shouting over engines. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__4",
+  "room": 1.6,
+  "text": "Blue floods the track!",
+  "say": "Excited, louder, rising. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__5",
+  "room": 1.9,
+  "text": "Green fights back with vines!",
+  "say": "Amazed, racing through the words. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__6",
+  "room": 2.0,
+  "text": "And Purple... teleports?!",
+  "say": "Commentator completely confused, voice cracking up on the last word. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__7",
+  "room": 2.6,
+  "text": "Yellow drops bananas! Orange spins out!",
+  "say": "Laughing with delight, then a big 'ohhh' of pain for Orange. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__8",
+  "room": 1.2,
+  "text": "Pink is last!",
+  "say": "Sudden panic, almost a scream. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__9",
+  "room": 2.0,
+  "text": "One bubble... and she's gone!",
+  "say": "Hold your breath, then burst with joy and relief. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__10",
+  "room": 2.6,
+  "text": "And Brown... never saw it coming.",
+  "say": "Slow, quiet, dreading it, full of pity. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__11",
+  "room": 2.2,
+  "text": "Brown is gone. For good.",
+  "say": "Shocked and solemn, a long beat between the two sentences. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__12",
+  "room": 3.9,
+  "text": "Seven colours left. Next, he hunts the one with the fewest votes.",
+  "say": "Quiet and tense, building to the last three words. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__13",
+  "room": 3.0,
+  "text": "Save yours. Follow... then comment your colour!",
+  "say": "Pleading, then a bright, urgent call to action. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__14",
+  "room": 2.6,
+  "text": "If you don't follow, your vote doesn't count.",
+  "say": "Playful warning, one eyebrow up, very clear. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "colour1__15",
+  "room": 1.8,
+  "text": "You... are last.",
+  "say": "Slow, delighted, licking his lips, savouring every word.",
+  "takes": 6,
+  "design": "An ancient giant rubber monster, enormously deep, slow, squeaky-gravelly male voice, cruel and amused, theatrical cartoon villain, British."
+ },
+ {
+  "key": "colour1__16",
+  "room": 1.4,
+  "text": "Who's next?",
+  "say": "A slow, hungry whisper that turns into a grin.",
+  "takes": 6,
+  "design": "An ancient giant rubber monster, enormously deep, slow, squeaky-gravelly male voice, cruel and amused, theatrical cartoon villain, British."
+ }
+]
