@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "366 birthdays, one survives: every date of the year against a paper shredder",
+ "hook": "366 birthdays. Only one survives.",
+ "caption": "366 birthdays. Only one survives. 🎂\n\nHow far did yours get?\n\n1️⃣ Follow\n2️⃣ Comment your date\n\nThe date with the most followers' votes gets a head start in the next race. One vote each. The winner was drawn at random.\n\n#animation #birthday #race #3danimation #storytime",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.1,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0.0
+ },
+ "file": "clips/birthday-survival-1.mp4",
+ "date": "2026-12-30",
+ "slot": 3,
+ "hold": false
+}
