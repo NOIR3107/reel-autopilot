@@ -1,0 +1,146 @@
+[
+ {
+  "key": "dates1__0",
+  "room": 3.8,
+  "text": "Three hundred sixty-six birthdays. Only one survives.",
+  "say": "Dangerous and thrilling, a movie trailer whisper that grows. Hit the word 'one'. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__1",
+  "room": 1.6,
+  "text": "Find yours. Now!",
+  "say": "Urgent, a dare, fast. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__2",
+  "room": 3.0,
+  "text": "Three... two... one... run!",
+  "say": "A slow tense countdown, then scream the last word. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__3",
+  "room": 3.4,
+  "text": "The hole punch! It stamps the numbers right out of them!",
+  "say": "Shocked, racing, half laughing in horror. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__4",
+  "room": 4.0,
+  "text": "Coffee flood! Goodbye, February fourteenth. Heartbreaking.",
+  "say": "Shout the first two words, then mock-sad and tender, a sob on the last word. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__5",
+  "room": 3.4,
+  "text": "Giant scissors! New Year's Day... cut short.",
+  "say": "Shout the first two words, then a wicked little joke with a grin. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__6",
+  "room": 2.6,
+  "text": "The fan! There goes all of June!",
+  "say": "Amazed, voice blown away by the wind, rising. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__7",
+  "room": 3.0,
+  "text": "February twenty-ninth waited four years for this...",
+  "say": "Warm, hopeful, full of pity, slowing down. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__8",
+  "room": 1.2,
+  "text": "And it's gone.",
+  "say": "Flat, deadpan, tiny pause before 'gone'. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__9",
+  "room": 2.4,
+  "text": "Twelve left! Is yours still in?",
+  "say": "Breathless, leaning in, a real question. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__10",
+  "room": 4.6,
+  "text": "Three left! October nineteenth. May fifteenth. April ninth.",
+  "say": "Final-lap excitement, each date like introducing a champion. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__11",
+  "room": 2.4,
+  "text": "Stapler! April ninth is out!",
+  "say": "A sudden yell, then a groan. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__12",
+  "room": 2.2,
+  "text": "May fifteenth trips! Oh no!",
+  "say": "Horrified, almost a scream. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__13",
+  "room": 3.8,
+  "text": "October nineteenth wins! The last day of the year standing!",
+  "say": "Explosive joy, screaming like a cup final. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__14",
+  "room": 2.4,
+  "text": "So... how far did your birthday get?",
+  "say": "Calm again, playful, one eyebrow up. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__15",
+  "room": 4.8,
+  "text": "Follow, then comment your date. Most followers' votes gets a head start next time.",
+  "say": "Bright, friendly, urgent, very clear. A thrilled, very expressive sports commentator talking straight to one person, big contrast, crisp words.",
+  "takes": 6,
+  "voice": "Aiden"
+ },
+ {
+  "key": "dates1__16",
+  "room": 1.8,
+  "text": "Happy... birthday.",
+  "say": "Slow, delighted and cruel, savouring the second word.",
+  "takes": 6,
+  "design": "A huge old office machine that is alive: enormously deep, slow, grinding metallic male voice, cruel and amused, theatrical cartoon villain, British."
+ },
+ {
+  "key": "dates1__17",
+  "room": 1.6,
+  "text": "See you next year.",
+  "say": "Low, amused, licking his lips, a threat.",
+  "takes": 6,
+  "design": "A huge old office machine that is alive: enormously deep, slow, grinding metallic male voice, cruel and amused, theatrical cartoon villain, British."
+ }
+]
