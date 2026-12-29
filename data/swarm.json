@@ -1,24 +1,25 @@
 {
- "battle": 17,
- "seed": 156,
- "wins": [
-  "Rock",
-  "Ice",
-  "Elephant",
-  "Phone",
-  "Virus",
-  "Paper",
-  "Vampire",
-  "Hunter",
-  "Cloud",
-  "Dog",
-  "Student",
-  "Samosa",
-  "Alien",
-  "Tree",
-  "Paper",
-  "Fire",
-  "Virus"
- ],
- "requests": []
+  "battle": 18,
+  "seed": 157,
+  "wins": [
+    "Rock",
+    "Ice",
+    "Elephant",
+    "Phone",
+    "Virus",
+    "Paper",
+    "Vampire",
+    "Hunter",
+    "Cloud",
+    "Dog",
+    "Student",
+    "Samosa",
+    "Alien",
+    "Tree",
+    "Paper",
+    "Fire",
+    "Virus",
+    "Sleep"
+  ],
+  "requests": []
 }

@@ -2216,5 +2216,34 @@
     "media_id": "17904209541396416",
     "permalink": "https://www.instagram.com/reel/DhgAC_ExK8g/",
     "story_id": "18061421867814480"
+  },
+  {
+    "date": "2026-12-29",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "swarm",
+    "topic": "who wins 18: Phone Study Sleep",
+    "hook": "Who wins?",
+    "caption": "📱 📚 😴 Who wins? Pick one before it ends 👀\n\nphone kills study, study kills sleep, sleep kills phone.\n\nComment the next battle and I'll make it 👇\n\n#whowins #simulation #animation #rockpaperscissors #reels",
+    "file": "media/2026-12-29.mp4",
+    "seconds": 39.381,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 68.12,
+        "start_motion": 0.32,
+        "still": 0,
+        "sound_at": 0,
+        "late": 8.3
+      }
+    },
+    "media_id": "17951446209389915",
+    "permalink": "https://www.instagram.com/reel/DhhnXQwv5uX/",
+    "story_id": "17924146713559466"
   }
 ]
