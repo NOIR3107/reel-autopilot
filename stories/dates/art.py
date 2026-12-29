@@ -9,3 +9,6 @@ for m,n,c in M:
 assert i==366; a=np.asarray(A).astype(np.int16); a=a+np.random.default_rng(1).normal(0,2.5,a.shape[:2]+(1,)).astype(np.int16); Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save('art/pages.png')
 # the shredder's label
 im=Image.new('RGB',(900,220),(246,196,20)); d=ImageDraw.Draw(im); [d.polygon([(k,0),(k+60,0),(k-60,220),(k-120,220)],fill=(24,22,26)) for k in range(0,1100,120)]; d.rectangle([110,34,790,186],fill=(250,248,240)); d.text((450,108),'NO MERCY 366',font=F(92),fill=(200,20,24),anchor='mm'); im.save('art/label.png')
+im=Image.new('RGB',(1000,700),(255,226,84)); d=ImageDraw.Draw(im); d.rectangle([0,0,1000,60],fill=(247,214,66))
+for t,y,s,c in(('1. FOLLOW',190,150,INK),('2. COMMENT',370,138,INK),('YOUR DATE',550,150,(206,18,30))): d.text((500,y),t,font=F(s),fill=c,anchor='mm')
+im.save('art/note.jpg',quality=94)

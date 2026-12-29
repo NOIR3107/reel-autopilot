@@ -1,0 +1,23 @@
+exec(open('../kit/mixkit.py').read()); import math
+def boom(t,g=1.,p=0.): at(t,sub(.9*g),wet=.2); at(t,R('distant-bass-boom',.35*g),R('groundhit',.4*g),pan=p)
+def hit(t,g=1.,p=0.): boom(t,g,p); at(t+.01,R('impactSoft_heavy_001',.55*g,None,.7),R('bfh1_wood_hit_02',.4*g,None,.7),pan=p)
+def feet(a,b,g=.16,n=13): [at(t,R('impactSoft_heavy_00%d'%(i%5),g*float(rg.uniform(.5,1)),.12,float(rg.uniform(1.7,2.5))),pan=float(rg.uniform(-.8,.8))) for i,t in enumerate(np.arange(a,b,1/n))]
+def rip(t,g=.4,p=0.): at(t,R('paper-3',g,.35,1.3),R('scratch_00%d'%(1+int(t*7)%5),g*.6,.2,1.2),pan=p)
+def machine(a,b,g=.2): bed('Engine2Loop',a,b,g,.55); bed('Engine1Loop',a,b,g*.55,1.9); [rip(t,g*1.1,float(rg.uniform(-.6,.6))) for t in np.arange(a+.1,b,.23)]
+def growl(a,b,g=.14): bed('creature_monster_02',a,b,g,.55)
+z=Z['hook']; c=z+Q['hook'][0]; machine(z,E['hook'],.3); feet(z,E['hook'],.15); hit(z+.1,1.1); at(z+.15,R('gasp1',.22)); [at(z+t,R('scream-3',.07,.6,1.6+.1*i),pan=(-.6,.6)[i%2]) for i,t in enumerate((.5,1.7,2.9))]; at(c-.15,R('whoosh-for-whip-zoom',.45)); hit(c,.9); growl(c-.2,E['hook'],.22)
+z=Z['wall']; q=[z+t for t in Q['wall']]; [at(z+.05+.09*i,R('bfh1_wood_hit_01',.07,.1,1.9+.02*i),pan=math.sin(i)*.7) for i in range(int((q[0]-z)/.09))]; [hit(t,.6+.15*i) for i,t in enumerate(q[:3])]; at(q[3]-.05,R('whoosh-for-whip-zoom',.5)); hit(q[3],1.3); [at(q[3]+.02*i,R('paper-3',.16,.3,1.2+.02*i),pan=math.sin(i)) for i in range(28)]
+z=Z['punch']; feet(z,E['punch']-1.2,.18); t=z+Q['punch'][0]; i=0
+while t<E['punch']-.1: hit(t,1.05,(-.4,.4)[i%2]); at(t+.02,R('impactSoft_heavy_004',.5,None,1.5),pan=(-.4,.4)[i%2]); at(t-.18,R('fast-metal-whoosh',.25)); [at(t+.12+.05*k,R('cartoon-pop',.1,None,1.2+.1*k)) for k in range(4)]; t+=.52; i+=1
+z=Z['coffee']; a,b,d=[z+t for t in Q['coffee']]; feet(z,b,.16); at(a-.3,R('super-slow-whoosh',.35,.7,.9)); hit(a+.3,1.); bed(S('water_flow-1'),a+.2,E['coffee'],1.,.8); [splash(a+.35+.28*i,.6,(-.5,.5)[i%2]) for i in range(9)]; [at(b+.3*i,R('bubble-1-2',.2,None,.8+.1*i)) for i in range(6)]; at(d+.35,R('bubble-1',.4,None,.6))
+z=Z['scissors']; feet(z,E['scissors']-1.4,.16); 
+for i,t in enumerate([Q['scissors'][0],Q['scissors'][1],Q['scissors'][1]+.95]): t=z+t; at(t-.17,R('fast-metal-whoosh',.5)); at(t,R('scratch_002',.9,None,1.8),R('impactSoft_heavy_002',.7,None,1.7)); boom(t,.8); rip(t+.03,.5)
+z=Z['fan']; c=z+Q['fan'][0]; feet(z,c,.15); bed('Engine1Loop',z,E['fan'],.12,2.2); bed(S('wind-2'),c-.4,E['fan'],1.1); at(c-.1,R('super-slow-whoosh',.6,1.2,1.1)); [at(c+.1+.07*i,R('paper-3',.22,.3,1.1+.04*i),pan=-.6+.1*i) for i in range(12)]; at(c+.35,R('scream-1',.1,.8,1.4),pan=.6)
+z=Z['leap']; c,d=[z+t for t in Q['leap']]; machine(z,E['leap'],.2); feet(z,c,.1); at(c-.1,R('gasp1',.3)); at(c+.1,R('super-slow-whoosh',.4,.7,1.2)); hit(c+.8,1.); rip(c+.82,.8); rip(c+.95,.6); growl(d-.2,E['leap'],.2); at(d-.1,R('whoosh-for-whip-zoom',.35))
+z=Z['twelve']; c=z+Q['twelve'][0]; feet(z,c,.2,9); machine(z,E['twelve'],.09); at(c-.3,R('super-slow-whoosh',.5,.35,1.4)); hit(c,1.5); [at(c+.05+.06*i,R('bfh1_wood_hit_01',.3*.8**i,None,1.+.1*i)) for i in range(7)]
+z=Z['three']; feet(z,E['three'],.22,7); machine(z,E['three'],.09); [(at(z+t-.2,R('whoosh-for-whip-zoom',.3)),boom(z+t+.35,.45)) for t in Q['three']]
+z=Z['stapler']; c=z+Q['stapler'][0]; feet(z,E['stapler'],.2,7); machine(z,E['stapler'],.08); at(c-.4,R('super-slow-whoosh',.45,.4,.9)); hit(c,1.5,.3); at(c+.02,R('impactSoft_heavy_003',.7,None,1.3),pan=.3); at(c+.12,R('cartoon-balloon-pop',.2,None,.7),pan=.3)
+z=Z['trips']; c,d=[z+t for t in Q['trips']]; feet(z,c,.2,7); machine(z,E['trips'],.16); at(c,R('popping-squeak',.4)); at(c+.3,R('impactSoft_heavy_002',.6,None,1.2)); at(d-.1,R('scream-3',.13,.7,1.5)); hit(d+.45,1.); rip(d+.47,.8); rip(d+.6,.6)
+z=Z['wins']; c=z+Q['wins'][0]; at(z+.1,R('super-slow-whoosh',.4,1.3,.9)); hit(c,1.1); [at(c+.02+.05*i,R('cartoon-pop',.25,None,1.+.05*i),pan=math.sin(i)*.7) for i in range(9)]; at(c+.1,R('magical-appearance-poof',.4),R('teleport-shimmer',.22,1.2,1.3))
+z=Z['vote']; c=z+Q['vote'][0]; at(c-.22,R('whoosh-for-whip-zoom',.4)); at(c,R('impactSoft_heavy_001',.8,None,1.1),R('paper-3',.6)); boom(c,.5)
+finish(hits=[Z['hook']+.1,Z['wall']+Q['wall'][3],Z['twelve']+Q['twelve'][0],Z['stapler']+Q['stapler'][0],Z['wins']+Q['wins'][0],Z['vote']+Q['vote'][0]],music=[(0,1.),(E['hook']-.05,1.),(Z['wall'],.45),(Z['wall']+Q['wall'][3]-.1,.25),(Z['wall']+Q['wall'][3],1.3),(E['fan'],1.25),(Z['leap']+.1,.4),(Z['leap']+Q['leap'][0]-.05,.2),(Z['leap']+Q['leap'][0]+.8,.9),(E['leap'],.8),(Z['twelve'],1.15),(E['trips'],1.3),(Z['wins'],.6),(Z['wins']+Q['wins'][0],1.35),(E['wins'],1.1),(Z['vote'],.85),(E['vote'],1.1)],track='chase')
