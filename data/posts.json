@@ -2273,5 +2273,34 @@
     },
     "media_id": "18145083466725969",
     "permalink": "https://www.instagram.com/reel/DhiW2URBUfL/"
+  },
+  {
+    "date": "2026-12-29",
+    "part": 4,
+    "slot": 12,
+    "hour": 12,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Morg vs Ash, episode 1",
+    "hook": "Every bell on his horns is a town he ate. Tonight, he wants yours.",
+    "caption": "246 followers. 246 warriors. One giant. 🔥\n\nEvery follower joins Ash's army.\n500 = his sword catches fire\n1,000 = Morg falls\n\nFollow before he reaches your town 👇 What's your town called?\n\n#animation #storytime #3danimation #powerscaling #anime",
+    "file": "media/2026-12-29-4.mp4",
+    "seconds": 48.033333,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 43.76,
+        "start_motion": 0.41,
+        "still": 0,
+        "sound_at": 0,
+        "late": 36.61
+      }
+    },
+    "media_id": "18130073665972497",
+    "permalink": "https://www.instagram.com/reel/DhikafIBt2D/",
+    "story_id": "18158260150542651"
   }
 ]
