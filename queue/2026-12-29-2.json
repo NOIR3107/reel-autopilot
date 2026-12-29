@@ -1,18 +1,18 @@
 {
  "style": "clip",
- "topic": "Knight series, episode 2: The Belly (Neel, Dec 29 2026 08:44: 'upload'; 8:30 PM IST was the time offered)",
- "hook": "I used to beat ninety-nine knights in a day.",
- "caption": "I used to beat ninety-nine knights in a day. Tonight I lost to one man. 🍺\n\nEpisode 2 of 7: The Belly.\n\nSomeone paid her to burn every letter. Follow now, or you'll never know who. 👀\n\nWho do you think it was? Comment it 👇\n\n#animation #robloxanimation #storytime #knight #animatedstory",
+ "topic": "",
+ "hook": "Every bell on his horns is a town he ate. Tonight, he wants yours.",
+ "caption": "246 followers. 246 warriors. One giant. 🔥\n\nEvery follower joins Ash's army.\n500 = his sword catches fire\n1,000 = Morg falls\n\nFollow before he reaches your town 👇 What's your town called?\n\n#animation #storytime #3danimation #powerscaling #anime",
  "hook_test": {
   "event": 2,
-  "event_at": 0.3,
+  "event_at": 0.36,
   "question": 2,
   "context": 0,
   "lone": 0,
-  "words_at": 0.42
+  "words_at": 0.12
  },
- "file": "clips/oathbreaker-episode-2.mp4",
+ "file": "clips/morg-1.mp4",
  "date": "2026-12-29",
  "slot": 10,
- "noStory": true
+ "hold": false
 }
