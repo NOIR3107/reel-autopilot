@@ -2302,5 +2302,34 @@
     "media_id": "18130073665972497",
     "permalink": "https://www.instagram.com/reel/DhikafIBt2D/",
     "story_id": "18158260150542651"
+  },
+  {
+    "date": "2026-12-30",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "clip",
+    "topic": "366 birthdays, one survives: every date of the year against a paper shredder",
+    "hook": "366 birthdays. Only one survives.",
+    "caption": "366 birthdays. Only one survives. 🎂\n\nHow far did yours get?\n\n1️⃣ Follow\n2️⃣ Comment your date\n\nThe date with the most followers' votes gets a head start in the next race. One vote each. The winner was drawn at random.\n\n#animation #birthday #race #3danimation #storytime",
+    "file": "media/2026-12-30.mp4",
+    "seconds": 60.9,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 56.17,
+        "start_motion": 0.44,
+        "still": 0,
+        "sound_at": 0,
+        "late": 57.63
+      }
+    },
+    "media_id": "18167080720509470",
+    "permalink": "https://www.instagram.com/reel/DhkLYWJhTpu/",
+    "story_id": "18119270672226568"
   }
 ]
