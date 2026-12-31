@@ -2360,5 +2360,34 @@
     "media_id": "18001378043840261",
     "permalink": "https://www.instagram.com/reel/DhmwEWpBGgQ/",
     "story_id": "18201307411351590"
+  },
+  {
+    "date": "2026-12-31",
+    "part": 2,
+    "slot": 10,
+    "hour": 10,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Battery race 1",
+    "hook": "Check your phone battery! Right now!",
+    "caption": "Check your battery right now. 🔋 The last digit is your runner.\n\nDid yours win?\n\nNext race, the digit with the most followers' votes gets a head start:\n\n1. Follow\n2. Comment your last digit\n\nOne vote per person. 👀\n\n#simulation #race #animation #funny #battery",
+    "file": "media/2026-12-31-2.mp4",
+    "seconds": 67.6,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 56.01,
+        "start_motion": 0.49,
+        "still": 0,
+        "sound_at": 0,
+        "late": 36.69
+      }
+    },
+    "media_id": "18363270238173410",
+    "permalink": "https://www.instagram.com/reel/DhngvQohLhg/",
+    "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"Ay7Jn_jNW85hLjFPXAAletT\"}"
   }
 ]
