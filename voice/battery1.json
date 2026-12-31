@@ -1,0 +1,194 @@
+[
+ {
+  "key": "battery1__0",
+  "room": 2.5,
+  "text": "Check your phone battery! Right now!",
+  "say": "Urgent shout, as if it is an emergency, straight in with no pause. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__1",
+  "room": 2.2,
+  "text": "The last digit is your runner!",
+  "say": "Excited, explaining a game to a friend, very clear on last digit. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__2",
+  "room": 3.0,
+  "text": "Sixty three percent? You are number three!",
+  "say": "Playful and quick, pointing at the listener on you. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__3",
+  "room": 2.2,
+  "text": "And if it drops, you switch!",
+  "say": "Sly, teasing, delighted with the rule. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__4",
+  "room": 2.8,
+  "text": "Sorry, four. You're under the phone.",
+  "say": "Suddenly soft and sympathetic, trying not to laugh. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__5",
+  "room": 3.0,
+  "text": "Seven takes the lead! Five is right behind!",
+  "say": "Fast live commentary, rising excitement. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__6",
+  "room": 2.1,
+  "text": "Watch out! Notifications!",
+  "say": "Panicked warning, then horror on the second word. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__7",
+  "room": 3.7,
+  "text": "Nine jumps over! Two gets flattened by the group chat!",
+  "say": "Impressed gasp first, then wincing and laughing. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__8",
+  "room": 2.7,
+  "text": "Airplane mode! One is flying!",
+  "say": "Amazed, joyful, voice lifting up like a plane. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__9",
+  "room": 2.4,
+  "text": "Quick! Check your battery again!",
+  "say": "Urgent, breathless, hurrying the listener. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__10",
+  "room": 2.5,
+  "text": "Did it drop? Then switch runners!",
+  "say": "Cheeky question, then a snappy order. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__11",
+  "room": 2.9,
+  "text": "Oh no. Seven needs a software update!",
+  "say": "Slow dread on oh no, then disbelief. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__12",
+  "room": 2.2,
+  "text": "Stuck at ninety nine percent!",
+  "say": "Exasperated, laughing at the pain of it. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__13",
+  "room": 1.8,
+  "text": "Zero takes the lead!",
+  "say": "Surprised and thrilled. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__14",
+  "room": 2.1,
+  "text": "Uh oh. Low battery!",
+  "say": "Quiet and nervous, then alarmed. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__15",
+  "room": 2.0,
+  "text": "Everybody, to the chargers!",
+  "say": "Shouting an order like a captain on a sinking ship. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__16",
+  "room": 3.1,
+  "text": "Eight has to hold the cable at a weird angle!",
+  "say": "Laughing, everybody knows this problem. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__17",
+  "room": 2.7,
+  "text": "Wait, who is that? It's four!",
+  "say": "Confused at first, then exploding with joy. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__18",
+  "room": 2.4,
+  "text": "Last check! Who are you now?",
+  "say": "Dramatic, building tension. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__19",
+  "room": 3.0,
+  "text": "Zero! Six! Three! And four!",
+  "say": "Counting them off faster and louder, edge of the seat. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__20",
+  "room": 2.9,
+  "text": "Here comes seven! The update is finished!",
+  "say": "Shock, voice racing, nearly out of breath. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__21",
+  "room": 3.5,
+  "text": "Four wins! Flat as a pancake, and four wins!",
+  "say": "Ecstatic scream, then laughing with delight. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__22",
+  "room": 4.3,
+  "text": "Next race, the digit with the most followers' votes gets a head start!",
+  "say": "Clear, bright, announcing a prize. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "battery1__23",
+  "room": 3.0,
+  "text": "So follow first, then comment your last digit!",
+  "say": "Friendly, urgent, warm invitation. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
