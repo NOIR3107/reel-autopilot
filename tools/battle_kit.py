@@ -26,10 +26,10 @@ class Reel:
         s.dur = round((t + tail) * 30) / 30; s.n = int(s.dur * SR); s.tt = np.arange(s.n) / SR; s.fx = np.zeros(s.n)
     def wd(s, i, w, nth=0): k = [''.join(cut.norm(x)) for x in s.P[str(i)]['text'].split()]; return round(s.at_[i][[j for j, x in enumerate(k) if x == w][nth]], 3)
     def at(s, t, y, g=1.): a = int(t * SR); y = y[-a:] if a < 0 else y; a = max(0, a); s.fx[a:a + len(y)] += y[:max(0, s.n - a)] * g
-    def mix(s, wav, music, loud, track='birthday-music/arcade.mp3'): # music: [[second, level]...]; loud: moments whose effects stay loud under the voice
+    def mix(s, wav, music, loud, track='birthday-music/arcade.mp3', again=None): # again: where the 60 s track starts over, in a quiet moment. music: [[second, level]...]; loud: moments whose effects stay loud under the voice
         n = s.n; v = np.zeros(n)
         for a, y in s.vo: k = int(a * SR); v[k:k + len(y)] += y[:n - k]
-        mu, _ = librosa.load(f'{R}/voice/{track}', sr=SR, mono=False, duration=s.dur + 1); mu = mu[:, :n] / np.sqrt((mu ** 2).mean()) * .1 * np.interp(s.tt, *zip(*music))
+        mu, _ = librosa.load(f'{R}/voice/{track}', sr=SR, mono=False, duration=s.dur + 1); mu = mu if again is None else np.concatenate([mu[:, :int(again * SR)], mu], 1); mu = mu[:, :n] / np.sqrt((mu ** 2).mean()) * .1 * np.interp(s.tt, *zip(*music))
         en = np.convolve(np.abs(v), np.ones(4800) / 4800, 'same'); k = int(.16 * SR); talk = np.convolve((en > .012).astype(float), np.ones(k) / k, 'same'); free = np.min([np.abs(s.tt - q - .15) for q in loud], 0) < .3
         mu = mu * (.95 - .55 * talk); fx = np.tanh(s.fx / .5) * .5 * (1 - .52 * talk * ~free); V = v * 1.75; m = mu + fx * .62 + V
         db = lambda a: 20 * np.log10(np.sqrt((V[en > .012] ** 2).mean()) / np.sqrt((a[..., en > .012] ** 2).mean())); print(f'{s.dur:.1f}s, voice over music {db(mu):.1f} dB, over music+effects {db(mu + fx * .62):.1f} dB'); print('T', s.T)
