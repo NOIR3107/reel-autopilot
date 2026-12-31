@@ -2389,5 +2389,34 @@
     "media_id": "18363270238173410",
     "permalink": "https://www.instagram.com/reel/DhngvQohLhg/",
     "story_error": "Instagram /17841427450485917/media_publish: {\"message\":\"Fatal\",\"type\":\"OAuthException\",\"code\":-1,\"error_subcode\":2207032,\"is_transient\":false,\"error_user_title\":\"Cannot Create Media\",\"error_user_msg\":\"Create media fail, please try to re-create media\",\"fbtrace_id\":\"Ay7Jn_jNW85hLjFPXAAletT\"}"
+  },
+  {
+    "date": "2026-12-31",
+    "part": 4,
+    "slot": 14,
+    "hour": 15,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Letter race 3",
+    "hook": "The monster told its mom!",
+    "caption": "The monster told its mom. 😭 We counted 246 votes: U got zero, A got 50, and M saved everybody.\n\nNext race, the letter with the fewest votes gets eaten first:\n\n1. Follow\n2. Comment the first letter of your name\n\nOne vote per person. Will your letter survive? 👀\n\n#simulation #race #animation #funny #f1",
+    "file": "media/2026-12-31-4.mp4",
+    "seconds": 40.6,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 65.13,
+        "start_motion": 0.64,
+        "still": 0,
+        "sound_at": 0,
+        "late": 34.2
+      }
+    },
+    "media_id": "18111903565975105",
+    "permalink": "https://www.instagram.com/reel/DhoCyIyp5yy/",
+    "story_id": "18083465423433773"
   }
 ]
