@@ -5,7 +5,7 @@
  "file": "clips/battery-race-1.mp4",
  "date": "2026-12-31",
  "slot": 10,
- "hold": true,
+ "hold": false,
  "caption": "Check your battery right now. 🔋 The last digit is your runner.\n\nDid yours win?\n\nNext race, the digit with the most followers' votes gets a head start:\n\n1. Follow\n2. Comment your last digit\n\nOne vote per person. 👀\n\n#simulation #race #animation #funny #battery",
  "hook_test": {
   "event": 2,
