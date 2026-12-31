@@ -1,0 +1,114 @@
+[
+ {
+  "key": "letters3__0",
+  "room": 1.9,
+  "text": "The monster told its mom!",
+  "say": "Shouting in shock and disbelief, half laughing, straight in with no pause. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__1",
+  "room": 1.9,
+  "text": "And mom just ate U!",
+  "say": "Horrified gasp, then laughing. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__2",
+  "room": 3.3,
+  "text": "Not you. The letter U! It got zero votes!",
+  "say": "Quick, cheeky correction, reassuring the listener, then breaking bad news. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__3",
+  "room": 2.8,
+  "text": "We counted two hundred and forty six votes!",
+  "say": "Amazed, proud, bright and fast. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__4",
+  "room": 2.8,
+  "text": "O, Q, X and W got one each!",
+  "say": "Wincing, breaking bad news, each letter very clear. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__5",
+  "room": 2.0,
+  "text": "So they go in the handbag!",
+  "say": "Laughing in disbelief at how silly it is. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__6",
+  "room": 2.8,
+  "text": "But A got fifty! A goes giant!",
+  "say": "Building excitement, exploding with joy on the word giant. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__7",
+  "room": 2.2,
+  "text": "And mom just flicks it away.",
+  "say": "Starting huge, then deflating completely, deadpan and stunned. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__8",
+  "room": 2.5,
+  "text": "Uh oh. Who can stop her now?",
+  "say": "Quiet, nervous, realising something bad. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__9",
+  "room": 2.7,
+  "text": "M can! Because M is for mom!",
+  "say": "Sudden burst of hope, delighted with the joke, big smile on mom. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__10",
+  "room": 2.5,
+  "text": "She loves it! Everybody is free!",
+  "say": "Melting with happiness, then cheering. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__11",
+  "room": 2.1,
+  "text": "And the little one is grounded!",
+  "say": "Laughing, teasing, like telling on a naughty kid. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__12",
+  "room": 3.4,
+  "text": "Next race, the letter with the fewest votes gets eaten first!",
+  "say": "Low, slow, dangerous, like an action movie trailer. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "letters3__13",
+  "room": 4.3,
+  "text": "So follow first, then comment your letter! Or you'll end up in the handbag!",
+  "say": "Urgent, playful warning, fast, laughing on the last word. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
