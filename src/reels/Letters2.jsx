@@ -9,7 +9,7 @@ import {bubble} from './Birthday2.jsx';
 export const letters2Frames = (p) => Math.round(p.dur * FPS);
 const AZ = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], RED = '#ff4d5e', OK = '#26c485', SKIN = '#4d1d86', DARK = '#2c0f55', RIM = '#8b45d6';
 let C = null;
-const art = () => C ??= {car: AZ.map((l, i) => car(i + 1, 0, l)), hurt: AZ.map((l, i) => car(i + 1, 2, l)),
+export const art = () => C ??= {car: AZ.map((l, i) => car(i + 1, 0, l)), hurt: AZ.map((l, i) => car(i + 1, 2, l)),
   body: sprite(760, 900, (g) => { g.strokeStyle = INK; g.lineWidth = 13;
     g.fillStyle = DARK; g.beginPath(); g.moveTo(-90, 200); g.quadraticCurveTo(-60, 350, 70, 420); g.quadraticCurveTo(50, 320, 96, 190); g.closePath(); g.fill(); g.stroke();
     g.fillStyle = '#efe2c8'; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 150, -262); g.quadraticCurveTo(d * 300, -300, d * 262, -430); g.quadraticCurveTo(d * 372, -300, d * 236, -196); g.closePath(); g.fill(); g.stroke(); } // horns
@@ -20,7 +20,7 @@ const art = () => C ??= {car: AZ.map((l, i) => car(i + 1, 0, l)), hurt: AZ.map((
   paw: sprite(190, 250, (g) => { g.strokeStyle = INK; g.lineWidth = 12; g.fillStyle = SKIN; rr(g, -40, -40, 80, 140, 36); g.fill(); g.stroke(); g.beginPath(); g.arc(0, -42, 54, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#efe2c8'; g.lineWidth = 7; for (const d of [-40, 0, 40]) { g.beginPath(); g.moveTo(d - 15, -72 + Math.abs(d) * .3); g.lineTo(d * 1.4, -122 + Math.abs(d) * .35); g.lineTo(d + 15, -72 + Math.abs(d) * .3); g.closePath(); g.fill(); g.stroke(); } })};
 const GONE = [1, 3, 4, 6];
 // mouth centre at 0,0, facing up
-function monster(g, x2, t, m, look) {
+export function monster(g, x2, t, m, look) {
   const run = t * 14, squash = 1 + .05 * m.chew, {open, rage} = m; g.save(); g.scale(squash * m.k, (2 - squash) * m.k); if (m.dizzy) g.rotate(.13 * Math.sin(t * 5));
   if (rage > .5) { const n = 22; for (const [c, R] of [['#ff3b2e', 410], ['#ff9a2e', 360]]) { g.globalAlpha = (rage - .4) * .9; g.fillStyle = c; g.beginPath(); for (let i = 0; i <= n * 2; i++) { const a = i / n / 2 * TAU, d = R * (i % 2 ? .78 : 1.02 + .14 * Math.sin(t * 19 + i * 2.3)); g.lineTo(Math.cos(a) * d * .92, 120 + Math.sin(a) * d * 1.12); } g.fill(); } g.globalAlpha = 1; }
   for (const d of [-1, 1]) put(g, x2.paw, d * 288, 24 + 70 * Math.sin(run + (d > 0 ? Math.PI : 0)), d * .16);

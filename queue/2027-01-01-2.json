@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Letter race 3",
+ "hook": "The monster told its mom!",
+ "file": "clips/letter-race-3.mp4",
+ "date": "2027-01-01",
+ "slot": 10,
+ "hold": true,
+ "caption": "The monster told its mom. 😭 We counted 246 votes: U got zero, A got 50, and M saved everybody.\n\nNext race, the letter with the fewest votes gets eaten first:\n\n1. Follow\n2. Comment the first letter of your name\n\nOne vote per person. Will your letter survive? 👀\n\n#simulation #race #animation #funny #f1",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.3,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
