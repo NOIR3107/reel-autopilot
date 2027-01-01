@@ -1,6 +1,6 @@
 {
-  "battle": 19,
-  "seed": 171,
+  "battle": 20,
+  "seed": 198,
   "wins": [
     "Rock",
     "Ice",
@@ -20,7 +20,8 @@
     "Fire",
     "Virus",
     "Sleep",
-    "Medicine"
+    "Medicine",
+    "Human"
   ],
   "requests": []
 }

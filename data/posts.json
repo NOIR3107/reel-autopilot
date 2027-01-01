@@ -2447,5 +2447,34 @@
     "media_id": "18122011055153105",
     "permalink": "https://www.instagram.com/reel/DhpN_uahJCk/",
     "story_id": "18184186690449209"
+  },
+  {
+    "date": "2027-01-01",
+    "part": 1,
+    "slot": 3,
+    "hour": 3,
+    "status": "posted",
+    "style": "swarm",
+    "topic": "who wins 20: Vampire Human Garlic",
+    "hook": "Who wins?",
+    "caption": "🧛 🧑 🧄 Who wins? Pick one before it ends 👀\n\nvampire bites human, human eats garlic, garlic repels vampire.\n\nComment the next battle and I'll make it 👇\n\n#whowins #simulation #animation #rockpaperscissors #reels",
+    "file": "media/2027-01-01.mp4",
+    "seconds": 45.674,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 75.56,
+        "start_motion": 0.3,
+        "still": 0,
+        "sound_at": 0,
+        "late": 8.61
+      }
+    },
+    "media_id": "18143003005643653",
+    "permalink": "https://www.instagram.com/reel/DhpVWUYt3nu/",
+    "story_id": "18119034998580916"
   }
 ]
