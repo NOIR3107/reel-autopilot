@@ -1,0 +1,50 @@
+[
+ {
+  "key": "newyear__0",
+  "room": 2.3,
+  "text": "Mom just ate twenty twenty six!",
+  "say": "Shouting in shock and disbelief, half laughing, straight in with no pause. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "newyear__1",
+  "room": 2.2,
+  "text": "Happy New Year, everybody!",
+  "say": "Pure joy, cheering at midnight, big warm smile. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "newyear__2",
+  "room": 3.2,
+  "text": "Four days ago, there were two hundred and forty six of you.",
+  "say": "Warm, a little nostalgic, building up to something. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "newyear__3",
+  "room": 2.5,
+  "text": "Now there are more than seven hundred!",
+  "say": "Amazed and delighted, exploding with pride. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "newyear__4",
+  "room": 1.0,
+  "text": "Thank you!",
+  "say": "Sincere, warm, heartfelt, smiling. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "newyear__5",
+  "room": 3.7,
+  "text": "So, who's racing in twenty twenty seven? Comment your letter!",
+  "say": "Excited, inviting a friend to play, urgent at the end. A hyped cartoon race commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
