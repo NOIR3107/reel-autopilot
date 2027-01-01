@@ -2476,5 +2476,33 @@
     "media_id": "18143003005643653",
     "permalink": "https://www.instagram.com/reel/DhpVWUYt3nu/",
     "story_id": "18119034998580916"
+  },
+  {
+    "date": "2027-01-01",
+    "part": 4,
+    "slot": 8,
+    "hour": 8,
+    "status": "posted",
+    "style": "clip",
+    "topic": "Letter race 3 (repost)",
+    "hook": "The monster told its mom!",
+    "caption": "The monster told its mom. 😭 Is the first letter of your name still alive?\n\nWe counted 246 votes: U got zero, A got 50, and M saved everybody.\n\nNext race, the letter with the fewest votes gets eaten first:\n\n1. Follow\n2. Comment the first letter of your name\n\nOne vote per person. 👀\n\n#firstletter #nameletterchallenge #alphabetchallenge #animation #race",
+    "file": "media/2027-01-01-4.mp4",
+    "seconds": 40.6,
+    "hook_test": {
+      "score": 93,
+      "forecast_skip": 24,
+      "pass": true,
+      "fixes": [],
+      "measured": {
+        "contrast": 65.13,
+        "start_motion": 0.64,
+        "still": 0,
+        "sound_at": 0,
+        "late": 34.2
+      }
+    },
+    "media_id": "18120537143038153",
+    "permalink": "https://www.instagram.com/reel/Dhp4XN4MQ_E/"
   }
 ]
