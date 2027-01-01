@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Happy New Year 2027",
+ "hook": "Mom just ate 2026!",
+ "file": "clips/happy-new-year.mp4",
+ "date": "2027-01-01",
+ "slot": 1,
+ "hold": true,
+ "caption": "Happy New Year! 🎆 Mom already ate 2026.\n\n4 days ago there were 246 of you. Now there are 728. Thank you, every single one. ❤️\n\nWho's racing with us in 2027? Follow and comment your letter 👇\n\n#happynewyear #newyear2027 #animation #funny #race",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.3,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}

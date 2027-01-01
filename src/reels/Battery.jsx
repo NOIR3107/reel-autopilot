@@ -36,7 +36,7 @@ function place(i, t, p) {
 }
 
 // a battery with legs. 0,0 = its feet, facing right. face: ok, mad, scared, joy, tired, dizzy, sleep
-function bat(g, i, t, {lvl = .8, run = 1, face = 'ok', a = 0, sx = 1, sy = 1, grey = 0, glow = 0, rate = 19, arms = 0} = {}) {
+export function bat(g, i, t, {lvl = .8, run = 1, face = 'ok', a = 0, sx = 1, sy = 1, grey = 0, glow = 0, rate = 19, arms = 0} = {}) {
   const ph = t * rate + i * 1.7, B = () => g.beginPath(); g.save(); g.scale(sx, sy); g.lineJoin = g.lineCap = 'round'; g.strokeStyle = INK;
   for (const o of [0, Math.PI]) { const s = Math.sin(ph + o) * run, l = Math.max(0, Math.cos(ph + o)) * run, X = (o ? 13 : -13) + 25 * s, Y = -6 - 18 * l; g.lineWidth = 14; g.strokeStyle = INK; B(); g.moveTo(o ? 13 : -13, -32); g.lineTo(X, Y - 4); g.stroke(); g.fillStyle = '#fff'; g.lineWidth = 5; B(); g.ellipse(X + 7, Y, 16, 9, -.25 * s, 0, TAU); g.fill(); g.stroke(); }
   g.translate(0, -28); g.rotate(a + .045 * Math.sin(ph) * run); g.translate(0, 28 - 5 * Math.abs(Math.sin(ph)) * run);

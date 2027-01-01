@@ -30,11 +30,11 @@ function car(l, t, p, f) { // {p, q, a turn, k size, h height, gone}
 }
 const momK = (t, {T}) => 1.22 + .22 * sm(seg(t, T[8], T[8] + .5)) * (1 - sm(seg(t, T[9] + .4, T[9] + .9))) + .3 * sm(seg(t, T[12] + .1, T[12] + .8));
 
-const heart = (g, x, y, s, c) => { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-46, -8, -26, -38, 0, -14); g.bezierCurveTo(26, -38, 46, -8, 0, 26); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); g.restore(); };
+export const heart = (g, x, y, s, c) => { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-46, -8, -26, -38, 0, -14); g.bezierCurveTo(26, -38, 46, -8, 0, 26); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); g.restore(); };
 function bag(g, t, full, open) { // 0,0 = its mouth
   g.lineJoin = g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 26; g.beginPath(); g.arc(0, 6, 74, Math.PI, TAU); g.stroke(); g.strokeStyle = '#ffd98a'; g.lineWidth = 11; g.stroke(); g.strokeStyle = INK; g.lineWidth = 11; const b = full ? 8 * Math.sin(t * 17) : 0; g.fillStyle = GOLD; g.beginPath(); g.moveTo(-96, 0); g.lineTo(96, 0); g.quadraticCurveTo(136 + b, 90, 112 - b, 176); g.quadraticCurveTo(0, 200 + b, -112 + b, 176); g.quadraticCurveTo(-136 - b, 90, -96, 0); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = '#d98a12'; g.lineWidth = 6; for (const d of [-1, 0, 1]) { g.beginPath(); g.moveTo(d * 52, 34); g.lineTo(d * 60, 168); g.stroke(); } g.strokeStyle = INK; if (open > .3) { g.fillStyle = '#3a1230'; g.lineWidth = 11; g.beginPath(); g.ellipse(0, 2, 98, 30 * open, 0, 0, TAU); g.fill(); g.stroke(); } else { g.fillStyle = '#ffd98a'; g.lineWidth = 10; rr(g, -102, -16, 204, 34, 14); g.fill(); g.stroke(); g.fillStyle = RED; g.beginPath(); g.arc(0, 0, 21, 0, TAU); g.fill(); g.stroke(); } }
-function mom(g, t, m, look) { // 0,0 = her mouth, facing up
+export function mom(g, t, m, look) { // 0,0 = her mouth, facing up
   const {open, love, rage} = m, B = () => g.beginPath(), fs = (c, w = 13) => { g.fillStyle = c; g.fill(); if (w) { g.lineWidth = w; g.stroke(); } }, bob = Math.sin(t * 13); g.save(); g.scale(m.k, m.k); g.lineJoin = g.lineCap = 'round'; g.strokeStyle = INK;
   if (rage > .05) { const n = 24; for (const [c, R] of [['#ff3b2e', 440], ['#ff9a2e', 390]]) { g.globalAlpha = rage * .9; g.fillStyle = c; B(); for (let i = 0; i <= n * 2; i++) { const a = i / n / 2 * TAU, d = R * (i % 2 ? .8 : 1.02 + .13 * Math.sin(t * 19 + i * 2.3)); g.lineTo(Math.cos(a) * d * .95, 20 + Math.sin(a) * d * 1.18); } g.fill(); } g.globalAlpha = 1; }
   // left paw, body, dress
