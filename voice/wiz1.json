@@ -1,0 +1,66 @@
+[
+ {
+  "key": "wiz1__0",
+  "room": 3.6,
+  "text": "Born in July, August or September? You're a toaster now!",
+  "say": "Fast urgent question straight in with no pause, then shouting the last part in hilarious disbelief, stress on toaster. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz1__1",
+  "room": 2.2,
+  "text": "Your birth month is your wizard!",
+  "say": "Bright, excited, announcing the rule to a crowd. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz1__2",
+  "room": 5.4,
+  "text": "January to March, narwhal! April to June, hedgehog! October to December, moth!",
+  "say": "Quick roll call, introducing three fighters one after another, each more excited. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz1__3",
+  "room": 3.9,
+  "text": "Hedgehog fires a spell! It hits the teacher. He's a chicken now.",
+  "say": "Thrilled, then a wince, then completely deadpan. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz1__4",
+  "room": 2.6,
+  "text": "The chicken is angry! Goodbye, moth!",
+  "say": "Panicked shouting, then a cheerful little wave. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz1__5",
+  "room": 2.2,
+  "text": "But wait. The toaster is ready.",
+  "say": "Hushed and slow, something huge is about to happen. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz1__6",
+  "room": 2.8,
+  "text": "Toast everywhere! The toaster wins!",
+  "say": "Exploding with joy, screaming it like a last second goal. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz1__7",
+  "room": 4.6,
+  "text": "Follow, and comment your birth month! Most votes casts the next spell!",
+  "say": "Friendly, urgent, warm invitation, announcing a prize at the end. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
