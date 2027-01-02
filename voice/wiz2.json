@@ -1,0 +1,26 @@
+[
+ {
+  "key": "wiz2__0",
+  "room": 6.2,
+  "text": "January to March, ice wizard! April to June, plant wizard! October to December, shadow wizard!",
+  "say": "Quick roll call, introducing three fighters one after another, each more excited. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz2__1",
+  "room": 4.0,
+  "text": "Plant wizard fires a spell! It hits the teacher. He's a chicken now.",
+  "say": "Thrilled, then a wince, then completely deadpan. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "wiz2__2",
+  "room": 3.0,
+  "text": "The chicken is angry! Goodbye, shadow wizard!",
+  "say": "Panicked shouting, then a cheerful little wave. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
