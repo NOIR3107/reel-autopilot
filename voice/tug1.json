@@ -26,16 +26,16 @@
  {
   "key": "tug1__3",
   "room": 3.4,
-  "text": "Odd has sixteen players. Even has only fifteen.",
-  "say": "Quick whisper, sharing a suspicious detail. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "text": "Odd had sixteen players. Well, now fifteen.",
+  "say": "Proud announcement, then a quick awkward correction, wincing. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
   "takes": 6
  },
  {
   "key": "tug1__4",
-  "room": 2.2,
-  "text": "So Even brought an elephant!",
-  "say": "Starting calm, then complete disbelief on elephant. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "room": 3.2,
+  "text": "Even has fifteen too. And an elephant!",
+  "say": "Casual and matter of fact, then complete disbelief on elephant. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
   "voice": "Aiden",
   "takes": 6
  },
