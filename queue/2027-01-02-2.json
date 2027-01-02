@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Wizard school race 1",
+ "hook": "Born in July, August or September? You're a toaster now!",
+ "file": "clips/wizard-school-race-1.mp4",
+ "date": "2027-01-02",
+ "slot": 10,
+ "hold": false,
+ "caption": "Your birth month is your wizard. 🧙 Did yours survive?\n\nThe month with the most votes casts the next spell:\n\n1. Follow\n2. Comment your birth month\n\nAlso: new Harry Potter series or the old films? 👀\n\n#harrypotter #wizard #birthmonth #animation #funny",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.3,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
