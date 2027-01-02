@@ -16,7 +16,7 @@ for (const p of loadPosts().filter((p) => p.status === 'posted' && p.media_id)) 
 write('data/hookstats.json', out);
 const days = [];
 for (let i = 29; i >= 0; i--) { const a = Math.floor(Date.now() / 864e5) * 86400 - i * 86400, row = {day: new Date(a * 1000).toISOString().slice(0, 10)};
-  for (const metric of ['reach', 'views']) try { const m = (await ig('/me/insights', {params: {metric, period: 'day', metric_type: 'total_value', breakdown: metric === 'reach' ? 'follow_type' : 'follower_type', since: a, until: a + 86400}})).data[0]; row[metric] = num(m); Object.assign(row, Object.fromEntries(Object.entries(split(m)).map(([k, v]) => [`${metric}_${k}`, v]))); } catch (e) { row.error = e.message.slice(0, 200); }
+  for (const metric of ['reach', 'views']) try { const m = (await ig('/me/insights', {params: {metric, period: 'day', metric_type: 'total_value', breakdown: 'follow_type', since: a, until: a + 86400}})).data[0]; row[metric] = num(m); Object.assign(row, Object.fromEntries(Object.entries(split(m)).map(([k, v]) => [`${metric}_${k}`, v]))); } catch (e) { row.error = e.message.slice(0, 200); }
   days.push(row); }
 write('data/account-reach.json', days);
 gitCommit('hook stats', ['data/hookstats.json', 'data/account-reach.json']);
