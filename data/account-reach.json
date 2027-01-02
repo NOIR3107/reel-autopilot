@@ -1,0 +1,212 @@
+[
+  {
+    "day": "2026-12-04",
+    "reach": 1058,
+    "reach_FOLLOWER": 17,
+    "reach_NON_FOLLOWER": 1043,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-05",
+    "reach": 1209,
+    "reach_FOLLOWER": 20,
+    "reach_NON_FOLLOWER": 1184,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-06",
+    "reach": 1301,
+    "reach_FOLLOWER": 21,
+    "reach_NON_FOLLOWER": 1280,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-07",
+    "reach": 1749,
+    "reach_FOLLOWER": 18,
+    "reach_NON_FOLLOWER": 1732,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-08",
+    "reach": 2605,
+    "reach_FOLLOWER": 17,
+    "reach_NON_FOLLOWER": 2591,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-09",
+    "reach": 3996,
+    "reach_FOLLOWER": 20,
+    "reach_NON_FOLLOWER": 3996,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-10",
+    "reach": 7262,
+    "reach_FOLLOWER": 14,
+    "reach_NON_FOLLOWER": 7248,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-11",
+    "reach": 3538,
+    "reach_FOLLOWER": 16,
+    "reach_NON_FOLLOWER": 3521,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-12",
+    "reach": 28480,
+    "reach_NON_FOLLOWER": 28973,
+    "reach_FOLLOWER": 19,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-13",
+    "reach": 1884,
+    "reach_NON_FOLLOWER": 1902,
+    "reach_FOLLOWER": 16,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-14",
+    "reach": 1326,
+    "reach_NON_FOLLOWER": 1311,
+    "reach_FOLLOWER": 15,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-15",
+    "reach": 1364,
+    "reach_FOLLOWER": 19,
+    "reach_NON_FOLLOWER": 1349,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-16",
+    "reach": 1744,
+    "reach_NON_FOLLOWER": 1735,
+    "reach_FOLLOWER": 13,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-17",
+    "reach": 2135,
+    "reach_FOLLOWER": 15,
+    "reach_NON_FOLLOWER": 2124,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-18",
+    "reach": 2535,
+    "reach_NON_FOLLOWER": 2518,
+    "reach_FOLLOWER": 15,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-19",
+    "reach": 2141,
+    "reach_NON_FOLLOWER": 2130,
+    "reach_FOLLOWER": 14,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-20",
+    "reach": 2839,
+    "reach_FOLLOWER": 17,
+    "reach_NON_FOLLOWER": 2835,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-21",
+    "reach": 3150,
+    "reach_FOLLOWER": 16,
+    "reach_NON_FOLLOWER": 3136,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-22",
+    "reach": 2231,
+    "reach_FOLLOWER": 23,
+    "reach_NON_FOLLOWER": 2213,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-23",
+    "reach": 2373,
+    "reach_FOLLOWER": 20,
+    "reach_NON_FOLLOWER": 2344,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-24",
+    "reach": 1956,
+    "reach_NON_FOLLOWER": 1938,
+    "reach_FOLLOWER": 25,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-25",
+    "reach": 9555,
+    "reach_FOLLOWER": 66,
+    "reach_NON_FOLLOWER": 9542,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-26",
+    "reach": 6887,
+    "reach_NON_FOLLOWER": 6852,
+    "reach_FOLLOWER": 81,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-27",
+    "reach": 10602,
+    "reach_NON_FOLLOWER": 10583,
+    "reach_FOLLOWER": 134,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-28",
+    "reach": 8301,
+    "reach_NON_FOLLOWER": 8205,
+    "reach_FOLLOWER": 263,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-29",
+    "reach": 2730,
+    "reach_NON_FOLLOWER": 2601,
+    "reach_FOLLOWER": 142,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-30",
+    "reach": 3076,
+    "reach_NON_FOLLOWER": 2917,
+    "reach_FOLLOWER": 119,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2026-12-31",
+    "reach": 3211,
+    "reach_NON_FOLLOWER": 3108,
+    "reach_FOLLOWER": 111,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2027-01-01",
+    "reach": 1974,
+    "reach_FOLLOWER": 113,
+    "reach_NON_FOLLOWER": 1872,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  },
+  {
+    "day": "2027-01-02",
+    "reach": 136,
+    "reach_FOLLOWER": 17,
+    "reach_NON_FOLLOWER": 120,
+    "error": "Instagram /me/insights: {\"message\":\"breakdown[0] must be one of the following values: country, city, age, gender, follow_type, media_product_type, contact_button_type\",\"type\":\"IGApiException\",\"code\":1"
+  }
+]
