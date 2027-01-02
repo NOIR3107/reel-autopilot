@@ -1,0 +1,18 @@
+{
+ "style": "clip",
+ "topic": "Odd vs even tug of war 1",
+ "hook": "7 just got eaten by a shark!",
+ "file": "clips/odd-vs-even-1.mp4",
+ "date": "2027-01-02",
+ "slot": 2,
+ "hold": false,
+ "caption": "Is your birthday odd or even? 🦈 Pick your side.\n\nDid your number survive?\n\nNext time, the side with the most followers' votes gets the elephant 🐘:\n\n1. Follow\n2. Comment your birthday number\n\nOne vote per person. 👀\n\n#birthday #simulation #race #animation #funny",
+ "hook_test": {
+  "event": 2,
+  "event_at": 0.3,
+  "question": 2,
+  "context": 0,
+  "lone": 0,
+  "words_at": 0
+ }
+}
