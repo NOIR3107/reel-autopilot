@@ -19,6 +19,7 @@ import {Letters2, letters2Frames} from './reels/Letters2.jsx';
 import {NewYear, newYearFrames} from './reels/NewYear.jsx';
 import {Owl, owlFrames} from './reels/Owl.jsx';
 import {Tug, tugFrames} from './reels/Tug.jsx';
+import {Wizards, wizardFrames} from './reels/Wizards.jsx';
 import {Letters3, letters3Frames} from './reels/Letters3.jsx';
 import {Battery, batteryFrames} from './reels/Battery.jsx';
 import {Giant, giantFrames} from './reels/Giant.jsx';
@@ -103,6 +104,8 @@ registerRoot(() => (
       calculateMetadata={({props}) => ({durationInFrames: owlFrames(props)})} />
     <Composition id="tug" component={Tug} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: []}}
       calculateMetadata={({props}) => ({durationInFrames: tugFrames(props)})} />
+    <Composition id="wizards" component={Wizards} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: []}}
+      calculateMetadata={({props}) => ({durationInFrames: wizardFrames(props)})} />
     <Composition id="letters3" component={Letters3} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: []}}
       calculateMetadata={({props}) => ({durationInFrames: letters3Frames(props)})} />
     <Composition id="battery" component={Battery} {...size} durationInFrames={1} defaultProps={{T: [], W: {}, dur: 30, caps: []}}
