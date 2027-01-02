@@ -74,7 +74,7 @@ function eyeCard(g, x, y, k, t, tube) { // both seen from above, cut open
   label(g, tube ? 'OWL: TUBE' : 'YOU: BALL', 0, -196, 54, {box: tube ? OR : '#4fd1ff'}); label(g, tube ? 'STUCK' : 'ROLLS', 0, 196, 60, {ink: tube ? RED : '#3ecf7a'}); g.restore();
 }
 function draw(g, f, p) {
-  const s = sprites(), {T, W, dur} = p, t = f / FPS, GULP = W.spin, LIFT = T[4] - .04, fact = T[1] - .1, deg = T[2] - .06, rum = T[3] - .1, sky = T[5] - .1;
+  const s = sprites(), {T, W, dur} = p, t = f / FPS, GULP = W.spin, LIFT = T[4] - .5, fact = T[1] - .1, deg = T[2] - .06, rum = T[3] - .1, sky = T[5] - .1;
   const after = (q) => t >= q, fat = sm(seg(t, GULP, GULP + .18)), fl = after(LIFT);
   const shake = [[BITE, 60, .5], [GULP + .15, 18, .3], [W.stop, 40, .45], [LIFT, 46, .7]].reduce((v, [q, k, d]) => v + (t > q && t < q + d ? k * (1 - (t - q) / d) ** 2 : 0), 0) + (t > rum && !fl ? 9 * seg(t, rum, LIFT) : 0);
   let yaw = 0, spin = 0, open = 0, lid = 0, mad = 0, tilt = 0, wing = 0, hd = 0, blades = 0, inside = 0;
@@ -90,7 +90,7 @@ function draw(g, f, p) {
   if (t < fact) cam(mix(1.16, 1.02, sm(seg(t, .1, 1.3))) + .05 * seg(t, 1.3, fact), 540, 1010); else if (t < deg) cam(1.04 + .05 * seg(t, fact, deg), 540, 1000); else if (t < rum) cam(1.02 + .05 * seg(t, deg, W.stop), 540, 980); else if (!fl) cam(1.05 + .18 * seg(t, rum, LIFT) ** 2, 540, 1100); else cam(.86, 540, 960);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#2b2a6e'; g.fillRect(0, 0, 1080, 1920); g.save(); g.translate(540 + Math.sin(f * 2.9) * shake, 960 + Math.cos(f * 3.7) * shake); g.scale(z, z); g.translate(-cx, -cy);
   const wind = fl ? 1 : .6 * seg(t, rum, LIFT); world(g, t, up, wind);
-  const drop = up * 2300 * (up < 1 ? up : 1), by = 1190; // the branch stays behind
+  const drop = up * 2600, by = 1190; // the branch stays behind
   if (up < 1) { g.save(); g.translate(0, drop); if (wind > .5) g.rotate(.01 * Math.sin(t * 40)); g.lineJoin = g.lineCap = 'round'; for (const [w, c] of [[104, INK], [82, '#6b432b']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-200, 1545); g.quadraticCurveTo(500, 1470, 1300, 1560); g.stroke(); } g.strokeStyle = '#8a5a34'; g.lineWidth = 14; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(60 + i * 160, 1508 + 10 * (i % 2)); g.lineTo(140 + i * 160, 1506); g.stroke(); }
     
     for (let i = 0; i < 9; i++) { g.save(); g.translate(20 + i * 130, 1590 + 20 * (i % 3)); g.rotate(.5 * Math.sin(t * (3 + 22 * wind) + i) + wind * .6); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(42, 40, 0, 96); g.quadraticCurveTo(-42, 40, 0, 0); g.fillStyle = ['#3fbf7f', '#2c9a68'][i % 2]; g.fill(); g.strokeStyle = INK; g.lineWidth = 8; g.stroke(); g.restore(); } g.restore(); }
