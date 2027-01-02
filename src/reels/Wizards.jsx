@@ -68,7 +68,7 @@ const bolt = (g, x0, y0, x1, y1, e, c, t) => { if (e < 0 || e > .32) return; con
 function poof(g, s, x, y, e, c, k = 1) { if (e < 0 || e > .75) return; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, d = (60 + 150 * R[i + 700]) * (1 - Math.exp(-7 * e)) * k, u = e / .75; g.globalAlpha = 1 - u ** 2; put(g, s.dust, x + Math.cos(a) * d, y + Math.sin(a) * d, a, (1 + 1.3 * Math.sin(u * 2.4)) * k); } for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + .3, d = 420 * k * (1 - Math.exp(-5 * e)); g.globalAlpha = 1 - e / .75; star(g, x + Math.cos(a) * d, y + Math.sin(a) * d, 24 * k, [c, HI, '#fff'][i % 3], e * 9, 5); } g.globalAlpha = 1; }
 
 function draw(g, f, p) {
-  const s = sprites(), {T, W} = p, t = f / FPS, TEACH = W.hits + .28, KICK = W.goodbye + .1, GLOW = T[5], FIRE = T[6] - .3, WIN = W.wins - .1, CTA = T[7] - .1;
+  const s = sprites(), {T, W} = p, t = f / FPS, TEACH = W.hits + .28, KICK = W.kick, GLOW = T[5], FIRE = T[6] - .3, WIN = W.wins - .1, CTA = T[7] - .1;
   // how far up the tower
   const SK = [[0, 0]]; for (const [q, v] of [[GLOW, 900], [FIRE, 260], [WIN, 2100]]) { const [a, b] = SK.at(-1); SK.push([q, b + (q - a) * v]); } const end = SK.at(-1)[1]; let S = end + 260 * (1 - Math.exp(-4 * Math.max(0, t - WIN))); for (let i = 0; i < SK.length - 1; i++) if (t < SK[i + 1][0]) { S = mix(SK[i][1], SK[i + 1][1], (t - SK[i][0]) / (SK[i + 1][0] - SK[i][0])); break; }
   const roof = 690 + S - end, done = t > WIN;
@@ -89,7 +89,7 @@ function draw(g, f, p) {
   // teacher on his lectern, then the chicken
   const tin = sm(seg(t, T[3] - .4, T[3] + .1)), ty = mix(100, 530, tin) + 14 * Math.sin(t * 5), poofed = t > TEACH;
   if (t > T[3] - .4 && !poofed) teacher(g, 690, ty, 1.12 * tin, t, t > W.hits - .1 ? 'scared' : 'fine');
-  if (poofed && t < FIRE + .5) { const e = t - TEACH, big = 1 + .75 * sm(seg(t, T[4] - .1, T[4] + .35)), ch = sm(seg(t, KICK - .28, KICK)), bk = sm(seg(t, KICK + .25, KICK + .8)), hit = t > FIRE + .2 ? t - FIRE - .2 : 0; chicken(g, mix(mix(690, 760, ch), 480, bk) - 900 * hit, mix(mix(540, 800, ch), 540, bk) - 500 * hit + 16 * Math.sin(t * 9), .95 * 1.15 * big * sm(e / .12), t, {mad: t > T[4] - .1 ? 1 : 0, peck: ch * (1 - bk)}); }
+  if (poofed && t < FIRE + .5) { const e = t - TEACH, big = 1 + .75 * sm(seg(t, T[4] - .1, T[4] + .35)), ch = sm(seg(t, KICK - .28, KICK)), bk = sm(seg(t, KICK + .25, KICK + .8)), hit = t > FIRE + .2 ? t - FIRE - .2 : 0; chicken(g, mix(mix(690, 760, ch), 480, bk) - 900 * hit, mix(mix(mix(540, 700, sm(seg(t, T[4] - .1, T[4] + .35))), 820, ch), 660, bk) - 500 * hit + 16 * Math.sin(t * 9), .95 * 1.15 * big * sm(e / .12), t, {mad: t > T[4] - .1 ? 1 : 0, peck: ch * (1 - bk)}); }
   // the racers
   const tst = t > ZAP, hitN = t > FIRE + .25, hitH = t > FIRE + .36;
   if (!(t > KICK + 1.4 && t < CTA)) { const e = t - KICK, back = t > CTA; if (e < 0 || back) at(3, X[3], Y[3], .05 * Math.sin(t * 5), back ? 'joy' : t > T[4] ? 'scared' : 'fine', back ? .84 : 1); else at(3, X[3] + 620 * e, Y[3] - 520 * e + 500 * e * e, 11 * e, 'scared'); }
