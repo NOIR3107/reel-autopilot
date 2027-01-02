@@ -1,0 +1,50 @@
+[
+ {
+  "key": "owl1__0",
+  "room": 3.9,
+  "text": "If an owl ate a helicopter, could it spin its head all the way around?",
+  "say": "Genuinely curious, fascinated by a ridiculous question, straight in with no pause, stress on helicopter. A smooth wildlife documentary narrator with a mischievous sense of humour, crisp words, lively contrast.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "owl1__1",
+  "room": 4.6,
+  "text": "Owls can't move their eyes. So they turn their whole head instead.",
+  "say": "Hushed and intrigued, sharing a strange true secret. A smooth wildlife documentary narrator with a mischievous sense of humour, crisp words, lively contrast.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "owl1__2",
+  "room": 3.6,
+  "text": "It goes two hundred and seventy degrees. Then it stops.",
+  "say": "Impressed, building up, then flat and final on the last three words. A smooth wildlife documentary narrator with a mischievous sense of humour, crisp words, lively contrast.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "owl1__3",
+  "room": 2.0,
+  "text": "But after one helicopter...",
+  "say": "Low, slow, suspicious, something terrible is coming. A smooth wildlife documentary narrator with a mischievous sense of humour, crisp words, lively contrast.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "owl1__4",
+  "room": 1.5,
+  "text": "Owlicopter!",
+  "say": "Exploding with joy, shouting it like a game show prize, huge energy. A smooth wildlife documentary narrator with a mischievous sense of humour, crisp words, lively contrast.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "owl1__5",
+  "room": 3.4,
+  "text": "What should it eat next? Follow, and comment!",
+  "say": "Laughing, breathless, inviting a friend to play. A smooth wildlife documentary narrator with a mischievous sense of humour, crisp words, lively contrast.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
