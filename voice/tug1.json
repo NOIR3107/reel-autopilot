@@ -1,0 +1,106 @@
+[
+ {
+  "key": "tug1__0",
+  "room": 2.2,
+  "text": "Seven just got eaten by a shark!",
+  "say": "Shouting in shock and disbelief, half laughing, straight in with no pause. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__1",
+  "room": 3.6,
+  "text": "Odd birthdays on the left! Even birthdays on the right!",
+  "say": "Fast and clear, sorting a crowd into two teams, pointing left, then right. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__2",
+  "room": 1.7,
+  "text": "Find your number, and pull!",
+  "say": "Urgent order to the listener, explosive on pull. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__3",
+  "room": 3.4,
+  "text": "Odd has sixteen players. Even has only fifteen.",
+  "say": "Quick whisper, sharing a suspicious detail. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__4",
+  "room": 2.2,
+  "text": "So Even brought an elephant!",
+  "say": "Starting calm, then complete disbelief on elephant. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__5",
+  "room": 3.2,
+  "text": "One's gone! Three's gone! Five's gone!",
+  "say": "Counting losses, more panicked with every one. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__6",
+  "room": 2.9,
+  "text": "And thirteen? He just let go. Typical.",
+  "say": "Confused, then completely deadpan and unimpressed. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__7",
+  "room": 2.9,
+  "text": "Hold on. Thirty one has a mouse!",
+  "say": "Hushed, realising something brilliant, rising to excitement. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__8",
+  "room": 3.2,
+  "text": "The elephant is running! The wrong way!",
+  "say": "Panicked, voice racing, then laughing in horror. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__9",
+  "room": 3.2,
+  "text": "Two! Four! Six! Eight! Everybody's in the tank!",
+  "say": "Counting faster and faster, ending in a scream. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__10",
+  "room": 3.0,
+  "text": "Odd wins! And look! Seven is back!",
+  "say": "Ecstatic, cheering, then delighted surprise. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__11",
+  "room": 3.9,
+  "text": "Next time, the side with the most votes gets the elephant!",
+  "say": "Clear, bright, announcing a prize. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ },
+ {
+  "key": "tug1__12",
+  "room": 3.6,
+  "text": "So follow first, then comment your birthday number!",
+  "say": "Friendly, urgent, warm invitation. A hyped cartoon sports commentator, huge energy, big contrast, crisp words.",
+  "voice": "Aiden",
+  "takes": 6
+ }
+]
